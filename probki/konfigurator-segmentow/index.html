@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konfigurator segmentów</title>
+<style>
+:root{
+  --bg:#f6f4f0; --card:#fff; --ink:#1d1d1b; --muted:#6b6860; --line:#e3dfd7;
+  --accent:#2f4a3a; --accent-ink:#fff; --wood:#d9c7a7; --wood-edge:#a88b5e;
+  --skos:#e9dcc4; --err:#b3261e; --err-bg:#fbeceb; --warn:#8a5a00; --warn-bg:#fdf4e1;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header.top{padding:20px 16px 8px;max-width:1180px;margin:0 auto}
+header.top h1{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+header.top p{margin:0;color:var(--muted);font-size:14px}
+main{max-width:1180px;margin:0 auto;padding:8px 16px 24px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(max-width:899px){.side{display:contents}#prev-card{order:-1;margin-top:0!important}#sum-card{order:1;margin-top:0!important}}
+@media(min-width:900px){main{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}.side{position:sticky;top:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card h2{font-size:15px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+label.f{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.inp{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.inp:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,74,58,.15)}
+.inp input{border:0;outline:0;font:inherit;padding:9px 10px;width:100%;min-width:0;background:transparent}
+.inp span{padding:0 10px;color:var(--muted);font-size:13px}
+.inp.bad{border-color:var(--err);background:var(--err-bg)}
+.ferr{color:var(--err);font-size:12.5px;margin-top:4px;min-height:0}
+.ferr:empty{display:none}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.depth-row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;max-width:260px}
+
+.seglist{list-style:none;margin:0;padding:0}
+.seg{border:1px solid var(--line);border-radius:var(--radius);padding:12px;background:#fcfbf9;transition:background .2s}
+.seg.flash{background:#eef3ef}
+.seg-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.num{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+.seg-head strong{flex:1;font-size:15px}
+.icon{border:1px solid var(--line);background:#fff;border-radius:8px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;color:var(--ink);font-size:16px;padding:0}
+.icon:hover:not(:disabled){border-color:var(--ink)}
+.icon:disabled{opacity:.35;cursor:not-allowed}
+.icon.del:hover:not(:disabled){border-color:var(--err);color:var(--err)}
+.seg-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.joint{margin:6px 0 6px 12px;padding:8px 12px;border-left:2px dashed var(--line);font-size:13.5px}
+.joint .jrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.joint .info{color:var(--muted)}
+.joint label.chk{display:flex;align-items:center;gap:6px;cursor:pointer}
+.joint input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.joint .inp{width:130px}
+.joint .inp input{padding:6px 8px}
+.joint.off .skos-len{display:none}
+
+.btn{font:inherit;border-radius:8px;padding:11px 16px;cursor:pointer;border:1px solid var(--ink);background:#fff;color:var(--ink);font-weight:500}
+.btn:hover{background:#f2f0ec}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);width:100%;padding:14px 16px;font-size:16px}
+.btn.primary:hover{background:#243b2e}
+.btn.primary[aria-disabled=true]{background:#9aa69f;border-color:#9aa69f;cursor:not-allowed}
+.btn.add{width:100%;margin-top:12px;border-style:dashed}
+
+.preview-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px}
+.badge{font-size:12.5px;background:#f0ede7;border-radius:999px;padding:3px 10px;color:var(--ink)}
+#svgwrap{width:100%;overflow:hidden}
+#svgwrap svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;border:1px solid var(--wood-edge);vertical-align:-1px;margin-right:5px}
+
+.msgs{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.msgs li{border-radius:8px;padding:8px 10px;font-size:13.5px}
+.msgs li.e{background:var(--err-bg);color:var(--err)}
+.msgs li.w{background:var(--warn-bg);color:var(--warn)}
+.msgs li.ok{background:#edf4ef;color:var(--accent)}
+
+table.sum{width:100%;border-collapse:collapse;font-size:14px}
+table.sum td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.sum td:last-child{text-align:right;white-space:nowrap;padding-left:8px}
+table.sum tr.tot td{border-bottom:0;font-weight:700;font-size:18px;padding-top:12px}
+.sample{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:2px 6px;margin-bottom:8px}
+.meta{font-size:13px;color:var(--muted);margin:8px 0 14px}
+
+dialog{border:0;border-radius:12px;padding:0;width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
+dialog::backdrop{background:rgba(20,20,18,.45)}
+.dlg{padding:18px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 32px)}
+.dlg h3{margin:0;font-size:17px}
+.dlg p{margin:0;font-size:13.5px;color:var(--muted)}
+.dlg pre{margin:0;background:#1f2421;color:#e6efe8;border-radius:8px;padding:12px;font-size:12px;line-height:1.45;overflow:auto;flex:1;min-height:120px}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+footer{max-width:1180px;margin:0 auto;padding:8px 16px 28px;font-size:12px;color:var(--muted)}
+@media(max-width:420px){.seg-fields{gap:8px}.joint{margin-left:4px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Zaprojektuj konstrukcję na wymiar</h1>
+  <p>Ustaw wspólną głębokość, dodaj segmenty i ich wymiary. Skosy między segmentami o różnej wysokości dopasowują się automatycznie.</p>
+</header>
+
+<main>
+  <div class="col">
+    <section class="card" aria-labelledby="h-par">
+      <h2 id="h-par">Głębokość konstrukcji</h2>
+      <div class="depth-row">
+        <label class="f" for="depth">Wspólna dla wszystkich segmentów</label>
+        <div class="inp" id="depth-box"><input id="depth" type="number" inputmode="numeric" step="10"><span>mm</span></div>
+        <div class="ferr" id="depth-err"></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-seg" style="margin-top:16px">
+      <h2 id="h-seg">Segmenty</h2>
+      <ul class="seglist" id="list"></ul>
+      <button class="btn add" id="add" type="button">+ Dodaj segment</button>
+      <div class="hint" id="add-hint"></div>
+    </section>
+  </div>
+
+  <div class="side">
+    <section class="card" id="prev-card" aria-labelledby="h-prev">
+      <div class="preview-head">
+        <h2 id="h-prev" style="margin:0">Podgląd z przodu</h2>
+        <span class="badge" id="depth-badge"></span>
+      </div>
+      <div id="svgwrap" role="img" aria-label="Podgląd 2D konstrukcji"></div>
+      <div class="legend"><span><i style="background:var(--wood)"></i>segment</span><span><i style="background:var(--skos)"></i>skos</span><span>wymiary w mm</span></div>
+    </section>
+
+    <section class="card" id="sum-card" aria-labelledby="h-sum" style="margin-top:16px">
+      <h2 id="h-sum">Podsumowanie</h2>
+      <ul class="msgs" id="msgs" aria-live="polite"></ul>
+      <span class="sample">Przykładowy cennik – tylko do prezentacji</span>
+      <table class="sum" id="sum"></table>
+      <div class="meta" id="meta"></div>
+      <button class="btn primary" id="cart" type="button">Dodaj do koszyka</button>
+    </section>
+  </div>
+</main>
+
+<footer>Próbka przygotowana dla Epic TUBE – Marcin</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg">
+    <h3 id="dlg-t">Dane konfiguracji do zamówienia</h3>
+    <p>Tak wyglądałyby dane przekazane do koszyka WooCommerce (cart_item_data) i zapisane w pozycji zamówienia. W tej próbce nic nie jest wysyłane.</p>
+    <pre id="json"></pre>
+    <div class="row">
+      <button class="btn" id="copy" type="button">Kopiuj JSON</button>
+      <button class="btn" id="close" type="button">Zamknij</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+/* ---------- Zasady (do ustalenia z klientem) ---------- */
+const LIM = {
+  depth: [250, 800],      // mm
+  len:   [300, 3000],
+  h:     [200, 1200],
+  skos:  [150, 1200],
+  maxSeg: 8,
+  maxTotal: 12000,        // łączna długość z skosami
+  maxStep: 300,           // większa różnica wysokości wymaga skosu
+  maxAngle: 60            // maks. nachylenie skosu w stopniach
+};
+/* Przykładowy cennik – wyłącznie do prezentacji */
+const PRICE = {
+  perMb: 260,             // zł za metr bieżący
+  perMbPerMmH: 0.55,      // dopłata za mm wysokości, na metr bieżący
+  skosFee: 140,           // dopłata za cięcie skosu
+  depthRef: 500           // głębokość odniesienia
+};
+
+/* ---------- Stan ---------- */
+let nextId = 1;
+const state = {
+  depth: 450,
+  segments: [
+    {id: nextId++, len: 1200, h: 450},
+    {id: nextId++, len: 800,  h: 750},
+    {id: nextId++, len: 1000, h: 450}
+  ],
+  joints: [ {skos: true, len: 300}, {skos: true, len: 300} ] // joints[i] łączy segment i oraz i+1
+};
+
+const $ = s => document.querySelector(s);
+const num = v => (v === "" || v === null || isNaN(+v)) ? NaN : +v;
+const fmt = n => Math.round(n).toLocaleString("pl-PL");
+const zl = n => n.toLocaleString("pl-PL", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " zł";
+
+/* ---------- Logika ---------- */
+function jointInfo(i) {
+  const a = state.segments[i], b = state.segments[i + 1], j = state.joints[i];
+  const dh = (isNaN(a.h) || isNaN(b.h)) ? NaN : Math.abs(a.h - b.h);
+  const active = j.skos && dh > 0;           // skos tylko gdy wysokości się różnią
+  const angle = active && j.len > 0 ? Math.atan(dh / j.len) * 180 / Math.PI : 0;
+  return {dh, active, angle, hl: a.h, hr: b.h, len: active ? j.len : 0};
+}
+
+/* Kolejność elementów w konstrukcji: segment, (skos), segment... */
+function elements() {
+  const out = [];
+  state.segments.forEach((s, i) => {
+    out.push({type: "seg", i, len: s.len, hl: s.h, hr: s.h});
+    if (i < state.segments.length - 1) {
+      const ji = jointInfo(i);
+      if (ji.active) out.push({type: "skos", i, len: state.joints[i].len, hl: ji.hl, hr: ji.hr, angle: ji.angle});
+    }
+  });
+  return out;
+}
+
+function inRange(v, [lo, hi]) { return !isNaN(v) && v >= lo && v <= hi; }
+
+function validate() {
+  const errs = [], warns = [], field = {};
+  const put = (key, msg) => { field[key] = msg; errs.push(msg); };
+
+  if (!inRange(state.depth, LIM.depth))
+    put("depth", `Głębokość musi mieścić się w zakresie ${LIM.depth[0]}–${LIM.depth[1]} mm.`);
+
+  state.segments.forEach((s, i) => {
+    const n = i + 1;
+    if (!inRange(s.len, LIM.len)) put(`len-${s.id}`, `Segment ${n}: długość ${LIM.len[0]}–${LIM.len[1]} mm.`);
+    if (!inRange(s.h, LIM.h)) put(`h-${s.id}`, `Segment ${n}: wysokość ${LIM.h[0]}–${LIM.h[1]} mm.`);
+  });
+
+  state.joints.forEach((j, i) => {
+    const ji = jointInfo(i), pair = `${i + 1}–${i + 2}`;
+    if (isNaN(ji.dh)) return;
+    if (ji.dh === 0) return;
+    if (!j.skos) {
+      if (ji.dh > LIM.maxStep)
+        put(`joint-${i}`, `Połączenie ${pair}: różnica wysokości ${fmt(ji.dh)} mm przekracza ${LIM.maxStep} mm – włącz skos.`);
+      return;
+    }
+    if (!inRange(j.len, LIM.skos)) { put(`joint-${i}`, `Skos ${pair}: długość ${LIM.skos[0]}–${LIM.skos[1]} mm.`); return; }
+    if (ji.angle > LIM.maxAngle) {
+      const minLen = Math.ceil(ji.dh / Math.tan(LIM.maxAngle * Math.PI / 180) / 10) * 10;
+      put(`joint-${i}`, `Skos ${pair} jest za stromy (${ji.angle.toFixed(0)}°, maks. ${LIM.maxAngle}°). Wydłuż go do min. ${fmt(minLen)} mm.`);
+    }
+  });
+
+  const total = elements().reduce((a, e) => a + (isNaN(e.len) ? 0 : e.len), 0);
+  if (total > LIM.maxTotal) errs.push(`Łączna długość ${fmt(total)} mm przekracza ${fmt(LIM.maxTotal)} mm. Skróć segmenty lub podziel zamówienie.`);
+  if (state.segments.length === 1) warns.push("Konstrukcja ma jeden segment – skosy pojawią się po dodaniu kolejnego o innej wysokości.");
+
+  return {errs, warns, field, total};
+}
+
+function priceOf(e) {
+  const f = 0.7 + 0.3 * state.depth / PRICE.depthRef; // współczynnik głębokości (1,0 przy 500 mm)
+  const hAvg = (e.hl + e.hr) / 2;
+  const base = e.len / 1000 * (PRICE.perMb + PRICE.perMbPerMmH * hAvg) * f;
+  return Math.round((base + (e.type === "skos" ? PRICE.skosFee : 0)) * 100) / 100;
+}
+
+/* ---------- Widok: lista segmentów ---------- */
+function renderList() {
+  const list = $("#list");
+  const n = state.segments.length;
+  list.innerHTML = "";
+  state.segments.forEach((s, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+      <div class="seg" data-id="${s.id}">
+        <div class="seg-head">
+          <span class="num">${i + 1}</span>
+          <strong>Segment ${i + 1}</strong>
+          <button class="icon" type="button" data-act="up" data-i="${i}" ${i === 0 ? "disabled" : ""} aria-label="Przesuń segment ${i + 1} w lewo" title="Przesuń w lewo">&#8593;</button>
+          <button class="icon" type="button" data-act="down" data-i="${i}" ${i === n - 1 ? "disabled" : ""} aria-label="Przesuń segment ${i + 1} w prawo" title="Przesuń w prawo">&#8595;</button>
+          <button class="icon del" type="button" data-act="del" data-i="${i}" ${n === 1 ? "disabled" : ""} aria-label="Usuń segment ${i + 1}" title="Usuń">&#10005;</button>
+        </div>
+        <div class="seg-fields">
+          <div>
+            <label class="f" for="len-${s.id}">Długość</label>
+            <div class="inp" id="len-${s.id}-box"><input id="len-${s.id}" data-k="len" data-i="${i}" type="number" inputmode="numeric" step="10" value="${isNaN(s.len) ? "" : s.len}"><span>mm</span></div>
+            <div class="ferr" id="len-${s.id}-err"></div>
+          </div>
+          <div>
+            <label class="f" for="h-${s.id}">Wysokość</label>
+            <div class="inp" id="h-${s.id}-box"><input id="h-${s.id}" data-k="h" data-i="${i}" type="number" inputmode="numeric" step="10" value="${isNaN(s.h) ? "" : s.h}"><span>mm</span></div>
+            <div class="ferr" id="h-${s.id}-err"></div>
+          </div>
+        </div>
+      </div>`;
+    list.appendChild(li);
+    if (i < n - 1) {
+      const j = state.joints[i];
+      const jl = document.createElement("li");
+      jl.innerHTML = `
+        <div class="joint" id="joint-${i}">
+          <div class="jrow">
+            <span class="info" id="joint-${i}-info"></span>
+            <label class="chk"><input type="checkbox" data-jk="skos" data-i="${i}" ${j.skos ? "checked" : ""}> skos</label>
+            <span class="skos-len" style="display:flex;align-items:center;gap:6px">
+              <label for="joint-${i}-len" style="color:var(--muted)">długość</label>
+              <span class="inp" id="joint-${i}-box"><input id="joint-${i}-len" data-jk="len" data-i="${i}" type="number" inputmode="numeric" step="10" value="${isNaN(j.len) ? "" : j.len}"><span>mm</span></span>
+            </span>
+          </div>
+          <div class="ferr" id="joint-${i}-err"></div>
+        </div>`;
+      list.appendChild(jl);
+    }
+  });
+  $("#add").disabled = n >= LIM.maxSeg;
+  $("#add-hint").textContent = n >= LIM.maxSeg ? `Osiągnięto maksimum ${LIM.maxSeg} segmentów.` : `Możesz dodać jeszcze ${LIM.maxSeg - n}.`;
+  update();
+}
+
+function updateJoints() {
+  state.joints.forEach((j, i) => {
+    const box = document.getElementById(`joint-${i}`);
+    if (!box) return;
+    const ji = jointInfo(i);
+    const cb = box.querySelector("input[type=checkbox]");
+    const info = document.getElementById(`joint-${i}-info`);
+    if (isNaN(ji.dh)) { info.textContent = "Połączenie: uzupełnij wysokości"; cb.disabled = true; }
+    else if (ji.dh === 0) { info.textContent = "Ta sama wysokość – połączenie proste"; cb.disabled = true; }
+    else {
+      cb.disabled = false;
+      info.textContent = `Różnica ${fmt(ji.dh)} mm` + (ji.active ? `, nachylenie ${ji.angle.toFixed(0)}°` : " – uskok");
+    }
+    box.classList.toggle("off", !ji.active);
+  });
+}
+
+/* ---------- Widok: podgląd SVG ---------- */
+function renderSVG(v) {
+  const wrap = $("#svgwrap");
+  const W = Math.max(280, Math.round(wrap.clientWidth || 600));
+  const els = elements().filter(e => !isNaN(e.len) && e.len > 0);
+  const hs = els.flatMap(e => [e.hl, e.hr]).filter(h => !isNaN(h) && h > 0);
+  const total = els.reduce((a, e) => a + e.len, 0);
+  const maxH = hs.length ? Math.max(...hs) : 0;
+  if (!total || !maxH) { wrap.innerHTML = `<p class="hint">Uzupełnij wymiary, aby zobaczyć podgląd.</p>`; return; }
+
+  const padL = 12, padR = 12, padT = 26;
+  const drawMaxH = W < 500 ? 150 : 230;
+  const s = Math.min((W - padL - padR) / total, drawMaxH / maxH);
+  const usedW = total * s;
+  const x0 = padL + (W - padL - padR - usedW) / 2;
+  const base = padT + maxH * s;
+  const dimY1 = base + 18, dimY2 = base + 62;
+  const H = dimY2 + 16;
+  const fs = W < 500 ? 11 : 12;
+  const badSeg = id => v.field[`len-${id}`] || v.field[`h-${id}`];
+
+  let g = "", dims = "", x = x0;
+  els.forEach(e => {
+    const w = e.len * s, hl = (isNaN(e.hl) ? 0 : e.hl) * s, hr = (isNaN(e.hr) ? 0 : e.hr) * s;
+    const xm = x + w / 2;
+    if (e.type === "seg") {
+      const bad = badSeg(state.segments[e.i].id);
+      g += `<rect x="${x}" y="${base - hl}" width="${w}" height="${hl}" fill="var(--wood)" stroke="${bad ? "var(--err)" : "var(--wood-edge)"}" stroke-width="${bad ? 2 : 1}"/>`;
+      if (w > 22 && hl > 22) g += `<circle cx="${xm}" cy="${base - hl / 2}" r="10" fill="var(--accent)"/><text x="${xm}" y="${base - hl / 2 + 4}" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">${e.i + 1}</text>`;
+      g += `<text x="${xm}" y="${base - hl - 6}" text-anchor="middle" font-size="${fs}" fill="var(--ink)">${w > 26 ? "h " : ""}${fmt(e.hl)}</text>`;
+    } else {
+      const bad = v.field[`joint-${e.i}`];
+      g += `<polygon points="${x},${base} ${x},${base - hl} ${x + w},${base - hr} ${x + w},${base}" fill="url(#hatch)" stroke="${bad ? "var(--err)" : "var(--wood-edge)"}" stroke-width="${bad ? 2 : 1}"/>`;
+    }
+    // wymiar długości elementu
+    const label = fmt(e.len), tw = label.length * fs * 0.6 + 6;
+    const col = e.type === "skos" ? "var(--warn)" : "var(--ink)";
+    dims += `<line x1="${x}" y1="${base + 4}" x2="${x}" y2="${dimY1 + 6}" stroke="var(--muted)" stroke-width=".7"/>`;
+    dims += `<line x1="${x}" y1="${dimY1}" x2="${x + w}" y2="${dimY1}" stroke="var(--muted)" stroke-width=".7"/>`;
+    if (w >= tw) dims += `<text x="${xm}" y="${dimY1 - 4}" text-anchor="middle" font-size="${fs}" fill="${col}">${label}</text>`;
+    else dims += `<text x="${xm + 3}" y="${dimY1 + 6}" text-anchor="end" font-size="${fs - 1}" fill="${col}" transform="rotate(-90 ${xm + 3} ${dimY1 + 6})" dy="0">${label}</text>`;
+    x += w;
+  });
+  dims += `<line x1="${x}" y1="${base + 4}" x2="${x}" y2="${dimY2 + 6}" stroke="var(--muted)" stroke-width=".7"/>`;
+  dims += `<line x1="${x0}" y1="${dimY1 + 6}" x2="${x0}" y2="${dimY2 + 6}" stroke="var(--muted)" stroke-width=".7"/>`;
+  dims += `<line x1="${x0}" y1="${dimY2}" x2="${x}" y2="${dimY2}" stroke="var(--ink)" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+  dims += `<text x="${x0 + usedW / 2}" y="${dimY2 - 5}" text-anchor="middle" font-size="${fs + 1}" font-weight="600" fill="var(--ink)">razem ${fmt(total)} mm</text>`;
+
+  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
+    <defs>
+      <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="6" height="6" fill="var(--skos)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--wood-edge)" stroke-width="1" opacity=".5"/>
+      </pattern>
+      <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker>
+    </defs>
+    <line x1="${x0 - 8}" y1="${base}" x2="${x0 + usedW + 8}" y2="${base}" stroke="var(--ink)" stroke-width="1.2"/>
+    ${g}${dims}
+  </svg>`;
+}
+
+/* ---------- Widok: podsumowanie ---------- */
+function update() {
+  updateJoints();
+  const v = validate();
+
+  // błędy przy polach
+  document.querySelectorAll(".ferr").forEach(el => { if (el.id !== "add-hint") el.textContent = ""; });
+  document.querySelectorAll(".inp.bad").forEach(el => el.classList.remove("bad"));
+  Object.entries(v.field).forEach(([k, msg]) => {
+    const err = document.getElementById(`${k}-err`), box = document.getElementById(`${k}-box`);
+    if (err) err.textContent = msg.replace(/^(Segment \d+|Połączenie [\d–]+|Skos [\d–]+): /, "");
+    if (box) box.classList.add("bad");
+  });
+
+  $("#depth-badge").textContent = `głębokość ${isNaN(state.depth) ? "–" : fmt(state.depth)} mm (wspólna)`;
+  renderSVG(v);
+
+  const msgs = $("#msgs");
+  msgs.innerHTML = v.errs.map(m => `<li class="e">${m}</li>`).join("") + v.warns.map(m => `<li class="w">${m}</li>`).join("")
+    || `<li class="ok">Konfiguracja poprawna – można dodać do koszyka.</li>`;
+
+  const els = elements();
+  let rows = "", sum = 0;
+  if (!v.errs.length) {
+    els.forEach(e => {
+      const p = priceOf(e); sum += p;
+      const name = e.type === "seg" ? `Segment ${e.i + 1} · ${fmt(e.len)} × ${fmt(e.hl)} mm` : `Skos ${e.i + 1}–${e.i + 2} · ${fmt(e.len)} mm, ${fmt(e.hl)}→${fmt(e.hr)}`;
+      rows += `<tr><td>${name}</td><td>${zl(p)}</td></tr>`;
+    });
+    rows += `<tr class="tot"><td>Razem (brutto)</td><td>${zl(sum)}</td></tr>`;
+  } else {
+    rows = `<tr><td colspan="2" class="hint">Cena pojawi się po poprawieniu błędów.</td></tr>`;
+  }
+  $("#sum").innerHTML = rows;
+  $("#meta").textContent = `Przykład: ${PRICE.perMb} zł/mb + ${PRICE.perMbPerMmH.toLocaleString("pl-PL")} zł/mb za każdy mm wysokości, korekta za głębokość, ${PRICE.skosFee} zł za cięcie skosu. Łączna długość: ${fmt(v.total)} mm.`;
+
+  const cart = $("#cart");
+  cart.setAttribute("aria-disabled", v.errs.length ? "true" : "false");
+  cart.dataset.price = sum.toFixed(2);
+  return v;
+}
+
+/* ---------- Koszyk: dane dla WooCommerce ---------- */
+function cartPayload() {
+  const els = elements();
+  const total = els.reduce((a, e) => a + e.len, 0);
+  const items = els.map(e => e.type === "seg"
+    ? {type: "segment", index: e.i + 1, length_mm: e.len, height_mm: e.hl, price: priceOf(e)}
+    : {type: "skos", between: [e.i + 1, e.i + 2], length_mm: e.len, height_start_mm: e.hl, height_end_mm: e.hr, angle_deg: +e.angle.toFixed(1), price: priceOf(e)});
+  const price = +items.reduce((a, it) => a + it.price, 0).toFixed(2);
+  return {
+    add_to_cart: 1234,        // przykładowe ID produktu
+    quantity: 1,
+    cart_item_data: {
+      epic_config: {
+        version: 1,
+        unit: "mm",
+        depth_mm: state.depth,
+        total_length_mm: total,
+        max_height_mm: Math.max(...state.segments.map(s => s.h)),
+        segments_count: state.segments.length,
+        elements: items,
+        price_gross: price,
+        currency: "PLN",
+        price_source: "przykładowy cennik (demo)"
+      }
+    },
+    order_item_meta: {
+      "Głębokość": `${state.depth} mm`,
+      "Długość całkowita": `${total} mm`,
+      "Segmenty": state.segments.map((s, i) => `${i + 1}: ${s.len}×${s.h}`).join(", "),
+      "Skosy": els.filter(e => e.type === "skos").map(e => `${e.i + 1}–${e.i + 2}: ${e.len} mm`).join(", ") || "brak"
+    }
+  };
+}
+
+/* ---------- Zdarzenia ---------- */
+$("#depth").value = state.depth;
+$("#depth").addEventListener("input", e => { state.depth = num(e.target.value); update(); });
+
+$("#list").addEventListener("input", e => {
+  const t = e.target, i = +t.dataset.i;
+  if (t.dataset.k) state.segments[i][t.dataset.k] = num(t.value);
+  else if (t.dataset.jk === "len") state.joints[i].len = num(t.value);
+  else if (t.dataset.jk === "skos") state.joints[i].skos = t.checked;
+  update();
+});
+
+function flash(id) {
+  const el = document.querySelector(`.seg[data-id="${id}"]`);
+  if (!el) return;
+  el.classList.add("flash");
+  setTimeout(() => el.classList.remove("flash"), 400);
+}
+
+$("#list").addEventListener("click", e => {
+  const b = e.target.closest("button[data-act]");
+  if (!b) return;
+  const i = +b.dataset.i, segs = state.segments;
+  if (b.dataset.act === "del") {
+    segs.splice(i, 1);
+    state.joints.splice(i > 0 ? i - 1 : 0, 1);  // dwa połączenia zlewają się w jedno
+    renderList();
+    return;
+  }
+  const k = b.dataset.act === "up" ? i - 1 : i + 1;
+  if (k < 0 || k >= segs.length) return;
+  [segs[i], segs[k]] = [segs[k], segs[i]];
+  const id = segs[k].id;
+  renderList();
+  flash(id);
+  const btn = document.querySelector(`.seg[data-id="${id}"] button[data-act="${b.dataset.act}"]`);
+  (btn && !btn.disabled ? btn : document.querySelector(`.seg[data-id="${id}"] input`)).focus();
+});
+
+$("#add").addEventListener("click", () => {
+  if (state.segments.length >= LIM.maxSeg) return;
+  const last = state.segments[state.segments.length - 1];
+  const s = {id: nextId++, len: 1000, h: last && !isNaN(last.h) ? last.h : 450};
+  state.segments.push(s);
+  if (state.segments.length > 1) state.joints.push({skos: true, len: 300});
+  renderList();
+  flash(s.id);
+  document.getElementById(`len-${s.id}`).focus();
+});
+
+const dlg = $("#dlg");
+$("#cart").addEventListener("click", () => {
+  const v = update();
+  if (v.errs.length) { $("#msgs").scrollIntoView({behavior: "smooth", block: "center"}); return; }
+  $("#json").textContent = JSON.stringify(cartPayload(), null, 2);
+  dlg.showModal();
+});
+$("#close").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+$("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("#json").textContent); $("#copy").textContent = "Skopiowano"; }
+  catch { $("#copy").textContent = "Zaznacz i skopiuj ręcznie"; }
+  setTimeout(() => $("#copy").textContent = "Kopiuj JSON", 1500);
+});
+
+let rt;
+window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(update, 80); });
+
+renderList();
+</script>
+</body>
+</html>

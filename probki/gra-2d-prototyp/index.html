@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1026">
+<title>Orbita – prototyp gry 2D</title>
+<style>
+  :root {
+    --bg: #0b1026;
+    --panel: rgba(14, 20, 48, 0.86);
+    --line: rgba(255, 255, 255, 0.12);
+    --text: #eef1ff;
+    --muted: #9aa3c7;
+    --accent: #ffc857;
+    --danger: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body {
+    margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; }
+  #hud {
+    position: absolute; top: max(12px, env(safe-area-inset-top)); left: 0; right: 0;
+    display: flex; justify-content: space-between; padding: 0 16px; pointer-events: none;
+    font-variant-numeric: tabular-nums;
+  }
+  #hud .big { font-size: 28px; font-weight: 700; }
+  #hud .small { font-size: 12px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  #pauseBtn {
+    pointer-events: auto; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line);
+    background: rgba(255,255,255,.06); color: var(--text); font-size: 16px; cursor: pointer;
+  }
+  #fps { position: absolute; bottom: max(8px, env(safe-area-inset-bottom)); right: 10px; font-size: 11px; color: var(--muted); pointer-events: none; font-variant-numeric: tabular-nums; }
+  .overlay {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    padding: 16px; background: rgba(6, 9, 24, 0.55); backdrop-filter: blur(3px);
+    opacity: 0; pointer-events: none; transition: opacity .2s ease-out;
+  }
+  .overlay.on { opacity: 1; pointer-events: auto; }
+  .card {
+    width: 100%; max-width: 380px; max-height: 100%; overflow-y: auto; touch-action: pan-y;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 24px 20px 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45); transform: translateY(8px) scale(.98); transition: transform .22s ease-out;
+  }
+  .overlay.on .card { transform: none; }
+  h1 { margin: 0 0 4px; font-size: 34px; letter-spacing: .02em; }
+  h1 span { color: var(--accent); }
+  h2 { margin: 0 0 6px; font-size: 26px; }
+  p { margin: 0 0 14px; color: var(--muted); line-height: 1.45; font-size: 15px; }
+  .btn {
+    display: block; width: 100%; min-height: 52px; border: 0; border-radius: 14px; cursor: pointer;
+    background: var(--accent); color: #241a00; font-size: 18px; font-weight: 700; margin: 6px 0 10px;
+    box-shadow: 0 6px 0 #c7962c; transition: transform .08s ease-out, box-shadow .08s ease-out;
+  }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c7962c; }
+  .ghost { background: transparent; color: var(--text); border: 1px solid var(--line); box-shadow: none; font-size: 15px; min-height: 44px; font-weight: 600; }
+  .ghost:active { transform: translateY(1px); box-shadow: none; }
+  .how { font-size: 14px; color: var(--text); margin: 0 0 14px; padding-left: 18px; line-height: 1.5; }
+  .stats { display: flex; gap: 10px; margin: 4px 0 14px; }
+  .stat { flex: 1; border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-align: center; }
+  .stat b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
+  .stat small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .new { color: var(--accent); font-weight: 700; font-size: 14px; min-height: 20px; margin-bottom: 6px; text-align: center; }
+  details { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 6px 0; }
+  details ul { margin: 8px 0 4px; padding-left: 18px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+  details li { margin-bottom: 6px; }
+  details li b { color: var(--text); font-weight: 600; }
+  .foot { margin-top: 12px; font-size: 11.5px; color: var(--muted); text-align: center; }
+  @media (prefers-reduced-motion: reduce) { .overlay, .card { transition: none; } }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" aria-label="Plansza gry Orbita"></canvas>
+
+  <div id="hud" hidden>
+    <div><div class="small">Wynik</div><div class="big" id="score">0</div></div>
+    <button id="pauseBtn" aria-label="Pauza">❚❚</button>
+    <div style="text-align:right"><div class="small">Rekord</div><div class="big" id="best">0</div></div>
+  </div>
+  <div id="fps"></div>
+
+  <!-- Ekran startu -->
+  <div class="overlay on" id="startScreen">
+    <div class="card">
+      <h1>Orbi<span>ta</span></h1>
+      <p>Jesteś małym księżycem. Skacz między orbitami, zbieraj iskry i nie daj się trafić meteorom.</p>
+      <ul class="how">
+        <li><b>Telefon:</b> dotknij orbity, na którą chcesz przeskoczyć.</li>
+        <li><b>Komputer:</b> kliknij orbitę albo strzałki ↑ ↓ (W / S).</li>
+        <li>Iskry zebrane szybko po sobie dają mnożnik.</li>
+      </ul>
+      <button class="btn" id="startBtn">Graj</button>
+      <div class="new" id="startBest"></div>
+      <details>
+        <summary>Co pokazuje ten prototyp</summary>
+        <ul>
+          <li><b>Stała pętla gry.</b> Logika liczona 60 razy na sekundę niezależnie od szybkości telefonu, więc gra działa tak samo na słabym i mocnym sprzęcie.</li>
+          <li><b>Jeden kod, każdy ekran.</b> Plansza skaluje się do pionowego ekranu telefonu i ostra jest także na ekranach o wysokiej rozdzielczości.</li>
+          <li><b>Dotyk, mysz i klawiatura.</b> To samo sterowanie obsługuje palec, kliknięcie i klawisze.</li>
+          <li><b>Kolizje i zapis.</b> Proste i szybkie wykrywanie zderzeń, rekord zapisany w telefonie (działa też, gdy przeglądarka blokuje zapis).</li>
+          <li><b>Zachowanie jak aplikacja.</b> Automatyczna pauza po przełączeniu karty lub aplikacji, ekran startu i końca, wibracja przy zdarzeniach. Taki prototyp da się później zapakować jako aplikację na Androida i iOS.</li>
+        </ul>
+      </details>
+      <div class="foot">Prototyp przygotowany dla RL – Marcin</div>
+    </div>
+  </div>
+
+  <!-- Pauza -->
+  <div class="overlay" id="pauseScreen">
+    <div class="card">
+      <h2>Pauza</h2>
+      <p>Gra czeka. Wróć, kiedy chcesz.</p>
+      <button class="btn" id="resumeBtn">Wznów</button>
+      <button class="btn ghost" id="quitBtn">Menu</button>
+    </div>
+  </div>
+
+  <!-- Koniec gry -->
+  <div class="overlay" id="overScreen">
+    <div class="card">
+      <h2>Koniec gry</h2>
+      <div class="stats">
+        <div class="stat"><b id="finalScore">0</b><small>Wynik</small></div>
+        <div class="stat"><b id="finalBest">0</b><small>Rekord</small></div>
+      </div>
+      <div class="new" id="newRecord"></div>
+      <button class="btn" id="againBtn">Jeszcze raz</button>
+      <button class="btn ghost" id="menuBtn">Menu</button>
+      <div class="foot">Prototyp przygotowany dla RL – Marcin</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---------- Świat gry w stałych jednostkach (portret 360 x 640) ----------
+  const W = 360, H = 640;
+  const CX = W / 2, CY = H / 2 + 20;
+  const RINGS = [70, 115, 160];
+  const PLANET_R = 34, PLAYER_R = 10, STEP = 1 / 60;
+  const COLORS = { ring: 'rgba(160,175,255,0.18)', ringActive: 'rgba(255,200,87,0.55)',
+    planetA: '#5b6cff', planetB: '#2a2f7a', player: '#ffffff', spark: '#ffc857', meteor: '#ff6b6b' };
+
+  const $ = id => document.getElementById(id);
+  const canvas = $('c'), ctx = canvas.getContext('2d');
+  const ui = {
+    hud: $('hud'), score: $('score'), best: $('best'), fps: $('fps'),
+    start: $('startScreen'), pause: $('pauseScreen'), over: $('overScreen'),
+    finalScore: $('finalScore'), finalBest: $('finalBest'), newRecord: $('newRecord'), startBest: $('startBest')
+  };
+
+  // ---------- Zapis rekordu (localStorage bywa zablokowany: try/catch) ----------
+  const KEY = 'orbita_rekord_v1';
+  const store = {
+    get() { try { return parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) { return 0; } },
+    set(v) { try { localStorage.setItem(KEY, String(v)); } catch (e) { /* tryb prywatny itp. */ } }
+  };
+  let best = store.get();
+
+  // ---------- Skalowanie: dopasowanie do ekranu + ostrość na ekranach HiDPI ----------
+  let scale = 1, offX = 0, offY = 0, dpr = 1;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const vw = window.innerWidth, vh = window.innerHeight;
+    canvas.width = Math.round(vw * dpr);
+    canvas.height = Math.round(vh * dpr);
+    canvas.style.width = vw + 'px';
+    canvas.style.height = vh + 'px';
+    scale = Math.min(vw / W, vh / H);
+    offX = (vw - W * scale) / 2;
+    offY = (vh - H * scale) / 2;
+    buildBackground(vw, vh);
+  }
+
+  // Tło rysowane raz do osobnego canvasa (gwiazdy) – oszczędza czas klatki
+  const bg = document.createElement('canvas');
+  function buildBackground(vw, vh) {
+    bg.width = canvas.width; bg.height = canvas.height;
+    const b = bg.getContext('2d');
+    const g = b.createRadialGradient(bg.width / 2, bg.height * 0.53, 0, bg.width / 2, bg.height * 0.53, Math.max(bg.width, bg.height) * 0.7);
+    g.addColorStop(0, '#1a2156'); g.addColorStop(1, '#070a1c');
+    b.fillStyle = g; b.fillRect(0, 0, bg.width, bg.height);
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const n = Math.round(vw * vh / 2500);
+    for (let i = 0; i < n; i++) {
+      b.globalAlpha = 0.2 + rnd() * 0.6;
+      b.fillStyle = '#fff';
+      b.beginPath(); b.arc(rnd() * bg.width, rnd() * bg.height, (0.4 + rnd() * 1.1) * dpr, 0, 6.283); b.fill();
+    }
+    b.globalAlpha = 1;
+  }
+
+  // ---------- Stan gry ----------
+  let state = 'menu'; // menu | play | pause | over
+  let G;
+  function newGame() {
+    G = {
+      t: 0, score: 0, ring: 1, r: RINGS[1], angle: -Math.PI / 2, dir: 1,
+      meteors: [], sparks: [], particles: [], combo: 0, comboTimer: 0,
+      meteorTimer: 2.0, sparkTimer: 0.3, shake: 0, hitFlash: 0, squash: 0
+    };
+  }
+  newGame();
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const difficulty = () => Math.min(1, G.t / 90); // 0..1 w ciągu 90 s
+
+  function playerPos() {
+    return { x: CX + Math.cos(G.angle) * G.r, y: CY + Math.sin(G.angle) * G.r };
+  }
+
+  function spawnMeteor() {
+    // Meteor leci z krawędzi w stronę planety, lekko obok środka
+    const a = rand(0, Math.PI * 2), dist = 380;
+    const x = CX + Math.cos(a) * dist, y = CY + Math.sin(a) * dist;
+    const aim = a + Math.PI + rand(-0.25, 0.25);
+    const speed = rand(70, 100) + difficulty() * 90;
+    G.meteors.push({ x, y, vx: Math.cos(aim) * speed, vy: Math.sin(aim) * speed, r: rand(7, 11) + difficulty() * 3, rot: 0, life: 0 });
+  }
+
+  function spawnSpark() {
+    if (G.sparks.length >= 3) return;
+    const ring = (Math.random() * RINGS.length) | 0;
+    G.sparks.push({ ring, angle: G.angle + rand(1.2, 4.8) * G.dir, life: 6, age: 0 });
+  }
+
+  function burst(x, y, color, n, spd) {
+    for (let i = 0; i < n; i++) {
+      const a = rand(0, Math.PI * 2), s = rand(spd * 0.4, spd);
+      G.particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rand(0.4, 0.8), max: 0.8, color });
+    }
+  }
+
+  const vibrate = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+
+  function setRing(i) {
+    i = Math.max(0, Math.min(RINGS.length - 1, i));
+    if (i === G.ring) return;
+    G.ring = i; G.squash = 1;
+  }
+
+  // ---------- Aktualizacja logiki: zawsze krok STEP (fixed timestep) ----------
+  function update(dt) {
+    G.t += dt;
+    const d = difficulty();
+
+    // Ruch gracza po orbicie; płynne przejście między orbitami
+    const angSpeed = (1.5 + d * 0.9) * (RINGS[1] / G.r);
+    G.angle += angSpeed * dt * G.dir;
+    G.r += (RINGS[G.ring] - G.r) * Math.min(1, dt * 14);
+    G.squash = Math.max(0, G.squash - dt * 5);
+
+    // Punkty za przetrwanie
+    G.score += dt * 2;
+
+    // Spawny
+    G.meteorTimer -= dt;
+    if (G.meteorTimer <= 0) { spawnMeteor(); G.meteorTimer = rand(1.1, 1.7) - d * 0.75; }
+    G.sparkTimer -= dt;
+    if (G.sparkTimer <= 0) { spawnSpark(); G.sparkTimer = rand(0.9, 1.6); }
+
+    const p = playerPos();
+
+    // Meteory + kolizje (okrąg–okrąg)
+    for (let i = G.meteors.length - 1; i >= 0; i--) {
+      const m = G.meteors[i];
+      m.x += m.vx * dt; m.y += m.vy * dt; m.rot += dt * 3; m.life += dt;
+      const dx = m.x - CX, dy = m.y - CY;
+      if (dx * dx + dy * dy < (PLANET_R + m.r) ** 2) {
+        burst(m.x, m.y, COLORS.meteor, 8, 90);
+        G.meteors.splice(i, 1);
+        continue;
+      }
+      if (m.life > 10) { G.meteors.splice(i, 1); continue; }
+      if (circleHit(p.x, p.y, PLAYER_R * 0.85, m.x, m.y, m.r * 0.9)) { gameOver(); return; }
+    }
+
+    // Iskry do zbierania
+    G.comboTimer -= dt;
+    if (G.comboTimer <= 0) G.combo = 0;
+    for (let i = G.sparks.length - 1; i >= 0; i--) {
+      const s = G.sparks[i];
+      s.age += dt; s.life -= dt;
+      if (s.life <= 0) { G.sparks.splice(i, 1); continue; }
+      const sx = CX + Math.cos(s.angle) * RINGS[s.ring], sy = CY + Math.sin(s.angle) * RINGS[s.ring];
+      if (circleHit(p.x, p.y, PLAYER_R + 4, sx, sy, 9)) {
+        G.combo = Math.min(G.combo + 1, 5); G.comboTimer = 2.2;
+        G.score += 10 * G.combo;
+        burst(sx, sy, COLORS.spark, 14, 140);
+        vibrate(12);
+        G.sparks.splice(i, 1);
+      }
+    }
+
+    // Cząsteczki
+    for (let i = G.particles.length - 1; i >= 0; i--) {
+      const q = G.particles[i];
+      q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= 0.96; q.vy *= 0.96; q.life -= dt;
+      if (q.life <= 0) G.particles.splice(i, 1);
+    }
+    G.shake = Math.max(0, G.shake - dt * 2);
+  }
+
+  function circleHit(x1, y1, r1, x2, y2, r2) {
+    const dx = x1 - x2, dy = y1 - y2, rr = r1 + r2;
+    return dx * dx + dy * dy < rr * rr;
+  }
+
+  // ---------- Rysowanie ----------
+  function render(now) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(bg, 0, 0);
+
+    let sx = 0, sy = 0;
+    if (G.shake > 0) { sx = rand(-1, 1) * G.shake * 8; sy = rand(-1, 1) * G.shake * 8; }
+    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, (offX + sx) * dpr, (offY + sy) * dpr);
+
+    // Orbity
+    for (let i = 0; i < RINGS.length; i++) {
+      ctx.beginPath(); ctx.arc(CX, CY, RINGS[i], 0, Math.PI * 2);
+      ctx.strokeStyle = i === G.ring && state === 'play' ? COLORS.ringActive : COLORS.ring;
+      ctx.lineWidth = i === G.ring ? 2 : 1.5;
+      ctx.setLineDash(i === G.ring ? [] : [4, 8]);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // Planeta z poświatą
+    const glow = ctx.createRadialGradient(CX, CY, PLANET_R * 0.6, CX, CY, PLANET_R * 2.2);
+    glow.addColorStop(0, 'rgba(91,108,255,0.35)'); glow.addColorStop(1, 'rgba(91,108,255,0)');
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(CX, CY, PLANET_R * 2.2, 0, Math.PI * 2); ctx.fill();
+    const pg = ctx.createLinearGradient(CX - PLANET_R, CY - PLANET_R, CX + PLANET_R, CY + PLANET_R);
+    pg.addColorStop(0, COLORS.planetA); pg.addColorStop(1, COLORS.planetB);
+    ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(CX, CY, PLANET_R, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath(); ctx.arc(CX - 10, CY - 12, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(CX + 12, CY + 8, 4, 0, Math.PI * 2); ctx.fill();
+
+    // Iskry (pulsują, zanikają pod koniec życia)
+    for (const s of G.sparks) {
+      const x = CX + Math.cos(s.angle) * RINGS[s.ring], y = CY + Math.sin(s.angle) * RINGS[s.ring];
+      const appear = Math.min(1, s.age * 5), fade = Math.min(1, s.life / 1.2);
+      const k = appear * (0.85 + Math.sin(now / 150 + s.angle) * 0.15);
+      ctx.globalAlpha = fade;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(now / 600); ctx.scale(k, k);
+      ctx.fillStyle = 'rgba(255,200,87,0.25)'; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = COLORS.spark; drawStar(7, 3.2);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+
+    // Meteory
+    for (const m of G.meteors) {
+      const sp = Math.hypot(m.vx, m.vy), tx = -m.vx / sp, ty = -m.vy / sp;
+      const tail = ctx.createLinearGradient(m.x, m.y, m.x + tx * m.r * 4, m.y + ty * m.r * 4);
+      tail.addColorStop(0, 'rgba(255,107,107,0.5)'); tail.addColorStop(1, 'rgba(255,107,107,0)');
+      ctx.strokeStyle = tail; ctx.lineWidth = m.r * 1.4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x + tx * m.r * 4, m.y + ty * m.r * 4); ctx.stroke();
+      ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.rot);
+      ctx.fillStyle = COLORS.meteor; ctx.beginPath();
+      for (let i = 0; i < 7; i++) {
+        const a = i / 7 * Math.PI * 2, rr = m.r * (i % 2 ? 0.82 : 1);
+        i ? ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : ctx.moveTo(rr, 0);
+      }
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.beginPath(); ctx.arc(m.r * 0.25, m.r * 0.2, m.r * 0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    // Cząsteczki
+    for (const q of G.particles) {
+      ctx.globalAlpha = Math.max(0, q.life / q.max);
+      ctx.fillStyle = q.color; ctx.fillRect(q.x - 2, q.y - 2, 4, 4);
+    }
+    ctx.globalAlpha = 1;
+
+    // Gracz: ślad + spłaszczenie przy skoku (squash & stretch)
+    if (state !== 'over') {
+      const p = playerPos();
+      for (let i = 1; i <= 6; i++) {
+        const a = G.angle - G.dir * i * 0.06;
+        ctx.globalAlpha = 0.25 * (1 - i / 7);
+        ctx.fillStyle = '#c9d2ff';
+        ctx.beginPath(); ctx.arc(CX + Math.cos(a) * G.r, CY + Math.sin(a) * G.r, PLAYER_R * (1 - i / 9), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      const st = 1 + Math.sin(G.squash * Math.PI) * 0.25;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(G.angle); ctx.scale(st, 1 / st);
+      ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.beginPath(); ctx.arc(0, 0, PLAYER_R + 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = COLORS.player; ctx.beginPath(); ctx.arc(0, 0, PLAYER_R, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    // Mnożnik combo
+    if (state === 'play' && G.combo > 1) {
+      ctx.fillStyle = COLORS.spark; ctx.font = '700 18px system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.globalAlpha = Math.min(1, G.comboTimer);
+      ctx.fillText('x' + G.combo, CX, CY + 6);
+      ctx.globalAlpha = 1;
+    }
+
+    // Czerwony błysk przy zderzeniu
+    if (G.hitFlash > 0) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = 'rgba(255,107,107,' + (G.hitFlash * 0.35) + ')';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  function drawStar(R, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r : R;
+      ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    ctx.closePath(); ctx.fill();
+  }
+
+  // ---------- Pętla: requestAnimationFrame + akumulator + limit delta ----------
+  let last = performance.now(), acc = 0, fpsFrames = 0, fpsTime = 0, shownScore = -1;
+  function frame(now) {
+    let delta = (now - last) / 1000;
+    last = now;
+    if (delta > 0.25) delta = 0.25; // po zawieszeniu karty nie „przeskakujemy” świata
+
+    if (state === 'play') {
+      acc += delta;
+      while (acc >= STEP) { update(STEP); acc -= STEP; if (state !== 'play') break; }
+    } else if (state === 'menu') {
+      // Tło menu: świat „żyje” bez zagrożenia
+      G.angle += 0.8 * delta;
+    } else if (state === 'over') {
+      for (const q of G.particles) { q.x += q.vx * delta; q.y += q.vy * delta; q.vx *= 0.97; q.vy *= 0.97; q.life -= delta * 0.5; }
+      G.shake = Math.max(0, G.shake - delta * 2);
+    }
+    G.hitFlash = Math.max(0, G.hitFlash - delta * 2);
+
+    render(now);
+
+    const s = Math.floor(G.score);
+    if (s !== shownScore) { ui.score.textContent = s; shownScore = s; }
+
+    fpsFrames++; fpsTime += delta;
+    if (fpsTime >= 0.5) { ui.fps.textContent = Math.round(fpsFrames / fpsTime) + ' fps'; fpsFrames = 0; fpsTime = 0; }
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- Stany: start / pauza / koniec ----------
+  function show(el) { for (const o of [ui.start, ui.pause, ui.over]) o.classList.toggle('on', o === el); }
+
+  function startGame() {
+    newGame(); acc = 0; shownScore = -1; state = 'play';
+    ui.best.textContent = best; ui.hud.hidden = false; show(null);
+  }
+  function pauseGame() { if (state !== 'play') return; state = 'pause'; show(ui.pause); }
+  function resumeGame() { if (state !== 'pause') return; state = 'play'; last = performance.now(); acc = 0; show(null); }
+  function toMenu() {
+    state = 'menu'; newGame(); ui.hud.hidden = true;
+    ui.startBest.textContent = best ? 'Twój rekord: ' + best : ''; show(ui.start);
+  }
+  function gameOver() {
+    state = 'over';
+    const p = playerPos();
+    burst(p.x, p.y, '#ffffff', 26, 220); burst(p.x, p.y, COLORS.meteor, 14, 160);
+    G.shake = 1; G.hitFlash = 1; vibrate([40, 40, 80]);
+    const s = Math.floor(G.score), isNew = s > best;
+    if (isNew) { best = s; store.set(best); }
+    ui.finalScore.textContent = s; ui.finalBest.textContent = best;
+    ui.newRecord.textContent = isNew ? 'Nowy rekord!' : '';
+    ui.hud.hidden = true;
+    setTimeout(() => { if (state === 'over') show(ui.over); }, 650);
+  }
+
+  // Automatyczna pauza po przełączeniu karty / aplikacji
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
+  window.addEventListener('blur', pauseGame);
+
+  // ---------- Sterowanie: dotyk / mysz (Pointer Events) + klawiatura ----------
+  canvas.addEventListener('pointerdown', e => {
+    if (state !== 'play') return;
+    e.preventDefault();
+    // Przelicz ekran -> świat gry i wybierz najbliższą orbitę
+    const wx = (e.clientX - offX) / scale, wy = (e.clientY - offY) / scale;
+    const d = Math.hypot(wx - CX, wy - CY);
+    let bestI = 0;
+    for (let i = 1; i < RINGS.length; i++) if (Math.abs(RINGS[i] - d) < Math.abs(RINGS[bestI] - d)) bestI = i;
+    if (d < PLANET_R) bestI = 0;
+    setRing(bestI);
+  }, { passive: false });
+
+  window.addEventListener('keydown', e => {
+    const k = e.key;
+    if (state === 'play') {
+      if (k === 'ArrowUp' || k === 'w' || k === 'W') { setRing(G.ring + 1); e.preventDefault(); }
+      else if (k === 'ArrowDown' || k === 's' || k === 'S') { setRing(G.ring - 1); e.preventDefault(); }
+      else if (k === 'Escape' || k === 'p' || k === 'P') pauseGame();
+    } else if (state === 'pause') {
+      if (k === 'Escape' || k === 'p' || k === 'P' || k === 'Enter' || k === ' ') { resumeGame(); e.preventDefault(); }
+    } else if ((state === 'menu' || state === 'over') && (k === 'Enter' || k === ' ')) {
+      if (state === 'over' && !ui.over.classList.contains('on')) return;
+      startGame(); e.preventDefault();
+    }
+  });
+
+  $('startBtn').addEventListener('click', startGame);
+  $('againBtn').addEventListener('click', startGame);
+  $('menuBtn').addEventListener('click', toMenu);
+  $('quitBtn').addEventListener('click', toMenu);
+  $('resumeBtn').addEventListener('click', resumeGame);
+  $('pauseBtn').addEventListener('click', pauseGame);
+  document.addEventListener('contextmenu', e => e.preventDefault());
+
+  window.addEventListener('resize', resize);
+  resize();
+  toMenu();
+  requestAnimationFrame(t => { last = t; frame(t); });
+})();
+</script>
+</body>
+</html>

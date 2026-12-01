@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rześkie Lato – loteria promocyjna</title>
+<meta name="description" content="Próbka frontendu loterii promocyjnej w Vue 3: hero, formularz zgłoszeniowy z uploadem, stany kampanii i tabela laureatów.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-900:#0b3b2e; --green-800:#0f4d3b; --green-700:#156b51; --green-100:#e3f1e9;
+  --lemon:#f4e04d; --lemon-soft:#fbf3b8; --cream:#fbf8ef; --ink:#14231d; --muted:#4d5f57;
+  --line:#d6dfd9; --error:#b42318; --error-bg:#fdecea; --ok:#13795b;
+  --radius:14px; --header-h:64px;
+  --fs-hero:clamp(2.3rem, 2.4vw + 3.2vh, 5.4rem);
+  --fs-h2:clamp(1.8rem, 1.4vw + 2vh, 3.2rem);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 1rem/1.55 Figtree,system-ui,sans-serif;overflow-x:hidden}
+[v-cloak]{display:none}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+button,input{font:inherit}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:3px;border-radius:6px}
+.section :focus-visible,.panel :focus-visible{outline-color:var(--green-700)}
+.skip{position:absolute;left:16px;top:-60px;background:var(--lemon);padding:10px 14px;border-radius:8px;z-index:100;font-weight:700}
+.skip:focus{top:12px}
+
+/* header */
+.header{position:fixed;inset:0 0 auto;height:var(--header-h);z-index:40;display:flex;align-items:center;color:#fff;transition:background .2s,box-shadow .2s}
+.header.solid{background:rgba(11,59,46,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.35rem "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.logo-mark{width:30px;height:30px;border-radius:50% 50% 50% 8px;background:var(--lemon);display:grid;place-items:center;color:var(--green-900);font-size:1rem}
+.nav{display:flex;gap:4px}
+.nav a{white-space:nowrap;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:.95rem}
+.nav a:hover{background:rgba(255,255,255,.12)}
+
+/* sections: 100% wysokości na desktopie, nic nie jest ucinane (min-height) */
+.section{min-height:100vh;min-height:100dvh;padding:calc(var(--header-h) + 4vh) 0 6vh;display:flex;flex-direction:column;justify-content:center}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 90% at 80% 30%,#1d7a5c 0%,var(--green-900) 62%);color:#fff;padding-bottom:0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -30% 35%;height:70%;background:radial-gradient(closest-side,rgba(244,224,77,.35),transparent);pointer-events:none}
+.hero-grid{flex:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:4vw;position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-weight:600;font-size:.9rem;margin-bottom:2.4vh}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 4px rgba(244,224,77,.25)}
+.dot.live{background:#5ee0a0;box-shadow:0 0 0 4px rgba(94,224,160,.25);animation:pulse 2s infinite}
+.dot.off{background:#c9d3ce;box-shadow:none}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(94,224,160,0)}}
+.hero h1{font-size:var(--fs-hero);font-weight:800;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--lemon)}
+.lead{font-size:clamp(1.05rem,.5vw + 1.4vh,1.4rem);max-width:34ch;margin:2.4vh 0 3.4vh;color:rgba(255,255,255,.86)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font-weight:700;font-size:1.05rem;cursor:pointer;text-decoration:none;transition:transform .16s var(--ease-out),background .16s,box-shadow .16s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--lemon);color:var(--green-900);box-shadow:0 10px 30px -10px rgba(244,224,77,.7)}
+.btn-primary:hover{background:#ffe95f}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:#fff}
+.btn-dark{background:var(--green-900);color:#fff}
+.btn-dark:hover{background:var(--green-700)}
+.btn[disabled]{cursor:progress;opacity:.8}
+.countdown{display:flex;gap:10px;margin:0 0 3.4vh}
+.countdown div{min-width:74px;padding:10px 8px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);text-align:center}
+.countdown b{display:block;font:800 clamp(1.6rem,1vw + 1.6vh,2.4rem) "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.countdown span{font-size:.8rem;color:rgba(255,255,255,.7)}
+.pack{position:relative;display:grid;place-items:center;height:min(62vh,560px)}
+.pack svg{height:100%;width:auto;max-width:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.can-a{animation:float 6s ease-in-out infinite}
+.can-b{animation:float 6s ease-in-out -3s infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.prize-chip{position:absolute;right:4%;top:8%;background:var(--lemon);color:var(--green-900);border-radius:50%;width:clamp(104px,9vw,140px);aspect-ratio:1;display:grid;place-items:center;text-align:center;font:800 clamp(1rem,1vw,1.3rem)/1.05 "Bricolage Grotesque",sans-serif;transform:rotate(8deg);box-shadow:0 16px 30px -12px rgba(0,0,0,.5)}
+.prize-chip small{display:block;font:600 .72rem Figtree,sans-serif}
+.legal{position:relative;margin-top:4vh;background:rgba(0,0,0,.28);font-size:.78rem;line-height:1.45;color:rgba(255,255,255,.78)}
+.legal .wrap{padding:12px 0}
+.legal a{color:#fff}
+
+/* nagłówki sekcji */
+.eyebrow{font-weight:700;color:var(--green-700);text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;margin:0 0 10px}
+.section h2{font-size:var(--fs-h2);font-weight:800;text-wrap:balance}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:4vh}
+.section-head p{margin:12px 0 0;color:var(--muted);max-width:52ch}
+
+/* formularz */
+.form-sec{background:var(--cream)}
+.form-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:5vw;align-items:start}
+.steps{list-style:none;padding:0;margin:3vh 0 0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;counter-increment:s}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green-900);color:var(--lemon);font:800 1.2rem "Bricolage Grotesque",sans-serif}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px);box-shadow:0 30px 60px -40px rgba(11,59,46,.35)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label,.legend{font-weight:600;font-size:.95rem}
+.req{color:var(--error)}
+.hint{font-size:.83rem;color:var(--muted)}
+.input{height:50px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%;transition:border-color .15s,box-shadow .15s}
+.input:hover{border-color:#aebcb4}
+.input:focus{outline:none;border-color:var(--green-700);box-shadow:0 0 0 4px rgba(21,107,81,.15)}
+.input[aria-invalid="true"]{border-color:var(--error);background:#fffafa}
+.input[aria-invalid="true"]:focus{box-shadow:0 0 0 4px rgba(180,35,24,.15)}
+.err{display:flex;gap:6px;align-items:flex-start;color:var(--error);font-size:.86rem;font-weight:600}
+.err::before{content:"!";flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--error);color:#fff;font-size:.7rem;display:grid;place-items:center}
+.drop{position:relative;border:2px dashed #b7c6be;border-radius:14px;padding:18px;display:flex;align-items:center;gap:16px;background:var(--green-100);transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--green-700);background:#d3eadd}
+.drop.invalid{border-color:var(--error);background:var(--error-bg)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop input:focus-visible + .drop-ui{outline:3px solid var(--green-700);outline-offset:6px;border-radius:8px}
+.drop-ui{display:flex;align-items:center;gap:14px;min-width:0;pointer-events:none}
+.drop-ico{flex:none;width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--green-700)}
+.drop-ui strong{display:block}
+.preview{display:flex;align-items:center;gap:14px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.preview img,.preview .pdf{flex:none;width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--green-100)}
+.preview .pdf{display:grid;place-items:center;font:800 .9rem "Bricolage Grotesque",sans-serif;color:var(--error);background:var(--error-bg)}
+.preview .meta{min-width:0;flex:1}
+.preview .name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link-btn{background:none;border:0;padding:8px;color:var(--green-700);font-weight:700;text-decoration:underline;cursor:pointer;border-radius:6px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.consents{display:grid;gap:10px;margin-top:6px}
+.check{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:.9rem;line-height:1.45}
+.check input{width:22px;height:22px;margin:0;accent-color:var(--green-700);cursor:pointer}
+.check.all{font-weight:700;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.check .err{margin-top:4px}
+.captcha{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1.5px dashed #b7c6be;border-radius:12px;background:#f6f8f7;font-size:.86rem;color:var(--muted)}
+.captcha-logo{flex:none;width:40px;height:40px;border-radius:8px;background:#e6ecf8;display:grid;place-items:center;color:#3c5bab;font-weight:800}
+.submit-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+.spinner{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.alert{border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:.93rem}
+.alert-error{background:var(--error-bg);border:1px solid #f3b8b1;color:#7a1a12}
+.alert-error ul{margin:6px 0 0;padding-left:20px}
+.alert-error a{font-weight:600}
+.alert h3{font:700 1rem Figtree,sans-serif;margin:0}
+.done{text-align:center;padding:clamp(28px,5vw,56px) 12px}
+.done-ico{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--green-100);display:grid;place-items:center}
+.done-ico path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .15s var(--ease-out) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{font-size:clamp(1.6rem,2vw,2.2rem);margin-bottom:10px}
+.done p{color:var(--muted);margin:0 auto 22px;max-width:44ch}
+.ticket{display:inline-block;font:700 1.1rem ui-monospace,Consolas,monospace;letter-spacing:.06em;background:var(--lemon-soft);padding:6px 12px;border-radius:8px;color:var(--green-900)}
+.closed{text-align:center;padding:clamp(28px,4vw,48px) 12px}
+.closed h3{font-size:clamp(1.5rem,1.8vw,2rem);margin-bottom:10px}
+.closed p{color:var(--muted);max-width:46ch;margin:0 auto 22px}
+
+/* laureaci */
+.winners{background:var(--green-100)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:0 -4px 18px;scrollbar-width:thin}
+.tab{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #b7c6be;background:#fff;color:var(--ink);font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.tab:hover{border-color:var(--green-700)}
+.tab[aria-selected="true"]{background:var(--green-900);border-color:var(--green-900);color:#fff}
+.tab.main[aria-selected="false"]{border-color:#d9c43a;background:var(--lemon-soft)}
+.table-card{background:#fff;border-radius:20px;border:1px solid var(--line);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+caption{text-align:left;padding:18px 20px 6px;font-weight:700}
+th,td{text-align:left;padding:14px 20px;border-bottom:1px solid #eef2ef}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;background:#fafcfb}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums}
+.deg{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.82rem;font-weight:700;white-space:nowrap}
+.deg-1{background:var(--lemon);color:var(--green-900)}
+.deg-2{background:var(--green-100);color:var(--green-800)}
+.deg-3{background:#eef1f0;color:var(--muted)}
+.skel{height:14px;border-radius:6px;background:linear-gradient(90deg,#edf2ef 25%,#f7faf8 50%,#edf2ef 75%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:6px}
+
+/* stopka */
+.footer{background:var(--green-900);color:rgba(255,255,255,.75);font-size:.85rem;padding:32px 0 calc(32px + var(--panel-space,0px))}
+.footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer a{color:#fff}
+.sign{opacity:.7;font-size:.78rem}
+
+/* panel próbki (tylko demo) */
+.panel{position:fixed;right:16px;bottom:16px;z-index:60;width:320px;background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 24px 60px -16px rgba(0,0,0,.45);border:1px solid var(--line);font-size:.88rem;overflow:hidden}
+.panel-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--ink);color:#fff;border:0;cursor:pointer;font-weight:700}
+.panel-toggle svg{transition:transform .2s var(--ease-out)}
+.panel-toggle[aria-expanded="false"] svg{transform:rotate(180deg)}
+.panel-body{padding:14px 16px 16px;display:grid;gap:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:#eef1f0;border-radius:10px;padding:3px;gap:3px}
+.seg label{position:relative;text-align:center;padding:8px 4px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.84rem}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.seg label:has(input:focus-visible){outline:3px solid var(--green-700)}
+.panel .check{font-size:.85rem}
+.panel code{background:var(--lemon-soft);padding:1px 5px;border-radius:4px;font-size:.82rem}
+.panel p{margin:0;color:var(--muted);font-size:.8rem}
+
+/* przejścia stanów */
+.swap-enter-active,.swap-leave-active{transition:opacity .2s ease,transform .2s var(--ease-out)}
+.swap-enter-from{opacity:0;transform:translateY(8px)}
+.swap-leave-to{opacity:0;transform:translateY(-6px)}
+
+/* RWD */
+@media (max-width:960px){
+  .hero-grid,.form-grid{grid-template-columns:1fr}
+  .pack{height:min(42vh,380px);order:-1;margin-top:8px}
+  .section{min-height:auto;padding:calc(var(--header-h) + 32px) 0 48px}
+  .hero{min-height:100svh;padding-bottom:0}
+  .lead{max-width:none}
+}
+@media (max-width:600px){
+  :root{--header-h:58px}
+  .nav a{padding:8px 10px;font-size:.9rem}
+  .nav a.hide-sm{display:none}
+  .fields{grid-template-columns:1fr}
+  .btn{width:100%}
+  .cta-row{flex-direction:column;align-items:stretch}
+  .countdown div{flex:1;min-width:0}
+  .prize-chip{right:2%;top:2%}
+  .drop{padding:14px}
+  /* tabela -> karty */
+  table,thead,tbody,tr,td{display:block}
+  caption{display:block;padding:16px 16px 4px}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  tbody tr{padding:12px 16px;border-bottom:1px solid #eef2ef}
+  td{padding:3px 0;border:0;display:flex;justify-content:space-between;gap:12px}
+  td::before{content:attr(data-label);color:var(--muted);font-size:.8rem;font-weight:600}
+  .panel{left:8px;right:8px;bottom:8px;width:auto}
+  body{--panel-space:56px}
+}
+</style>
+</head>
+<body>
+<div id="app" v-cloak>
+  <a class="skip" href="#zgloszenie">Przejdź do formularza</a>
+
+  <header class="header" :class="{solid: scrolled}">
+    <div class="wrap">
+      <a class="logo" href="#start" aria-label="Rześka – strona główna loterii"><span class="logo-mark" aria-hidden="true">R</span>Rześka</a>
+      <nav class="nav" aria-label="Menu loterii">
+        <a href="#zgloszenie">{{ state === 'live' ? 'Zgłoś paragon' : 'Zasady' }}</a>
+        <a href="#laureaci" class="hide-sm">Laureaci</a>
+        <a href="#" @click.prevent="openRules">Regulamin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="start" class="section hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <transition name="swap" mode="out-in">
+          <div :key="state">
+            <p class="badge"><span class="dot" :class="{live: state==='live', off: state==='after'}" aria-hidden="true"></span>{{ hero.badge }}</p>
+            <h1 id="hero-title" v-html="hero.title"></h1>
+            <p class="lead">{{ hero.lead }}</p>
+
+            <div v-if="state === 'before'" class="countdown" role="timer" aria-label="Czas do startu loterii">
+              <div><b>{{ countdown.d }}</b><span>dni</span></div>
+              <div><b>{{ countdown.h }}</b><span>godz.</span></div>
+              <div><b>{{ countdown.m }}</b><span>min</span></div>
+              <div><b>{{ countdown.s }}</b><span>sek.</span></div>
+            </div>
+
+            <div class="cta-row">
+              <a class="btn btn-primary" :href="hero.ctaHref" @click="track('cta_click', {cta: hero.cta})">{{ hero.cta }}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a v-if="state !== 'after'" class="btn btn-ghost" href="#laureaci">Zobacz laureatów</a>
+            </div>
+          </div>
+        </transition>
+
+        <div class="pack" aria-hidden="true">
+          <svg viewBox="0 0 360 440">
+            <defs>
+              <linearGradient id="can" x1="0" x2="1"><stop offset="0" stop-color="#d8c22a"/><stop offset=".35" stop-color="#fff27a"/><stop offset=".6" stop-color="#f4e04d"/><stop offset="1" stop-color="#b8a11a"/></linearGradient>
+              <linearGradient id="can2" x1="0" x2="1"><stop offset="0" stop-color="#0c3f30"/><stop offset=".35" stop-color="#2a9a74"/><stop offset=".6" stop-color="#1a7a5a"/><stop offset="1" stop-color="#082b21"/></linearGradient>
+              <linearGradient id="lid" x1="0" x2="1"><stop offset="0" stop-color="#9aa4a0"/><stop offset=".5" stop-color="#eef2f0"/><stop offset="1" stop-color="#8b9591"/></linearGradient>
+            </defs>
+            <g transform="translate(190 60)"><g class="can-b">
+              <rect x="0" y="14" width="140" height="300" rx="22" fill="url(#can2)"/>
+              <ellipse cx="70" cy="16" rx="66" ry="12" fill="url(#lid)"/>
+              <text x="70" y="150" text-anchor="middle" fill="#f4e04d" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="30" transform="rotate(-90 70 150)">RZEŚKA</text>
+              <text x="104" y="250" fill="#e3f1e9" font-family="Figtree,sans-serif" font-weight="700" font-size="13">MIĘTA</text>
+              <text x="104" y="266" fill="#e3f1e9" font-family="Figtree,sans-serif" font-size="11">&amp; limonka</text>
+            </g></g>
+            <g transform="translate(40 100)"><g class="can-a">
+              <rect x="0" y="14" width="150" height="320" rx="24" fill="url(#can)"/>
+              <ellipse cx="75" cy="16" rx="71" ry="13" fill="url(#lid)"/>
+              <circle cx="75" cy="120" r="44" fill="#0b3b2e"/>
+              <path d="M75 90c18 14 22 34 0 58-22-24-18-44 0-58Z" fill="#f4e04d"/>
+              <text x="75" y="215" text-anchor="middle" fill="#0b3b2e" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="34">Rześka</text>
+              <text x="75" y="240" text-anchor="middle" fill="#0b3b2e" font-family="Figtree,sans-serif" font-weight="600" font-size="11">napój gazowany · cytryna</text>
+              <text x="75" y="300" text-anchor="middle" fill="#0b3b2e" font-family="Figtree,sans-serif" font-size="12" opacity=".7">330 ml</text>
+            </g></g>
+          </svg>
+          <div class="prize-chip"><span>50 000 zł<small>nagroda główna</small></span></div>
+        </div>
+      </div>
+
+      <div class="legal">
+        <div class="wrap">
+          Loteria promocyjna „Rześkie Lato” – organizator: Przykładowa Agencja Promocyjna sp. z o.o. (dane fikcyjne). Loteria urządzana na podstawie zezwolenia Dyrektora Izby Administracji Skarbowej. {{ legalDates }} Udział mogą wziąć osoby pełnoletnie. Wartość puli nagród: 185 000 zł brutto. Szczegóły w <a href="#" @click.prevent="openRules">regulaminie</a>.
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARZ -->
+    <section id="zgloszenie" class="section form-sec" aria-labelledby="form-title">
+      <div class="wrap form-grid">
+        <div>
+          <p class="eyebrow">Zgłoszenie</p>
+          <h2 id="form-title">{{ state === 'after' ? 'Zgłoszenia zamknięte' : 'Trzy kroki do nagrody' }}</h2>
+          <ol class="steps">
+            <li>Kup dwa napoje Rześka w jednym paragonie.</li>
+            <li>Zachowaj paragon lub fakturę i zrób zdjęcie.</li>
+            <li>Wyślij zgłoszenie. Losujemy co tydzień.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <transition name="swap" mode="out-in" @after-enter="onCardEnter">
+            <!-- przed startem -->
+            <div v-if="state === 'before'" key="before" class="closed">
+              <h3>Formularz ruszy {{ startLabel }}</h3>
+              <p>Zgłoszenia przyjmujemy od pierwszego dnia loterii. Zachowaj paragony z zakupów od tego dnia – wcześniejsze nie biorą udziału.</p>
+              <a class="btn btn-dark" href="#" @click.prevent="openRules">Przeczytaj regulamin</a>
+            </div>
+
+            <!-- po zakończeniu -->
+            <div v-else-if="state === 'after'" key="after" class="closed">
+              <h3>Dziękujemy za udział!</h3>
+              <p>Przyjmowanie zgłoszeń zakończyło się {{ endLabel }}. Laureaci zostali powiadomieni e-mailem. Pełna lista jest poniżej.</p>
+              <a class="btn btn-dark" href="#laureaci">Zobacz laureatów</a>
+            </div>
+
+            <!-- sukces -->
+            <div v-else-if="sent" key="done" class="done" role="status" tabindex="-1" ref="done">
+              <div class="done-ico" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#13795b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>Zgłoszenie przyjęte</h3>
+              <p>Numer zgłoszenia: <span class="ticket">{{ sent.id }}</span><br>Potwierdzenie wysłaliśmy na {{ sent.email }}. Zachowaj oryginał paragonu do końca loterii.</p>
+              <button class="btn btn-dark" type="button" @click="resetForm">Zgłoś kolejny paragon</button>
+            </div>
+
+            <!-- formularz -->
+            <form v-else key="form" novalidate @submit.prevent="submit" aria-describedby="form-req">
+              <div v-if="apiError" class="alert alert-error" role="alert" tabindex="-1" ref="apiAlert">
+                <h3>Nie udało się wysłać zgłoszenia</h3>
+                {{ apiError }} Twoje dane zostały w formularzu – spróbuj ponownie za chwilę.
+              </div>
+              <div v-if="summary.length" class="alert alert-error" role="alert" tabindex="-1" ref="summary">
+                <h3>Popraw {{ summary.length === 1 ? 'jedno pole' : summary.length + (summary.length < 5 ? ' pola' : ' pól') }}:</h3>
+                <ul><li v-for="s in summary" :key="s.id"><a :href="'#' + s.id" @click.prevent="focusField(s.id)">{{ s.msg }}</a></li></ul>
+              </div>
+
+              <p id="form-req" class="hint" style="margin:0 0 16px">Pola oznaczone <span class="req" aria-hidden="true">*</span><span class="sr-only">gwiazdką</span> są wymagane.</p>
+
+              <div class="fields">
+                <div class="field">
+                  <label for="f-email">E-mail <span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-email" class="input" type="email" autocomplete="email" inputmode="email" required
+                    v-model.trim="form.email" @blur="touch('email')" @input="live('email')"
+                    :aria-invalid="!!errors.email" :aria-describedby="errors.email ? 'e-email' : null">
+                  <span v-if="errors.email" id="e-email" class="err">{{ errors.email }}</span>
+                </div>
+                <div class="field">
+                  <label for="f-phone">Telefon <span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-phone" class="input" type="tel" autocomplete="tel" inputmode="tel" required
+                    v-model.trim="form.phone" @blur="touch('phone')" @input="live('phone')"
+                    :aria-invalid="!!errors.phone" :aria-describedby="'h-phone' + (errors.phone ? ' e-phone' : '')">
+                  <span id="h-phone" class="hint">9 cyfr, np. 600 123 456</span>
+                  <span v-if="errors.phone" id="e-phone" class="err">{{ errors.phone }}</span>
+                </div>
+                <div class="field full">
+                  <label for="f-receipt">Numer dowodu zakupu <span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-receipt" class="input" type="text" autocomplete="off" required maxlength="40"
+                    v-model.trim="form.receipt" @blur="touch('receipt')" @input="live('receipt')"
+                    :aria-invalid="!!errors.receipt" :aria-describedby="'h-receipt' + (errors.receipt ? ' e-receipt' : '')">
+                  <span id="h-receipt" class="hint">Numer wydruku z paragonu lub numer faktury, np. 0451/2026.</span>
+                  <span v-if="errors.receipt" id="e-receipt" class="err">{{ errors.receipt }}</span>
+                </div>
+
+                <div class="field full">
+                  <span class="legend" id="l-file">Zdjęcie lub skan dowodu zakupu <span class="req" aria-hidden="true">*</span></span>
+                  <div v-if="!file" class="drop" :class="{over: dragOver, invalid: !!errors.file}"
+                       @dragover.prevent="dragOver = true" @dragleave="dragOver = false" @drop.prevent="onDrop">
+                    <input id="f-file" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
+                      @change="onFile" aria-labelledby="l-file" :aria-invalid="!!errors.file"
+                      :aria-describedby="'h-file' + (errors.file ? ' e-file' : '')">
+                    <div class="drop-ui">
+                      <span class="drop-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span><strong>Wybierz plik lub przeciągnij go tutaj</strong><span id="h-file" class="hint">JPG, PNG lub PDF, maks. 10 MB</span></span>
+                    </div>
+                  </div>
+                  <div v-else class="preview">
+                    <img v-if="file.url" :src="file.url" alt="Podgląd wybranego dowodu zakupu">
+                    <span v-else class="pdf" aria-hidden="true">PDF</span>
+                    <div class="meta">
+                      <div class="name">{{ file.name }}</div>
+                      <div class="hint">{{ file.sizeLabel }} · {{ file.kind }}</div>
+                    </div>
+                    <button type="button" class="link-btn" @click="removeFile" :aria-label="'Usuń plik ' + file.name">Zmień</button>
+                  </div>
+                  <span v-if="errors.file" id="e-file" class="err" aria-live="polite">{{ errors.file }}</span>
+                </div>
+
+                <fieldset class="field full">
+                  <legend class="legend" style="margin-bottom:6px">Zgody</legend>
+                  <div class="consents">
+                    <label class="check all"><input type="checkbox" :checked="allChecked" @change="checkAll($event.target.checked)"><span>Zaznacz wszystkie</span></label>
+                    <div v-for="c in consentList" :key="c.key">
+                      <label class="check" :for="'f-' + c.key">
+                        <input :id="'f-' + c.key" type="checkbox" v-model="form[c.key]" @change="live(c.key)"
+                          :aria-invalid="!!errors[c.key]" :aria-describedby="errors[c.key] ? 'e-' + c.key : null" :required="c.required">
+                        <span><span v-html="c.text"></span> <span v-if="c.required" class="req" aria-hidden="true">*</span><span v-else class="hint">(opcjonalnie)</span></span>
+                      </label>
+                      <span v-if="errors[c.key]" :id="'e-' + c.key" class="err" style="margin-left:34px">{{ errors[c.key] }}</span>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <div class="field full">
+                  <div class="captcha" role="note" aria-label="Miejsce na reCAPTCHA">
+                    <span class="captcha-logo" aria-hidden="true">rC</span>
+                    <span><strong style="color:var(--ink)">Miejsce na Google reCAPTCHA v3.</strong> W wersji produkcyjnej token pobieramy przy wysyłce (<code>grecaptcha.execute</code>) i dołączamy do żądania; weryfikacja po stronie Państwa API.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="submit-row">
+                <button class="btn btn-dark" type="submit" :disabled="sending" :aria-busy="sending">
+                  <span v-if="sending" class="spinner" aria-hidden="true"></span>
+                  {{ sending ? 'Wysyłanie…' : 'Wyślij zgłoszenie' }}
+                </button>
+                <span class="hint" aria-live="polite">{{ sending ? 'Przesyłamy plik i dane, to potrwa chwilę.' : '' }}</span>
+              </div>
+            </form>
+          </transition>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAUREACI -->
+    <section id="laureaci" class="section winners" aria-labelledby="win-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Laureaci</p>
+            <h2 id="win-title">Lista zwycięzców</h2>
+            <p>Publikujemy imię, pierwszą literę nazwiska i końcówkę numeru telefonu. Lista aktualizuje się po każdym losowaniu.</p>
+          </div>
+        </div>
+
+        <div v-if="winners.loading" class="table-card" aria-busy="true">
+          <p class="sr-only" role="status">Wczytywanie listy laureatów…</p>
+          <div v-for="i in 5" :key="i" style="padding:18px 20px;border-bottom:1px solid #eef2ef;display:grid;grid-template-columns:1fr 2fr 1.4fr;gap:20px">
+            <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+          </div>
+        </div>
+
+        <div v-else-if="winners.error" class="table-card empty" role="alert">
+          <strong>Nie udało się wczytać listy</strong>
+          <p style="margin:0 0 16px">Serwer nie odpowiada. Spróbuj za chwilę.</p>
+          <button class="btn btn-dark" type="button" @click="loadWinners">Spróbuj ponownie</button>
+        </div>
+
+        <div v-else-if="!winners.weeks.length" class="table-card empty">
+          <strong>Pierwsze losowanie {{ firstDrawLabel }}</strong>
+          Lista laureatów pojawi się tu po pierwszym losowaniu.
+        </div>
+
+        <div v-else>
+          <div class="tabs" role="tablist" aria-label="Tygodnie loterii" @keydown="tabKeys">
+            <button v-for="(w, i) in winners.weeks" :key="w.id" class="tab" :class="{main: w.main}" role="tab"
+              :id="'tab-' + w.id" :aria-selected="i === activeWeek" :aria-controls="'panel-' + w.id"
+              :tabindex="i === activeWeek ? 0 : -1" @click="activeWeek = i" ref="tabs">{{ w.label }}</button>
+          </div>
+          <div class="table-card" role="tabpanel" :id="'panel-' + current.id" :aria-labelledby="'tab-' + current.id">
+            <table>
+              <caption>{{ current.caption }}</caption>
+              <thead><tr><th scope="col">Data losowania</th><th scope="col">Laureat</th><th scope="col">Telefon</th><th scope="col">Nagroda</th></tr></thead>
+              <tbody>
+                <tr v-for="r in current.rows" :key="r.id">
+                  <td data-label="Data" class="num">{{ r.date }}</td>
+                  <td data-label="Laureat"><strong>{{ r.name }}</strong></td>
+                  <td data-label="Telefon" class="num">{{ r.phone }}</td>
+                  <td data-label="Nagroda"><span class="deg" :class="'deg-' + r.degree">{{ r.prize }}</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© 2026 Rześka – marka fikcyjna. <a href="#" @click.prevent="openRules">Regulamin</a> · <a href="#" @click.prevent>Polityka prywatności</a></span>
+      <span class="sign">Próbka przygotowana dla Tolino – Marcin</span>
+    </div>
+  </footer>
+
+  <!-- Panel próbki: przełącznik stanów kampanii i symulacja API -->
+  <aside class="panel" aria-label="Panel próbki">
+    <button class="panel-toggle" type="button" :aria-expanded="panelOpen" aria-controls="panel-body" @click="panelOpen = !panelOpen">
+      Panel próbki
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 15 6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <div id="panel-body" class="panel-body" v-show="panelOpen">
+      <div role="radiogroup" aria-label="Stan kampanii">
+        <div class="seg">
+          <label><input type="radio" name="st" value="before" v-model="state">Przed startem</label>
+          <label><input type="radio" name="st" value="live" v-model="state">Trwa</label>
+          <label><input type="radio" name="st" value="after" v-model="state">Po końcu</label>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" v-model="mock.fail500"><span>Symuluj awarię API (HTTP 500)</span></label>
+      <p>Błąd pola z API (HTTP 422): wpisz numer <code>BLAD-123</code>. Ponowne zgłoszenie tego samego numeru zwraca „już zgłoszony”.</p>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+<script>
+// ---------- Mock API (w produkcji: fetch do endpointów klienta) ----------
+const DAY = 864e5;
+const mockApi = {
+  used: new Set(),
+  wait: ms => new Promise(r => setTimeout(r, ms)),
+  async submitEntry(fd, opts) {
+    await this.wait(1100);
+    if (opts.fail500) return { status: 500, body: { message: 'Internal Server Error' } };
+    const receipt = String(fd.get('receipt')).toUpperCase().replace(/\s+/g, '');
+    if (receipt === 'BLAD-123') return { status: 422, body: { errors: { receipt: ['Nie znaleźliśmy takiego numeru dowodu zakupu w sklepach biorących udział w loterii.'] } } };
+    if (this.used.has(receipt)) return { status: 422, body: { errors: { receipt: ['Ten dowód zakupu został już zgłoszony.'] } } };
+    this.used.add(receipt);
+    return { status: 201, body: { id: 'RZ-' + Math.random().toString(36).slice(2, 8).toUpperCase() } };
+  },
+  async winners(state, start, opts) {
+    await this.wait(700);
+    if (opts.fail500) return { status: 500 };
+    const weeks = state === 'before' ? 0 : state === 'live' ? 3 : 8;
+    const names = ['Anna K.','Piotr W.','Katarzyna N.','Tomasz L.','Magdalena S.','Michał Z.','Agnieszka P.','Paweł D.','Joanna M.','Krzysztof B.','Ewa C.','Marcin J.','Aleksandra R.','Jakub G.','Natalia T.'];
+    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const fmt = d => d.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    const row = (i, d, degree) => ({
+      id: i + '-' + degree + '-' + d.getTime(), date: fmt(d), name: names[Math.floor(rnd() * names.length)],
+      phone: '*** *** ' + String(100 + Math.floor(rnd() * 899)), degree,
+      prize: { 1: 'Nagroda główna – 50 000 zł', 2: 'II stopnia – rower miejski', 3: 'III stopnia – bon 200 zł' }[degree]
+    });
+    const data = [];
+    for (let w = 0; w < weeks; w++) {
+      const drawDay = new Date(start.getTime() + (w * 7 + 7) * DAY);
+      const rows = [row(w, drawDay, 2), row(w, drawDay, 2)];
+      for (let k = 0; k < 5; k++) rows.push(row(w + '' + k, drawDay, 3));
+      const from = new Date(start.getTime() + w * 7 * DAY), to = new Date(from.getTime() + 6 * DAY);
+      data.push({ id: 'w' + (w + 1), label: 'Tydzień ' + (w + 1), caption: `Tydzień ${w + 1}: zgłoszenia z dni ${fmt(from)} – ${fmt(to)}`, rows });
+    }
+    if (state === 'after') {
+      const d = new Date(start.getTime() + 8 * 7 * DAY + 3 * DAY);
+      data.unshift({ id: 'main', main: true, label: 'Nagroda główna', caption: 'Losowanie nagrody głównej spośród wszystkich zgłoszeń', rows: [row('m', d, 1)] });
+    }
+    return { status: 200, body: data };
+  }
+};
+
+const MAX = 10 * 1024 * 1024;
+const TYPES = { 'image/jpeg': 'JPG', 'image/png': 'PNG', 'application/pdf': 'PDF' };
+const EXT = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', pdf: 'application/pdf' };
+
+Vue.createApp({
+  data() {
+    return {
+      state: 'live', panelOpen: true, scrolled: false, now: Date.now(),
+      mock: { fail500: false },
+      form: { email: '', phone: '', receipt: '', c_rules: false, c_data: false, c_mail: false, c_phone: false },
+      file: null, dragOver: false, touched: {}, errors: {}, summary: [], apiError: '', sending: false, sent: null,
+      winners: { loading: true, error: false, weeks: [] }, activeWeek: 0,
+      consentList: [
+        { key: 'c_rules', required: true, text: 'Zapoznałem(-am) się z <a href="#" onclick="return false">regulaminem loterii</a> i akceptuję jego treść. Oświadczam, że mam ukończone 18 lat.' },
+        { key: 'c_data', required: true, text: 'Wyrażam zgodę na przetwarzanie moich danych osobowych w celu udziału w loterii, wydania nagród i rozpatrzenia reklamacji.' },
+        { key: 'c_mail', required: false, text: 'Chcę otrzymywać informacje o nowych promocjach marki Rześka na podany e-mail.' },
+        { key: 'c_phone', required: false, text: 'Zgadzam się na kontakt telefoniczny i SMS w celach marketingowych.' }
+      ]
+    };
+  },
+  computed: {
+    // daty liczone względem „dziś”, żeby próbka zawsze wyglądała aktualnie
+    start() {
+      const d = new Date(); d.setHours(0, 0, 0, 0);
+      return new Date(d.getTime() + (this.state === 'before' ? 3 : this.state === 'live' ? -21 : -70) * DAY);
+    },
+    end() { return new Date(this.start.getTime() + 8 * 7 * DAY - 1); },
+    startLabel() { return this.start.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }); },
+    endLabel() { return this.end.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }); },
+    firstDrawLabel() { return new Date(this.start.getTime() + 7 * DAY).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }); },
+    legalDates() {
+      const f = d => d.toLocaleDateString('pl-PL');
+      return `Okres przyjmowania zgłoszeń: ${f(this.start)} – ${f(this.end)}.`;
+    },
+    countdown() {
+      const ms = Math.max(0, this.start - this.now), p = n => String(n).padStart(2, '0');
+      return { d: Math.floor(ms / DAY), h: p(Math.floor(ms / 36e5) % 24), m: p(Math.floor(ms / 6e4) % 60), s: p(Math.floor(ms / 1e3) % 60) };
+    },
+    hero() {
+      return {
+        before: { badge: 'Startujemy ' + this.startLabel, title: 'Rześkie Lato <em>już wkrótce</em>', lead: 'Loteria z nagrodą główną 50 000 zł i nagrodami co tydzień. Zachowaj paragony od pierwszego dnia akcji.', cta: 'Jak wziąć udział', ctaHref: '#zgloszenie' },
+        live: { badge: 'Loteria trwa do ' + this.endLabel, title: 'Kup dwie Rześkie, <em>wygraj 50 000 zł</em>', lead: 'Co tydzień 7 nagród, a na finał nagroda główna. Zgłoś paragon w minutę.', cta: 'Zgłoś paragon', ctaHref: '#zgloszenie' },
+        after: { badge: 'Loteria zakończona', title: 'Dziękujemy, <em>że byliście z nami!</em>', lead: 'Przyjmowanie zgłoszeń zakończyło się ' + this.endLabel + '. Sprawdź, kto wygrał.', cta: 'Zobacz laureatów', ctaHref: '#laureaci' }
+      }[this.state];
+    },
+    allChecked() { return this.consentList.every(c => this.form[c.key]); },
+    current() { return this.winners.weeks[this.activeWeek] || {}; }
+  },
+  watch: {
+    state() { this.loadWinners(); this.track('campaign_state_preview', { state: this.state }); },
+    'mock.fail500'() { if (!this.mock.fail500 && this.winners.error) this.loadWinners(); }
+  },
+  mounted() {
+    this.timer = setInterval(() => { this.now = Date.now(); }, 1000);
+    const onScroll = () => { this.scrolled = window.scrollY > 40; };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    if (window.matchMedia('(max-width:600px)').matches) this.panelOpen = false;
+    this.loadWinners();
+  },
+  methods: {
+    track(event, params) { (window.dataLayer = window.dataLayer || []).push({ event, ...params }); },
+    openRules() { alert('Tu otworzy się PDF regulaminu (w próbce brak pliku).'); },
+
+    // ---------- walidacja ----------
+    rules(field) {
+      const v = this.form[field];
+      switch (field) {
+        case 'email':
+          if (!v) return 'Podaj adres e-mail.';
+          return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Wpisz adres e-mail w formacie nazwa@domena.pl.';
+        case 'phone': {
+          if (!v) return 'Podaj numer telefonu.';
+          const d = v.replace(/[\s-]/g, '').replace(/^(\+48|0048)/, '');
+          return /^\d{9}$/.test(d) ? '' : 'Numer telefonu powinien mieć 9 cyfr.';
+        }
+        case 'receipt':
+          if (!v) return 'Podaj numer dowodu zakupu.';
+          if (v.length < 3) return 'Numer jest za krótki – przepisz go dokładnie z paragonu.';
+          return /^[A-Za-z0-9\/\-. ]+$/.test(v) ? '' : 'Numer może zawierać tylko litery, cyfry oraz znaki / - .';
+        case 'file': return this.file ? '' : (this.errors.file || 'Dodaj zdjęcie lub skan dowodu zakupu.');
+        case 'c_rules': return v ? '' : 'Akceptacja regulaminu jest wymagana.';
+        case 'c_data': return v ? '' : 'Ta zgoda jest wymagana do udziału w loterii.';
+        default: return '';
+      }
+    },
+    setErr(field, msg) { if (msg) this.errors[field] = msg; else delete this.errors[field]; },
+    touch(field) { this.touched[field] = true; this.setErr(field, this.rules(field)); },
+    live(field) {
+      if (this.touched[field] || this.errors[field]) this.setErr(field, this.rules(field));
+      if (this.summary.length) this.summary = this.summary.filter(s => this.errors[s.field]);
+    },
+    checkAll(val) { this.consentList.forEach(c => { this.form[c.key] = val; this.live(c.key); }); },
+
+    // ---------- plik ----------
+    onFile(e) { this.pickFile(e.target.files[0]); e.target.value = ''; },
+    onDrop(e) { this.dragOver = false; this.pickFile(e.dataTransfer.files[0]); },
+    pickFile(f) {
+      if (!f) return;
+      this.touched.file = true;
+      const ext = (f.name.split('.').pop() || '').toLowerCase();
+      const type = TYPES[f.type] ? f.type : EXT[ext];
+      // sprawdzamy i MIME, i rozszerzenie – przeglądarki różnie raportują typ
+      if (!type || (f.type && !TYPES[f.type]) || !EXT[ext]) return this.setErr('file', `Plik „${f.name}” ma niedozwolony format. Wybierz JPG, PNG lub PDF.`), this.track('form_error', { field: 'file', reason: 'type' });
+      if (f.size > MAX) return this.setErr('file', `Plik ma ${this.mb(f.size)}, a limit to 10 MB. Zmniejsz zdjęcie lub zeskanuj ponownie.`), this.track('form_error', { field: 'file', reason: 'size' });
+      if (f.size === 0) return this.setErr('file', 'Plik jest pusty. Wybierz inny plik.');
+      this.removeFile(true);
+      this.file = { raw: f, name: f.name, kind: TYPES[type], sizeLabel: this.mb(f.size), url: type === 'application/pdf' ? '' : URL.createObjectURL(f) };
+      this.setErr('file', '');
+      this.live('file');
+    },
+    removeFile(silent) {
+      if (this.file && this.file.url) URL.revokeObjectURL(this.file.url);
+      this.file = null;
+      if (silent !== true) this.$nextTick(() => document.getElementById('f-file')?.focus());
+    },
+    mb(b) { return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1).replace('.', ',') + ' MB'; },
+
+    // ---------- wysyłka ----------
+    labelOf(f) { return { email: 'E-mail', phone: 'Telefon', receipt: 'Numer dowodu zakupu', file: 'Dowód zakupu', c_rules: 'Regulamin', c_data: 'Zgoda na przetwarzanie danych' }[f]; },
+    buildSummary() {
+      const order = ['email', 'phone', 'receipt', 'file', 'c_rules', 'c_data'];
+      this.summary = order.filter(f => this.errors[f]).map(f => ({ field: f, id: 'f-' + f, msg: this.labelOf(f) + ': ' + this.errors[f] }));
+    },
+    focusField(id) {
+      const el = document.getElementById(id) || document.querySelector('.preview .link-btn');
+      if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    },
+    async submit() {
+      this.apiError = '';
+      ['email', 'phone', 'receipt', 'file', 'c_rules', 'c_data'].forEach(f => { this.touched[f] = true; this.setErr(f, this.rules(f)); });
+      this.buildSummary();
+      if (this.summary.length) {
+        this.track('form_error', { fields: this.summary.map(s => s.field).join(',') });
+        return this.$nextTick(() => this.$refs.summary?.focus());
+      }
+      const fd = new FormData();
+      ['email', 'phone', 'receipt', 'c_rules', 'c_data', 'c_mail', 'c_phone'].forEach(k => fd.append(k, this.form[k]));
+      fd.append('file', this.file.raw);
+      fd.append('recaptcha_token', 'TOKEN_Z_GRECAPTCHA');
+      this.sending = true;
+      this.track('form_submit', {});
+      try {
+        const res = await mockApi.submitEntry(fd, this.mock);
+        if (res.status === 201) {
+          this.sent = { id: res.body.id, email: this.form.email };
+          this.track('form_success', { entry_id: res.body.id });
+        } else if (res.status === 422) {
+          // mapowanie błędów walidacji z API na pola formularza
+          Object.entries(res.body.errors).forEach(([f, msgs]) => this.setErr(f, msgs[0]));
+          this.buildSummary();
+          this.track('form_error', { source: 'api', fields: Object.keys(res.body.errors).join(',') });
+          this.$nextTick(() => this.$refs.summary?.focus());
+        } else {
+          this.apiError = 'Serwer zwrócił błąd (' + res.status + ').';
+          this.track('form_error', { source: 'api', status: res.status });
+          this.$nextTick(() => this.$refs.apiAlert?.focus());
+        }
+      } catch (e) {
+        this.apiError = 'Brak połączenia z serwerem.';
+      } finally { this.sending = false; }
+    },
+    onCardEnter() {
+      if (this.$refs.done) this.$refs.done.focus();
+      else if (this.refocus) { this.refocus = false; document.getElementById('f-receipt')?.focus(); }
+    },
+    resetForm() {
+      this.removeFile(true);
+      Object.assign(this.form, { receipt: '' });
+      this.errors = {}; this.touched = {}; this.summary = []; this.sent = null; this.refocus = true;
+    },
+
+    // ---------- laureaci ----------
+    async loadWinners() {
+      this.winners = { loading: true, error: false, weeks: [] };
+      const state = this.state;
+      const res = await mockApi.winners(state, this.start, this.mock);
+      if (state !== this.state) return; // przełączono stan w trakcie – ignoruj starą odpowiedź
+      this.winners = { loading: false, error: res.status !== 200, weeks: res.body || [] };
+      this.activeWeek = 0;
+    },
+    tabKeys(e) {
+      const n = this.winners.weeks.length, map = { ArrowRight: 1, ArrowLeft: -1 };
+      let i = this.activeWeek;
+      if (map[e.key]) i = (i + map[e.key] + n) % n; else if (e.key === 'Home') i = 0; else if (e.key === 'End') i = n - 1; else return;
+      e.preventDefault(); this.activeWeek = i; this.$refs.tabs[i]?.focus();
+    }
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
