@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#15231C">
+<title>Wyróżnienie posta – Ogłoszenia Lokalne Dolina Brzozowa (projekt przykładowy)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 14.5V22' stroke='%2315231C' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='8.5' r='6.5' fill='%231D6B4A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tlo:#F1F5EE; --karta:#fff; --tusz:#15231C; --tusz2:#4D5E55; --szary:#66736B;
+  --ziel:#1D6B4A; --ziel-c:#155239; --ziel-j:#DFEDE3;
+  --zolty:#FFCC47; --zolty-j:#FFF3CC;
+  --czerw:#B23522; --czerw-j:#FBE8E3; --bursz:#855600; --bursz-j:#FFF0CC;
+  --linia:#D3DDD3; --r:14px;
+  --cien:0 1px 0 rgba(21,35,28,.05),0 10px 24px -14px rgba(21,35,28,.28);
+  --fn:'Bricolage Grotesque',system-ui,sans-serif;
+  --f:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ruch:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tlo);color:var(--tusz);font:16px/1.5 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--fn);line-height:1.12;margin:0;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:29px;font-weight:700}
+h2{font-size:19px;font-weight:650}
+p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--tusz);outline-offset:2px}
+h1:focus,.alarm:focus{outline:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pin{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+.lead{color:var(--tusz2);margin-top:10px;max-width:56ch}
+.maly{font-size:14px;color:var(--tusz2)}
+.liczby{font-variant-numeric:tabular-nums}
+
+/* pasek wersji pokazowej */
+.pokaz{background:var(--tusz);color:#fff;display:flex;align-items:stretch;height:48px;padding:0 6px}
+.pokaz b{display:none;align-self:center;font-weight:500;font-size:13px;color:#B5C4BB;padding-left:14px}
+.pokaz nav{display:flex;flex:1}
+.pokaz a{flex:1;display:grid;place-items:center;text-decoration:none;font-size:14px;font-weight:500;color:#C6D3CB;border-block:3px solid transparent;white-space:nowrap;transition:color .15s}
+.pokaz a:hover{color:#fff}
+.pokaz a[aria-current]{color:#fff;border-bottom-color:var(--zolty)}
+.pokaz a:focus-visible{outline-color:var(--zolty);outline-offset:-4px}
+
+/* przyciski i pola */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:12px;border:1.5px solid transparent;font-weight:600;text-decoration:none;text-align:center;transition:background .15s,transform .1s var(--ruch),border-color .15s}
+.btn:active{transform:scale(.98)}
+.glowny{background:var(--ziel);color:#fff;width:100%;font-size:17px}
+.glowny:hover{background:var(--ziel-c)}
+.drugi{background:var(--karta);border-color:var(--linia)}
+.drugi:hover{border-color:var(--tusz2)}
+.grozny{background:var(--karta);border-color:#E3B9B0;color:var(--czerw)}
+.grozny:hover{background:var(--czerw-j)}
+.tekstowy{background:none;border:0;text-align:left;padding:0 2px;min-height:44px;color:var(--ziel-c);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.mniejszy{min-height:44px;padding:0 14px;font-size:15px}
+label.et{display:block;font-weight:600;margin:20px 0 6px}
+label.et span{font-weight:400;color:var(--tusz2)}
+.pole{width:100%;height:54px;padding:0 14px;border:1.5px solid var(--linia);border-radius:12px;background:var(--karta);font-size:16px;transition:border-color .15s,box-shadow .15s}
+.pole:focus{outline:0;border-color:var(--ziel);box-shadow:0 0 0 3px rgba(29,107,74,.22)}
+.pole[aria-invalid=true]{border-color:var(--czerw)}
+.pole::placeholder{color:#8A968E}
+.rzad{display:flex;gap:8px}
+.rzad .pole{flex:1;min-width:0}
+.rzad .btn{flex:none}
+.blad{color:var(--czerw);font-size:14.5px;font-weight:500;margin-top:6px}
+.dobrze{color:var(--ziel-c);font-size:14.5px;font-weight:600;margin-top:6px}
+.zgoda{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:16px;font-weight:500;cursor:pointer}
+.zgoda input{width:24px;height:24px;accent-color:var(--ziel);flex:none;margin:0}
+
+/* zamówienie */
+.zamow{max-width:1040px;margin:0 auto;padding:0 16px}
+.kol{display:flex;flex-direction:column;min-height:calc(100vh - 48px);min-height:calc(100dvh - 48px)}
+.marka{display:flex;align-items:center;gap:8px;padding:14px 0 10px;font-family:var(--fn);font-weight:600;font-size:15px;color:var(--tusz)}
+.marka .pin{color:var(--ziel);width:20px;height:20px}
+.postep{display:flex;align-items:center;gap:12px;min-height:44px;font-size:14px;color:var(--tusz2)}
+.postep ol{display:flex;gap:4px;flex:1}
+.postep li{flex:1;height:5px;border-radius:3px;background:var(--linia);transition:background .25s}
+.postep li.byl{background:var(--ziel)}
+.postep li.jest{background:var(--zolty);box-shadow:inset 0 0 0 1px #D9A615}
+.wstecz{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--tusz);text-decoration:none;padding-right:4px}
+.wstecz svg{width:18px;height:18px;margin-right:2px}
+.krok{display:flex;flex-direction:column;flex:1;padding-top:14px}
+.dol{position:sticky;bottom:0;z-index:5;margin:28px -16px 0;margin-top:auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(241,245,238,.95);border-top:1px solid var(--linia)}
+.dol:empty{display:none}
+.krok>.odstep{flex:1;min-height:28px}
+.dol-info{font-size:14.5px;font-weight:500;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px}
+.dol-info b{font-family:var(--fn);font-size:16px;white-space:nowrap}
+.dol-nota{font-size:13px;color:var(--tusz2);text-align:center;margin-top:8px}
+.swiezy .krok>*:not(.dol){animation:wejdz .26s var(--ruch) both}
+.swiezy .krok>*:nth-child(2){animation-delay:.04s}
+.swiezy .krok>*:nth-child(3){animation-delay:.08s}
+.swiezy .krok>*:nth-child(4){animation-delay:.12s}
+.swiezy .krok>*:nth-child(n+5){animation-delay:.16s}
+@keyframes wejdz{from{opacity:0;transform:translateY(8px)}}
+
+.tablica{margin-top:18px;background:var(--ziel);color:#fff;border-radius:var(--r);padding:16px;display:grid;gap:10px;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:7px 7px}
+.piny{display:flex;gap:6px}
+.piny span{flex:1;max-width:52px;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.piny .pin{width:26px;height:26px;color:var(--zolty)}
+.piny .wolne{background:none;border:1.5px dashed rgba(255,255,255,.55)}
+.tablica p{font-size:15px;line-height:1.4}
+.tablica b{font-weight:600}
+details.pomoc{margin-top:6px}
+details.pomoc summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ziel-c);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+details.pomoc p{font-size:15px;color:var(--tusz2);padding:2px 0 8px;max-width:52ch}
+.pod-polem{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
+
+.opcje{display:grid;gap:10px;margin-top:18px}
+.opcja{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 16px;background:var(--karta);border:1.5px solid var(--linia);border-radius:var(--r);cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .12s var(--ruch)}
+.opcja:active{transform:scale(.99)}
+.opcja input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opcja:focus-within{outline:2.5px solid var(--tusz);outline-offset:2px}
+.opcja.wybrana{border-color:var(--ziel);box-shadow:0 0 0 1.5px var(--ziel),var(--cien)}
+.opcja-n{font-family:var(--fn);font-size:21px;font-weight:700}
+.opcja-c{font-family:var(--fn);font-size:21px;font-weight:700;text-align:right}
+.opcja-o{grid-column:1/-1;font-size:14.5px;color:var(--tusz2)}
+.opcja-o b{color:var(--tusz);font-weight:600;background:linear-gradient(transparent 58%,var(--zolty) 58%)}
+.opcja-t{grid-column:1/-1;font-size:13.5px;color:var(--ziel-c);font-weight:600}
+
+.kal{margin-top:16px}
+.kal-m{font-family:var(--fn);font-weight:650;font-size:17px;margin-bottom:8px}
+.kal-g,.kal-d{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.kal-d{font-size:12px;color:var(--tusz2);text-align:center;margin-bottom:4px}
+.dz{min-height:54px;padding:2px 0;border-radius:10px;border:1.5px solid var(--linia);background:var(--karta);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .15s,border-color .15s,transform .1s var(--ruch)}
+.dz:active{transform:scale(.95)}
+.dz b{font:650 17px/1.2 var(--fn)}
+.dz small{font-size:10px;line-height:1.2;color:var(--tusz2);white-space:nowrap;letter-spacing:-.01em}
+.dz.malo small{color:var(--bursz);font-weight:700}
+.dz.zajety{background:transparent;border-style:dashed;color:var(--szary)}
+.dz.zajety b{text-decoration:line-through;font-weight:500}
+.dz.zajety small{color:var(--szary)}
+.dz.chce{border:1.5px solid var(--tusz);background:var(--karta)}
+.dz.miniony{border-color:transparent;background:none;color:#9AA69E;cursor:default}
+.dz.wokresie,.dz.koniec{background:var(--zolty-j);border-color:var(--zolty)}
+.dz.wybrany{background:var(--ziel);border-color:var(--ziel);color:#fff}
+.dz.wybrany small{color:#fff;font-weight:600}
+.kal-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--tusz2);margin-top:10px}
+.kal-leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1.5px solid var(--linia);background:var(--karta)}
+.kal-leg i.z{border-style:dashed;background:none}
+.wybor{margin-top:14px;padding:14px 16px;border-radius:var(--r);background:var(--karta);border:1.5px solid var(--linia)}
+.wybor dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.wybor dt{color:var(--tusz2)}
+.wybor dd{font-weight:600}
+.wybor .ile{margin-top:8px;font-size:14.5px;font-weight:600;color:var(--ziel-c)}
+.wybor .ile.malo{color:var(--bursz)}
+.wybor.pelny{border-style:dashed}
+.wybor.pelny h2{font-size:17px}
+.wybor.pelny .rzad{margin-top:8px;flex-wrap:wrap}
+.wybor.pelny .pole{flex:1 1 180px}
+.wybor.pelny .btn{flex:1 1 auto}
+
+.alarm{margin-top:4px;margin-bottom:8px;padding:16px;border-radius:var(--r);background:var(--czerw-j);border:1.5px solid #E3B9B0;animation:wejdz .26s var(--ruch) both}
+.alarm h2{color:#7C2416}
+.alarm p{margin-top:8px}
+.alarm .prop{margin-top:12px;padding:12px 14px;background:var(--karta);border-radius:10px;font-weight:600}
+.alarm .prop small{display:block;font-weight:400;color:var(--tusz2);font-size:14px}
+.alarm .btn{margin-top:10px;width:100%}
+.pokaz-opcja{margin-top:24px;padding:4px 14px;border:1.5px dashed #AEBBB0;border-radius:var(--r)}
+.pokaz-opcja .zgoda{margin-top:0;font-size:14.5px;line-height:1.35;padding:8px 0}
+.pokaz-opcja p{font-size:13px;color:var(--tusz2);padding:0 0 10px 36px}
+
+.zegar{margin-top:14px;padding:14px 16px;border-radius:var(--r);background:var(--zolty-j);border:1.5px solid var(--zolty)}
+.zegar p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:500}
+.zegar b{font:700 24px/1 var(--fn);font-variant-numeric:tabular-nums}
+.zegar div{height:5px;border-radius:3px;background:rgba(21,35,28,.12);margin-top:10px;overflow:hidden}
+.zegar i{display:block;height:100%;background:var(--tusz);border-radius:3px;transition:width 1s linear}
+.rachunek{margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
+.rachunek dt{color:var(--tusz2)}
+.rachunek dd{text-align:right;font-weight:500}
+.rachunek .suma{font-family:var(--fn);font-size:20px;font-weight:700;color:var(--tusz);padding-top:8px;border-top:1px solid var(--linia)}
+.metody{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:20px;padding:4px;background:#E3EAE1;border-radius:14px}
+.metody label{position:relative;display:grid;place-items:center;min-height:46px;border-radius:10px;font-weight:600;cursor:pointer;transition:background .15s}
+.metody input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.metody label.wybrana{background:var(--karta);box-shadow:var(--cien)}
+.metody label:focus-within{outline:2.5px solid var(--tusz);outline-offset:1px}
+.blik{font:700 26px/1 var(--fn);letter-spacing:.32em;text-align:center;font-variant-numeric:tabular-nums;height:62px}
+.karta-info{margin-top:16px;padding:14px 16px;border-radius:var(--r);background:var(--karta);border:1.5px solid var(--linia);font-size:15px;color:var(--tusz2)}
+.czeka-bank{display:flex;align-items:center;gap:12px;justify-content:center;min-height:50px;font-weight:600}
+.krec{width:22px;height:22px;border-radius:50%;border:3px solid var(--ziel-j);border-top-color:var(--ziel);animation:krec .7s linear infinite}
+@keyframes krec{to{transform:rotate(360deg)}}
+
+.gotowe{padding-top:26px;text-align:left}
+.kartka{position:relative;margin:34px 6px 0;padding:30px 20px 20px;background:var(--karta);border-radius:6px;box-shadow:var(--cien),0 0 0 1px var(--linia);transform:rotate(-1.2deg);animation:kartka .5s var(--ruch) both}
+.kartka>.pin{position:absolute;top:-20px;left:50%;margin-left:-20px;width:40px;height:40px;color:var(--zolty);filter:drop-shadow(0 3px 2px rgba(21,35,28,.3));animation:wbij .42s .12s cubic-bezier(.3,1.5,.5,1) both}
+.kartka h1{font-size:31px}
+.kartka dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:16px}
+.kartka dt{color:var(--tusz2)}
+.kartka dd{font-weight:600}
+@keyframes wbij{from{opacity:0;transform:translateY(-46px) scale(1.25)}60%{transform:translateY(3px) scale(.94,.9)}}
+@keyframes kartka{from{opacity:0;transform:rotate(-4deg) translateY(14px)}}
+.mail{margin-top:30px;border:1.5px solid var(--linia);border-radius:var(--r);background:var(--karta);overflow:hidden}
+.mail-g{padding:12px 16px;background:#E8EEE6;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.mail-g dt{color:var(--tusz2)}
+.mail-g dd{font-weight:500;overflow-wrap:anywhere}
+.mail-t{padding:16px;font-size:15px;display:grid;gap:10px}
+.mail-t ul{display:grid;gap:4px;padding-left:14px;border-left:3px solid var(--zolty)}
+.akcje{display:grid;gap:10px;margin-top:22px}
+.h-mini{font-size:15px;font-family:var(--f);font-weight:600;color:var(--tusz2);margin-top:28px;letter-spacing:0}
+
+.bok{display:none}
+
+/* panel */
+.panel{max-width:1180px;margin:0 auto;padding:0 16px 40px}
+.p-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px 8px}
+.p-nav::-webkit-scrollbar{display:none}
+.p-nav a{display:inline-flex;align-items:center;justify-content:center;flex:1;min-height:44px;padding:0 10px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;color:var(--tusz2);white-space:nowrap;transition:background .15s,color .15s}
+.p-nav a[aria-current]{background:var(--tusz);color:#fff}
+.p-nav a:not([aria-current]):hover{background:#E3EAE1}
+.p-tresc{padding-top:10px}
+.p-tresc>section,.sekcja{margin-top:28px}
+.karta{background:var(--karta);border:1px solid var(--linia);border-radius:var(--r);padding:16px}
+.dzis-g{display:grid;gap:14px;margin-top:18px}
+.ld h2{display:flex;align-items:center;gap:8px}
+.ld h2 span{margin-left:auto;font:600 14px var(--f);color:var(--tusz2)}
+.ld.przyp h2 .pin{color:var(--ziel)}
+.ld.odep h2 .pin{color:var(--czerw);transform:rotate(180deg)}
+.ld li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;border-top:1px solid var(--linia);margin-top:10px;padding-top:6px}
+.odhacz{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 12px;min-height:56px;cursor:pointer}
+.odhacz input{width:28px;height:28px;margin:0;accent-color:var(--ziel);grid-row:span 2}
+.odhacz b{font-weight:600;align-self:end;line-height:1.3}
+.odhacz small{font-size:13.5px;color:var(--tusz2);align-self:start;line-height:1.3}
+.zrobione .odhacz b{text-decoration:line-through;color:var(--szary);font-weight:500}
+.kopiuj{min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--linia);background:var(--karta);font-size:14px;font-weight:600;white-space:nowrap}
+.kopiuj:hover{border-color:var(--tusz2)}
+.ld .pusto{color:var(--tusz2);font-size:15px;border-top:1px solid var(--linia);margin-top:10px;padding-top:12px}
+.stan-dnia{margin-top:14px;padding:12px 16px;border-radius:12px;background:#E3EAE1;font-weight:500;display:flex;gap:10px;align-items:center}
+.stan-dnia.komplet{background:var(--ziel);color:#fff;animation:wejdz .26s var(--ruch)}
+.stan-dnia .pin{color:var(--zolty)}
+.nota{font-size:13.5px;color:var(--tusz2);margin-top:12px;max-width:70ch}
+
+.wykres{display:grid;grid-template-columns:22px repeat(14,minmax(0,1fr));gap:2px;margin-top:14px;font-size:11px}
+.wy-n{display:grid;justify-items:center;line-height:1.25;color:var(--tusz2);padding-bottom:4px}
+.wy-n b{font:650 13px var(--fn);color:var(--tusz)}
+.wy-n.dzis b{background:var(--tusz);color:#fff;border-radius:6px;padding:0 4px}
+.wy-l{display:grid;place-items:center;color:var(--tusz2)}
+.wy-k{height:30px;border-radius:5px;background:#EDF2EB}
+.wy-k.wk{background:#E4EBE2}
+.wy-k.blok{background:repeating-linear-gradient(135deg,#C9D2C9 0 3px,#EDF2EB 3px 7px)}
+.wy-k.nad{background:var(--czerw-j)}
+.pasek{height:30px;border-radius:7px;border:0;padding:0 6px;background:var(--ziel);color:#fff;font-size:12px;font-weight:600;text-align:left;overflow:hidden;white-space:nowrap;z-index:1;min-width:0;transition:filter .15s}
+.pasek:hover{filter:brightness(1.12)}
+.pasek.czeka{background:var(--bursz-j);color:var(--tusz);box-shadow:inset 0 0 0 1.5px var(--bursz);background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(133,86,0,.16) 5px 7px)}
+.pasek.lewo{border-top-left-radius:0;border-bottom-left-radius:0}
+.pasek.prawo{border-top-right-radius:0;border-bottom-right-radius:0}
+.pasek[aria-pressed=true]{outline:2.5px solid var(--tusz);outline-offset:1px}
+.pasek.waski{padding:0;text-align:center;font-size:11px;letter-spacing:-.03em}
+.pasek .im{display:none}
+.wy-w{display:grid;place-items:center;height:26px;font-weight:700;font-size:12.5px;color:var(--ziel-c)}
+.wy-w.zero{color:var(--czerw)}
+.wy-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--tusz2);margin-top:10px}
+.wy-leg i{display:inline-block;width:18px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:6px;background:var(--ziel)}
+.wy-leg i.c{background:var(--bursz-j);box-shadow:inset 0 0 0 1.5px var(--bursz)}
+.wy-leg i.b{background:repeating-linear-gradient(135deg,#C9D2C9 0 3px,#EDF2EB 3px 7px)}
+.wy-opis{margin-top:10px;font-size:14.5px;min-height:22px;font-weight:500}
+
+.filtry{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding:2px 16px}
+.filtry::-webkit-scrollbar{display:none}
+.filtry button{min-height:44px;padding:0 13px;border-radius:22px;border:1.5px solid var(--linia);background:var(--karta);font-size:14.5px;font-weight:500;white-space:nowrap}
+.filtry button[aria-pressed=true]{background:var(--tusz);border-color:var(--tusz);color:#fff}
+.filtry span{opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+.zam-l{display:grid;gap:10px;margin-top:14px}
+.zam{background:var(--karta);border:1px solid var(--linia);border-radius:var(--r);padding:14px 16px;display:grid;gap:6px}
+.zam.nowe{border-color:var(--ziel);box-shadow:0 0 0 1.5px var(--ziel)}
+.zam-g{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.zam-g b{font-weight:600;font-size:16.5px}
+.zam-t{font-size:15px}
+.zam-m{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--tusz2)}
+.zam details,.zam>.btn{grid-area:4/1}
+.zam>.btn{justify-self:end;align-self:start}
+.zam details summary{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:600;color:var(--ziel-c);cursor:pointer}
+.zam details dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;padding-bottom:6px}
+.zam details dt{color:var(--tusz2)}
+.zam details dd{overflow-wrap:anywhere}
+.st{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
+.st::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.oplacone{background:var(--ziel-j);color:var(--ziel-c)}
+.st.czeka{background:var(--bursz-j);color:var(--bursz)}
+.st.czeka::before{border-radius:2px}
+.st.wygasle{background:#E6EAE5;color:var(--tusz2)}
+.st.wygasle::before{background:none;box-shadow:inset 0 0 0 2px currentColor}
+.st.anulowane{background:var(--czerw-j);color:var(--czerw)}
+.st.anulowane::before{border-radius:0;height:2.5px}
+.brak{padding:28px 16px;text-align:center;color:var(--tusz2);background:var(--karta);border:1.5px dashed var(--linia);border-radius:var(--r)}
+
+.ust{display:grid;gap:14px;margin-top:18px}
+.ust h2{margin-bottom:4px}
+.ceny{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ceny label.et{margin-top:8px;font-size:14.5px}
+.zl{position:relative}
+.zl .pole{padding-right:34px;font-weight:600;font-variant-numeric:tabular-nums}
+.zl::after{content:'zł';position:absolute;right:13px;top:15px;color:var(--tusz2)}
+.krokomierz{display:flex;align-items:center;gap:10px;margin-top:10px}
+.krokomierz button{width:52px;height:52px;border-radius:12px;border:1.5px solid var(--linia);background:var(--karta);font-size:24px;font-weight:500;line-height:1}
+.krokomierz button:hover{border-color:var(--tusz2)}
+.krokomierz output{font:700 30px var(--fn);min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.wiersze li{display:flex;align-items:center;gap:6px 10px;min-height:52px;padding:6px 0;border-top:1px solid var(--linia);flex-wrap:wrap}
+.wiersze li:first-child{margin-top:12px}
+.wiersze li>span:first-child{flex:1;font-weight:500;min-width:120px}
+.wiersze .zgoda{margin:0;font-size:14.5px;font-weight:400;gap:8px}
+.ostrzez{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bursz-j);color:#5E3D00;font-size:14.5px}
+
+.mies{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#E3EAE1;border-radius:14px;margin-top:16px}
+.mies button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:none;font-weight:600}
+.mies button[aria-pressed=true]{background:var(--karta);box-shadow:var(--cien)}
+.staty{display:grid;gap:10px;margin-top:14px}
+.stat dt{color:var(--tusz2);font-size:15px}
+.stat dd{font:700 34px/1.1 var(--fn);margin-top:4px;font-variant-numeric:tabular-nums}
+.stat p{font-size:14px;color:var(--tusz2);margin-top:6px}
+.miarka{height:8px;border-radius:4px;background:#E3EAE1;margin-top:10px;overflow:hidden}
+.miarka i{display:block;height:100%;background:var(--ziel);border-radius:4px}
+.dymek{max-width:340px;margin-top:12px;padding:12px 14px 8px;background:var(--karta);border:1px solid var(--linia);border-radius:16px 16px 16px 4px;box-shadow:var(--cien);font-size:15px;line-height:1.45}
+.dymek b{display:block;font-weight:600}
+.dymek time{display:block;text-align:right;font-size:12px;color:var(--tusz2);margin-top:2px}
+.czat{padding:16px;border-radius:var(--r);background:#DCE6DB;margin-top:12px}
+.czat>span{font-size:13px;color:var(--tusz2);font-weight:600}
+
+/* koszty */
+.koszty{max-width:680px;margin:0 auto;padding:28px 16px 40px}
+.koszty ol{display:grid;gap:10px;margin-top:20px}
+.koszty li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.koszty li .pin{color:var(--ziel);width:24px;height:24px;margin-top:2px}
+.koszty li p{grid-column:2;color:var(--tusz2)}
+.koszty h2{font-size:18px}
+
+footer{padding:18px 16px calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--tusz2)}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:50;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:12px 16px;border-radius:12px;background:var(--tusz);color:#fff;font-size:15px;box-shadow:0 10px 30px -8px rgba(0,0,0,.45);transition:transform .22s var(--ruch),opacity .22s}
+#toast.widac{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#toast button{background:none;border:0;color:var(--zolty);font-weight:700;min-height:44px;padding:0 6px;margin:-12px 0;text-decoration:underline}
+#toast button:focus-visible{outline-color:var(--zolty)}
+
+@media(min-width:560px){
+  .dzis-g{grid-template-columns:1fr 1fr;align-items:start}
+  .staty{grid-template-columns:repeat(3,1fr)}
+  .akcje{grid-template-columns:auto auto;justify-content:start}
+  .akcje .glowny{width:auto}
+  .akcje .btn{white-space:nowrap}
+}
+@media(min-width:900px){
+  h1{font-size:36px}
+  .pokaz{padding:0 24px}
+  .pokaz b{display:block;padding-left:0}
+  .pokaz nav{flex:none;margin-left:auto}
+  .pokaz a{padding:0 20px;flex:none}
+  .zamow{display:grid;grid-template-columns:minmax(0,540px) 340px;gap:72px;justify-content:center;padding-top:28px}
+  .kol{min-height:0}
+  .marka{font-size:16px;padding-top:0}
+  .dol{position:static;margin:32px 0 0;padding:0;background:none;border:0}
+  .dol-info{display:none}
+  .dol .glowny{width:auto;min-width:240px}
+  .dol-nota{text-align:left}
+  .krok>.odstep{display:none}
+  .bok{display:block;align-self:start;position:sticky;top:28px;margin-top:38px}
+  .bok .karta{padding:22px;box-shadow:var(--cien)}
+  .bok h2{font-size:18px}
+  .bok dl{display:grid;gap:12px;margin-top:16px}
+  .bok dt{font-size:13.5px;color:var(--tusz2)}
+  .bok dd{font-weight:600;overflow-wrap:anywhere}
+  .bok dd.pusty{font-weight:400;color:#8A968E}
+  .bok .suma{padding-top:12px;border-top:1px solid var(--linia)}
+  .bok .suma dd{font:700 26px var(--fn)}
+  .bok ul{margin-top:18px;display:grid;gap:10px;font-size:14.5px;color:var(--tusz2)}
+  .bok li{display:grid;grid-template-columns:auto 1fr;gap:10px}
+  .bok li .pin{color:var(--ziel);margin-top:2px}
+  .dz{min-height:62px}
+  .dz small{font-size:11px}
+  .gotowe{max-width:600px;margin:0 auto;padding:40px 16px}
+  .panel{display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px;padding-top:28px}
+  .p-nav{flex-direction:column;overflow:visible;margin:0;padding:0;align-self:start;position:sticky;top:28px}
+  .p-nav a{justify-content:flex-start;flex:none;padding:0 14px}
+  .p-nav .marka{padding-bottom:18px;font-size:15px;line-height:1.25;align-items:flex-start}
+  .p-tresc{padding-top:0}
+  .wykres{grid-template-columns:26px repeat(14,minmax(0,1fr));gap:3px;font-size:12px}
+  .wy-k,.pasek{height:34px}
+  .pasek .im{display:inline}.pasek .in{display:none}
+  .pasek.waski .im{display:none}.pasek.waski .in{display:inline}
+  .pasek.waski{font-size:12px}
+  .zam{grid-template-columns:minmax(0,1.5fr) minmax(0,1.7fr) auto;align-items:center;gap:6px 24px}
+  .zam-g{display:contents}
+  .zam-g b{grid-column:1;grid-row:1}
+  .zam-g .st{grid-column:3;grid-row:1;justify-self:end}
+  .zam-t{grid-column:2;grid-row:1}
+  .zam-m{grid-column:1;grid-row:2}
+  .zam{padding:12px 16px}
+  .zam details{grid-area:2/2/3/3}
+  .zam details summary{min-height:36px}
+  .zam>.btn{grid-area:2/3/3/4;min-height:40px}
+  .ust{grid-template-columns:1fr 1fr;align-items:start}
+  .filtry{margin-inline:0;padding-inline:0}
+}
+@media(max-width:899px){.p-nav .marka{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pin" viewBox="0 0 24 24"><path d="M12 14.5V22" stroke="#15231C" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="8.5" r="6.5" fill="currentColor"/><circle cx="9.8" cy="6.3" r="1.8" fill="#fff" opacity=".6"/></symbol></svg>
+<header class="pokaz">
+  <b>Wersja pokazowa</b>
+  <nav aria-label="Widoki wersji pokazowej">
+    <a href="#zamow" data-w="zamow">Zamówienie</a>
+    <a href="#panel" data-w="panel">Panel właściciela</a>
+    <a href="#koszty" data-w="koszty">Koszty</a>
+  </nav>
+</header>
+<main id="widok"></main>
+<footer>Projekt przykładowy – wersja pokazowa, dane są przykładowe. Projekt: Marcin</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const KLUCZ='wyroznienia-pokaz-v1', REZ_MIN=15, GRUPA='Ogłoszenia Lokalne – Dolina Brzozowa';
+const PRZYKLAD='https://www.facebook.com/groups/ogloszenia.dolinabrzozowa/posts/7312648830021947/';
+const NAZWA={1:'Doba',3:'3 dni',7:'Tydzień'}, NAZWA_M={1:'doba',3:'3 dni',7:'tydzień'};
+const KROKI=[['link','Link do posta'],['czas','Czas'],['termin','Termin'],['dane','Twoje dane'],['platnosc','Płatność']];
+const PIN='<svg class="pin" aria-hidden="true"><use href="#pin"/></svg>';
+const W=document.getElementById('widok'), Q=new URLSearchParams(location.search);
+
+/* ---------- daty i formaty ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const data=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const plus=(s,n)=>{const d=data(s);d.setDate(d.getDate()+n);return iso(d)};
+const dzis=()=>iso(new Date());
+const roznica=(a,b)=>Math.round((data(b)-data(a))/864e5);
+const DN=['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'], DNP=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'], D2=['nd','pn','wt','śr','cz','pt','sb'];
+const MS=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+const MK=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
+const MM=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
+const fK=s=>{const d=data(s);return DN[d.getDay()]+' '+d.getDate()+' '+MK[d.getMonth()]};
+const fD=s=>{const d=data(s);return DNP[d.getDay()]+', '+d.getDate()+' '+MS[d.getMonth()]};
+const okres=(s,n)=>fK(s)+', 20:00 – '+fK(plus(s,n))+', 20:00';
+const fCzas=t=>{const d=new Date(t);return d.getDate()+' '+MK[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const zl=x=>x.toLocaleString('pl-PL',{minimumFractionDigits:Number.isInteger(x)?0:2,maximumFractionDigits:2})+' zł';
+const odm=(n,f)=>f[n===1?0:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?1:2];
+const zostalo=n=>(n===1?'Zostało ':n<5?'Zostały ':'Zostało ')+n+' '+odm(n,['miejsce','miejsca','miejsc']);
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return pad(Math.floor(s/60))+':'+pad(s%60)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const krotki=l=>'…'+String(l).replace(/\/$/,'').slice(-14);
+const inicjaly=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2);
+const mail=n=>n.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z ]/g,'').replace(/ +/g,'.')+'@example.com';
+
+/* ---------- stan: wspólny (localStorage) i szkic zamówienia (ta karta) ---------- */
+let S, szkic={}, ui={blad:{},filtr:'wszystkie',szukaj:'',mies:0};
+function ziarno(){
+  const t=dzis(), teraz=Date.now();
+  const O='Marta Wilczek|Paweł Jagodziński|Ilona Brzeska|Tomasz Kurek|Agnieszka Lipka|Dariusz Sowa|Kinga Malec|Robert Zięba|Ewelina Pasternak|Grzegorz Wrona|Sylwia Bednarz|Kamil Rogala|Natalia Szulc|Marek Olszak|Beata Kowalik|Jakub Ferenc|Dorota Lisiecka|Sebastian Gil|Patrycja Nowosad|Łukasz Tracz|Renata Cieślak|Adrian Banaś|Monika Stachura|Wojciech Ptak|Hubert Sikora|Iwona Żak|Oskar Bielak'.split('|');
+  const F=['Auto-Serwis Kurek','Kwiaciarnia Pod Brzozą','Meble na Wymiar Gil','Szkoła Językowa Lingo Dolina'];
+  // [start względem dziś, liczba dni, status]
+  const Z=[[-24,7],[-21,1],[-19,3],[-16,7],[-13,3],[-10,1,'anulowane'],[-9,7],[-7,7],[-6,7],[-4,7],[-3,3],[-2,3],[-1,7],[0,3],[0,7],[1,3],[2,7],[4,3],[5,7],[6,3,'anulowane'],[7,3],[8,1],[9,7],[10,3],[13,1],[4,1,'wygasle'],[3,1,'czeka']];
+  const ceny={1:29,3:69,7:129};
+  const zam=Z.map(([p,dni,status='oplacone'],i)=>{
+    const kod=i%6===2?'START10':'', cena=Math.round(ceny[dni]*(kod?90:100))/100;
+    const o={id:'z'+i,nr:'WYR-'+(1041+i),imie:O[i],email:mail(O[i]),dni,start:plus(t,p),cena,kod,status,metoda:i%3?'blik':'karta',
+      link:'https://www.facebook.com/groups/ogloszenia.dolinabrzozowa/posts/73126'+String(40000000000+i*1234567891%59999999999)+'/',
+      utworzono:Math.min(data(plus(t,p-1-i%3)).getTime()+(9+i*37%11)*36e5+(i*17%60)*6e4, teraz-(Z.length-i)*43*6e4)};
+    if(i%7===3)o.faktura={firma:F[(i-3)/7],nip:'55500'+(11223+i*101),adres:'ul. Brzozowa '+(3+i)+', Dolina Brzozowa'};
+    if(status==='anulowane')o.zwrot=true;
+    if(status==='wygasle'){o.utworzono=teraz-26*36e5;o.wygasa=o.utworzono+REZ_MIN*6e4}
+    if(status==='czeka'){o.utworzono=teraz-6*6e4;o.wygasa=teraz+9*6e4}
+    return o});
+  return{v:1,dzien:t,licznik:1041+Z.length,zamowienia:zam,odhaczone:[],
+    ustawienia:{ceny,miejsca:6,blokady:[plus(t,20)],kody:[{kod:'START10',procent:10,aktywny:true},{kod:'SASIAD15',procent:15,aktywny:false}]},
+    chetni:[{email:'ola.rybka@example.com',start:plus(t,2),dni:1,dodano:teraz-5*36e5},{email:'z.morawa@example.com',start:plus(t,1),dni:3,dodano:teraz-20*36e5},{email:'justyna.klos@example.com',start:plus(t,2),dni:7,dodano:teraz-30*36e5}]};
+}
+function wczytaj(){
+  let z;try{z=JSON.parse(localStorage.getItem(KLUCZ))}catch(e){}
+  if(z&&z.v===1)S=z;else if(!S){S=ziarno();zapisz()}
+  const r=roznica(S.dzien,dzis());
+  if(r){ // dane przykładowe przesuwają się razem z kalendarzem, żeby pokaz się nie starzał
+    for(const o of S.zamowienia){o.start=plus(o.start,r);o.utworzono+=r*864e5}
+    S.ustawienia.blokady=S.ustawienia.blokady.map(d=>plus(d,r));
+    S.chetni.forEach(c=>c.start=plus(c.start,r));
+    S.odhaczone=[];S.dzien=dzis();zapisz()}
+}
+function zapisz(){try{localStorage.setItem(KLUCZ,JSON.stringify(S))}catch(e){}}
+function zapiszSzkic(){try{sessionStorage.setItem(KLUCZ+'-szkic',JSON.stringify(szkic))}catch(e){}}
+try{szkic=JSON.parse(sessionStorage.getItem(KLUCZ+'-szkic'))||{}}catch(e){}
+
+/* ---------- wolne miejsca ---------- */
+const koniec=o=>plus(o.start,o.dni);
+const aktywne=o=>o.status==='oplacone'||(o.status==='czeka'&&o.wygasa>Date.now());
+function zajete(d,bez){let n=0;for(const o of S.zamowienia)if(o.id!==bez&&aktywne(o)&&o.start<=d&&d<koniec(o))n++;return n}
+const wolne=(d,bez)=>S.ustawienia.blokady.includes(d)?0:Math.max(0,S.ustawienia.miejsca-zajete(d,bez));
+function wolneOkres(start,dni,bez){let m=99;for(let i=0;i<dni;i++)m=Math.min(m,wolne(plus(start,i),bez));return m}
+const pierwszyDzien=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()<19*60+30?dzis():plus(dzis(),1)}; // na dziś zamawiamy do 19:30
+function najblizszy(dni,od,bez){let d=od&&od>pierwszyDzien()?od:pierwszyDzien();for(let i=0;i<90;i++,d=plus(d,1))if(wolneOkres(d,dni,bez)>0)return d;return null}
+function wygas(){let z=false;for(const o of S.zamowienia)if(o.status==='czeka'&&o.wygasa<=Date.now()){o.status='wygasle';z=true}if(z)zapisz();return z}
+const rabat=kod=>{const k=S.ustawienia.kody.find(k=>k.aktywny&&k.kod===String(kod||'').trim().toUpperCase());return k?k.procent:0};
+function wycena(){const baza=S.ustawienia.ceny[szkic.dni]||0,p=rabat(szkic.kod),ulga=Math.round(baza*p)/100;return{baza,p,ulga,razem:Math.round((baza-ulga)*100)/100}}
+
+function sprLink(v){
+  v=(v||'').trim();if(!v)return{blad:'Wklej link do swojego posta w grupie.'};
+  if(!/^https?:\/\//i.test(v))v='https://'+v;
+  let u;try{u=new URL(v)}catch(e){return{blad:'To nie jest poprawny link. Skopiuj go jeszcze raz z Facebooka.'}}
+  if(!/(^|\.)(facebook\.com|fb\.com|fb\.me)$/i.test(u.hostname))return{blad:'To nie jest link z Facebooka. Otwórz swój post w grupie, dotknij „Udostępnij”, a potem „Kopiuj link”.'};
+  if(/^\/groups\/[^/]+\/(posts|permalink)\/\d+/.test(u.pathname)||/^\/share\/p\/\w+/.test(u.pathname))return{ok:true,link:u.origin+u.pathname};
+  return{blad:'To link z Facebooka, ale nie do posta w grupie. Potrzebny jest link do samego posta, nie do profilu, zdjęcia ani całej grupy.'};
+}
+const sprMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((v||'').trim());
+function sprDane(){
+  const b={};
+  if(!/\S+\s+\S+/.test(szkic.imie||''))b.imie='Wpisz imię i nazwisko.';
+  if(!sprMail(szkic.email))b.email='Wpisz poprawny adres e-mail, na przykład jan@poczta.pl.';
+  if(szkic.faktura){
+    if(!(szkic.firma||'').trim())b.firma='Wpisz nazwę firmy.';
+    if(!/^\d{10}$/.test((szkic.nip||'').replace(/[\s-]/g,'')))b.nip='NIP ma 10 cyfr.'; // shortcut: bez sumy kontrolnej, dodać przy prawdziwych fakturach
+    if(!(szkic.adres||'').trim())b.adres='Wpisz adres firmy.';
+  }
+  return b;
+}
+
+/* ---------- widoki: zamówienie ---------- */
+function gotowy(k){
+  if(k==='link')return !!sprLink(szkic.link).ok;
+  if(k==='czas')return [1,3,7].includes(szkic.dni);
+  if(k==='termin')return !!szkic.start&&szkic.start>=pierwszyDzien()&&wolneOkres(szkic.start,szkic.dni,szkic.rezId)>0;
+  if(k==='dane')return !Object.keys(sprDane()).length;
+}
+function bok(){
+  const w=wycena(), l=sprLink(szkic.link);
+  return `<aside class="bok" aria-label="Podsumowanie"><div class="karta"><h2>Twoje wyróżnienie</h2><dl>
+    <div><dt>Post</dt><dd class="${l.ok?'':'pusty'}">${l.ok?esc(krotki(l.link)):'jeszcze nie podano'}</dd></div>
+    <div><dt>Czas</dt><dd class="${szkic.dni?'':'pusty'}">${szkic.dni?NAZWA[szkic.dni]:'do wyboru w kroku 2'}</dd></div>
+    <div><dt>Termin</dt><dd class="${szkic.start?'':'pusty'}">${szkic.start&&szkic.dni?okres(szkic.start,szkic.dni):'do wyboru w kroku 3'}</dd></div>
+    ${szkic.dni?`<div class="suma"><dt>Do zapłaty${w.p?` (kod −${w.p}%)`:''}</dt><dd>${zl(w.razem)}</dd></div>`:''}
+  </dl></div>
+  <ul><li>${PIN}<span>Start i koniec zawsze o 20:00.</span></li><li>${PIN}<span>Na górze grupy jest ${S.ustawienia.miejsca} ${odm(S.ustawienia.miejsca,['miejsce','miejsca','miejsc'])}, więc nie zginiesz w tłumie.</span></li><li>${PIN}<span>Potwierdzenie przyjdzie mailem od razu po płatności.</span></li></ul></aside>`;
+}
+function ramka(k,tresc,cta,nota){
+  const i=KROKI.findIndex(x=>x[0]===k), w=wycena();
+  const info=szkic.dni&&i>0&&!ui.kolizja?`<p class="dol-info"><span>${NAZWA[szkic.dni]}${szkic.start&&i>1?', '+fK(szkic.start)+' – '+fK(plus(szkic.start,szkic.dni)):''}</span><b>${zl(w.razem)}</b></p>`:'';
+  return `<div class="zamow"><div class="kol">
+    <div class="marka">${PIN}<span>${GRUPA}</span></div>
+    <div class="postep">${i?`<a class="wstecz" href="#zamow/${KROKI[i-1][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Wstecz</a>`:''}
+      <ol aria-hidden="true">${KROKI.map((x,j)=>`<li class="${j<i?'byl':j===i?'jest':''}"></li>`).join('')}</ol><span>Krok ${i+1} z 5</span></div>
+    <form class="krok" data-form="${k}" novalidate>${tresc}<div class="odstep"></div>
+      <div class="dol">${info}${cta}${nota?`<p class="dol-nota">${nota}</p>`:''}</div></form>
+  </div>${bok()}</div>`;
+}
+const CTA=t=>`<button class="btn glowny" id="cta">${t}</button>`;
+
+function kLink(){
+  const teraz=new Date().getHours()>=20?dzis():plus(dzis(),-1), z=Math.min(S.ustawienia.miejsca,zajete(teraz)), m=S.ustawienia.miejsca, nb=najblizszy(1);
+  const l=szkic.link?sprLink(szkic.link):{};
+  return ramka('link',`
+    <h1 tabindex="-1">Wyróżnij swój post na górze grupy</h1>
+    <p class="lead">Przypinamy najwyżej ${m} ${odm(m,['post','posty','postów'])} naraz. Każde wyróżnienie zaczyna się i kończy o 20:00.</p>
+    <div class="tablica"><div class="piny" role="img" aria-label="Zajęte ${z} z ${m} miejsc">${Array.from({length:m},(_,i)=>i<z?`<span>${PIN}</span>`:'<span class="wolne"></span>').join('')}</div>
+      <p>Teraz przypięte: <b>${z} z ${m}</b>.${nb?` Najbliższy wolny start: <b>${nb===dzis()?'dziś':nb===plus(dzis(),1)?'jutro':fK(nb)} o 20:00</b>.`:''}</p></div>
+    <div><label class="et" for="link">Link do Twojego posta w grupie</label>
+      <div class="rzad"><input class="pole" id="link" data-p="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="facebook.com/groups/…/posts/…" value="${esc(szkic.link)}" ${ui.blad.link?'aria-invalid="true" aria-describedby="link-b"':''}><button type="button" class="btn drugi" data-a="wklej">Wklej</button></div>
+      ${ui.blad.link?`<p class="blad" id="link-b" role="alert">${ui.blad.link}</p>`:l.ok?'<p class="dobrze">Link poprawny, to post w grupie.</p>':''}
+      <div class="pod-polem"><details class="pomoc"><summary>Skąd wziąć link?</summary><p>Otwórz swój post w grupie, dotknij „Udostępnij”, a potem „Kopiuj link”. Wróć tutaj i dotknij „Wklej”.</p></details>
+      <button type="button" class="tekstowy" data-a="przyklad">Użyj przykładowego linku</button></div></div>`,CTA('Dalej'));
+}
+function kCzas(){
+  const c=S.ustawienia.ceny;
+  return ramka('czas',`
+    <h1 tabindex="-1">Na jak długo?</h1>
+    <p class="lead">Od 20:00 do 20:00. Poniżej najbliższy wolny termin, dzień startu wybierzesz za chwilę.</p>
+    <div class="opcje" role="radiogroup" aria-label="Czas wyróżnienia">${[1,3,7].map(n=>{
+      const moj=szkic.start&&szkic.start>=pierwszyDzien()&&wolneOkres(szkic.start,n,szkic.rezId)>0, t=moj?szkic.start:najblizszy(n,null,szkic.rezId), taniej=n*c[1]-c[n];
+      return `<label class="opcja ${szkic.dni===n?'wybrana':''}"><input type="radio" name="dni" id="dni-${n}" value="${n}" data-z="dni" ${szkic.dni===n?'checked':''}>
+        <span class="opcja-n">${NAZWA[n]}</span><span class="opcja-c">${zl(c[n])}</span>
+        <span class="opcja-o">${t?`<b>${fK(t)}, 20:00</b> – <b>${fK(plus(t,n))}, 20:00</b>`:'Brak wolnych terminów w najbliższych tygodniach'}</span>
+        ${n>1&&taniej>0?`<span class="opcja-t">${zl(Math.round(c[n]/n*100)/100)} za dobę, taniej o ${zl(taniej)}</span>`:''}</label>`}).join('')}</div>
+    ${ui.blad.czas?`<p class="blad" role="alert">${ui.blad.czas}</p>`:''}`,CTA('Dalej'));
+}
+function kTermin(){
+  if(szkic.start&&!gotowy('termin')){szkic.start=null;zapiszSzkic()}
+  const n=szkic.dni, t=dzis(), pd=pierwszyDzien(), d0=data(t), pon=plus(t,-((d0.getDay()+6)%7)), kon=szkic.start?plus(szkic.start,n):'';
+  let kom='';
+  for(let i=0;i<35;i++){
+    const d=plus(pon,i), dd=data(d), nr=dd.getDate()+(dd.getDate()===1&&i?' '+MK[dd.getMonth()]:'');
+    if(d<pd){kom+=`<span class="dz miniony" aria-hidden="true"><b>${nr}</b></span>`;continue}
+    const w=wolneOkres(d,n,szkic.rezId), wyb=d===szkic.start, wo=szkic.start&&d>szkic.start&&d<kon, ko=d===kon;
+    const kl=w?(wyb?'wybrany':wo?'wokresie':ko?'koniec':'wolny')+(w<=2&&!wyb?' malo':''):'zajety'+(ui.chce===d?' chce':'');
+    const op=w?w+' '+odm(w,['miejsce','miejsca','miejsc']):'zajęte';
+    kom+=`<button type="button" class="dz ${kl}" id="d-${d}" data-a="dzien" data-d="${d}" aria-pressed="${wyb}" aria-label="${fD(d)}, ${w?zostalo(w).toLowerCase():'brak miejsc'}"><b>${nr}</b><small>${ko&&w?'koniec':op}</small></button>`;
+  }
+  const mA=data(pd), mB=data(plus(pon,34)), tyt=MM[mA.getMonth()]+(mA.getFullYear()!==mB.getFullYear()?' '+mA.getFullYear():'')+(mA.getMonth()!==mB.getMonth()?' – '+MM[mB.getMonth()]:'')+' '+mB.getFullYear();
+  let pod='';
+  if(ui.chce){
+    const nb=najblizszy(n,ui.chce,szkic.rezId);
+    pod=`<div class="wybor pelny" id="pelny"><h2>${fK(ui.chce)} – ${fK(plus(ui.chce,n))}: wszystkie miejsca zajęte</h2>
+      ${ui.chetnyOK?`<p class="dobrze" role="status">Zapisane. Napiszemy na ${esc(ui.chetnyOK)}, gdy ten termin się zwolni.</p>`:`
+      <label class="et" for="ch-mail" style="margin-top:10px">Twój e-mail</label>
+      <div class="rzad"><input class="pole" id="ch-mail" type="email" inputmode="email" autocomplete="email" placeholder="jan@poczta.pl" value="${esc(szkic.email)}" data-p="email"><button type="button" class="btn drugi" data-a="chetny">Powiadom mnie, gdy się zwolni</button></div>
+      ${ui.blad.chetny?`<p class="blad" role="alert">${ui.blad.chetny}</p>`:''}`}
+      ${nb?`<p class="maly" style="margin-top:10px">Najbliższy wolny termin: ${okres(nb,n)}. <button type="button" class="tekstowy" data-a="dzien" data-d="${nb}">Wybierz ten termin</button></p>`:''}</div>`;
+  }else if(szkic.start){
+    const w=wolneOkres(szkic.start,n,szkic.rezId);
+    pod=`<div class="wybor"><dl><dt>Start</dt><dd>${fD(szkic.start)}, 20:00</dd><dt>Koniec</dt><dd>${fD(kon)}, 20:00</dd></dl><p class="ile ${w<=2?'malo':''}">${zostalo(w)} w tym terminie.</p></div>`;
+  }
+  return ramka('termin',`
+    <h1 tabindex="-1">Kiedy zaczynamy?</h1>
+    <p class="lead">Wybierz dzień startu. ${NAZWA[n]} od 20:00, <a href="#zamow/czas">zmień czas</a>.</p>
+    <div class="kal"><p class="kal-m">${tyt}</p><div class="kal-d" aria-hidden="true">${['pon.','wt.','śr.','czw.','pt.','sob.','niedz.'].map(x=>`<span>${x}</span>`).join('')}</div>
+      <div class="kal-g">${kom}</div>
+      <p class="kal-leg"><span><i></i>wolny start</span><span><i class="z"></i>zajęte, dotknij, żeby dostać powiadomienie</span></p></div>
+    ${pod}${ui.blad.termin?`<p class="blad" role="alert">${ui.blad.termin}</p>`:''}`,CTA('Dalej'));
+}
+function pole(id,et,typ,extra=''){
+  const b=ui.blad[id];
+  return `<div><label class="et" for="${id}">${et}</label><input class="pole" id="${id}" data-p="${id}" type="${typ}" value="${esc(szkic[id])}" ${extra} ${b?`aria-invalid="true" aria-describedby="${id}-b"`:''}>${b?`<p class="blad" id="${id}-b">${b}</p>`:''}</div>`;
+}
+function kDane(){
+  const w=wycena(), k=ui.kolizja;
+  const alarm=k?`<div class="alarm" id="alarm" role="alert" tabindex="-1"><h2>Ktoś właśnie zajął ostatnie miejsce w tym terminie</h2>
+    <p>Chodzi o termin ${okres(k.start,szkic.dni)}. Nic nie zostało pobrane, a Twoje dane są nadal wpisane poniżej.</p>
+    ${k.prop?`<p class="prop"><small>Najbliższy wolny termin</small>${okres(k.prop,szkic.dni)}</p>
+    <button type="button" class="btn glowny" data-a="wez-prop">Biorę ten termin</button>`:''}
+    <a class="btn drugi" href="#zamow/termin">Zobacz inne terminy</a></div>`:'';
+  return ramka('dane',`
+    <h1 tabindex="-1">Twoje dane</h1>${alarm}
+    ${pole('imie','Imię i nazwisko','text','autocomplete="name" autocapitalize="words"')}
+    ${pole('email','E-mail <span>(tu wyślemy potwierdzenie)</span>','email','inputmode="email" autocomplete="email" autocapitalize="off"')}
+    <label class="zgoda"><input type="checkbox" id="faktura" data-z="faktura" ${szkic.faktura?'checked':''}>Chcę fakturę na firmę</label>
+    ${szkic.faktura?pole('firma','Nazwa firmy','text','autocomplete="organization"')+pole('nip','NIP','text','inputmode="numeric" autocomplete="off" maxlength="13"')+pole('adres','Adres firmy','text','autocomplete="street-address"'):''}
+    <div><label class="et" for="kod">Kod rabatowy <span>(jeśli masz)</span></label>
+      <div class="rzad"><input class="pole" id="kod" data-p="kod" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="np. START10" value="${esc(szkic.kod)}"><button type="button" class="btn drugi" data-a="kod">Zastosuj</button></div>
+      ${ui.blad.kod?`<p class="blad" role="alert">${ui.blad.kod}</p>`:w.p?`<p class="dobrze" role="status">Kod działa: −${w.p}%, płacisz ${zl(w.razem)} zamiast ${zl(w.baza)}.</p>`:''}</div>
+    <button type="button" class="tekstowy" data-a="przyklad-dane" style="align-self:flex-start;margin-top:8px">Wpisz przykładowe dane</button>
+    <div class="pokaz-opcja"><label class="zgoda"><input type="checkbox" id="kolizja" data-z="kolizja" ${szkic.kolizja?'checked':''}>Pokaż, co się stanie, gdy ktoś inny kupi to miejsce w tej samej chwili</label>
+      <p>Przełącznik tylko w wersji pokazowej. W gotowej wersji pilnuje tego baza danych: miejsce dostaje ten, kto pierwszy rozpocznie płatność.</p></div>`,
+    k?'':CTA('Przejdź do płatności'),k?'':'Po przejściu dalej termin jest Twój przez '+REZ_MIN+' minut.');
+}
+function kPlatnosc(){
+  const o=S.zamowienia.find(x=>x.id===szkic.rezId), w=wycena();
+  if(!o||o.status!=='czeka'){
+    const da=szkic.start>=pierwszyDzien()&&wolneOkres(szkic.start,szkic.dni)>0;
+    return ramka('platnosc',`<h1 tabindex="-1">Czas na płatność minął</h1>
+      <p class="lead">Termin ${okres(szkic.start,szkic.dni)} wrócił do puli wolnych. Nic nie zostało pobrane, a Twoje dane zostały zapamiętane.</p>
+      ${da?'':'<p class="blad" style="margin-top:14px">W międzyczasie ten termin zajął ktoś inny.</p>'}`,
+      da?`<button type="button" class="btn glowny" data-a="ponow">Zarezerwuj ten termin ponownie</button>`:`<a class="btn glowny" href="#zamow/termin">Wybierz inny termin</a>`);
+  }
+  const m=szkic.metoda||'blik', zost=o.wygasa-Date.now();
+  return ramka('platnosc',`
+    <h1 tabindex="-1">Płatność</h1>
+    <div class="zegar"><p><span>Termin jest zarezerwowany dla Ciebie jeszcze przez</span><b data-licznik="${o.wygasa}">${mmss(zost)}</b></p><div><i data-pasek="${o.wygasa}" style="width:${zost/(REZ_MIN*600)}%"></i></div></div>
+    <dl class="rachunek"><dt>${NAZWA[o.dni]}, ${fK(o.start)} – ${fK(koniec(o))}</dt><dd>${zl(w.baza)}</dd>
+      ${w.p?`<dt>Kod ${esc(szkic.kod.toUpperCase())} (−${w.p}%)</dt><dd>−${zl(w.ulga)}</dd>`:''}
+      <dt class="suma">Do zapłaty</dt><dd class="suma">${zl(w.razem)}</dd></dl>
+    <div class="metody" role="radiogroup" aria-label="Sposób płatności">${[['blik','BLIK'],['karta','Karta']].map(([v,t])=>`<label class="${m===v?'wybrana':''}"><input type="radio" name="metoda" id="m-${v}" value="${v}" data-z="metoda" ${m===v?'checked':''}>${t}</label>`).join('')}</div>
+    ${m==='blik'?`<div><label class="et" for="blik">Kod BLIK <span>(6 cyfr z aplikacji banku)</span></label>
+      <input class="pole blik" id="blik" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\\d{6}" placeholder="000000" value="${esc(ui.blik)}" ${ui.blad.blik?'aria-invalid="true"':''}>
+      ${ui.blad.blik?`<p class="blad" role="alert">${ui.blad.blik}</p>`:'<p class="maly" style="margin-top:6px">W wersji pokazowej zadziała dowolne 6 cyfr.</p>'}</div>`
+    :`<p class="karta-info">Dane karty podaje się na bezpiecznej stronie operatora płatności, a pieniądze trafiają prosto na konto firmy. W wersji pokazowej ten krok jest pominięty.</p>`}
+    <button type="button" class="tekstowy" data-a="przewin" style="align-self:flex-start;margin-top:10px">Pokaz: przewiń ${REZ_MIN} minut</button>`,
+    ui.placi?`<p class="czeka-bank" role="status"><span class="krec"></span>${m==='blik'?'Czekamy na potwierdzenie w aplikacji banku…':'Łączymy z operatorem płatności…'}</p>`:CTA('Zapłać '+zl(w.razem)),
+    'Wersja pokazowa – nic nie zostanie pobrane.');
+}
+function trescMaila(o){
+  return `<div class="mail"><dl class="mail-g"><dt>Od</dt><dd>${GRUPA}</dd><dt>Do</dt><dd>${esc(o.email)}</dd><dt>Temat</dt><dd>Potwierdzenie wyróżnienia ${o.nr}</dd></dl>
+    <div class="mail-t"><p>Dzień dobry,</p><p>dziękujemy za zamówienie. Twój post będzie przypięty na górze grupy:</p>
+    <ul><li>Start: ${fD(o.start)}, 20:00</li><li>Koniec: ${fD(koniec(o))}, 20:00</li><li>Zapłacono: ${zl(o.cena)} (${o.metoda==='blik'?'BLIK':'karta'})</li><li>Numer zamówienia: ${o.nr}</li></ul>
+    <p>Post: ${esc(krotki(o.link))}</p>${o.faktura?'<p>Fakturę wyślemy osobną wiadomością.</p>':''}<p>Pozdrawiamy,<br>administratorzy grupy</p></div></div>`;
+}
+function kGotowe(){
+  const o=S.zamowienia.find(x=>x.id===szkic.ostatnie);
+  if(!o)return idz('#zamow',true),'';
+  return `<div class="gotowe zamow" style="display:block"><div class="marka">${PIN}<span>${GRUPA}</span></div>
+    <div class="kartka">${PIN}<h1 tabindex="-1">Gotowe, post będzie przypięty</h1>
+      <dl><dt>Numer</dt><dd>${o.nr}</dd><dt>Od</dt><dd>${fD(o.start)}, 20:00</dd><dt>Do</dt><dd>${fD(koniec(o))}, 20:00</dd><dt>Zapłacono</dt><dd>${zl(o.cena)}</dd></dl></div>
+    <h2 class="h-mini">Taki e-mail właśnie do Ciebie idzie (podgląd, w wersji pokazowej nic nie wysyłamy)</h2>${trescMaila(o)}
+    <div class="akcje"><a class="btn glowny" href="#panel/zamowienia">Zobacz to zamówienie w panelu właściciela</a><a class="btn drugi" href="#zamow">Wyróżnij kolejny post</a></div></div>`;
+}
+
+/* ---------- widoki: panel ---------- */
+const stTs=o=>data(o.start).getTime()+20*36e5, koTs=o=>data(koniec(o)).getTime()+20*36e5;
+const faza=o=>{const n=Date.now();return n<stTs(o)?'zaplanowane':n<koTs(o)?'przypięte teraz':'zakończone'};
+function wierszDnia(o,typ){
+  const kl=typ+':'+o.id, zr=S.odhaczone.includes(kl);
+  return `<li class="${zr?'zrobione':''}"><label class="odhacz"><input type="checkbox" id="od-${typ}-${o.id}" data-z="odhacz" data-k="${kl}" ${zr?'checked':''}><b>${esc(o.imie)}</b>
+    <small>${typ==='p'?NAZWA_M[o.dni]+', do '+fK(koniec(o)):'było przypięte od '+fK(o.start)}</small></label>
+    <button type="button" class="kopiuj" data-a="kopiuj" data-l="${esc(o.link)}" aria-label="Kopiuj link do posta: ${esc(o.imie)}">Kopiuj link</button></li>`;
+}
+function wykres(){
+  const od=dzis(), N=14, m=S.ustawienia.miejsca;
+  const zs=S.zamowienia.filter(o=>aktywne(o)&&o.start<plus(od,N)&&koniec(o)>od).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
+  const tor=[], uk=zs.map(o=>{let t=tor.findIndex(k=>k<=o.start);if(t<0)t=tor.length;tor[t]=koniec(o);return{o,t}});
+  const rz=Math.max(m,tor.length);
+  let h='<span></span>';
+  for(let i=0;i<N;i++){const d=plus(od,i),dd=data(d);h+=`<span class="wy-n ${i?'':'dzis'}"><span>${D2[dd.getDay()]}</span><b>${dd.getDate()}</b></span>`}
+  for(let r=0;r<rz;r++){h+=`<span class="wy-l" style="grid-row:${r+2}">${r+1}</span>`;
+    for(let i=0;i<N;i++){const d=plus(od,i),wd=data(d).getDay();h+=`<span class="wy-k ${S.ustawienia.blokady.includes(d)?'blok':r>=m?'nad':wd===0||wd===6?'wk':''}" style="grid-row:${r+2};grid-column:${i+2}"></span>`}}
+  for(const{o,t}of uk){const a=Math.max(0,roznica(od,o.start)),b=Math.min(N,roznica(od,koniec(o)));
+    h+=`<button type="button" class="pasek ${o.status==='czeka'?'czeka':''} ${o.start<od?'lewo':''} ${b-a<2?'waski':''} ${roznica(od,koniec(o))>N?'prawo':''}" id="pa-${o.id}" data-a="pasek" data-id="${o.id}" aria-pressed="${ui.pasek===o.id}" style="grid-row:${t+2};grid-column:${a+2}/${b+2}" aria-label="${esc(o.imie)}, ${okres(o.start,o.dni)}"><span class="in">${inicjaly(o.imie)}</span><span class="im">${esc(o.imie.split(' ')[0]+' '+o.imie.split(' ')[1][0])}.</span></button>`}
+  h+=`<span class="wy-l" style="grid-row:${rz+2}" aria-hidden="true"></span>`;
+  for(let i=0;i<N;i++){const w=wolne(plus(od,i));h+=`<span class="wy-w ${w?'':'zero'}" style="grid-row:${rz+2};grid-column:${i+2}">${w}</span>`}
+  const p=S.zamowienia.find(o=>o.id===ui.pasek);
+  return `<section class="karta sekcja"><h2>Obłożenie ${m} miejsc, najbliższe 14 dni</h2>
+    <div class="wykres" role="group" aria-label="Wykres obłożenia miejsc">${h}</div>
+    <p class="wy-leg"><span><i></i>opłacone</span><span><i class="c"></i>czeka na płatność</span><span><i class="b"></i>blokada</span><span>Liczba pod kolumną to wolne miejsca. Kolumna to doba od 20:00.</span></p>
+    <p class="wy-opis" aria-live="polite">${p?`${esc(p.imie)}: ${NAZWA_M[p.dni]}, ${okres(p.start,p.dni)}, ${zl(p.cena)}, ${p.status==='czeka'?'czeka na płatność':'opłacone'} (${p.nr}).`:'Dotknij paska, żeby zobaczyć zamówienie.'}</p></section>`;
+}
+function pDzis(){
+  const t=dzis(), P=S.zamowienia.filter(o=>o.status==='oplacone'&&o.start===t), O=S.zamowienia.filter(o=>o.status==='oplacone'&&koniec(o)===t);
+  const j=plus(t,1), jp=S.zamowienia.filter(o=>o.status==='oplacone'&&o.start===j).length, jo=S.zamowienia.filter(o=>o.status==='oplacone'&&koniec(o)===j).length;
+  const razem=P.length+O.length, zr=[...P.map(o=>'p:'+o.id),...O.map(o=>'o:'+o.id)].filter(k=>S.odhaczone.includes(k)).length;
+  const min=20*60-new Date().getHours()*60-new Date().getMinutes();
+  const lista=(typ,tyt,L)=>`<section class="karta ld ${typ==='p'?'przyp':'odep'}"><h2>${PIN}${tyt}<span>${L.length}</span></h2>${L.length?`<ul>${L.map(o=>wierszDnia(o,typ)).join('')}</ul>`:`<p class="pusto">Dziś nic do ${typ==='p'?'przypięcia':'odpięcia'}.</p>`}</section>`;
+  return `<h1 tabindex="-1">Dziś o 20:00</h1>
+    <p class="lead">${fD(t)}. ${min>0?`Do 20:00 zostało ${min>=60?`${Math.floor(min/60)} godz. `:''}${min%60} min.`:'Już po 20:00, sprawdź, czy wszystko odhaczone.'}</p>
+    <div class="dzis-g">${lista('p','Przypnij',P)}${lista('o','Odepnij',O)}</div>
+    ${razem?`<p class="stan-dnia ${zr===razem?'komplet':''}" role="status">${zr===razem?PIN+'Wszystko na dziś zrobione.':`Zrobione ${zr} z ${razem}.`}</p>`:''}
+    <p class="nota">Jutro o 20:00: ${jp} do przypięcia, ${jo} do odpięcia. W gotowej wersji ta lista przychodzi też codziennie przed 20:00 mailem albo na Telegram, a dotknięcie linku otwiera post w aplikacji Facebooka. Tutaj posty są przykładowe, dlatego link się kopiuje.</p>
+    ${wykres()}`;
+}
+const ST={oplacone:'Opłacone',czeka:'Czeka na płatność',wygasle:'Wygasłe',anulowane:'Anulowane'};
+function listaZam(){
+  const q=ui.szukaj.trim().toLowerCase();
+  const L=S.zamowienia.filter(o=>(ui.filtr==='wszystkie'||o.status===ui.filtr)&&(!q||[o.imie,o.email,o.nr,o.link,o.faktura&&o.faktura.firma].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.utworzono-a.utworzono);
+  if(!L.length)return `<p class="brak">Nic nie pasuje${q?` do „${esc(ui.szukaj)}”`:''}. <button type="button" class="tekstowy" data-a="czysc">Pokaż wszystkie zamówienia</button></p>`;
+  return `<ul class="zam-l">${L.map(o=>{
+    const f=o.status==='oplacone'?faza(o):'';
+    return `<li class="zam ${o.id===szkic.ostatnie?'nowe':''}"><div class="zam-g"><b>${esc(o.imie)}</b><span class="st ${o.status}">${ST[o.status]}${o.status==='czeka'?` <span class="liczby" data-licznik="${o.wygasa}">${mmss(o.wygasa-Date.now())}</span>`:''}</span></div>
+      <p class="zam-t">${NAZWA[o.dni]}: ${okres(o.start,o.dni)}</p>
+      <p class="zam-m"><span>${o.nr}</span><span>${zl(o.cena)}${o.status==='anulowane'&&o.zwrot?', zwrócone':''}</span>${f?`<span>${f}</span>`:''}${o.id===szkic.ostatnie?'<span>zamówienie z tej wizyty</span>':''}</p>
+      <details><summary>Szczegóły</summary><dl><dt>E-mail</dt><dd>${esc(o.email)}</dd><dt>Post</dt><dd>${esc(o.link)}</dd><dt>Zamówiono</dt><dd>${fCzas(o.utworzono)}${o.status!=='czeka'&&o.status!=='wygasle'?', '+(o.metoda==='blik'?'BLIK':'karta'):''}</dd>${o.kod?`<dt>Kod</dt><dd>${esc(o.kod)}</dd>`:''}${o.faktura?`<dt>Faktura</dt><dd>${esc(o.faktura.firma)}, NIP ${esc(o.faktura.nip)}</dd>`:''}</dl></details>
+      ${o.status==='oplacone'&&f!=='zakończone'?`<button type="button" class="btn grozny mniejszy" id="an-${o.id}" data-a="anuluj" data-id="${o.id}">Anuluj i zwróć pieniądze</button>`:o.status==='czeka'?`<button type="button" class="btn drugi mniejszy" id="an-${o.id}" data-a="anuluj" data-id="${o.id}">Anuluj rezerwację</button>`:''}</li>`}).join('')}</ul>`;
+}
+function pZamowienia(){
+  const ile=s=>S.zamowienia.filter(o=>s==='wszystkie'||o.status===s).length;
+  return `<h1 tabindex="-1">Zamówienia</h1>
+    <label class="sr" for="szukaj">Szukaj zamówienia</label><input class="pole" id="szukaj" type="search" placeholder="Szukaj: nazwisko, e-mail, numer, link" value="${esc(ui.szukaj)}" style="margin-top:16px" autocomplete="off">
+    <div class="filtry" role="group" aria-label="Status zamówienia">${['wszystkie','oplacone','czeka','wygasle','anulowane'].map(s=>`<button type="button" id="f-${s}" data-a="filtr" data-s="${s}" aria-pressed="${ui.filtr===s}">${s==='wszystkie'?'Wszystkie':ST[s]}<span>${ile(s)}</span></button>`).join('')}</div>
+    <div id="zam-lista">${listaZam()}</div>
+    <p class="nota">Zwrot w wersji pokazowej jest symulowany. W gotowej wersji jedno kliknięcie zleca zwrot u operatora płatności i zwalnia miejsce w kalendarzu.</p>`;
+}
+function pUstawienia(){
+  const u=S.ustawienia, t=dzis();
+  let nad=0;for(let i=0;i<60;i++)if(zajete(plus(t,i))>u.miejsca)nad++;
+  return `<h1 tabindex="-1">Ustawienia</h1><p class="lead">Zmiany zapisują się od razu i od razu widać je w formularzu zamówienia.</p>
+    <div class="ust">
+    <section class="karta"><h2>Ceny</h2><div class="ceny">${[1,3,7].map(n=>`<div><label class="et" for="c-${n}">${NAZWA[n]}</label><div class="zl"><input class="pole" id="c-${n}" type="number" inputmode="decimal" min="1" step="1" value="${u.ceny[n]}" data-z="cena" data-n="${n}"></div></div>`).join('')}</div></section>
+    <section class="karta"><h2>Liczba miejsc</h2><p class="maly">Ile postów może być przypiętych naraz.</p>
+      <div class="krokomierz"><button type="button" id="m-minus" data-a="miejsca" data-o="-1" aria-label="Mniej miejsc">−</button><output aria-live="polite">${u.miejsca}</output><button type="button" id="m-plus" data-a="miejsca" data-o="1" aria-label="Więcej miejsc">+</button></div>
+      ${nad?`<p class="ostrzez">W ${nad} ${odm(nad,['dobie','dobach','dobach'])} jest już więcej opłaconych wyróżnień niż miejsc. Opłacone zostają, nowych na te dni nie sprzedajemy.</p>`:''}</section>
+    <section class="karta"><h2>Blokada terminu</h2><p class="maly">Zablokowana doba (od 20:00) znika z kalendarza klientów. Opłacone wyróżnienia zostają.</p>
+      <form data-form="blokada" class="rzad" style="margin-top:10px"><label class="sr" for="bl-d">Dzień do zablokowania</label><input class="pole" id="bl-d" type="date" min="${t}" value="${plus(t,7)}" required><button class="btn drugi">Zablokuj</button></form>
+      <ul class="wiersze">${u.blokady.slice().sort().map(d=>`<li><span>${fD(d)}, od 20:00</span><button type="button" class="kopiuj" data-a="odblokuj" data-d="${d}">Odblokuj</button></li>`).join('')}</ul></section>
+    <section class="karta"><h2>Kody rabatowe</h2>
+      <ul class="wiersze">${u.kody.map((k,i)=>`<li><span>${esc(k.kod)}, −${k.procent}%</span><label class="zgoda"><input type="checkbox" id="ka-${i}" data-z="kod-akt" data-i="${i}" ${k.aktywny?'checked':''}>aktywny</label><button type="button" class="kopiuj" data-a="kod-usun" data-i="${i}" aria-label="Usuń kod ${esc(k.kod)}">Usuń</button></li>`).join('')}</ul>
+      <form data-form="kod" class="rzad" style="margin-top:12px;flex-wrap:wrap"><label class="sr" for="nk">Nowy kod</label><input class="pole" id="nk" placeholder="Nowy kod" autocapitalize="characters" autocomplete="off" style="flex:2 1 120px" required><label class="sr" for="np">Zniżka w procentach</label><input class="pole" id="np" type="number" inputmode="numeric" min="1" max="100" placeholder="%" style="flex:1 1 70px" required><button class="btn drugi">Dodaj</button></form></section>
+    </div>
+    <p class="nota"><button type="button" class="tekstowy" data-a="reset">Przywróć dane przykładowe</button></p>`;
+}
+function pPodsumowanie(){
+  const n=new Date(), p=new Date(n.getFullYear(),n.getMonth()+ui.mies,1), od=iso(p), doo=iso(new Date(p.getFullYear(),p.getMonth()+1,1));
+  const zs=S.zamowienia.filter(o=>o.status==='oplacone'&&o.start>=od&&o.start<doo), suma=zs.reduce((a,o)=>a+o.cena,0);
+  let zaj=0;for(const o of S.zamowienia)if(o.status==='oplacone')for(let i=0;i<o.dni;i++){const d=plus(o.start,i);if(d>=od&&d<doo)zaj++}
+  const obl=Math.min(100,Math.round(100*zaj/(S.ustawienia.miejsca*roznica(od,doo))));
+  const ost=S.zamowienia.filter(o=>o.status==='oplacone').sort((a,b)=>b.utworzono-a.utworzono)[0];
+  const mBtn=i=>{const q=new Date(n.getFullYear(),n.getMonth()+i,1);return `<button type="button" id="ms${-i}" data-a="mies" data-i="${i}" aria-pressed="${ui.mies===i}">${MM[q.getMonth()]}</button>`};
+  return `<h1 tabindex="-1">Podsumowanie miesiąca</h1>
+    <div class="mies" role="group" aria-label="Miesiąc">${mBtn(0)}${mBtn(-1)}</div>
+    <dl class="staty"><div class="karta stat"><dt>Sprzedaż</dt><dd>${zl(Math.round(suma*100)/100)}</dd><p>Wyróżnienia startujące w miesiącu ${MM[p.getMonth()]} ${p.getFullYear()}, bez anulowanych.</p></div>
+      <div class="karta stat"><dt>Wyróżnienia</dt><dd>${zs.length}</dd><p>${[1,3,7].map(k=>NAZWA_M[k]+': '+zs.filter(o=>o.dni===k).length).join(', ')}</p></div>
+      <div class="karta stat"><dt>Obłożenie</dt><dd>${obl}%</dd><div class="miarka" role="img" aria-label="Obłożenie ${obl} procent"><i style="width:${obl}%"></i></div><p>${zaj} z ${S.ustawienia.miejsca*roznica(od,doo)} dób sprzedanych.</p></div></dl>
+    <section class="karta"><h2>Chętni na zajęte terminy</h2>
+      ${S.chetni.length?`<ul class="wiersze">${S.chetni.map((c,i)=>{const w=c.start>=pierwszyDzien()&&wolneOkres(c.start,c.dni)>0;return `<li><span>${esc(c.email)}<br><small class="maly">${NAZWA_M[c.dni]} od ${fK(c.start)}</small></span><span class="st ${w?'oplacone':'wygasle'}">${w?'Zwolniło się, powiadomienie wysłane':'Czeka na wolne miejsce'}</span><button type="button" class="kopiuj" data-a="chetny-usun" data-i="${i}" aria-label="Usuń z listy: ${esc(c.email)}">Usuń</button></li>`}).join('')}</ul>`:'<p class="maly" style="margin-top:8px">Nikt nie czeka. Gdy klient dotknie zajętego dnia w kalendarzu, może zostawić tu swój e-mail.</p>'}
+      <p class="nota">Gdy anulujesz zamówienie albo zwiększysz liczbę miejsc, osoby z listy dostają wiadomość (tutaj symulowaną).</p></section>
+    <section class="karta"><h2>Powiadomienie na Telegram</h2><p class="maly">Podgląd wiadomości po każdym opłaconym zamówieniu. Wersja pokazowa niczego nie wysyła.</p>
+      ${ost?`<div class="czat"><span>Wyróżnienia – powiadomienia</span><div class="dymek"><b>Nowe zamówienie ${ost.nr}</b>${esc(ost.imie)}, ${NAZWA_M[ost.dni]}<br>Start: ${fK(ost.start)}, 20:00<br>Koniec: ${fK(koniec(ost))}, 20:00<br>Zapłacono ${zl(ost.cena)} (${ost.metoda==='blik'?'BLIK':'karta'})<br>Post: ${esc(krotki(ost.link))}<time>${fCzas(ost.utworzono)}</time></div></div>`:''}</section>`;
+}
+function panel(z){
+  const T=[['','Dziś'],['zamowienia','Zamówienia'],['ustawienia','Ustawienia'],['podsumowanie','Miesiąc']];
+  if(!T.some(x=>x[0]===z))z='';
+  return `<div class="panel"><nav class="p-nav" aria-label="Panel właściciela"><div class="marka">${PIN}<span>${GRUPA}</span></div>${T.map(([k,n])=>`<a href="#panel${k?'/'+k:''}" ${k===z?'aria-current="page"':''}>${n}</a>`).join('')}</nav>
+    <div class="p-tresc">${z==='zamowienia'?pZamowienia():z==='ustawienia'?pUstawienia():z==='podsumowanie'?pPodsumowanie():pDzis()}</div></div>`;
+}
+function koszty(){
+  return `<div class="koszty"><h1 tabindex="-1">Ile to kosztuje po uruchomieniu</h1>
+    <p class="lead">Bez kwot, bo zależą od wybranych dostawców. Zasady są takie:</p>
+    <ol><li class="karta">${PIN}<h2>Brak abonamentu za aplikację</h2><p>Formularz i panel są Wasze. Nie płacicie co miesiąc za licencję ani za liczbę zamówień.</p></li>
+      <li class="karta">${PIN}<h2>Hosting</h2><p>Aplikacja musi gdzieś działać, więc płaci się za serwer i domenę. To mała aplikacja, nie potrzebuje rozbudowanej infrastruktury.</p></li>
+      <li class="karta">${PIN}<h2>Prowizja operatora płatności</h2><p>Operator BLIK-a i kart pobiera prowizję od każdej transakcji. Pieniądze trafiają prosto na konto firmy, a stawkę ustala operator w swoim cenniku.</p></li></ol>
+    <p class="nota">Dokładne kwoty podaje się dopiero po wyborze hostingu i operatora płatności, dlatego tutaj ich nie ma.</p></div>`;
+}
+
+/* ---------- nawigacja i rysowanie ---------- */
+function idz(h,zamien){if(zamien)history.replaceState(null,'',h);else if(location.hash!==h){location.hash=h;return}rysuj(true)}
+function trasa(){const[a,b='']=(location.hash.replace(/^#\/?/,'')||'zamow').split('/');return{a,b}}
+function html(){
+  const{a,b}=trasa();
+  if(a==='panel')return panel(b);
+  if(a==='koszty')return koszty();
+  if(b==='gotowe')return kGotowe();
+  let k=KROKI.some(x=>x[0]===b)?b:'link';
+  const i=KROKI.findIndex(x=>x[0]===k), rez=S.zamowienia.find(o=>o.id===szkic.rezId);
+  if(!(k==='platnosc'&&rez&&gotowy('link'))&&!(k==='dane'&&ui.kolizja)){ // wygasłą rezerwację pokazujemy na ekranie płatności, nie cofamy
+    const brak=KROKI.slice(0,i).find(x=>!gotowy(x[0]));
+    if(brak){k=brak[0];history.replaceState(null,'','#zamow/'+k)}
+    else if(k==='platnosc'&&!rezerwuj()){k='dane';history.replaceState(null,'','#zamow/dane')}
+  }
+  return{link:kLink,czas:kCzas,termin:kTermin,dane:kDane,platnosc:kPlatnosc}[k]();
+}
+function rysuj(nowy){
+  const ak=document.activeElement, id=ak&&ak.id, poz=ak&&ak.selectionStart, y=scrollY;
+  const h=html();if(!h)return;
+  W.innerHTML=h;W.classList.toggle('swiezy',!!nowy);
+  const a=trasa().a;document.querySelectorAll('.pokaz a').forEach(l=>l.dataset.w===(a==='panel'||a==='koszty'?a:'zamow')?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
+  if(nowy){scrollTo(0,0);const n=W.querySelector('#alarm')||W.querySelector('h1');if(n&&pierwsze)n.focus({preventScroll:true});pierwsze=true}
+  else{scrollTo(0,y);const n=id&&document.getElementById(id);if(n){n.focus({preventScroll:true});try{n.setSelectionRange(poz,poz)}catch(e){}}}
+}
+let pierwsze=false;
+const pisze=()=>{const a=document.activeElement;return a&&W.contains(a)&&a.tagName==='INPUT'&&!['checkbox','radio'].includes(a.type)};
+function odswiez(){if(!pisze())rysuj()}
+
+/* ---------- rezerwacja i płatność ---------- */
+function rezerwuj(){
+  wczytaj();wygas(); // świeży stan wspólny dla wszystkich kart
+  const st=S.zamowienia.find(o=>o.id===szkic.rezId), teraz=Date.now(), w=wycena();
+  if(st&&st.status==='czeka'&&st.start===szkic.start&&st.dni===szkic.dni){Object.assign(st,daneZam(w));zapisz();return true}
+  if(st&&st.status==='czeka')S.zamowienia=S.zamowienia.filter(o=>o!==st);
+  if(szkic.kolizja){ // pokaz: „inny klient” zajmuje ostatnie wolne miejsca chwilę przed nami
+    const ile=wolneOkres(szkic.start,szkic.dni), K=['Bartosz Leśny','Emilia Wrzos','Cezary Dudek','Hanna Gajda','Igor Sroka','Lena Krupa'];
+    for(let i=0;i<ile;i++)S.zamowienia.push({id:'k'+teraz+i,nr:'WYR-'+S.licznik++,imie:K[i%K.length],email:mail(K[i%K.length]),dni:szkic.dni,start:szkic.start,cena:S.ustawienia.ceny[szkic.dni],kod:'',status:'oplacone',metoda:'blik',link:PRZYKLAD.replace('7312648830021947','73126'+String(teraz+i).slice(-11)),utworzono:teraz-1000});
+    szkic.kolizja=false;
+  }
+  if(wolneOkres(szkic.start,szkic.dni)<1){
+    ui.kolizja={start:szkic.start,prop:najblizszy(szkic.dni,szkic.start)};szkic.rezId=null;zapisz();zapiszSzkic();return false}
+  const o={id:'r'+teraz+Math.random().toString(36).slice(2,6),nr:'WYR-'+S.licznik++,dni:szkic.dni,start:szkic.start,status:'czeka',utworzono:teraz,wygasa:teraz+REZ_MIN*6e4,...daneZam(w)};
+  S.zamowienia.push(o);szkic.rezId=o.id;ui.kolizja=null;zapisz();zapiszSzkic();return true;
+}
+const daneZam=w=>({imie:szkic.imie.trim(),email:szkic.email.trim(),link:sprLink(szkic.link).link,cena:w.razem,kod:w.p?szkic.kod.trim().toUpperCase():'',faktura:szkic.faktura?{firma:szkic.firma.trim(),nip:szkic.nip.replace(/[\s-]/g,''),adres:szkic.adres.trim()}:undefined});
+function zaplac(){
+  const m=szkic.metoda||'blik';ui.blad={};
+  if(m==='blik'&&!/^\d{6}$/.test(ui.blik||'')){ui.blad.blik='Kod BLIK ma 6 cyfr. Znajdziesz go w aplikacji swojego banku.';rysuj();document.getElementById('blik').focus();return}
+  ui.placi=true;rysuj();
+  setTimeout(()=>{
+    ui.placi=false;wczytaj();wygas();
+    const o=S.zamowienia.find(x=>x.id===szkic.rezId);
+    if(!o||o.status!=='czeka')return rysuj(true);
+    o.status='oplacone';o.metoda=m;o.utworzono=Date.now();delete o.wygasa;zapisz();
+    szkic={imie:szkic.imie,email:szkic.email,ostatnie:o.id};ui.blik='';zapiszSzkic();idz('#zamow/gotowe');
+  },1300);
+}
+
+/* ---------- zdarzenia ---------- */
+let tT;
+function toast(t,cofnij){
+  const e=document.getElementById('toast');e.innerHTML=`<span>${t}</span>${cofnij?'<button type="button">Cofnij</button>':''}`;
+  if(cofnij)e.querySelector('button').onclick=()=>{cofnij();e.classList.remove('widac')};
+  e.classList.add('widac');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('widac'),cofnij?6000:2600);
+}
+const FORMY={
+  link(){const r=sprLink(szkic.link);ui.blad={};if(!r.ok){ui.blad.link=r.blad;rysuj();document.getElementById('link').focus();return}szkic.link=r.link;zapiszSzkic();idz('#zamow/czas')},
+  czas(){ui.blad={};if(!gotowy('czas')){ui.blad.czas='Wybierz, na jak długo chcesz wyróżnić post.';return rysuj()}idz('#zamow/termin')},
+  termin(){ui.blad={};if(!gotowy('termin')){ui.blad.termin=ui.chce?'Ten termin jest zajęty. Wybierz wolny dzień albo zostaw e-mail powyżej.':'Wybierz dzień startu w kalendarzu.';return rysuj()}idz('#zamow/dane')},
+  dane(){ui.blad=sprDane();const p=Object.keys(ui.blad)[0];if(p){rysuj();document.getElementById(p).focus();return}
+    if(rezerwuj())idz('#zamow/platnosc');else{rysuj(true);pokazAlarm()}},
+  platnosc(){if(!ui.placi)zaplac()},
+  blokada(f){const d=f.querySelector('input').value;if(!d||d<dzis())return toast('Wybierz dzisiejszy albo przyszły dzień.');if(!S.ustawienia.blokady.includes(d))S.ustawienia.blokady.push(d);zapisz();rysuj();toast('Zablokowano: '+fK(d)+' od 20:00.')},
+  kod(f){const k=f.querySelector('#nk').value.trim().toUpperCase().replace(/\s/g,''),p=Math.round(+f.querySelector('#np').value);
+    if(!k||!(p>=1&&p<=100))return toast('Podaj kod i zniżkę od 1 do 100%.');if(S.ustawienia.kody.some(x=>x.kod===k))return toast('Taki kod już jest na liście.');
+    S.ustawienia.kody.push({kod:k,procent:p,aktywny:true});zapisz();rysuj();toast('Dodano kod '+esc(k)+'.')},
+};
+function pokazAlarm(){const a=document.getElementById('alarm');if(a){a.focus({preventScroll:true});a.scrollIntoView({block:'start',behavior:'smooth'})}}
+const AKCJE={
+  async wklej(){let t='';try{t=await navigator.clipboard.readText()}catch(e){}
+    const p=document.getElementById('link');
+    if(t){szkic.link=t.trim();ui.blad={};const r=sprLink(t);if(!r.ok)ui.blad.link=r.blad;zapiszSzkic();rysuj()}
+    else{p.focus();toast('Przytrzymaj palec w polu i wybierz „Wklej”.')}},
+  przyklad(){szkic.link=PRZYKLAD;ui.blad={};zapiszSzkic();rysuj()},
+  'przyklad-dane'(){Object.assign(szkic,{imie:'Karolina Dębska',email:'karolina.debska@example.com',kod:'START10'});ui.blad={};zapiszSzkic();rysuj()},
+  dzien(b){const d=b.dataset.d;ui.blad={};ui.chetnyOK=null;
+    if(wolneOkres(d,szkic.dni,szkic.rezId)>0){szkic.start=d;ui.chce=null}else{ui.chce=d;szkic.start=null}
+    zapiszSzkic();rysuj();if(ui.chce)document.getElementById('pelny').scrollIntoView({block:'nearest',behavior:'smooth'})},
+  chetny(){const e=document.getElementById('ch-mail').value.trim();ui.blad={};
+    if(!sprMail(e)){ui.blad.chetny='Wpisz poprawny adres e-mail.';rysuj();document.getElementById('ch-mail').focus();return}
+    wczytaj();S.chetni.unshift({email:e,start:ui.chce,dni:szkic.dni,dodano:Date.now()});zapisz();ui.chetnyOK=e;rysuj()},
+  kod(){ui.blad={};const k=(szkic.kod||'').trim();if(!k)ui.blad.kod='Wpisz kod rabatowy.';else if(!rabat(k))ui.blad.kod='Ten kod nie działa. Sprawdź, czy jest wpisany bez literówek.';rysuj()},
+  'wez-prop'(){szkic.start=ui.kolizja.prop;ui.kolizja=null;zapiszSzkic();if(rezerwuj())idz('#zamow/platnosc');else{rysuj(true);pokazAlarm()}},
+  ponow(){szkic.rezId=null;zapiszSzkic();if(rezerwuj())rysuj(true);else idz('#zamow/dane')},
+  przewin(){const o=S.zamowienia.find(x=>x.id===szkic.rezId);if(o){o.wygasa=Date.now()-1;wygas();rysuj(true)}},
+  kopiuj(b){const l=b.dataset.l;(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast('Skopiowano link do posta.'),()=>toast(esc(l)))},
+  pasek(b){ui.pasek=ui.pasek===b.dataset.id?null:b.dataset.id;rysuj()},
+  filtr(b){ui.filtr=b.dataset.s;rysuj()},
+  czysc(){ui.filtr='wszystkie';ui.szukaj='';rysuj()},
+  anuluj(b){const o=S.zamowienia.find(x=>x.id===b.dataset.id);if(!o)return;const byl=o.status,wyg=o.wygasa;
+    o.status='anulowane';o.zwrot=byl==='oplacone';zapisz();rysuj();
+    toast(byl==='oplacone'?`${o.nr} anulowane, zwrot ${zl(o.cena)} zlecony (symulacja).`:`Rezerwacja ${o.nr} anulowana, miejsce wolne.`,()=>{o.status=byl;o.zwrot=false;o.wygasa=wyg;zapisz();rysuj()})},
+  miejsca(b){const u=S.ustawienia,n=u.miejsca+ +b.dataset.o;if(n<1||n>12)return toast(n<1?'Musi zostać co najmniej 1 miejsce.':'Najwyżej 12 miejsc.');u.miejsca=n;zapisz();rysuj()},
+  odblokuj(b){S.ustawienia.blokady=S.ustawienia.blokady.filter(d=>d!==b.dataset.d);zapisz();rysuj()},
+  'kod-usun'(b){const[k]=S.ustawienia.kody.splice(+b.dataset.i,1);zapisz();rysuj();toast('Usunięto kod '+esc(k.kod)+'.',()=>{S.ustawienia.kody.splice(+b.dataset.i,0,k);zapisz();rysuj()})},
+  'chetny-usun'(b){S.chetni.splice(+b.dataset.i,1);zapisz();rysuj()},
+  mies(b){ui.mies=+b.dataset.i;rysuj()},
+  reset(){const st=S;S=ziarno();zapisz();rysuj();toast('Przywrócono dane przykładowe.',()=>{S=st;zapisz();rysuj()})},
+};
+const ZMIANY={
+  dni(t){szkic.dni=+t.value;ui.blad={};ui.chce=null;if(szkic.start&&wolneOkres(szkic.start,szkic.dni,szkic.rezId)<1)szkic.start=null;zapiszSzkic();rysuj()},
+  faktura(t){szkic.faktura=t.checked;zapiszSzkic();rysuj()},
+  kolizja(t){szkic.kolizja=t.checked;zapiszSzkic()},
+  metoda(t){szkic.metoda=t.value;ui.blad={};zapiszSzkic();rysuj()},
+  odhacz(t){const k=t.dataset.k;S.odhaczone=t.checked?[...S.odhaczone,k]:S.odhaczone.filter(x=>x!==k);zapisz();rysuj()},
+  cena(t){const v=Math.round(parseFloat(String(t.value).replace(',','.'))*100)/100;if(!(v>=1)){t.value=S.ustawienia.ceny[t.dataset.n];return toast('Cena musi być większa od zera.')}S.ustawienia.ceny[t.dataset.n]=v;zapisz();toast('Zapisano cenę: '+NAZWA_M[t.dataset.n]+' '+zl(v)+'.')},
+  'kod-akt'(t){S.ustawienia.kody[+t.dataset.i].aktywny=t.checked;zapisz()},
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&AKCJE[b.dataset.a])AKCJE[b.dataset.a](b)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.z&&ZMIANY[t.dataset.z])ZMIANY[t.dataset.z](t)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=FORMY[e.target.dataset.form];if(f)f(e.target)});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.p){szkic[t.dataset.p]=t.value;zapiszSzkic()}
+  else if(t.id==='blik'){t.value=ui.blik=t.value.replace(/\D/g,'').slice(0,6)}
+  else if(t.id==='szukaj'){ui.szukaj=t.value;document.getElementById('zam-lista').innerHTML=listaZam()}});
+addEventListener('hashchange',()=>{ui.blad={};ui.chce=null;if(trasa().b!=='dane')ui.kolizja=null;rysuj(true)});
+addEventListener('storage',e=>{if(e.key===KLUCZ){wczytaj();odswiez()}}); // druga karta: rezerwacje i ustawienia widać od razu
+setInterval(()=>{
+  const moja=S.zamowienia.find(o=>o.id===szkic.rezId), bylo=moja&&moja.status;
+  if(wygas()){if(bylo==='czeka'&&moja.status==='wygasle'&&trasa().b==='platnosc')rysuj(true);else odswiez()}
+  const n=Date.now();
+  document.querySelectorAll('[data-licznik]').forEach(e=>e.textContent=mmss(e.dataset.licznik-n));
+  document.querySelectorAll('[data-pasek]').forEach(e=>e.style.width=Math.max(0,(e.dataset.pasek-n)/(REZ_MIN*600))+'%');
+},1000);
+
+/* ---------- start ---------- */
+wczytaj();wygas();
+console.assert(sprLink('facebook.com/groups/abc/posts/123').ok&&sprLink('https://m.facebook.com/groups/1/permalink/2/').ok&&sprLink('https://www.facebook.com/share/p/1AbC/').ok,'sprLink: dobre linki');
+console.assert(!sprLink('https://www.facebook.com/jan.kowalski').ok&&!sprLink('https://przyklad.pl/groups/a/posts/1').ok&&!sprLink('').ok,'sprLink: złe linki');
+console.assert(odm(1,['a','b','c'])==='a'&&odm(3,['a','b','c'])==='b'&&odm(12,['a','b','c'])==='c'&&odm(22,['a','b','c'])==='b','odmiana');
+{const d=plus(dzis(),40);console.assert(wolneOkres(d,7)===S.ustawienia.miejsca-Math.max(...[0,1,2,3,4,5,6].map(i=>zajete(plus(d,i)))),'wolne miejsca')}
+if(Q.has('wypelnij')&&!szkic.link){ // podgląd dowolnego kroku z gotowymi danymi: index.html?wypelnij=1#zamow/platnosc
+  szkic={link:PRZYKLAD,dni:3,imie:'Karolina Dębska',email:'karolina.debska@example.com',kod:'START10',faktura:false};
+  szkic.start=najblizszy(3,plus(dzis(),3));
+  const t=Q.get('test');
+  if(t==='kolizja')szkic.kolizja=true;
+  if(t==='zajety'){szkic.start=null;ui.chce=plus(dzis(),2)}
+  if(trasa().b==='gotowe'||t==='wygasla'){rezerwuj();const o=S.zamowienia.find(x=>x.id===szkic.rezId);
+    if(t==='wygasla'){o.wygasa=Date.now()-1;wygas()}else{o.status='oplacone';o.metoda='blik';delete o.wygasa;zapisz();szkic.ostatnie=o.id}}
+}
+rysuj(true);
+if(Q.get('test')==='kolizja'&&trasa().b==='dane')FORMY.dane();
+</script>
+</body>
+</html>

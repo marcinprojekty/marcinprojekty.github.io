@@ -1,0 +1,15 @@
+{
+  "name": "Słoik – planer domowych finansów",
+  "short_name": "Słoik",
+  "description": "Budżet domowy, cele oszczędnościowe i stałe opłaty w jednym miejscu.",
+  "lang": "pl",
+  "start_url": "./index.html#pulpit",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F1F3EF",
+  "theme_color": "#0A7B55",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

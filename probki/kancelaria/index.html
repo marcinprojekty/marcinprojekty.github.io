@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Łucja Korsak, radca prawny – umowy, prawo pracy, nieruchomości i spory dla firm</title>
+<meta name="description" content="Jednoosobowa kancelaria dla przedsiębiorców: umowy, prawo pracy, nieruchomości, spory sądowe i stała obsługa firm. Projekt przykładowy – kancelaria i treści są fikcyjne.">
+<meta name="theme-color" content="#141A2E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Łucja Korsak, radca prawny">
+<meta property="og:title" content="Łucja Korsak, radca prawny – kancelaria dla przedsiębiorców">
+<meta property="og:description" content="Umowy, prawo pracy, nieruchomości, spory sądowe i stała obsługa firm. Projekt przykładowy – kancelaria i treści są fikcyjne.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LegalService","name":"Kancelaria Radcy Prawnego Łucja Korsak (projekt przykładowy)","description":"Jednoosobowa kancelaria dla przedsiębiorców: umowy, prawo pracy, nieruchomości, spory sądowe i stała obsługa firm.","founder":{"@type":"Person","name":"Łucja Korsak","jobTitle":"radca prawny"},"address":{"@type":"PostalAddress","streetAddress":"ul. Przykładowa 12","addressLocality":"Miasto","addressCountry":"PL"},"areaServed":"Polska","openingHours":"Mo-Fr 09:00-17:00","knowsAbout":["Prawo gospodarcze i umowy","Prawo pracy","Nieruchomości","Spory sądowe","Stała obsługa firm"]}
+</script>
+<style>
+:root{
+  --druk:#141A2E; --podpis:#2443D9; --podpis-ciemny:#1A33B4; --podpis-jasny:#93A5FF;
+  --papier:#FCFCFA; --mgla:#EEF1F6; --linia:#D5DAE3; --grafit:#535B6E;
+  --szeryf:'Brygada 1918',Georgia,'Times New Roman',serif;
+  --prosty:Lato,'Segoe UI',system-ui,sans-serif;
+  --bok:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--papier);color:var(--druk);font:400 1.0625rem/1.6 var(--prosty);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--szeryf);font-weight:500;line-height:1.12;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.125rem,4vw + 1.1rem,3.5rem)}
+h1:focus{outline:0}
+h2{font-size:clamp(1.625rem,1.6vw + 1.2rem,2.125rem)}
+h3{font-size:1.375rem;line-height:1.2}
+p{margin:0 0 1em;text-wrap:pretty}
+a{color:inherit;text-decoration-color:var(--podpis);text-decoration-thickness:1px;text-underline-offset:.22em;transition:color .15s ease}
+a:hover{color:var(--podpis)}
+:focus-visible{outline:2px solid var(--podpis);outline-offset:3px;border-radius:2px}
+.w{max-width:75rem;margin-inline:auto;padding-inline:var(--bok)}
+.cichy{color:var(--grafit)}
+.maly{font-size:.875rem;line-height:1.5}
+.wstep{font:400 clamp(1.25rem,1vw + 1.05rem,1.5rem)/1.45 var(--szeryf);max-width:32em}
+
+/* Znak: litery z kroju Brygada 1918, kreska Ł rysowana osobno */
+.znak{font-family:var(--szeryf);font-weight:500;line-height:1;letter-spacing:0;white-space:nowrap;display:inline-block;--kreska:var(--podpis)}
+.znak b{font-weight:inherit;position:relative;display:inline-block}
+.znak b::after{content:"";position:absolute;left:-.057em;top:.585em;width:.42em;height:max(.045em,1.5px);background:var(--kreska);transform:translateY(-50%) rotate(-24deg);transform-origin:0 50%}
+.znak i{font-style:normal;position:relative}
+.mono b::after{left:-.018em;top:.568em;width:.775em}
+.jeden{--kreska:currentColor}
+.na-ciemnym{background:var(--druk);color:#fff}
+.na-ciemnym .znak{--kreska:var(--podpis-jasny)}
+.logo{display:inline-flex;text-decoration:none;color:inherit}
+.logo small{display:block;font:400 .7em/1 var(--prosty);letter-spacing:.05em;margin-top:.5em;opacity:.72}
+.logo.poz{align-items:center;gap:.7em}
+.logo.poz>.mono{font-size:2.3em}
+.logo.poz>span:last-child{border-left:1px solid var(--linia);padding:.15em 0 .15em .75em}
+.logo.poz .znak:not(.mono){font-size:1.15em}
+.logo.pion{flex-direction:column;align-items:flex-start}
+.logo.pion>.mono{font-size:3.6em;margin-left:.02em}
+.logo.pion .znak:not(.mono){font-size:1.35em;margin-top:.55em}
+.na-ciemnym .logo.poz>span:last-child{border-color:rgba(255,255,255,.28)}
+@keyframes kreska{from{transform:translateY(-50%) rotate(-24deg) scaleX(0)}}
+
+/* Pasek projektu */
+.demo{background:var(--druk);color:#fff;font-size:.8125rem}
+.demo .w{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px}
+.demo p{margin:0;opacity:.8}
+.demo .dl{display:none}
+.demo nav{display:flex}
+.demo a{display:flex;align-items:center;min-height:44px;padding:0 .75rem;text-decoration:none;opacity:.7;color:#fff}
+.demo a:last-child{margin-right:-.75rem}
+.demo a:hover,.demo a[aria-current]{opacity:1}
+.demo a[aria-current]{text-decoration:underline;text-decoration-color:var(--podpis-jasny);text-decoration-thickness:2px;text-underline-offset:.45em}
+.demo a:focus-visible{outline-color:#fff;outline-offset:-4px}
+
+/* Nagłówek strony */
+.gora{position:sticky;top:0;z-index:5;background:var(--papier);border-bottom:1px solid var(--linia)}
+.gora .w{display:flex;align-items:center;justify-content:space-between;min-height:4.25rem;position:relative}
+.gora .logo{font-size:.9375rem;padding-block:.5rem}
+.gora .mono b::after{animation:kreska .5s .35s cubic-bezier(.2,.7,.2,1) both}
+.przelacz{font:700 .9375rem var(--prosty);color:var(--druk);background:none;border:0;min-height:44px;padding:0 0 0 1rem;cursor:pointer}
+.menu a{text-decoration:none}
+@media (max-width:899px){
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--papier);border-bottom:1px solid var(--linia);padding:0 var(--bok) 1rem;box-shadow:0 24px 40px -24px rgba(20,26,46,.25)}
+  .otw .menu{display:block;animation:wejscie .2s ease-out both}
+  .menu a{display:flex;align-items:center;min-height:3.5rem;font:500 1.5rem var(--szeryf);border-top:1px solid var(--linia)}
+  .menu a[aria-current]{color:var(--podpis)}
+}
+@media (min-width:900px){
+  .przelacz{display:none}
+  .menu{display:flex;gap:2.25rem}
+  .menu a{font-size:.9375rem;padding:.75rem 0;background:linear-gradient(var(--podpis),var(--podpis)) 0 calc(100% - .45rem)/0 2px no-repeat;transition:background-size .2s ease,color .15s ease}
+  .menu a:hover{color:var(--druk)}
+  .menu a:hover,.menu a[aria-current]{background-size:100% 2px}
+}
+
+/* Widoki */
+@keyframes wejscie{from{opacity:0;transform:translateY(10px)}}
+[data-view]>*,.hero>*{animation:wejscie .28s ease-out both}
+[data-view]>:nth-child(2),.hero>:nth-child(2){animation-delay:70ms}
+[data-view]>:nth-child(3),.hero>:nth-child(3){animation-delay:140ms}
+[data-view]>:nth-child(n+4){animation-delay:200ms}
+.czolo{padding-block:clamp(2.5rem,6vw,5rem) clamp(2.5rem,5vw,4rem)}
+.czolo .wstep{margin:1.25rem 0 0}
+.wroc{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;margin-bottom:.75rem}
+
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.75rem 1.75rem;background:var(--podpis);color:#fff;font:700 1rem var(--prosty);text-decoration:none;border:0;border-radius:3px;cursor:pointer;transition:background .15s ease,transform .1s ease}
+.cta:hover{background:var(--podpis-ciemny);color:#fff}
+.cta:active{transform:scale(.98)}
+.akcje{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.75rem;margin-top:1.75rem}
+.akcje a:not(.cta){display:inline-flex;align-items:center;min-height:44px}
+.pokaz{margin:.75rem 0 0}
+
+.sek{border-top:1px solid var(--linia);padding-block:clamp(3rem,7vw,5.5rem)}
+.sek>h2{margin-bottom:1.75rem}
+.sek>h2+*{margin-top:0}
+.sek>*{min-width:0}
+@media (min-width:900px){
+  :root{--bok:48px}
+  .demo .dl{display:inline}
+  .sek{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:3rem}
+  .sek>h2{margin:0}
+  .sek>:not(h2){grid-column:2}
+}
+
+/* Start */
+.hero{display:grid;gap:1.75rem;padding-block:clamp(2.25rem,6vw,5.5rem) clamp(3rem,6vw,5.5rem)}
+.hero h1{font-size:clamp(2.125rem,4.6vw + 1rem,4.25rem);line-height:1.06;letter-spacing:-.02em}
+.hero .wstep{margin:0;font:400 1.125rem/1.6 var(--prosty);max-width:34em}
+.foto{position:relative;margin:0;background:var(--mgla);aspect-ratio:3/2;display:flex;align-items:flex-end;padding:1.5rem;overflow:hidden}
+.foto::before{content:"";position:absolute;inset:.625rem;border:1px solid #fff}
+.foto .znak{position:absolute;right:.12em;top:.02em;font-size:clamp(8rem,30vw,12rem);color:#fff;--kreska:#fff}
+.foto figcaption{position:relative;font-size:.875rem;line-height:1.4;color:var(--grafit);max-width:13em}
+@media (min-width:900px){
+  .hero{grid-template-columns:8fr 4fr;gap:3rem;align-items:end}
+  .hero h1{grid-column:1/-1}
+  .hero .foto{aspect-ratio:4/3}
+  .hero .foto .znak{font-size:9rem}
+  .foto.pion{aspect-ratio:4/5}
+}
+
+.obszary{list-style:none;margin:0;padding:0}
+.obszary li{border-bottom:1px solid var(--linia)}
+.obszary li:first-child{border-top:1px solid var(--linia)}
+.obszary a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.25rem 1.5rem;padding:1.25rem 0;text-decoration:none}
+.obszary h3{transition:transform .2s ease}
+.obszary p{grid-column:1;margin:0;color:var(--grafit);font-size:1rem}
+.obszary svg{grid-row:1/3;grid-column:2;width:1.5rem;height:1.5rem;color:var(--podpis);transition:transform .2s ease}
+.obszary a:hover h3{transform:translateX(.375rem)}
+.obszary a:hover svg{transform:translate(3px,-2px)}
+@media (min-width:900px){
+  .obszary a{grid-template-columns:5fr 6fr auto;padding:1.5rem 0}
+  .obszary p{grid-column:2}
+  .obszary svg{grid-row:1;grid-column:3}
+}
+
+.kroki{list-style:none;margin:0;padding:0;counter-reset:krok;display:grid;gap:2rem}
+.kroki li{counter-increment:krok;border-top:1px solid var(--druk);padding-top:1rem}
+.kroki li::before{content:counter(krok);display:block;font:400 2.75rem/1 var(--szeryf);color:var(--podpis);margin-bottom:1rem}
+.kroki h3{margin-bottom:.5rem}
+.kroki p{margin:0;color:var(--grafit);font-size:1rem}
+@media (min-width:700px){.kroki{grid-template-columns:repeat(3,1fr);gap:2.5rem}}
+
+/* Wpisy */
+.wpisy{list-style:none;margin:0;padding:0}
+.wpisy li{position:relative;border-bottom:1px solid var(--linia);padding:1.5rem 0}
+.wpisy li:first-child{border-top:1px solid var(--linia)}
+.wpisy h2,.wpisy h3{font-size:clamp(1.375rem,1vw + 1.15rem,1.75rem);line-height:1.2;margin:.4rem 0 0;max-width:24em}
+.wpisy h2 a,.wpisy h3 a{text-decoration:none}
+.wpisy a::after{content:"";position:absolute;inset:0}
+.wpisy p{margin:.6rem 0 0;color:var(--grafit);font-size:1rem;max-width:38em}
+.meta{display:flex;gap:.75rem;font-size:.875rem;color:var(--grafit);line-height:1.3}
+.meta span{border-left:1px solid var(--linia);padding-left:.75rem}
+.dalej{display:inline-flex;align-items:center;min-height:44px;margin-top:1rem}
+
+/* Artykuł */
+.art{max-width:44rem}
+.art header{padding-block:clamp(1.5rem,4vw,3.5rem) 1.5rem}
+.art h1{font-size:clamp(2rem,3.2vw + 1.2rem,3.25rem);margin-bottom:1.25rem}
+.proza{font:400 1.1875rem/1.7 var(--szeryf)}
+.proza>p:first-child{font-size:1.3125rem;line-height:1.55}
+.proza h2{font-size:1.5rem;font-weight:600;letter-spacing:-.005em;margin:2.25em 0 .6em}
+.proza ul{list-style:none;padding:0;margin:0 0 1.2em}
+.proza li{position:relative;padding-left:1.6em;margin-bottom:.4em}
+.proza li::before{content:"–";position:absolute;left:0;color:var(--podpis)}
+.proza blockquote{margin:2.25rem 0;padding-left:1.25rem;border-left:2px solid var(--podpis);font-style:italic;font-size:1.5rem;line-height:1.35}
+.proza blockquote p{margin:0}
+.stopka-art{border-top:1px solid var(--linia);margin-top:2.5rem;padding-block:1.5rem 3.5rem;font-size:1rem}
+.autor{display:flex;gap:1.1rem;align-items:center;margin:1.5rem 0}
+.autor .znak{font-size:2.5rem}
+.autor p{margin:0}
+
+/* O mnie */
+.omnie{display:grid;gap:2.5rem;padding-bottom:clamp(3rem,6vw,5rem)}
+.omnie .tekst{max-width:38em}
+.omnie .tekst p{font-size:1.125rem}
+.fakty{margin:2rem 0 0;display:grid;grid-template-columns:auto 1fr;font-size:1rem}
+.fakty dt,.fakty dd{margin:0;padding:.75rem 0;border-top:1px solid var(--linia)}
+.fakty dt{color:var(--grafit);padding-right:2rem}
+@media (min-width:900px){.omnie{grid-template-columns:4fr 8fr;column-gap:3rem;align-items:start}.omnie .foto{position:sticky;top:6rem}}
+.zasady{list-style:none;margin:0;padding:0;display:grid;gap:1.75rem}
+.zasady h3{margin-bottom:.4rem}
+.zasady p{margin:0;color:var(--grafit);max-width:36em}
+.foto.szer{aspect-ratio:16/9;margin-bottom:clamp(3rem,6vw,5rem)}
+@media (max-width:899px){.foto.szer{aspect-ratio:3/2}}
+
+/* Specjalizacje */
+.spec{scroll-margin-top:4.5rem}
+.spec p{max-width:38em}
+.spec ul{list-style:none;margin:1.5rem 0 0;padding:0;font-size:1rem;display:grid;gap:0 2rem}
+.spec li{border-top:1px solid var(--linia);padding:.7rem 0}
+.spec h3{font:700 .875rem var(--prosty);letter-spacing:0;color:var(--grafit);margin-top:2rem}
+.spec h3+ul{margin-top:.6rem}
+@media (min-width:700px){.spec ul{grid-template-columns:1fr 1fr}}
+.uwaga{border-top:1px solid var(--linia);padding-block:1.25rem 3rem;margin:0}
+
+/* Kontakt */
+.kontakt{display:grid;gap:3rem;padding-bottom:clamp(3rem,6vw,5rem)}
+@media (min-width:900px){.kontakt{grid-template-columns:7fr 4fr;column-gap:6rem}}
+form{display:grid;gap:1.25rem}
+.pole label{display:block;font-weight:700;font-size:.9375rem;margin-bottom:.4rem}
+.pole label span{font-weight:400;color:var(--grafit)}
+input:not([type=checkbox]),select,textarea{width:100%;font:400 1.0625rem/1.4 var(--prosty);color:var(--druk);background:#fff;border:1px solid #9AA2B4;border-radius:3px;padding:.8rem .9rem;min-height:3.125rem;transition:border-color .15s ease,box-shadow .15s ease}
+textarea{min-height:9rem;resize:vertical}
+input:not([type=checkbox]):focus,select:focus,textarea:focus{outline:0;border-color:var(--podpis);box-shadow:0 0 0 3px rgba(36,67,217,.18)}
+[aria-invalid=true]{border-color:#B3261E!important}
+.blad{color:#B3261E;font-size:.875rem;margin:.4rem 0 0}
+.dwa{display:grid;gap:1.25rem}
+@media (min-width:600px){.dwa{grid-template-columns:1fr 1fr}}
+.zgoda{display:grid;grid-template-columns:auto 1fr;gap:.25rem .85rem;font-size:.9375rem;line-height:1.5}
+.zgoda input{width:1.5rem;height:1.5rem;margin:.1rem 0 0;accent-color:var(--podpis)}
+.zgoda .blad{grid-column:2}
+.wysylka{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem}
+.wysylka p{margin:0}
+.dane h2{font-size:1.375rem;margin-bottom:.75rem}
+.dane h2:not(:first-child){margin-top:2rem}
+.dane p{margin:0}
+.dane dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:.35rem 1.5rem;max-width:20rem}
+.dane dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+
+.sukces{padding-block:clamp(3rem,10vw,7rem) clamp(4rem,10vw,7rem);max-width:40rem}
+.sukces>.znak{font-size:6rem;margin-bottom:2rem}
+.sukces>.znak b::after{animation:kreska .55s .25s cubic-bezier(.2,.7,.2,1) both}
+.sukces .wstep{margin:1.25rem 0 1.5rem}
+.sukces dl{margin:0 0 1.5rem;border-block:1px solid var(--linia);padding:.9rem 0;display:flex;gap:1.5rem}
+.sukces dt{color:var(--grafit)}
+.sukces dd{margin:0}
+
+/* Polityka */
+.szkielet{list-style:none;counter-reset:p;margin:0;padding:0 0 4rem;max-width:44rem}
+.szkielet li{counter-increment:p;border-top:1px solid var(--linia);padding:1.25rem 0 1.25rem 3rem;position:relative}
+.szkielet li::before{content:counter(p) ".";position:absolute;left:0;top:1.25rem;font:400 1.375rem/1.2 var(--szeryf);color:var(--podpis)}
+.szkielet h2{font-size:1.375rem;line-height:1.2}
+.szkielet p{margin:.35rem 0 0;color:var(--grafit);font-size:.9375rem}
+.notka{background:var(--mgla);border-left:2px solid var(--podpis);padding:1rem 1.25rem;max-width:44rem;margin:0 0 2.5rem}
+
+/* Zaproszenie i stopka */
+.zaproszenie{background:var(--mgla)}
+.zaproszenie .w{display:grid;gap:2rem;padding-block:clamp(3rem,7vw,5.5rem)}
+.zaproszenie h2{font-size:clamp(1.75rem,2.4vw + 1.2rem,2.75rem);max-width:15em}
+.zaproszenie .wstep{font:400 1.0625rem/1.6 var(--prosty);margin:1rem 0 0;max-width:30em}
+.zaproszenie .dane{font-size:1rem}
+@media (min-width:900px){.zaproszenie .w{grid-template-columns:8fr 4fr;column-gap:3rem;align-items:end}}
+body:is([data-v^=kontakt],[data-v=ksiega-znaku],[data-v=polityka-prywatnosci]) .zaproszenie,body[data-v=ksiega-znaku] .gora{display:none}
+.dol{padding-block:3rem 2rem;font-size:.9375rem}
+.dol .w{display:grid;gap:2.25rem}
+.dol .logo{font-size:1rem}
+.dol ul{list-style:none;margin:0;padding:0;columns:2;column-gap:2rem}
+.dol li a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#fff;opacity:.85}
+.dol li a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--podpis-jasny)}
+.dol :focus-visible{outline-color:#fff}
+.dol address{font-style:normal;opacity:.85}
+.drobne{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-top:1.5rem;font-size:.8125rem;line-height:1.55;opacity:.72}
+.drobne p{margin:0 0 .4rem;max-width:60em}
+@media (min-width:900px){.dol .w{grid-template-columns:4fr 4fr 4fr;column-gap:3rem}}
+
+/* Księga znaku */
+.kz{counter-reset:kz}
+.kz-czolo{padding-block:clamp(2.5rem,6vw,5rem) clamp(2rem,4vw,3rem);display:grid;gap:1.5rem}
+.kz-czolo .wstep{margin:1rem 0 0}
+.drukuj{font:700 .9375rem var(--prosty);color:var(--druk);background:none;border:1px solid var(--druk);border-radius:3px;min-height:44px;padding:0 1.1rem;cursor:pointer;justify-self:start;transition:background .15s ease,color .15s ease}
+.drukuj:hover{background:var(--druk);color:#fff}
+.kz-idea{display:grid;gap:2rem;align-items:center;background:var(--mgla);padding:clamp(2rem,6vw,4.5rem) clamp(1.5rem,5vw,4rem);margin-bottom:clamp(3rem,6vw,5rem)}
+.kz-idea>.znak{font-size:clamp(8rem,34vw,16rem);justify-self:center}
+.kz-idea p{font:400 clamp(1.25rem,1vw + 1.05rem,1.5rem)/1.45 var(--szeryf);margin:0;max-width:22em}
+@media (min-width:900px){.kz-idea{grid-template-columns:1fr 1fr}}
+.kz .sek>h2{counter-increment:kz}
+.kz .sek>h2::before{content:counter(kz) ".";color:var(--podpis);margin-right:.35em}
+.kz .sek p{max-width:38em}
+.kafle{display:grid;grid-template-columns:1fr;gap:1rem;margin:0;padding:0;list-style:none}
+.kafle figure{margin:0}
+.kafle .plansza{display:flex;align-items:center;justify-content:center;min-height:11.5rem;padding:1.5rem;border:1px solid var(--linia);overflow:hidden}
+.kafle .plansza.na-ciemnym{border-color:var(--druk)}
+.kafle figcaption{font-size:.875rem;line-height:1.45;color:var(--grafit);padding-top:.6rem}
+.kafle figcaption strong{color:var(--druk);display:block}
+@media (min-width:560px){.kafle{grid-template-columns:1fr 1fr}.kafle .logo{font-size:.8125rem}}
+@media (min-width:1100px){.kafle{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fav{display:flex;align-items:flex-end;gap:1.25rem}
+.fav img{display:block}
+
+.konstr{display:grid;gap:2.5rem}
+.rys{position:relative;justify-self:start;font-size:9rem;line-height:1;padding:.1em .28em .2em .2em}
+.rys .znak{font-size:1em;position:relative}
+.rys u,.rys .kat{position:absolute;border-top:1px dashed var(--podpis);text-decoration:none}
+.rys u{left:0;right:0}
+.rys u span,.rys .kat span{position:absolute;right:0;font:400 .75rem/1 var(--prosty);color:var(--podpis);white-space:nowrap}
+.rys .g1{top:.267em}
+.rys .g1 span{bottom:.3rem}
+.rys .g2{top:.935em}
+.rys .g2 span{top:.35rem}
+.rys .kat{left:.335em;top:.6em;width:.5em}
+.rys .kat span{bottom:.2rem}
+.punkty{margin:0;padding:0;list-style:none;font-size:1rem;max-width:36em}
+.punkty li{border-top:1px solid var(--linia);padding:.75rem 0}
+.ochr{display:inline-block;position:relative;padding:1.2rem;font-size:1rem;outline:1px dashed var(--podpis);margin:.25rem 0 0 1px}
+.ochr .logo{outline:1px solid var(--linia);font-size:1rem;padding-left:.15rem}
+.ochr::before,.ochr::after{content:"x";position:absolute;width:1.2rem;height:1.2rem;display:grid;place-items:center;background:rgba(36,67,217,.14);color:var(--podpis);font:400 .75rem/1 var(--prosty)}
+.ochr::before{left:0;top:0}
+.ochr::after{right:0;bottom:0}
+@media (min-width:1100px){.konstr{grid-template-columns:1fr 1fr;column-gap:3rem;align-items:center}.rys{font-size:11rem}}
+
+.minimum{display:grid;gap:1.5rem;margin:0}
+.minimum div{display:grid;grid-template-columns:9rem 1fr;align-items:center;gap:1rem;border-top:1px solid var(--linia);padding-top:1.25rem}
+.minimum dt{min-height:2rem;display:flex;align-items:center}
+.minimum dd{margin:0;font-size:1rem}
+.minimum dd span{display:block;color:var(--grafit);font-size:.875rem}
+
+.kolory{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0;padding:0;list-style:none}
+.kolory li{font-size:.875rem;line-height:1.5}
+.kolory i{display:block;aspect-ratio:3/2;border:1px solid var(--linia);margin-bottom:.7rem}
+.kolory strong{display:block;font:500 1.25rem/1.2 var(--szeryf)}
+.kolory code{font:inherit;font-variant-numeric:tabular-nums;display:block}
+.kolory span{color:var(--grafit);display:block;margin-top:.3rem}
+@media (min-width:700px){.kolory{grid-template-columns:repeat(5,1fr)}}
+.proporcje{display:flex;height:1.25rem;margin:2.5rem 0 .6rem;border:1px solid var(--linia)}
+.proporcje i{display:block}
+
+.kroj{border-top:1px solid var(--linia);padding:1.5rem 0 2rem}
+.kroj .aa{font-size:clamp(2.75rem,8vw,4.5rem);line-height:1.1;margin:0 0 .75rem}
+.proby{margin:0;border-top:1px solid var(--linia)}
+.proby div{display:grid;gap:.25rem 1.5rem;border-bottom:1px solid var(--linia);padding:1rem 0}
+.proby dt{font-size:.8125rem;color:var(--grafit)}
+.proby dd{margin:0}
+@media (min-width:700px){.proby div{grid-template-columns:13rem 1fr;align-items:baseline}}
+
+.tn strong::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.45em;border-radius:50%;background:var(--podpis)}
+.tn .nie strong::before{background:none;border-radius:0;width:.75em;height:.75em;background:linear-gradient(45deg,transparent 44%,#B3261E 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,#B3261E 44% 56%,transparent 56%)}
+.tn .znak{font-size:4.5rem}
+
+.zast{display:grid;gap:2.5rem}
+.wizytowki{display:grid;gap:1rem;max-width:44rem}
+.wizytowka{aspect-ratio:9/5;padding:8%;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--linia);font-size:clamp(.75rem,2.9vw,.875rem);line-height:1.5;box-shadow:0 18px 30px -22px rgba(20,26,46,.45)}
+.wizytowka.na-ciemnym{border-color:var(--druk);justify-content:center;align-items:center}
+.wizytowka.na-ciemnym .znak{font-size:clamp(4rem,20vw,5.5rem)}
+.wizytowka .znak{font-size:1.5em}
+.wizytowka p{margin:0}
+@media (min-width:700px){.wizytowki{grid-template-columns:1fr 1fr}.wizytowka{font-size:.8125rem}}
+.mail{border:1px solid var(--linia);max-width:34rem;font-size:.9375rem;background:#fff}
+.kz .mail>p{max-width:none;margin:0;padding:.7rem 1.25rem;border-bottom:1px solid var(--linia);color:var(--grafit);font-size:.8125rem}
+.mail div{padding:1.25rem}
+.mail div p{margin:0 0 1rem}
+.mail .logo{font-size:.8125rem;margin-bottom:.9rem}
+.mail small{display:block;color:var(--grafit);font-size:.8125rem;line-height:1.5}
+.karta{display:inline-flex;align-items:center;gap:.6rem;background:var(--mgla);border-radius:8px 8px 0 0;padding:.6rem 2.5rem .6rem .8rem;font-size:.8125rem;border:1px solid var(--linia);border-bottom:0}
+.podpisano{padding-block:1.5rem 3.5rem;margin:0}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+  @page{margin:14mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}
+  .demo,.gora,.zaproszenie,.dol,.drukuj{display:none!important}
+  body{font-size:10.5pt;background:#fff}
+  .w{padding:0;max-width:none}
+  .sek{break-inside:avoid;padding-block:8mm;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);column-gap:8mm}
+  .sek>h2{margin:0;font-size:1.375rem}.sek>:not(h2){grid-column:2}
+  .kz-idea{grid-template-columns:1fr 1fr;break-after:page;margin-bottom:0}
+  .kz-idea>.znak{font-size:11rem}
+  .kafle{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kafle .plansza{padding:.75rem;min-height:9.5rem}
+  .kafle .logo{font-size:.6875rem}
+  .fav{gap:.6rem}.fav img:first-child{width:44px;height:44px}
+  .proby div{break-inside:avoid}
+  .kolory{grid-template-columns:repeat(5,1fr)}
+  .wizytowki{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .kafle figure,.kroj,.wizytowki,.mail{break-inside:avoid}
+  .rys{font-size:10rem}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">
+  <div class="w">
+    <p>Projekt przykładowy<span class="dl"> – wersja pokazowa, dane są przykładowe.</span></p>
+    <nav aria-label="Części projektu">
+      <a href="#start" data-czesc="strona">Strona</a>
+      <a href="#ksiega-znaku" data-czesc="ksiega">Księga znaku</a>
+    </nav>
+  </div>
+</div>
+
+<header class="gora">
+  <div class="w">
+    <a class="logo poz" href="#start" aria-label="Łucja Korsak, radca prawny – strona główna">
+      <span class="znak mono" aria-hidden="true"><b>L</b><i>K</i></span>
+      <span aria-hidden="true"><span class="znak"><b>L</b>ucja Korsak</span><small>radca prawny</small></span>
+    </a>
+    <button class="przelacz" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Główne">
+      <a href="#o-mnie">O mnie</a>
+      <a href="#specjalizacje">Specjalizacje</a>
+      <a href="#blog">Blog</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- START -->
+<div data-view="start" data-title="">
+  <section class="hero w">
+    <h1 tabindex="-1">Pomagam firmom podpisywać umowy, których nie trzeba później prostować w sądzie.</h1>
+    <div class="hero-t">
+      <p class="wstep">Prowadzę jednoosobową kancelarię dla przedsiębiorców. Umowy, sprawy pracownicze, nieruchomości i spory – od pierwszej rozmowy do zamknięcia sprawy rozmawiasz ze mną, nie z sekretariatem.</p>
+      <div class="akcje">
+        <a class="cta" href="#kontakt">Umów konsultację</a>
+        <a href="#specjalizacje">Zobacz, czym się zajmuję</a>
+      </div>
+    </div>
+    <figure class="foto">
+      <span class="znak mono" aria-hidden="true"><b>L</b><i>K</i></span>
+      <figcaption>Miejsce na zdjęcie portretowe klienta</figcaption>
+    </figure>
+  </section>
+
+  <div class="w">
+    <section class="sek">
+      <h2>Czym się zajmuję</h2>
+      <ul class="obszary">
+        <li><a href="#specjalizacje/umowy"><h3>Prawo gospodarcze i umowy</h3><p>Umowy handlowe, regulaminy i negocjacje z kontrahentami.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 17.5 19 11.3M12.6 8.6l6.4 2.7-2.7 6.4"/></svg></a></li>
+        <li><a href="#specjalizacje/praca"><h3>Prawo pracy</h3><p>Zatrudnianie, zmiany warunków i rozstania – po stronie pracodawcy.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 17.5 19 11.3M12.6 8.6l6.4 2.7-2.7 6.4"/></svg></a></li>
+        <li><a href="#specjalizacje/nieruchomosci"><h3>Nieruchomości</h3><p>Najem lokali, zakup i sprzedaż, umowy z wykonawcami.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 17.5 19 11.3M12.6 8.6l6.4 2.7-2.7 6.4"/></svg></a></li>
+        <li><a href="#specjalizacje/spory"><h3>Spory sądowe</h3><p>Wezwania, mediacje i reprezentacja przed sądem.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 17.5 19 11.3M12.6 8.6l6.4 2.7-2.7 6.4"/></svg></a></li>
+        <li><a href="#specjalizacje/obsluga"><h3>Stała obsługa firm</h3><p>Prawnik pod ręką w abonamencie, bez działu prawnego na etacie.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 17.5 19 11.3M12.6 8.6l6.4 2.7-2.7 6.4"/></svg></a></li>
+      </ul>
+    </section>
+
+    <section class="sek">
+      <h2>Jak wygląda współpraca</h2>
+      <ol class="kroki">
+        <li><h3>Krótka rozmowa</h3><p>Opisujesz sprawę przez formularz albo podczas spotkania. Mówię wprost, czy mogę pomóc i jakich dokumentów potrzebuję.</p></li>
+        <li><h3>Plan i wycena</h3><p>Po lekturze dokumentów dostajesz plan działania i wycenę na piśmie. Zanim cokolwiek zlecisz, wiesz, ile to będzie kosztować.</p></li>
+        <li><h3>Prowadzenie sprawy</h3><p>Pracuję nad sprawą i na bieżąco informuję, co się dzieje. Każde pismo czytasz, zanim wyjdzie z kancelarii.</p></li>
+      </ol>
+    </section>
+
+    <section class="sek">
+      <h2>Z bloga</h2>
+      <div>
+        <ul class="wpisy">
+          <li><div class="meta"><time datetime="2026-11-18">18 listopada 2026</time><span data-czas="pierwsza-rozmowa">2 min czytania</span></div><h3><a href="#blog/pierwsza-rozmowa">Jak przygotować się do pierwszej rozmowy z prawnikiem</a></h3></li>
+          <li><div class="meta"><time datetime="2026-11-04">4 listopada 2026</time><span data-czas="najem-lokalu-dokumenty">2 min czytania</span></div><h3><a href="#blog/najem-lokalu-dokumenty">Jakie dokumenty zebrać przed podpisaniem umowy najmu lokalu</a></h3></li>
+          <li><div class="meta"><time datetime="2026-10-21">21 października 2026</time><span data-czas="jak-czytac-umowe">2 min czytania</span></div><h3><a href="#blog/jak-czytac-umowe">Jak czytać umowę: pięć miejsc, na które warto spojrzeć dwa razy</a></h3></li>
+        </ul>
+        <a class="dalej" href="#blog">Wszystkie wpisy</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- O MNIE -->
+<div data-view="o-mnie" data-title="O mnie" hidden>
+  <header class="czolo w">
+    <h1 tabindex="-1">Łucja Korsak, radca prawny</h1>
+    <p class="wstep">Od kilkunastu lat pomagam właścicielom firm podejmować decyzje, pod którymi mogą się spokojnie podpisać.</p>
+  </header>
+  <div class="omnie w">
+    <figure class="foto pion">
+      <span class="znak mono" aria-hidden="true"><b>L</b><i>K</i></span>
+      <figcaption>Miejsce na zdjęcie portretowe klienta</figcaption>
+    </figure>
+    <div class="tekst">
+      <p>Zanim otworzyłam własną kancelarię, pracowałam w dziale prawnym spółki produkcyjnej, a potem w kancelarii obsługującej średnie przedsiębiorstwa. Z obu miejsc wyniosłam to samo: prawnik jest potrzebny wtedy, gdy mówi zrozumiale i odpowiada na pytanie, które naprawdę zadano.</p>
+      <p>Dziś pracuję sama i świadomie nie rozbudowuję zespołu. Biorę tyle spraw, ile jestem w stanie poprowadzić osobiście. Każdą umowę czytam od początku do końca, a każde pismo, które wychodzi z kancelarii, klient widzi wcześniej.</p>
+      <p>Po godzinach chodzę po Beskidach i uczę się włoskiego – jedno i drugie dobrze ćwiczy cierpliwość.</p>
+      <dl class="fakty">
+        <dt>Zawód</dt><dd>radca prawny</dd>
+        <dt>Praktyka</dt><dd>od 2011 roku</dd>
+        <dt>Klienci</dt><dd>małe i średnie firmy, wspólnicy, zarządy</dd>
+        <dt>Języki</dt><dd>polski, angielski</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="w">
+    <section class="sek">
+      <h2>Jak pracuję</h2>
+      <ul class="zasady">
+        <li><h3>Mówię po ludzku</h3><p>Opinia ma dwie strony, nie dwadzieścia. Zaczyna się od odpowiedzi, a uzasadnienie jest pod spodem.</p></li>
+        <li><h3>Wycena przed pracą</h3><p>Najpierw zakres i cena na piśmie, potem praca. Bez dopłat, o których dowiadujesz się z faktury.</p></li>
+        <li><h3>Jedna osoba od początku do końca</h3><p>Sprawy nie przekazuję dalej. Wiesz, kto ją prowadzi i z kim rozmawiać.</p></li>
+      </ul>
+    </section>
+    <figure class="foto szer">
+      <span class="znak mono" aria-hidden="true"><b>L</b><i>K</i></span>
+      <figcaption>Miejsce na zdjęcie portretowe klienta – ujęcie w kancelarii</figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- SPECJALIZACJE -->
+<div data-view="specjalizacje" data-title="Specjalizacje" hidden>
+  <header class="czolo w">
+    <h1 tabindex="-1">Specjalizacje</h1>
+    <p class="wstep">Pięć obszarów, w których pracuję na co dzień. Jeśli Twoja sprawa do żadnego nie pasuje, napisz – powiem wprost, czy to temat dla mnie.</p>
+  </header>
+  <div class="w">
+    <section class="sek spec" id="specjalizacje/umowy">
+      <h2>Prawo gospodarcze i umowy</h2>
+      <div>
+        <p>Umowa ma działać wtedy, gdy coś pójdzie nie tak – dopiero wtedy okazuje się, ile jest warta. Przygotowuję i sprawdzam umowy handlowe tak, żeby obie strony rozumiały je tak samo, a zapisy o terminach, płatnościach i odpowiedzialności nie zostawiały pola do domysłów.</p>
+        <p>Pomagam też w negocjacjach: wskazuję, które zapisy są naprawdę ryzykowne, a które można odpuścić, żeby nie przeciągać rozmów.</p>
+        <h3>Typowe sprawy</h3>
+        <ul><li>Umowy sprzedaży, dostawy i współpracy</li><li>Regulaminy i ogólne warunki</li><li>Umowy o zachowaniu poufności</li><li>Przegląd umowy przed podpisaniem</li></ul>
+      </div>
+    </section>
+    <section class="sek spec" id="specjalizacje/praca">
+      <h2>Prawo pracy</h2>
+      <div>
+        <p>Doradzam pracodawcom na każdym etapie zatrudnienia: od wyboru formy współpracy, przez zmiany warunków, po rozstanie. Zależy mi na tym, żeby decyzje kadrowe były dobrze przygotowane i udokumentowane, zanim staną się przedmiotem sporu.</p>
+        <p>Przygotowuję dokumenty, które da się stosować w zwykły dzień pracy, a nie tylko pokazać podczas kontroli.</p>
+        <h3>Typowe sprawy</h3>
+        <ul><li>Umowy o pracę i kontrakty menedżerskie</li><li>Regulaminy pracy i wynagradzania</li><li>Zakaz konkurencji i poufność</li><li>Rozwiązywanie umów z pracownikami</li></ul>
+      </div>
+    </section>
+    <section class="sek spec" id="specjalizacje/nieruchomosci">
+      <h2>Nieruchomości</h2>
+      <div>
+        <p>Lokal, biuro czy hala to zwykle jedno z największych zobowiązań firmy. Sprawdzam stan prawny nieruchomości i umowy, zanim klient złoży podpis – później bywa to trudne i drogie do odwrócenia.</p>
+        <p>Wspieram zarówno najemców, jak i wynajmujących, a przy inwestycjach pomagam ułożyć relacje z wykonawcami.</p>
+        <h3>Typowe sprawy</h3>
+        <ul><li>Najem lokali użytkowych</li><li>Zakup i sprzedaż nieruchomości</li><li>Umowy o roboty budowlane</li><li>Sprawdzenie stanu prawnego przed transakcją</li></ul>
+      </div>
+    </section>
+    <section class="sek spec" id="specjalizacje/spory">
+      <h2>Spory sądowe</h2>
+      <div>
+        <p>Proces jest ostatecznością, ale czasem jedyną drogą. Zanim do niego dojdzie, oceniam szanse, koszty i czas – tak, żeby decyzja o pójściu do sądu była decyzją biznesową, a nie odruchem.</p>
+        <p>Reprezentuję klientów w negocjacjach, mediacjach i przed sądami. O każdym etapie informuję na bieżąco i zwykłym językiem.</p>
+        <h3>Typowe sprawy</h3>
+        <ul><li>Wezwania do zapłaty i odpowiedzi na roszczenia</li><li>Spory z kontrahentami</li><li>Mediacje i ugody</li><li>Reprezentacja przed sądem</li></ul>
+      </div>
+    </section>
+    <section class="sek spec" id="specjalizacje/obsluga">
+      <h2>Stała obsługa firm</h2>
+      <div>
+        <p>Dla firm, które nie potrzebują działu prawnego, ale chcą mieć prawnika pod ręką. W ramach stałej współpracy odpowiadam na bieżące pytania, sprawdzam dokumenty i uczestniczę w ważniejszych rozmowach.</p>
+        <p>Znam firmę, jej umowy i ludzi, więc nie trzeba za każdym razem tłumaczyć wszystkiego od początku.</p>
+        <h3>Typowe sprawy</h3>
+        <ul><li>Bieżące konsultacje</li><li>Przegląd dokumentów przed podpisem</li><li>Udział w negocjacjach</li><li>Porządkowanie wzorów umów</li></ul>
+      </div>
+    </section>
+    <p class="uwaga cichy maly">Opisy mają charakter ogólny i nie stanowią porady prawnej.</p>
+  </div>
+</div>
+
+<!-- BLOG -->
+<div data-view="blog" data-title="Blog" hidden>
+  <header class="czolo w">
+    <h1 tabindex="-1">Blog</h1>
+    <p class="wstep">Krótkie teksty o tym, jak przygotować się do decyzji, które firma podejmuje na piśmie.</p>
+  </header>
+  <div class="w" style="padding-bottom:clamp(3rem,6vw,5rem)">
+    <ul class="wpisy">
+      <li><div class="meta"><time datetime="2026-11-18">18 listopada 2026</time><span data-czas="pierwsza-rozmowa">2 min czytania</span></div><h2><a href="#blog/pierwsza-rozmowa">Jak przygotować się do pierwszej rozmowy z prawnikiem</a></h2><p>Od tego, co przyniesiesz na pierwsze spotkanie, zależy, czy wyjdziesz z planem działania, czy z listą rzeczy do uzupełnienia.</p></li>
+      <li><div class="meta"><time datetime="2026-11-04">4 listopada 2026</time><span data-czas="najem-lokalu-dokumenty">2 min czytania</span></div><h2><a href="#blog/najem-lokalu-dokumenty">Jakie dokumenty zebrać przed podpisaniem umowy najmu lokalu</a></h2><p>Większość potrzebnych dokumentów wynajmujący ma pod ręką – wystarczy o nie poprosić, zanim złożysz podpis.</p></li>
+      <li><div class="meta"><time datetime="2026-10-21">21 października 2026</time><span data-czas="jak-czytac-umowe">2 min czytania</span></div><h2><a href="#blog/jak-czytac-umowe">Jak czytać umowę: pięć miejsc, na które warto spojrzeć dwa razy</a></h2><p>Umowy nie trzeba czytać jak prawnik, żeby zauważyć najważniejsze ryzyka. Wystarczy wiedzieć, gdzie się zatrzymać.</p></li>
+    </ul>
+  </div>
+</div>
+
+<article data-view="blog/pierwsza-rozmowa" data-title="Jak przygotować się do pierwszej rozmowy z prawnikiem" class="w" hidden>
+  <div class="art">
+    <header>
+      <a class="wroc" href="#blog">Blog</a>
+      <h1 tabindex="-1">Jak przygotować się do pierwszej rozmowy z prawnikiem</h1>
+      <div class="meta"><time datetime="2026-11-18">18 listopada 2026</time><span data-czas="pierwsza-rozmowa">2 min czytania</span></div>
+    </header>
+    <div class="proza">
+      <p>Pierwsze spotkanie trwa zwykle niespełna godzinę. Od tego, co na nie przyniesiesz, zależy, czy wyjdziesz z planem działania, czy z listą rzeczy do uzupełnienia.</p>
+      <h2>Spisz, co się wydarzyło – po kolei</h2>
+      <p>Najbardziej pomaga krótka chronologia: kto, co i kiedy zrobił albo napisał. Wystarczy kilkanaście punktów na jednej stronie. Nie oceniaj, co jest ważne z prawnego punktu widzenia – to moja część pracy. Ważne, żeby niczego nie pomijać, także rzeczy niewygodnych.</p>
+      <h2>Zbierz dokumenty i korespondencję</h2>
+      <p>Przynieś wszystko, co dotyczy sprawy, nawet jeśli wydaje się mało istotne:</p>
+      <ul>
+        <li>umowy wraz z aneksami i załącznikami,</li>
+        <li>pisma, wezwania i odpowiedzi na&nbsp;nie,</li>
+        <li>wiadomości e-mail i SMS-y, najlepiej w kolejności,</li>
+        <li>faktury, potwierdzenia przelewów i protokoły odbioru.</li>
+      </ul>
+      <p>Kopie w zupełności wystarczą. Jeśli dokumentów jest dużo, wyślij je wcześniej – przeczytam je przed spotkaniem i szybciej przejdziemy do konkretów.</p>
+      <h2>Zastanów się, czego naprawdę chcesz</h2>
+      <p>To pytanie zadaję zawsze i często okazuje się najtrudniejsze. Odzyskać pieniądze? Utrzymać współpracę z kontrahentem? Zamknąć temat jak najszybciej? Od odpowiedzi zależy, którą drogę wybierzemy, bo rozwiązanie najskuteczniejsze prawnie nie zawsze jest najlepsze dla firmy.</p>
+      <blockquote><p>Dobry cel pierwszej rozmowy to nie „wygrać”, tylko wiedzieć, co zrobić jutro.</p></blockquote>
+      <h2>Zapytaj o koszty i dalsze kroki</h2>
+      <p>Po spotkaniu warto wiedzieć trzy rzeczy: jakie są możliwe scenariusze, co będzie następnym krokiem i ile to będzie kosztować. Jeśli czegoś nie rozumiesz, dopytaj – jasna odpowiedź jest częścią usługi.</p>
+    </div>
+    <footer class="stopka-art">
+      <p class="cichy maly">Wpis ma charakter ogólny i nie stanowi porady prawnej.</p>
+      <div class="autor"><span class="znak mono" aria-hidden="true"><b>L</b><i>K</i></span><p><a href="#o-mnie">Łucja Korsak</a>, radca prawny. Prowadzi jednoosobową kancelarię dla przedsiębiorców.</p></div>
+      <p>Czytaj dalej: <a href="#blog/najem-lokalu-dokumenty">Jakie dokumenty zebrać przed podpisaniem umowy najmu lokalu</a></p>
+    </footer>
+  </div>
+</article>
+
+<article data-view="blog/najem-lokalu-dokumenty" data-title="Jakie dokumenty zebrać przed podpisaniem umowy najmu lokalu" class="w" hidden>
+  <div class="art">
+    <header>
+      <a class="wroc" href="#blog">Blog</a>
+      <h1 tabindex="-1">Jakie dokumenty zebrać przed podpisaniem umowy najmu lokalu</h1>
+      <div class="meta"><time datetime="2026-11-04">4 listopada 2026</time><span data-czas="najem-lokalu-dokumenty">2 min czytania</span></div>
+    </header>
+    <div class="proza">
+      <p>Umowa najmu lokalu wiąże firmę zwykle na lata. Zanim ją podpiszesz, warto zebrać kilka dokumentów – większość z nich wynajmujący ma pod ręką, wystarczy poprosić.</p>
+      <h2>Dokumenty dotyczące lokalu</h2>
+      <ul>
+        <li>aktualne informacje z księgi wieczystej nieruchomości,</li>
+        <li>dokument potwierdzający, że lokal można wykorzystywać na planowaną działalność,</li>
+        <li>rzut lokalu z zaznaczoną powierzchnią,</li>
+        <li>regulamin budynku, jeśli taki obowiązuje.</li>
+      </ul>
+      <p>Dzięki nim wiadomo, kto jest właścicielem, czy lokal nie jest obciążony i czy prowadzenie w nim Twojej działalności jest w ogóle dopuszczalne.</p>
+      <h2>Dokumenty dotyczące wynajmującego</h2>
+      <p>Sprawdź, kto podpisuje umowę i czy ma do tego prawo. Jeśli wynajmującym jest spółka, poproś o aktualne dane z rejestru, a gdy podpisuje pełnomocnik – także o pełnomocnictwo. Gdy lokal wynajmuje osoba, która sama jest najemcą, potrzebna będzie zgoda właściciela na podnajem.</p>
+      <h2>Koszty, których nie widać w czynszu</h2>
+      <p>Czynsz to dopiero początek. Poproś o zestawienie opłat eksploatacyjnych z ostatniego roku, informację o sposobie rozliczania mediów i o zasadach waloryzacji. Zapytaj też, kto płaci za naprawy i przeglądy urządzeń.</p>
+      <blockquote><p>Im więcej wiadomo przed podpisaniem, tym mniej trzeba ustalać po fakcie.</p></blockquote>
+      <h2>Stan lokalu na piśmie</h2>
+      <p>Przed wydaniem lokalu przygotujcie protokół ze zdjęciami: liczniki, ściany, podłogi, instalacje. To najprostszy sposób, żeby przy wyprowadzce nie spierać się o to, co było zniszczone już wcześniej.</p>
+      <p>Z kompletem tych dokumentów sprawdzenie umowy przed podpisaniem zajmuje znacznie mniej czasu.</p>
+    </div>
+    <footer class="stopka-art">
+      <p class="cichy maly">Wpis ma charakter ogólny i nie stanowi porady prawnej.</p>
+      <div class="autor"><span class="znak mono" aria-hidden="true"><b>L</b><i>K</i></span><p><a href="#o-mnie">Łucja Korsak</a>, radca prawny. Prowadzi jednoosobową kancelarię dla przedsiębiorców.</p></div>
+      <p>Czytaj dalej: <a href="#blog/jak-czytac-umowe">Jak czytać umowę: pięć miejsc, na które warto spojrzeć dwa razy</a></p>
+    </footer>
+  </div>
+</article>
+
+<article data-view="blog/jak-czytac-umowe" data-title="Jak czytać umowę: pięć miejsc, na które warto spojrzeć dwa razy" class="w" hidden>
+  <div class="art">
+    <header>
+      <a class="wroc" href="#blog">Blog</a>
+      <h1 tabindex="-1">Jak czytać umowę: pięć miejsc, na które warto spojrzeć dwa razy</h1>
+      <div class="meta"><time datetime="2026-10-21">21 października 2026</time><span data-czas="jak-czytac-umowe">2 min czytania</span></div>
+    </header>
+    <div class="proza">
+      <p>Umowy nie trzeba czytać jak prawnik, żeby zauważyć najważniejsze ryzyka. Wystarczy wiedzieć, gdzie się zatrzymać.</p>
+      <h2>Kto z kim się umawia</h2>
+      <p>Sprawdź pełne nazwy stron i to, kto składa podpis. Umowa podpisana przez osobę, która nie mogła reprezentować firmy, to kłopot dla obu stron.</p>
+      <h2>Co dokładnie jest przedmiotem umowy</h2>
+      <p>Opis tego, co ma zostać zrobione lub dostarczone, powinien być zrozumiały dla kogoś, kto nie brał udziału w rozmowach. Jeśli szczegóły są w załączniku, upewnij się, że załącznik rzeczywiście istnieje i jest podpisywany razem z umową.</p>
+      <h2>Pieniądze i terminy</h2>
+      <p>Ile, kiedy i za co. Zwróć uwagę, od czego liczy się termin płatności i co się dzieje, gdy któraś ze stron się spóźni. Kary umowne przeczytaj dwa razy: czy działają w obie strony i czy mają górną granicę.</p>
+      <h2>Odpowiedzialność</h2>
+      <p>Tu zwykle chowają się zdania, które decydują o wyniku ewentualnego sporu: wyłączenia, ograniczenia, zastrzeżenia. Jeśli po dwukrotnej lekturze nadal nie wiesz, co dane zdanie oznacza, to znak, że trzeba je napisać od nowa, a nie przemilczeć.</p>
+      <blockquote><p>Jeśli nie rozumiesz zdania, nie podpisuj go – poproś, żeby napisano je prościej.</p></blockquote>
+      <h2>Wyjście z umowy</h2>
+      <p>Na jak długo jest zawarta i jak można ją zakończyć? Sprawdź okres wypowiedzenia, automatyczne przedłużenia i to, czy rozwiązanie umowy czegoś nie kosztuje.</p>
+      <p>Ta lista nie zastąpi analizy całej umowy, ale pozwala wyłapać większość miejsc, o które warto zapytać przed podpisaniem.</p>
+    </div>
+    <footer class="stopka-art">
+      <p class="cichy maly">Wpis ma charakter ogólny i nie stanowi porady prawnej.</p>
+      <div class="autor"><span class="znak mono" aria-hidden="true"><b>L</b><i>K</i></span><p><a href="#o-mnie">Łucja Korsak</a>, radca prawny. Prowadzi jednoosobową kancelarię dla przedsiębiorców.</p></div>
+      <p>Czytaj dalej: <a href="#blog/pierwsza-rozmowa">Jak przygotować się do pierwszej rozmowy z prawnikiem</a></p>
+    </footer>
+  </div>
+</article>
+
+<!-- KONTAKT -->
+<div data-view="kontakt" data-title="Kontakt" hidden>
+  <header class="czolo w">
+    <h1 tabindex="-1">Umów konsultację</h1>
+    <p class="wstep">Opisz krótko, z czym przychodzisz. Odpowiadam zwykle w ciągu jednego dnia roboczego i proponuję termin rozmowy.</p>
+  </header>
+  <div class="kontakt w">
+    <form name="kontakt" novalidate>
+      <div class="pole">
+        <label for="f-imie">Imię i nazwisko</label>
+        <input id="f-imie" name="imie" autocomplete="name" required aria-describedby="e-imie">
+        <p class="blad" id="e-imie" hidden>Podaj imię i nazwisko.</p>
+      </div>
+      <div class="dwa">
+        <div class="pole">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+          <p class="blad" id="e-email" hidden>Podaj pełny adres e-mail, na który mam odpowiedzieć.</p>
+        </div>
+        <div class="pole">
+          <label for="f-telefon">Telefon <span>(opcjonalnie)</span></label>
+          <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel">
+        </div>
+      </div>
+      <div class="pole">
+        <label for="f-temat">Czego dotyczy sprawa</label>
+        <select id="f-temat" name="temat">
+          <option>Prawo gospodarcze i umowy</option>
+          <option>Prawo pracy</option>
+          <option>Nieruchomości</option>
+          <option>Spór sądowy</option>
+          <option>Stała obsługa firmy</option>
+          <option>Inna sprawa</option>
+        </select>
+      </div>
+      <div class="pole">
+        <label for="f-wiadomosc">Opis sprawy</label>
+        <textarea id="f-wiadomosc" name="wiadomosc" required aria-describedby="e-wiadomosc"></textarea>
+        <p class="blad" id="e-wiadomosc" hidden>Opisz sprawę choćby jednym zdaniem.</p>
+      </div>
+      <div class="zgoda">
+        <input id="f-zgoda" name="zgoda" type="checkbox" required aria-describedby="e-zgoda">
+        <label for="f-zgoda">Wyrażam zgodę na przetwarzanie moich danych w celu udzielenia odpowiedzi. <span class="cichy">Klauzula zastępcza – treść klauzuli dostarczy kancelaria.</span> Szczegóły w <a href="#polityka-prywatnosci">polityce prywatności</a>.</label>
+        <p class="blad" id="e-zgoda" hidden>Zaznacz zgodę – bez niej nie mogę odpowiedzieć.</p>
+      </div>
+      <div class="wysylka">
+        <button class="cta" type="submit">Wyślij prośbę o konsultację</button>
+        <p class="cichy maly">Wersja pokazowa – nic nie zostanie wysłane.</p>
+      </div>
+    </form>
+    <aside class="dane">
+      <h2>Kancelaria</h2>
+      <p>ul. Przykładowa 12<br>Miasto</p>
+      <p class="cichy maly" style="margin-top:.4rem">Adres zastępczy – właściwy poda kancelaria.</p>
+      <h2>Godziny</h2>
+      <dl><dt>poniedziałek–piątek</dt><dd>9.00–17.00</dd><dt>sobota, niedziela</dt><dd>nieczynne</dd></dl>
+      <p class="cichy maly" style="margin-top:.6rem">Spotkania po wcześniejszym umówieniu, także online.</p>
+    </aside>
+  </div>
+</div>
+
+<div data-view="kontakt/wyslano" data-title="Wiadomość przyjęta" class="w" hidden>
+  <div class="sukces">
+    <span class="znak mono" aria-hidden="true"><b>L</b><i>K</i></span>
+    <h1 tabindex="-1">Dziękuję, wiadomość przyjęta.</h1>
+    <p class="wstep">Odpowiem w ciągu jednego dnia roboczego i zaproponuję termin rozmowy.</p>
+    <dl><dt>Temat</dt><dd id="s-temat">Prawo gospodarcze i umowy</dd></dl>
+    <p class="cichy maly">Wersja pokazowa – formularz działa, ale nic nie zostało wysłane.</p>
+    <div class="akcje">
+      <a class="cta" href="#blog/pierwsza-rozmowa">Jak przygotować się do rozmowy</a>
+      <a href="#start">Wróć na stronę główną</a>
+    </div>
+  </div>
+</div>
+
+<!-- POLITYKA -->
+<div data-view="polityka-prywatnosci" data-title="Polityka prywatności" hidden>
+  <header class="czolo w">
+    <h1 tabindex="-1">Polityka prywatności</h1>
+  </header>
+  <div class="w">
+    <p class="notka">To szkielet dokumentu. Treść polityki prywatności i klauzuli informacyjnej dostarcza kancelaria – poniżej jest przygotowany układ, do którego wystarczy ją wkleić.</p>
+    <ol class="szkielet">
+      <li><h2>Administrator danych</h2><p>Treść dostarczy kancelaria.</p></li>
+      <li><h2>Jakie dane są przetwarzane i w jakim celu</h2><p>Treść dostarczy kancelaria.</p></li>
+      <li><h2>Podstawa przetwarzania</h2><p>Treść dostarczy kancelaria.</p></li>
+      <li><h2>Jak długo dane są przechowywane</h2><p>Treść dostarczy kancelaria.</p></li>
+      <li><h2>Komu dane mogą być przekazywane</h2><p>Treść dostarczy kancelaria.</p></li>
+      <li><h2>Prawa osób, których dane dotyczą</h2><p>Treść dostarczy kancelaria.</p></li>
+      <li><h2>Pliki cookies</h2><p>Treść dostarczy kancelaria.</p></li>
+      <li><h2>Kontakt w sprawach danych osobowych</h2><p>Treść dostarczy kancelaria.</p></li>
+    </ol>
+  </div>
+</div>
+
+<!-- KSIĘGA ZNAKU -->
+<div data-view="ksiega-znaku" data-title="Księga znaku" class="kz" hidden>
+  <header class="kz-czolo w">
+    <div>
+      <h1 tabindex="-1">Księga znaku</h1>
+      <p class="wstep">Łucja Korsak, radca prawny. Wersja mini: znak, kolory, typografia i zasady użycia na kilku stronach.</p>
+    </div>
+    <button class="drukuj" type="button" onclick="print()">Drukuj lub zapisz jako PDF</button>
+  </header>
+  <div class="w">
+    <div class="kz-idea">
+      <span class="znak mono" role="img" aria-label="Monogram ŁK"><b>L</b><i>K</i></span>
+      <p>Dokument drukuje się na czarno, a podpisuje na niebiesko. Znak kancelarii robi to samo: litery mają kolor druku, a kreska litery Ł – kolor atramentu. Kreska jest przedłużona i kończy się na literze K, więc łączy inicjały jednym pociągnięciem pióra.</p>
+    </div>
+
+    <section class="sek">
+      <h2>Wersje znaku</h2>
+      <ul class="kafle">
+        <li><figure><div class="plansza"><span class="logo pion"><span class="znak mono"><b>L</b><i>K</i></span><span><span class="znak"><b>L</b>ucja Korsak</span><small>kancelaria radcy prawnego</small></span></span></div><figcaption><strong>Podstawowa</strong>Papier firmowy, dokumenty, pierwsza strona prezentacji.</figcaption></figure></li>
+        <li><figure><div class="plansza"><span class="logo poz"><span class="znak mono"><b>L</b><i>K</i></span><span><span class="znak"><b>L</b>ucja Korsak</span><small>radca prawny</small></span></span></div><figcaption><strong>Pozioma</strong>Nagłówek strony, stopka maila, wąskie miejsca.</figcaption></figure></li>
+        <li><figure><div class="plansza"><span class="znak mono" style="font-size:5rem"><b>L</b><i>K</i></span></div><figcaption><strong>Sam monogram</strong>Pieczątka, profil w mediach społecznościowych, teczka.</figcaption></figure></li>
+        <li><figure><div class="plansza"><span class="logo poz jeden"><span class="znak mono jeden"><b>L</b><i>K</i></span><span><span class="znak jeden"><b>L</b>ucja Korsak</span><small>radca prawny</small></span></span></div><figcaption><strong>Jednokolorowa</strong>Faks, tłoczenie, grawer, druk jednym kolorem.</figcaption></figure></li>
+        <li><figure><div class="plansza na-ciemnym"><span class="logo poz"><span class="znak mono"><b>L</b><i>K</i></span><span><span class="znak"><b>L</b>ucja Korsak</span><small>radca prawny</small></span></span></div><figcaption><strong>Na ciemnym tle</strong>Litery białe, kreska w jaśniejszym odcieniu atramentu.</figcaption></figure></li>
+        <li><figure><div class="plansza"><div class="fav"><img src="favicon.svg" width="64" height="64" alt="Favicon: litera Ł z niebieską kreską na ciemnym kwadracie"><img src="favicon.svg" width="32" height="32" alt=""><img src="favicon.svg" width="16" height="16" alt=""></div></div><figcaption><strong>Favicon</strong>Sama litera Ł z kreską – czytelna nawet w 16 pikselach.</figcaption></figure></li>
+      </ul>
+    </section>
+
+    <section class="sek">
+      <h2>Konstrukcja i pole ochronne</h2>
+      <div class="konstr">
+        <div class="rys" aria-hidden="true">
+          <u class="g1"><span>wysokość wersalików</span></u>
+          <u class="g2"><span>linia bazowa</span></u>
+          <span class="znak mono"><b>L</b><i>K</i></span>
+          <span class="kat"><span>24°</span></span>
+        </div>
+        <ul class="punkty">
+          <li>Litery pochodzą z kroju Brygada 1918 w odmianie Medium i nie są modyfikowane.</li>
+          <li>Kreska jest nachylona pod kątem 24° i ma grubość najcieńszych elementów liter.</li>
+          <li>Kreska zaczyna się przed literą Ł, przecina jej pion w połowie wysokości i kończy się dokładnie na pionie litery K.</li>
+          <li>W nazwie „Łucja Korsak” kreska ma ten sam kąt, ale zwykłą długość.</li>
+        </ul>
+        <div>
+          <div class="ochr"><span class="logo pion"><span class="znak mono"><b>L</b><i>K</i></span><span><span class="znak"><b>L</b>ucja Korsak</span><small>kancelaria radcy prawnego</small></span></span></div>
+        </div>
+        <ul class="punkty">
+          <li>Pole ochronne ma szerokość x z każdej strony znaku. W tym polu nie umieszcza się tekstu, zdjęć ani krawędzi formatu.</li>
+          <li>Miara x to połowa wysokości litery K w monogramie.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sek">
+      <h2>Minimalna wielkość</h2>
+      <dl class="minimum">
+        <div><dt><span class="znak mono" style="font-size:1.5rem"><b>L</b><i>K</i></span></dt><dd>Monogram: 16&nbsp;px wysokości na ekranie, 6&nbsp;mm w druku<span>Poniżej tej wielkości kreska przestaje być czytelna.</span></dd></div>
+        <div><dt><span class="logo poz" style="font-size:.625rem"><span class="znak mono"><b>L</b><i>K</i></span><span><span class="znak"><b>L</b>ucja Korsak</span><small>radca prawny</small></span></span></dt><dd>Wersja pozioma: 110&nbsp;px szerokości na ekranie, 30&nbsp;mm w druku<span>W mniejszych formatach używa się samego monogramu.</span></dd></div>
+        <div><dt><img src="favicon.svg" width="16" height="16" alt=""></dt><dd>Favicon: 16&nbsp;px<span>Jedyna wersja uproszczona – bez litery K i bez szeryfów.</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="sek">
+      <h2>Kolory</h2>
+      <div>
+        <ul class="kolory">
+          <li><i style="background:#141A2E"></i><strong>Druk</strong><code>#141A2E</code><code>RGB 20, 26, 46</code><span>Litery znaku, tekst, ciemne tła.</span></li>
+          <li><i style="background:#2443D9"></i><strong>Atrament</strong><code>#2443D9</code><code>RGB 36, 67, 217</code><span>Kreska znaku, główny przycisk, podkreślenia linków.</span></li>
+          <li><i style="background:#93A5FF"></i><strong>Atrament jasny</strong><code>#93A5FF</code><code>RGB 147, 165, 255</code><span>Kreska znaku wyłącznie na ciemnym tle.</span></li>
+          <li><i style="background:#EEF1F6"></i><strong>Mgła</strong><code>#EEF1F6</code><code>RGB 238, 241, 246</code><span>Tła pomocnicze, pola na zdjęcia.</span></li>
+          <li><i style="background:#FCFCFA"></i><strong>Papier</strong><code>#FCFCFA</code><code>RGB 252, 252, 250</code><span>Tło strony i dokumentów.</span></li>
+        </ul>
+        <div class="proporcje" role="img" aria-label="Proporcje kolorów: papier około 70%, druk 18%, mgła 8%, atrament 4%"><i style="flex:70;background:#FCFCFA"></i><i style="flex:8;background:#EEF1F6"></i><i style="flex:18;background:#141A2E"></i><i style="flex:4;background:#2443D9"></i></div>
+        <p class="cichy maly">Proporcje: papieru jest najwięcej, atramentu najmniej. Niebieski działa tylko wtedy, gdy pojawia się rzadko – jak podpis na stronie.</p>
+      </div>
+    </section>
+
+    <section class="sek">
+      <h2>Typografia</h2>
+      <div>
+        <div class="kroj">
+          <p class="aa" style="font-family:var(--szeryf);font-weight:500">Brygada 1918</p>
+          <p style="font:400 1.5rem/1.3 var(--szeryf)">Aa Ąą Ćć Ęę Łł Ńń Óó Śś Źź Żż 0123456789</p>
+          <p class="cichy">Krój szeryfowy zaprojektowany w Polsce w 1928 roku i odtworzony cyfrowo w 2018. Polskie znaki są w nim narysowane od początku, a nie dorobione. Służy do nagłówków i dłuższych tekstów na blogu.</p>
+        </div>
+        <div class="kroj">
+          <p class="aa" style="font-weight:700">Lato</p>
+          <p style="font-size:1.5rem;line-height:1.3">Aa Ąą Ćć Ęę Łł Ńń Óó Śś Źź Żż 0123456789</p>
+          <p class="cichy">Polski krój bezszeryfowy z 2010 roku. Spokojny i czytelny w małych rozmiarach: menu, formularze, krótkie opisy, dane kontaktowe.</p>
+        </div>
+        <dl class="proby">
+          <div><dt>Nagłówek strony<br>Brygada Medium, 56/60</dt><dd style="font:500 clamp(2rem,5vw,3.5rem)/1.07 var(--szeryf);letter-spacing:-.02em">Umowy, które działają</dd></div>
+          <div><dt>Nagłówek sekcji<br>Brygada Medium, 34/38</dt><dd style="font:500 clamp(1.625rem,3vw,2.125rem)/1.12 var(--szeryf)">Jak wygląda współpraca</dd></div>
+          <div><dt>Tekst wpisu<br>Brygada Regular, 19/32</dt><dd style="font:400 1.1875rem/1.7 var(--szeryf)">Umowy nie trzeba czytać jak prawnik, żeby zauważyć najważniejsze ryzyka.</dd></div>
+          <div><dt>Tekst podstawowy<br>Lato Regular, 17/27</dt><dd>Sprawdzam stan prawny nieruchomości i umowy, zanim klient złoży podpis.</dd></div>
+          <div><dt>Etykiety i przyciski<br>Lato Bold, 15–16</dt><dd style="font-weight:700;font-size:.9375rem">Imię i nazwisko</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sek" id="ksiega-znaku/tak-i-nie">
+      <h2>Tak i nie</h2>
+      <ul class="kafle tn">
+        <li><figure><div class="plansza"><span class="znak mono"><b>L</b><i>K</i></span></div><figcaption><strong>Tak</strong>Na papierze i jasnych tłach – wersja podstawowa.</figcaption></figure></li>
+        <li><figure><div class="plansza na-ciemnym"><span class="znak mono"><b>L</b><i>K</i></span></div><figcaption><strong>Tak</strong>Na ciemnym tle – białe litery i jaśniejsza kreska.</figcaption></figure></li>
+        <li class="nie"><figure><div class="plansza"><span class="znak mono" style="transform:scaleX(1.45)"><b>L</b><i>K</i></span></div><figcaption><strong>Nie</strong>Nie rozciągaj, nie ściskaj i nie pochylaj znaku.</figcaption></figure></li>
+        <li class="nie"><figure><div class="plansza"><span class="znak mono" style="--kreska:#D9482B"><b>L</b><i>K</i></span></div><figcaption><strong>Nie</strong>Nie zmieniaj koloru kreski.</figcaption></figure></li>
+        <li class="nie"><figure><div class="plansza"><span class="znak mono" style="--kreska:transparent"><b>L</b><i>K</i></span></div><figcaption><strong>Nie</strong>Nie usuwaj kreski – bez niej to inne inicjały.</figcaption></figure></li>
+        <li class="nie"><figure><div class="plansza" style="background:#5F6B8C"><span class="znak mono"><b>L</b><i>K</i></span></div><figcaption><strong>Nie</strong>Nie umieszczaj znaku na tle o słabym kontraście.</figcaption></figure></li>
+      </ul>
+    </section>
+
+    <section class="sek" id="ksiega-znaku/zastosowania">
+      <h2>Zastosowania</h2>
+      <div class="zast">
+        <figure style="margin:0">
+          <div class="wizytowki">
+            <div class="wizytowka na-ciemnym"><span class="znak mono" role="img" aria-label="Monogram ŁK"><b>L</b><i>K</i></span></div>
+            <div class="wizytowka" style="background:#fff">
+              <p><span class="znak"><b>L</b>ucja Korsak</span><br><span class="cichy">radca prawny</span></p>
+              <p class="cichy">ul. Przykładowa 12, Miasto<br>telefon i e-mail – dane kancelarii</p>
+            </div>
+          </div>
+          <figcaption class="cichy maly" style="margin-top:.9rem">Wizytówka 90 × 50 mm: awers z monogramem, rewers z danymi.</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <div class="mail">
+            <p>Temat: Projekt umowy – uwagi</p>
+            <div>
+              <p>Z poważaniem</p>
+              <span class="logo poz"><span class="znak mono"><b>L</b><i>K</i></span><span><span class="znak"><b>L</b>ucja Korsak</span><small>radca prawny</small></span></span>
+              <small>ul. Przykładowa 12, Miasto<br>Wiadomość jest przeznaczona wyłącznie dla adresata.</small>
+            </div>
+          </div>
+          <figcaption class="cichy maly" style="margin-top:.9rem">Stopka maila: wersja pozioma, pod nią adres i krótka formuła.</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <div class="karta"><img src="favicon.svg" width="16" height="16" alt="">Łucja Korsak, radca prawny</div>
+          <figcaption class="cichy maly" style="margin-top:.9rem;border-top:1px solid var(--linia);padding-top:.9rem">Favicon na karcie przeglądarki.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <p class="podpisano cichy maly">Księga znaku, wersja 1.0. Projekt przykładowy – kancelaria i treści są fikcyjne.</p>
+  </div>
+</div>
+
+</main>
+
+<section class="zaproszenie">
+  <div class="w">
+    <div>
+      <h2>Opowiedz, z czym przychodzisz.</h2>
+      <p class="wstep">Pierwsza rozmowa służy temu, żeby ustalić, czy i jak mogę pomóc. Odpowiadam zwykle w ciągu jednego dnia roboczego.</p>
+      <div class="akcje"><a class="cta" href="#kontakt">Umów konsultację</a></div>
+    </div>
+    <div class="dane">
+      <p>ul. Przykładowa 12, Miasto</p>
+      <p class="cichy">poniedziałek–piątek 9.00–17.00</p>
+    </div>
+  </div>
+</section>
+
+<footer class="dol na-ciemnym">
+  <div class="w">
+    <span class="logo pion"><span class="znak mono" role="img" aria-label="Monogram ŁK"><b>L</b><i>K</i></span><span><span class="znak" role="img" aria-label="Łucja Korsak"><b>L</b>ucja Korsak</span><small>kancelaria radcy prawnego</small></span></span>
+    <nav aria-label="Stopka">
+      <ul>
+        <li><a href="#o-mnie">O mnie</a></li>
+        <li><a href="#specjalizacje">Specjalizacje</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="#polityka-prywatnosci">Polityka prywatności</a></li>
+        <li><a href="#ksiega-znaku">Księga znaku</a></li>
+      </ul>
+    </nav>
+    <address>ul. Przykładowa 12, Miasto<br>poniedziałek–piątek 9.00–17.00</address>
+    <div class="drobne">
+      <p>Projekt przykładowy – wersja pokazowa, dane są przykładowe. Kancelaria i treści są fikcyjne.</p>
+      <p>Układ przygotowany do odtworzenia w WordPressie (Kadence): każda sekcja to osobny blok, blog w edytorze.</p>
+      <p>Projekt: Marcin</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var NAZWA='Łucja Korsak, radca prawny', TYTUL=document.title;
+  var widoki=[].slice.call(document.querySelectorAll('[data-view]'));
+  var gora=document.querySelector('.gora'), przelacz=document.querySelector('.przelacz');
+  var pamiec={};
+  function czytaj(k){try{return JSON.parse(localStorage.getItem('kancelaria-'+k))||pamiec[k]}catch(e){return pamiec[k]}}
+  function zapisz(k,v){pamiec[k]=v;try{v==null?localStorage.removeItem('kancelaria-'+k):localStorage.setItem('kancelaria-'+k,JSON.stringify(v))}catch(e){}}
+
+  // Polska typografia: jednoliterowe spójniki i przyimki nie zostają na końcu wiersza
+  try{
+    var sierotki=new RegExp('(?<=^|[\\s(„])([aiouwzAIOUWZ])\\s+','g');
+    var tw=document.createTreeWalker(document.querySelector('main').parentNode,NodeFilter.SHOW_TEXT),t;
+    while(t=tw.nextNode()) if(!/^(SCRIPT|STYLE)$/.test(t.parentNode.nodeName)) t.nodeValue=t.nodeValue.replace(sierotki,'$1 ');
+  }catch(e){}
+
+  // Czas czytania liczony z treści wpisu
+  function minuty(tekst){return Math.max(1,Math.ceil(tekst.trim().split(/\s+/).length/200))}
+  console.assert(minuty(new Array(361).join('a '))===2,'minuty()');
+  widoki.forEach(function(w){
+    var p=w.querySelector('.proza'); if(!p) return;
+    var slug=w.dataset.view.split('/')[1], m=minuty(p.textContent);
+    document.querySelectorAll('[data-czas="'+slug+'"]').forEach(function(s){s.textContent=m+' min czytania'});
+  });
+
+  function menu(otw){gora.classList.toggle('otw',otw);przelacz.setAttribute('aria-expanded',otw);przelacz.textContent=otw?'Zamknij':'Menu'}
+  przelacz.addEventListener('click',function(){menu(!gora.classList.contains('otw'))});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+
+  var pierwszy=true;
+  function trasa(){
+    var h=decodeURIComponent(location.hash.slice(1))||'start';
+    var w=widoki.filter(function(x){return x.dataset.view===h})[0], cel=null;
+    if(!w){cel=document.getElementById(h);w=cel&&cel.closest('[data-view]')||widoki[0]}
+    var v=w.dataset.view, glowny=v.split('/')[0];
+    widoki.forEach(function(x){x.hidden=x!==w});
+    document.body.dataset.v=v;
+    document.title=w.dataset.title?w.dataset.title+' – '+NAZWA:TYTUL;
+    document.querySelectorAll('.menu a').forEach(function(a){a.getAttribute('href')==='#'+glowny?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+    document.querySelectorAll('[data-czesc]').forEach(function(a){(a.dataset.czesc==='ksiega')===(v==='ksiega-znaku')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+    if(v==='kontakt/wyslano'){var o=czytaj('ostatnia');if(o&&o.temat)document.getElementById('s-temat').textContent=o.temat}
+    menu(false);
+    if(cel)cel.scrollIntoView();else if(!pierwszy)scrollTo(0,0);
+    if(!pierwszy){var n=w.querySelector('h1');n&&n.focus({preventScroll:true})}
+    pierwszy=false;
+  }
+  addEventListener('hashchange',trasa);trasa();
+
+  // Formularz: szkic w localStorage, walidacja po polsku, wysyłka symulowana
+  var f=document.forms.kontakt, POLA=['imie','email','telefon','temat','wiadomosc'];
+  var szkic=czytaj('szkic');
+  if(szkic)POLA.forEach(function(p){if(szkic[p])f[p].value=szkic[p]});
+  function sprawdz(el){var ok=el.checkValidity()&&(el.type==='checkbox'||el.value.trim()!=='');el.setAttribute('aria-invalid',!ok);document.getElementById('e-'+el.name).hidden=ok;return ok}
+  f.addEventListener('input',function(e){
+    var s={};POLA.forEach(function(p){s[p]=f[p].value});zapisz('szkic',s);
+    if(e.target.getAttribute('aria-invalid')==='true')sprawdz(e.target);
+  });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var zle=[].filter.call(f.querySelectorAll('[required]'),function(el){return !sprawdz(el)});
+    if(zle.length){zle[0].focus();return}
+    zapisz('ostatnia',{temat:f.temat.value});zapisz('szkic',null);f.reset();
+    location.hash='kontakt/wyslano';
+  });
+
+})();
+</script>
+</body>
+</html>

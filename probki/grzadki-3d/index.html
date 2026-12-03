@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Rządek – drewniane grządki podwyższone na wymiar | konfigurator 3D</title>
+<meta name="description" content="Modułowe grządki podwyższone z litego drewna na ogród, taras i balkon. Ułóż swój wymiar w konfiguratorze 3D, wybierz drewno i kolor – cenę zobaczysz od razu.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Rządek">
+<meta property="og:title" content="Rządek – grządki podwyższone na wymiar, deska po desce">
+<meta property="og:description" content="Ułóż grządkę w konfiguratorze 3D: wymiar, drewno, kolor i dodatki. Cena przelicza się od razu.">
+<meta property="og:image" content="https://marcinprojekty.github.io/probki/grzadki-3d/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ECEDE5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2322362C'/%3E%3Crect x='6' y='7' width='20' height='4.5' rx='1' fill='%23B4234C'/%3E%3Crect x='6' y='13.75' width='20' height='4.5' rx='1' fill='%23ECEDE5'/%3E%3Crect x='6' y='20.5' width='20' height='4.5' rx='1' fill='%23ECEDE5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
+<style>
+:root{
+  --len:#ECEDE5; --papier:#F8F8F3; --ziemia:#211A14; --kora:#5B5249; --rzodkiew:#B4234C; --rzodkiew-c:#8F1838;
+  --jarmuz:#22362C; --linia:rgba(33,26,20,.16); --linia-m:rgba(33,26,20,.32);
+  --fd:'Bricolage Grotesque',system-ui,sans-serif; --ft:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.22,.8,.3,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--len);color:var(--ziemia);font:400 1.0625rem/1.55 var(--ft);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset,table{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+a{color:inherit}
+img,canvas,svg{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rzodkiew);outline-offset:3px;border-radius:4px}
+h1,h2{font-family:var(--fd);font-stretch:82%;font-weight:800;letter-spacing:-.025em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(2.7rem,11.5vw,5.6rem)}
+h2{font-size:clamp(2rem,7.4vw,3.5rem)}
+h3{font:700 1.15rem/1.25 var(--fd);letter-spacing:-.01em}
+.kontener{width:min(1180px,100%);margin-inline:auto;padding-inline:20px}
+.sekcja{padding-block:clamp(64px,10vw,128px)}
+h2+.lead{margin-top:16px}
+.lead{color:var(--kora);max-width:56ch;font-size:1.0625rem}
+.drobne{font-size:.875rem;color:var(--kora)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skok{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ziemia);color:var(--len);padding:12px 16px;border-radius:8px}
+.skok:focus{top:12px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:8px;border:1.5px solid var(--ziemia);background:transparent;font-weight:650;text-decoration:none;cursor:pointer;transition:transform .12s var(--ease),background .15s,color .15s,box-shadow .15s}
+.btn:hover{background:var(--ziemia);color:var(--len)}
+.btn:active{transform:scale(.97)}
+.btn.glowny{background:var(--rzodkiew);border-color:var(--rzodkiew);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 22px -12px rgba(143,24,56,.9)}
+.btn.glowny:hover{background:var(--rzodkiew-c);border-color:var(--rzodkiew-c);color:#fff}
+.link{font-weight:600;text-underline-offset:4px;text-decoration-thickness:1.5px;display:inline-flex;align-items:center;min-height:44px}
+
+/* nagłówek */
+.gora{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.marka{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 1.45rem/1 var(--fd);font-stretch:82%;letter-spacing:-.02em;min-height:44px}
+.marka svg{width:26px;height:22px}
+.gora nav{display:flex;align-items:center;gap:4px}
+.gora nav a{display:none;padding:0 12px;min-height:44px;align-items:center;text-decoration:none;font-weight:550;font-size:.98rem;border-radius:8px}
+.gora nav a:hover{background:rgba(33,26,20,.07)}
+.gora nav a.zawsze{display:inline-flex;border:1.5px solid var(--linia-m);padding:0 16px}
+
+/* widoki 3D */
+.widok{position:relative}
+.widok canvas{width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-3px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.widok canvas:active{cursor:grabbing}
+.bez3d .widok canvas{display:none}
+.bez3d .widok::after{content:'Model 3D nie wczytał się. Sprawdź połączenie z internetem i odśwież stronę.';position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--kora);font-size:.95rem}
+.obroc{display:flex;align-items:center;gap:8px;font-size:.84rem;color:var(--kora)}
+.obroc svg{width:18px;height:18px;flex:none}
+
+/* hero */
+.hero{padding-bottom:clamp(40px,7vw,88px)}
+.hero-uklad{display:grid;gap:8px}
+.hero h1{margin-top:clamp(12px,3vw,40px)}
+.hero .lead{margin-top:16px}
+.hero .widok{height:min(40svh,330px);margin-inline:-20px}
+.hero .widok::before{content:'';position:absolute;inset:18% 4% 0;border-radius:50%;background:radial-gradient(closest-side,var(--papier),rgba(248,248,243,0));pointer-events:none}
+.hero .widok canvas{position:relative}
+.hero-akcje{display:grid;gap:6px}
+.hero-akcje .btn{width:100%}
+.hero-cena{font-size:.95rem;color:var(--kora);margin-top:6px}
+.hero-cena strong{color:var(--ziemia);font-weight:700}
+.hero .obroc{justify-content:center;margin-top:-4px;margin-bottom:10px}
+
+/* budowa – animacja przy przewijaniu */
+#budowa{background:var(--jarmuz);color:var(--len);height:300vh;position:relative}
+.bud-st{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding-block:28px 28px;overflow:hidden}
+#budowa h2{max-width:14ch}
+#budowa .widok{min-height:0;height:100%;margin-inline:-20px}
+.bud-pasek{height:3px;background:rgba(236,237,229,.18);border-radius:2px;margin-bottom:18px;overflow:hidden}
+.bud-pasek i{display:block;height:100%;width:100%;background:var(--len);transform-origin:left;transform:scaleX(0)}
+.kroki{display:grid;counter-reset:krok}
+.kroki li{grid-area:1/1;counter-increment:krok;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;opacity:0;transform:translateY(8px);transition:opacity .22s var(--ease),transform .22s var(--ease)}
+.kroki li.akt{opacity:1;transform:none}
+.kroki li::before{content:counter(krok);grid-row:span 2;font:800 2.6rem/1 var(--fd);font-stretch:80%;min-width:1.1ch}
+.kroki h3{font-size:1.3rem;align-self:end}
+.kroki p{color:rgba(236,237,229,.78);font-size:.98rem;max-width:44ch}
+
+/* zalety */
+.zalety{display:grid;gap:0;margin-top:clamp(28px,5vw,56px);border-top:1.5px solid var(--ziemia)}
+.zalety li{display:grid;grid-template-columns:104px 1fr;gap:18px;padding-block:22px;border-bottom:1px solid var(--linia)}
+.miara{font:800 1.9rem/1 var(--fd);font-stretch:80%;letter-spacing:-.02em;white-space:nowrap}
+.miara small{display:block;font:600 .8rem/1.2 var(--ft);letter-spacing:0;color:var(--kora);margin-top:10px;padding-top:8px;position:relative;border-top:1.5px solid var(--ziemia);white-space:normal}
+.miara small::before,.miara small::after{content:'';position:absolute;top:-6px;width:1.5px;height:10px;background:var(--ziemia)}
+.miara small::before{left:0}.miara small::after{right:0}
+.zalety p{color:var(--kora);margin-top:6px;max-width:46ch}
+
+/* konfigurator */
+#konfigurator{background:var(--papier);padding-bottom:clamp(40px,8vw,112px)}
+.konf{display:grid;gap:8px;margin-top:20px}
+.konf-widok{position:sticky;top:0;z-index:4;background:var(--papier);margin-inline:-20px;padding-inline:20px;border-bottom:1px solid var(--linia)}
+#w-konf{height:min(38svh,320px)}
+.etyk{position:absolute;left:0;top:0;padding:3px 8px;border-radius:5px;background:var(--ziemia);color:var(--len);font:650 .78rem/1.2 var(--ft);white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.param{position:absolute;left:0;right:0;bottom:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.param div{background:rgba(248,248,243,.86);border:1px solid var(--linia);border-radius:6px;padding:4px 8px;font-size:.76rem;white-space:nowrap;line-height:1.25;backdrop-filter:blur(6px)}
+.param dt{display:inline;color:var(--kora)}
+.param dd{display:inline;font-weight:650;font-variant-numeric:tabular-nums}
+.konf-widok .obroc{position:absolute;right:20px;top:10px}
+.opcje{display:grid;gap:26px;padding-top:22px}
+legend{font:700 1.02rem/1.2 var(--fd);margin-bottom:10px;padding:0}
+.chipy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chip,.karta{position:relative;display:block}
+.chip input,.karta input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span{display:grid;place-items:center;align-content:center;min-height:50px;padding:4px;border:1.5px solid var(--linia-m);border-radius:8px;background:var(--papier);font-weight:650;font-variant-numeric:tabular-nums;text-align:center;line-height:1.15;transition:background .14s,border-color .14s,color .14s}
+.chip small{font-weight:500;font-size:.74rem;opacity:.72}
+.chip input:checked+span{background:var(--ziemia);border-color:var(--ziemia);color:var(--len)}
+.chip input:focus-visible+span,.karta input:focus-visible+span{outline:3px solid var(--rzodkiew);outline-offset:2px}
+.karty{display:grid;gap:8px}
+.karta-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border:1.5px solid var(--linia-m);border-radius:8px;background:var(--papier);transition:border-color .14s,box-shadow .14s}
+.karta-in b{display:block;font-weight:650;line-height:1.25}
+.karta-in small{display:block;color:var(--kora);font-size:.84rem;line-height:1.3}
+.karta-in em{font-style:normal;font-size:.86rem;font-weight:600;color:var(--kora);white-space:nowrap;font-variant-numeric:tabular-nums}
+.karta input:checked+.karta-in{border-color:var(--ziemia);box-shadow:inset 0 0 0 1.5px var(--ziemia)}
+.probka{width:34px;height:34px;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(0,0,0,.08)),repeating-linear-gradient(90deg,rgba(60,35,10,.16) 0 1px,transparent 1px 7px),var(--k);box-shadow:inset 0 0 0 1px rgba(33,26,20,.25)}
+.znak{width:24px;height:24px;border-radius:6px;border:1.5px solid var(--linia-m);display:grid;place-items:center}
+.znak svg{width:14px;height:14px;opacity:0;transform:scale(.6);transition:opacity .12s,transform .16s var(--ease)}
+.karta input:checked+.karta-in .znak{background:var(--ziemia);border-color:var(--ziemia);color:var(--len)}
+.karta input:checked+.karta-in .znak svg{opacity:1;transform:none}
+.kolory .chip span{grid-template-rows:auto auto;gap:5px;padding:9px 2px 7px;font-size:.84rem;min-height:74px}
+.kolory .probka{width:30px;height:30px;border-radius:50%}
+.uwaga{font-size:.9rem;line-height:1.45;padding:12px 14px;border-radius:8px;background:#F3E3C3;color:#4A3408;margin-top:10px}
+.rachunek h3{margin-bottom:6px}
+.rachunek table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rachunek th{text-align:left;font-weight:500;padding:10px 12px 10px 0;line-height:1.3}
+.rachunek th small{display:block;color:var(--kora);font-size:.82rem}
+.rachunek td{text-align:right;white-space:nowrap;font-weight:600;vertical-align:top;padding-block:10px}
+.rachunek tr{border-top:1px solid var(--linia)}
+.rachunek tr.razem{border-top:1.5px solid var(--ziemia)}
+.rachunek tr.razem th,.rachunek tr.razem td{font-weight:750}
+.pasek{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:var(--papier);border-top:1px solid var(--linia);box-shadow:0 -14px 30px -22px rgba(33,26,20,.5);transform:translateY(110%);transition:transform .24s var(--ease)}
+.w-konf .pasek{transform:none}
+.pasek-cena{display:grid;line-height:1.1}
+.pasek-cena span{font-size:.78rem;color:var(--kora)}
+.pasek-cena strong{font:800 1.7rem/1 var(--fd);font-stretch:82%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pasek .btn{padding-inline:16px;flex:none}
+
+/* wymiary */
+.tab{width:100%;border-collapse:collapse;margin-top:clamp(24px,4vw,44px);border-top:1.5px solid var(--ziemia)}
+.tab th,.tab td{text-align:left;padding:14px 0;border-bottom:1px solid var(--linia);vertical-align:top;line-height:1.4}
+.tab th{font-weight:650;width:34%;padding-right:14px}
+.tab td{color:var(--kora)}
+.tab thead th{font-size:.84rem;color:var(--kora);font-weight:600;width:auto}
+.tab.drewna td:last-child,.tab.drewna th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tab.drewna td{color:var(--ziemia)}
+.wym-uklad{display:grid;gap:40px}
+.wym-uklad h3{font-size:1.3rem;margin-top:8px}
+
+/* galeria */
+#galeria{background:var(--papier)}
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:clamp(24px,4vw,44px)}
+.kafel{display:grid;grid-template-rows:auto 1fr;padding:0;border:0;border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;background:var(--t,#DDE2D3);transition:transform .2s var(--ease)}
+.kafel:first-child{grid-column:1/-1}
+.kafel:hover{transform:translateY(-2px)}
+.kafel::before{content:'';grid-area:1/1;aspect-ratio:4/3}
+.kafel img{grid-area:1/1;width:100%;aspect-ratio:4/3;object-fit:contain}
+.kafel-opis{padding:0 12px 12px;font-size:.78rem;line-height:1.3;color:var(--o,var(--kora))}
+.kafel-opis b{display:block;font:700 .95rem/1.2 var(--fd);color:var(--ob,var(--ziemia));font-variant-numeric:tabular-nums}
+.kafel.ciemny{--o:rgba(236,237,229,.75);--ob:var(--len)}
+
+/* FAQ */
+.faq{margin-top:clamp(24px,4vw,44px);border-top:1.5px solid var(--ziemia);max-width:820px}
+.faq details{border-bottom:1px solid var(--linia)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding-block:14px;cursor:pointer;list-style:none;font:700 1.08rem/1.3 var(--fd)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'';flex:none;width:14px;height:14px;background:linear-gradient(var(--ziemia),var(--ziemia)) center/100% 2px no-repeat,linear-gradient(var(--ziemia),var(--ziemia)) center/2px 100% no-repeat;transition:transform .2s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--kora);padding-bottom:20px;max-width:64ch}
+
+/* formularz */
+#zapytanie{background:var(--jarmuz);color:var(--len)}
+#zapytanie .lead{color:rgba(236,237,229,.78)}
+.zap-uklad{display:grid;gap:28px;margin-top:28px}
+.wariant{background:rgba(236,237,229,.08);border:1px solid rgba(236,237,229,.2);border-radius:10px;padding:18px}
+.wariant.blysk{animation:blysk .9s var(--ease)}
+@keyframes blysk{0%{background:rgba(236,237,229,.32)}100%{background:rgba(236,237,229,.08)}}
+.wariant h3{font-size:1rem;color:rgba(236,237,229,.75);font-weight:600;font-family:var(--ft)}
+.wariant output{display:block}
+.wariant .w-tyt{font:800 1.5rem/1.1 var(--fd);font-stretch:82%;margin-top:6px;font-variant-numeric:tabular-nums}
+.wariant dl{margin-top:12px;display:grid;gap:5px;font-size:.95rem}
+.wariant dl div{display:flex;justify-content:space-between;gap:16px}
+.wariant dt{color:rgba(236,237,229,.7)}
+.wariant dd{text-align:right;font-weight:600}
+.wariant .w-cena{margin-top:14px;padding-top:12px;border-top:1px solid rgba(236,237,229,.25);display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.wariant .w-cena b{font:800 1.6rem/1 var(--fd);font-stretch:82%}
+.wariant .link{color:var(--len);font-size:.92rem;margin-top:6px}
+.pola{display:grid;gap:16px}
+.pole label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+.pole label span{font-weight:400;opacity:.7}
+.pole input,.pole textarea{width:100%;min-height:52px;padding:12px 14px;border-radius:8px;border:1.5px solid rgba(236,237,229,.35);background:rgba(236,237,229,.06);color:var(--len);font-size:1rem}
+.pole textarea{min-height:96px;resize:vertical}
+.pole input:focus-visible,.pole textarea:focus-visible{outline:3px solid #fff;outline-offset:1px;border-color:#fff}
+.pole [aria-invalid=true]{border-color:#FFB3C4}
+.blad{color:#FFC2CF;font-size:.88rem;margin-top:6px}
+#formularz .btn{width:100%;border-color:var(--rzodkiew)}
+#zapytanie .drobne{color:rgba(236,237,229,.7)}
+#zapytanie :focus-visible{outline-color:#fff}
+
+/* gotowe */
+#gotowe{display:grid;gap:22px;max-width:760px;outline:none}
+.ptaszek{width:64px;height:64px}
+.ptaszek circle{fill:var(--len)}
+.ptaszek path{fill:none;stroke:var(--jarmuz);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:rysuj .42s .18s var(--ease) forwards}
+.ptaszek{animation:pop .36s var(--ease) both}
+@keyframes rysuj{to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}to{transform:none;opacity:1}}
+#gotowe>*{animation:wejdz .34s var(--ease) both}
+#gotowe>:nth-child(2){animation-delay:.08s}#gotowe>:nth-child(3){animation-delay:.14s}#gotowe>:nth-child(4){animation-delay:.2s}#gotowe>:nth-child(5){animation-delay:.26s}#gotowe>:nth-child(6){animation-delay:.32s}
+@keyframes wejdz{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.got-karta{background:var(--len);color:var(--ziemia);border-radius:12px;overflow:hidden;display:grid}
+.got-karta img{width:100%;aspect-ratio:3/2;object-fit:contain;background:var(--papier)}
+.got-karta div{padding:16px 18px 18px}
+.got-karta b{font:800 1.35rem/1.15 var(--fd);font-stretch:82%;display:block}
+.got-karta p{color:var(--kora);font-size:.95rem;margin-top:4px}
+.got-karta strong{display:block;margin-top:10px;font:800 1.5rem/1 var(--fd);font-stretch:82%}
+.got-akcje{display:grid;gap:10px}
+.got-akcje .btn:not(.glowny){border-color:rgba(236,237,229,.5);color:var(--len)}
+.got-akcje .btn:not(.glowny):hover{background:var(--len);color:var(--ziemia)}
+
+/* stopka */
+.stopka{background:var(--ziemia);color:var(--len);padding-block:44px 28px}
+.stopka .marka{color:var(--len)}
+.stopka nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:18px}
+.stopka nav a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.stopka p{color:rgba(236,237,229,.66);font-size:.86rem;margin-top:8px;max-width:60ch}
+.stopka .dol{margin-top:26px;padding-top:18px;border-top:1px solid rgba(236,237,229,.18);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px}
+.stopka .dol p{margin:0}
+
+/* panel sprzedawcy */
+#panel{min-height:100vh;background:var(--papier);padding-bottom:64px}
+.panel-gora{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;border-bottom:1px solid var(--linia)}
+.panel-gora .marka{font-size:1.2rem}
+#panel h1{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:28px}
+.zakladki{display:flex;gap:4px;margin-top:20px;border-bottom:1.5px solid var(--linia)}
+.zakladki a{min-height:48px;display:inline-flex;align-items:center;padding:0 14px;text-decoration:none;font-weight:600;color:var(--kora);border-bottom:2.5px solid transparent;margin-bottom:-1.5px}
+.zakladki a[aria-current]{color:var(--ziemia);border-color:var(--ziemia)}
+.filtry{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.filtry button{min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--linia-m);background:transparent;font-weight:600;font-size:.92rem;cursor:pointer;font-variant-numeric:tabular-nums}
+.filtry button[aria-pressed=true]{background:var(--ziemia);border-color:var(--ziemia);color:var(--len)}
+.zap-lista{margin-top:16px;border-top:1px solid var(--linia)}
+.zap{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--linia);align-items:start}
+.zap b{font-weight:650}
+.zap .kto small{display:block;color:var(--kora);font-size:.84rem;font-variant-numeric:tabular-nums}
+.zap .co{grid-column:1/-1;color:var(--kora);font-size:.94rem;line-height:1.4}
+.zap .ile{font:800 1.25rem/1.3 var(--fd);font-stretch:82%;text-align:right;white-space:nowrap}
+.zap .st{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:6px}
+.zap select{min-height:44px;padding:0 34px 0 30px;border-radius:8px;border:1.5px solid var(--linia-m);background:var(--papier) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23211A14' stroke-width='1.8'/%3E%3C/svg%3E") right 12px center/11px no-repeat;appearance:none;font-weight:600;font-size:.92rem;cursor:pointer}
+.st-w{position:relative}
+.st-w::before{content:'';position:absolute;left:12px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--s,var(--rzodkiew))}
+.st-w[data-s=oferta]{--s:#B7791F}.st-w[data-s=zamowione]{--s:#2F6B4A}
+.pusto{padding:28px 0;color:var(--kora)}
+.cennik{display:grid;gap:0;margin-top:20px;border-top:1px solid var(--linia);max-width:640px}
+.cennik label{display:grid;grid-template-columns:1fr 132px;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--linia);min-height:64px}
+.cennik label span small{display:block;color:var(--kora);font-size:.84rem}
+.cennik .wpis{position:relative}
+.cennik .wpis::after{content:'zł';position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--kora);pointer-events:none}
+.cennik input{width:100%;min-height:48px;padding:0 34px 0 12px;border-radius:8px;border:1.5px solid var(--linia-m);background:#fff;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.przyklad{margin-top:18px;padding:14px 16px;border-radius:8px;background:var(--len);max-width:640px}
+.przyklad b{font-variant-numeric:tabular-nums}
+#panel h2{font-size:1.5rem;margin-top:40px}
+#panel fieldset{margin-top:20px;max-width:640px}
+#panel .chipy{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.panel-akcje{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+
+/* oferta */
+#oferta{min-height:100vh;background:#D9DBD2;padding:0 0 48px}
+.oferta-pasek{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--papier);border-bottom:1px solid var(--linia)}
+.oferta-pasek .btn{min-height:46px;padding-inline:16px}
+.oferta-podp{max-width:800px;margin:12px auto 0;padding-inline:16px}
+.kartka{background:#fff;color:#1b1612;max-width:800px;margin:14px auto 0;padding:clamp(22px,6vw,60px);box-shadow:0 20px 50px -30px rgba(33,26,20,.6);font-size:.95rem}
+.k-gora{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:2px solid #1b1612}
+.k-gora .marka{font-size:1.5rem;min-height:0}
+.k-nr{text-align:right;line-height:1.4;font-variant-numeric:tabular-nums}
+.k-nr b{display:block;font:800 1.25rem/1.2 var(--fd);font-stretch:82%}
+.kartka h1{font-size:clamp(1.7rem,5.4vw,2.4rem);margin-top:26px}
+.k-dla{margin-top:8px;color:#5B5249}
+.k-uklad{display:grid;gap:18px;margin-top:22px}
+.k-uklad img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#F3F4EE;border-radius:8px}
+.k-spec{display:grid;gap:0;align-content:start}
+.k-spec div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(33,26,20,.14)}
+.k-spec dt{color:#5B5249}
+.k-spec dd{font-weight:600;text-align:right}
+.k-tab{width:100%;border-collapse:collapse;margin-top:26px;font-variant-numeric:tabular-nums}
+.k-tab th,.k-tab td{padding:10px 0;border-bottom:1px solid rgba(33,26,20,.14);text-align:left;vertical-align:top}
+.k-tab thead th{font-size:.8rem;color:#5B5249;font-weight:600;border-bottom:1.5px solid #1b1612}
+.k-tab td:last-child,.k-tab th:last-child{text-align:right;white-space:nowrap}
+.k-tab tbody td:nth-child(2){color:#5B5249;padding-inline:10px}
+.k-tab tfoot td{border:0;padding:6px 0;color:#5B5249}
+.k-tab tfoot tr:first-child td{padding-top:14px}
+.k-tab tfoot .brutto td{color:#1b1612;font:800 1.45rem/1.2 var(--fd);font-stretch:82%}
+.k-war{margin-top:24px;display:grid;gap:6px;color:#5B5249;font-size:.9rem}
+.k-war b{color:#1b1612}
+.k-stopka{margin-top:28px;padding-top:14px;border-top:1px solid rgba(33,26,20,.2);font-size:.8rem;color:#5B5249}
+
+@media (min-width:760px){
+  .gora nav a{display:inline-flex}
+  .hero-uklad{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;min-height:min(78vh,720px)}
+  .hero-tekst{display:grid;gap:0}
+  .hero .widok{height:min(66vh,620px);margin:0;grid-column:2;grid-row:1/3}
+  .hero-akcje{grid-template-columns:auto auto;justify-content:start;align-items:center;gap:8px 22px;align-self:start;margin-top:20px}
+  .hero-akcje .btn{width:auto}
+  .hero-cena{grid-column:1/-1}
+  .hero .obroc{order:5;grid-column:1/-1;justify-content:start;margin:0}
+  h1{letter-spacing:-.015em;font-stretch:88%}
+  .hero .lead{font-size:1.2rem}
+  .bud-st{grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;column-gap:48px;padding-block:56px}
+  #budowa .widok{grid-column:1;grid-row:1/3;margin:0}
+  #budowa .bud-nag{grid-column:2;align-self:end}
+  #budowa .bud-kroki{grid-column:2;align-self:start;margin-top:36px}
+  .kroki{gap:22px}
+  .kroki li{grid-area:auto;opacity:.32;transform:none}
+  .zalety{grid-template-columns:1fr 1fr;column-gap:56px}
+  .zalety li{grid-template-columns:128px 1fr;padding-block:30px}
+  .miara{font-size:2.4rem}
+  .konf{grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr);gap:48px;align-items:start;margin-top:36px}
+  .konf-widok{top:20px;margin:0;padding:0;border:1px solid var(--linia);border-radius:14px;background:var(--len);overflow:hidden}
+  #w-konf{height:min(74vh,660px)}
+  .param{left:16px;bottom:16px}
+  .konf-widok .obroc{right:16px;top:14px}
+  .opcje{padding-top:0}
+  .pasek{position:sticky;bottom:16px;transform:none;margin-top:26px;border:1px solid var(--linia);border-radius:12px;padding:14px 16px 14px 20px;box-shadow:0 18px 40px -26px rgba(33,26,20,.55)}
+  .wym-uklad{grid-template-columns:1.2fr 1fr;gap:72px;align-items:start}
+  .galeria{grid-template-columns:repeat(4,1fr);gap:14px}
+  .kafel:first-child{grid-column:span 2;grid-row:span 2}
+  .kafel:first-child img{align-self:center}
+  .kafel-opis{padding:0 16px 14px;font-size:.86rem}
+  .zap-uklad{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:56px;align-items:start}
+  .pola{grid-template-columns:1fr 1fr}
+  .pola .cale{grid-column:1/-1}
+  #formularz .btn{width:auto}
+  .got-karta{grid-template-columns:1fr 1fr;align-items:center}
+  .got-akcje{grid-template-columns:auto auto;justify-content:start}
+  .zap{grid-template-columns:1.1fr 2fr auto 210px;align-items:center;gap:20px}
+  .zap .co,.zap .st{grid-column:auto;margin:0}
+  .k-uklad{grid-template-columns:1.1fr 1fr;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  #budowa{height:auto}
+  .bud-st{position:static;height:auto;overflow:visible}
+  #budowa .widok{height:46vh}
+  .kroki{gap:18px}
+  .kroki li{grid-area:auto;opacity:1!important;transform:none}
+  .bud-pasek{display:none}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}
+  #strona,#panel,.oferta-pasek,.oferta-podp{display:none!important}
+  #oferta{background:#fff;padding:0;min-height:0}
+  .kartka{box-shadow:none;max-width:none;margin:0;padding:0;font-size:10.5pt}
+  .k-uklad{grid-template-columns:1.1fr 1fr}
+  .k-uklad img{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<a class="skok" href="#konfigurator">Przejdź do konfiguratora</a>
+
+<div id="strona">
+<header class="gora kontener">
+  <a class="marka" href="#" aria-label="Rządek – strona główna">
+    <svg viewBox="0 0 26 22" aria-hidden="true"><rect width="26" height="5.5" rx="1" fill="#B4234C"/><rect y="8.25" width="26" height="5.5" rx="1" fill="currentColor"/><rect y="16.5" width="26" height="5.5" rx="1" fill="currentColor"/></svg>
+    Rządek
+  </a>
+  <nav aria-label="Główna">
+    <a href="#budowa">Jak jest zrobiona</a>
+    <a href="#wymiary">Wymiary</a>
+    <a href="#pytania">Pytania</a>
+    <a class="zawsze" href="#konfigurator">Konfigurator</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero kontener">
+  <div class="hero-uklad">
+    <div class="hero-tekst">
+      <h1>Warzywnik na wymiar, deska po desce</h1>
+      <p class="lead">Modułowe grządki podwyższone z litego drewna – na ogród, taras i balkon. Wybierasz wymiar, drewno i kolor, a cenę widzisz od razu.</p>
+    </div>
+    <div class="widok" id="w-hero"><canvas tabindex="0" role="img" aria-label="Model 3D grządki. Przeciągnij albo użyj strzałek, żeby go obrócić."></canvas></div>
+    <div class="hero-akcje">
+      <p class="obroc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 12c0-2.8 4-5 9-5s9 2.2 9 5-4 5-9 5"/><path d="M9 14l3 3-3 3"/></svg>Przeciągnij model, żeby go obrócić</p>
+      <a class="btn glowny" href="#konfigurator">Ułóż swoją grządkę</a>
+      <a class="link" href="#budowa">Zobacz, jak jest zrobiona</a>
+      <p class="hero-cena" id="cena-od"></p>
+    </div>
+  </div>
+</section>
+
+<section id="budowa" aria-labelledby="bud-h">
+  <div class="bud-st kontener">
+    <div class="bud-nag"><h2 id="bud-h">Składasz ją w pół godziny</h2></div>
+    <div class="widok" id="w-bud"><canvas tabindex="0" role="img" aria-label="Animacja: grządka składa się ze słupków i desek w miarę przewijania strony."></canvas></div>
+    <div class="bud-kroki">
+      <div class="bud-pasek" aria-hidden="true"><i></i></div>
+      <ol class="kroki">
+        <li class="akt"><h3>Cztery słupki</h3><p>Kantówka 7 × 7 cm wyznacza narożniki i trzyma kąt prosty całej skrzyni.</p></li>
+        <li><h3>Deski, rząd po rzędzie</h3><p>Heblowane deski 28 mm przykręcasz od dołu. Każdy rząd to 15 cm wysokości.</p></li>
+        <li><h3>Agrotkanina i ziemia</h3><p>Wyściółka oddziela mokrą ziemię od drewna, więc deski schną i służą dłużej.</p></li>
+        <li><h3>Sadzisz</h3><p>Od pierwszego wkrętu do pierwszej rozsady mija mniej więcej pół godziny.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="zalety" class="sekcja">
+  <div class="kontener">
+    <h2>Zrobiona tak, żeby stała latami</h2>
+    <ul class="zalety">
+      <li><span class="miara">75 cm<small>wysokość blatu</small></span><div><h3>Pielisz bez schylania</h3><p>Najwyższa skrzynia sięga blatu kuchennego. Plecy odpoczywają, a ślimaki mają dalej.</p></div></li>
+      <li><span class="miara">28 mm<small>grubość deski</small></span><div><h3>Deska, która się nie wypacza</h3><p>Cieńsze deski po sezonie w mokrej ziemi wyginają się w łódkę. Te są heblowane z czterech stron i fazowane.</p></div></li>
+      <li><span class="miara">30 min<small>montaż</small></span><div><h3>Składasz jedną wkrętarką</h3><p>Otwory są nawiercone, a nierdzewne wkręty leżą w paczce. Niczego nie docinasz.</p></div></li>
+      <li><span class="miara">48<small>wymiarów</small></span><div><h3>Pasuje tam, gdzie ma stać</h3><p>Od wąskiej skrzynki na balkon po dwumetrowy warzywnik. Każdy wymiar w trzech gatunkach drewna.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="konfigurator" class="sekcja" aria-labelledby="konf-h">
+  <div class="kontener">
+    <h2 id="konf-h">Ułóż swoją grządkę</h2>
+    <p class="lead">Zmień wymiar, drewno albo kolor. Model i cena odpowiadają od razu.</p>
+    <div class="konf">
+      <div class="konf-widok">
+        <div class="widok" id="w-konf">
+          <canvas tabindex="0" role="img" aria-label="Model 3D wybranego wariantu z wymiarami. Przeciągnij albo użyj strzałek, żeby go obrócić."></canvas>
+          <span class="etyk" data-e="l" hidden></span><span class="etyk" data-e="w" hidden></span><span class="etyk" data-e="h" hidden></span>
+          <dl class="param">
+            <div><dt>ziemia </dt><dd id="p-poj"></dd></div>
+            <div><dt>skrzynia </dt><dd id="p-waga"></dd></div>
+            <div><dt>z ziemią </dt><dd id="p-wagaz"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div>
+        <form class="opcje" id="opcje" aria-label="Opcje grządki"></form>
+        <div class="rachunek" style="margin-top:28px">
+          <h3>Z czego składa się cena</h3>
+          <table><tbody id="cena-lista"></tbody></table>
+        </div>
+        <div class="pasek">
+          <div class="pasek-cena"><span>Cena brutto</span><strong id="cena-suma" aria-live="polite"></strong></div>
+          <a class="btn glowny" href="#zapytanie" id="zapytaj">Zapytaj o ten wariant</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="wymiary" class="sekcja">
+  <div class="kontener">
+    <h2>Wymiary i materiały</h2>
+    <div class="wym-uklad">
+      <table class="tab">
+        <tbody>
+          <tr><th scope="row">Długość</th><td>80, 120, 160 albo 200 cm</td></tr>
+          <tr><th scope="row">Szerokość</th><td>40, 60 albo 80 cm</td></tr>
+          <tr><th scope="row">Wysokość</th><td>30, 45, 60 albo 75 cm, czyli od 2 do 5 rzędów desek</td></tr>
+          <tr><th scope="row">Deski</th><td>28 × 145 mm, heblowane czterostronnie, krawędzie fazowane</td></tr>
+          <tr><th scope="row">Słupki</th><td>kantówka 70 × 70 mm, od 160 cm długości dodatkowa para w połowie</td></tr>
+          <tr><th scope="row">Wkręty</th><td>nierdzewne A2, 5 × 60 mm, w komplecie</td></tr>
+          <tr><th scope="row">Wyściółka</th><td>agrotkanina 90 g/m², docięta na wymiar</td></tr>
+          <tr><th scope="row">Wykończenie</th><td>olej naturalny albo kolor: orzech, grafit, biały</td></tr>
+          <tr><th scope="row">Gwarancja</th><td>5 lat na konstrukcję</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <h3>Trzy gatunki drewna</h3>
+        <table class="tab drewna" style="margin-top:14px">
+          <thead><tr><th scope="col">Drewno</th><th scope="col">Trwałość</th><th scope="col">Metr deski</th></tr></thead>
+          <tbody id="tab-drewna"></tbody>
+        </table>
+        <p class="drobne" style="margin-top:14px">Trwałość podajemy dla grządki stojącej na gruncie, z wyściółką i olejem odświeżanym co dwa sezony.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="sekcja">
+  <div class="kontener">
+    <h2>Kilka gotowych układów</h2>
+    <p class="lead">Zdjęcia poglądowe: ujęcia z modelu 3D, które po sesji zastąpią fotografie produktu. Wybierz ujęcie, żeby ustawić ten wariant w konfiguratorze.</p>
+    <div class="galeria" id="galeria-lista"></div>
+  </div>
+</section>
+
+<section id="pytania" class="sekcja">
+  <div class="kontener">
+    <h2>Częste pytania</h2>
+    <div class="faq">
+      <details><summary>Czy grządka ma dno?</summary><p>Nie. Skrzynia stoi bezpośrednio na ziemi albo trawniku, a od środka wykładasz ją agrotkaniną z kompletu. Wersja z kółkami ma dno z desek i otwory odpływowe, więc sprawdzi się na tarasie i balkonie.</p></details>
+      <details><summary>Ile ziemi potrzebuję?</summary><p>Konfigurator podaje pojemność dla wybranego wymiaru. Grządka 120 × 60 × 45 cm mieści około 250 litrów. Dolną jedną trzecią możesz wypełnić gałęziami i skoszoną trawą – wydasz mniej na ziemię, a korzenie dostaną ciepło z rozkładu.</p></details>
+      <details><summary>Czy impregnowane drewno jest bezpieczne dla warzyw?</summary><p>Sosnę impregnujemy ciśnieniowo środkiem bez chromu i arsenu, dopuszczonym do kontaktu z glebą. Jeśli wolisz drewno bez impregnatu, wybierz modrzew albo dąb – chronią je własna żywica i garbniki.</p></details>
+      <details><summary>Ile lat wytrzyma grządka?</summary><p>Sosna impregnowana 8–10 lat, modrzew 12–15 lat, dąb ponad 20 lat. Olej warto odświeżyć co dwa sezony – zajmuje to kwadrans.</p></details>
+      <details><summary>Czy mogę połączyć kilka grządek?</summary><p>Tak. Moduły o tej samej szerokości i wysokości ustawiasz jeden za drugim albo w literę L. Komplet łączników dokładamy do zamówienia na życzenie.</p></details>
+      <details><summary>Czy grządka na kółkach uniesie mokrą ziemię?</summary><p>Komplet kółek ma nośność 400 kg. Konfigurator pokazuje wagę grządki z ziemią i ostrzega, kiedy wybrany wymiar ją przekracza.</p></details>
+      <details><summary>Jak wygląda dostawa i montaż?</summary><p>Wysyłamy płaską paczkę w ciągu 7–10 dni roboczych. Deski mają nawiercone otwory, wkręty są w komplecie, a do skręcenia wystarczy wkrętarka i około 30 minut.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="zapytanie" class="sekcja" aria-labelledby="zap-h">
+  <div class="kontener">
+    <div id="zap-form">
+      <h2 id="zap-h">Zapytaj o wycenę</h2>
+      <p class="lead">Odpowiadamy w jeden dzień roboczy. Do odpowiedzi dołączamy ofertę PDF z Twoim wariantem i kosztem dostawy.</p>
+      <div class="zap-uklad">
+        <div class="wariant" id="wariant">
+          <h3>Twój wariant</h3>
+          <output id="wariant-out" for="opcje"></output>
+          <a class="link" href="#konfigurator">Zmień wariant</a>
+        </div>
+        <form id="formularz" novalidate>
+          <div class="pola">
+            <div class="pole"><label for="f-imie">Imię i nazwisko</label><input id="f-imie" name="imie" autocomplete="name" required aria-describedby="e-imie"><p class="blad" id="e-imie" hidden>Wpisz imię i nazwisko.</p></div>
+            <div class="pole"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email"><p class="blad" id="e-email" hidden>Wpisz poprawny adres e-mail, na który wyślemy ofertę.</p></div>
+            <div class="pole"><label for="f-tel">Telefon <span>(opcjonalnie)</span></label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel"></div>
+            <div class="pole"><label for="f-kod">Kod pocztowy <span>(do wyceny dostawy)</span></label><input id="f-kod" name="kod" inputmode="numeric" autocomplete="postal-code" placeholder="00-000" maxlength="6"></div>
+            <div class="pole cale"><label for="f-uwagi">Wiadomość <span>(opcjonalnie)</span></label><textarea id="f-uwagi" name="uwagi" rows="3"></textarea></div>
+            <div class="cale">
+              <button class="btn glowny" type="submit">Wyślij zapytanie</button>
+              <p class="drobne" style="margin-top:12px">Wersja pokazowa – nic nie zostanie wysłane. Zapytanie zapisze się tylko w tej przeglądarce.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div id="gotowe" hidden tabindex="-1">
+      <svg class="ptaszek" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M19 33l9 9 17-19"/></svg>
+      <h2>Gotowe. Zapytanie wysłane</h2>
+      <p class="lead" id="got-tekst"></p>
+      <div class="got-karta"><img id="got-img" alt="Podgląd zamawianego wariantu" width="720" height="480"><div id="got-opis"></div></div>
+      <div class="got-akcje">
+        <a class="btn glowny" href="#oferta">Pobierz ofertę (PDF)</a>
+        <a class="btn" href="#konfigurator">Ułóż kolejną grządkę</a>
+      </div>
+      <p class="drobne">Wersja pokazowa – nic nie zostało wysłane. W działającym sklepie zapytanie trafia do arkusza Google, a ta sama oferta PDF przychodzi do klienta e-mailem bez udziału człowieka.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="stopka">
+  <div class="kontener">
+    <a class="marka" href="#" aria-label="Rządek – do góry strony">
+      <svg viewBox="0 0 26 22" aria-hidden="true"><rect width="26" height="5.5" rx="1" fill="#D9486F"/><rect y="8.25" width="26" height="5.5" rx="1" fill="currentColor"/><rect y="16.5" width="26" height="5.5" rx="1" fill="currentColor"/></svg>
+      Rządek
+    </a>
+    <p>Grządki podwyższone z litego drewna, docinane na wymiar.</p>
+    <nav aria-label="Stopka">
+      <a href="#konfigurator">Konfigurator</a>
+      <a href="#wymiary">Wymiary i materiały</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#pytania">Pytania</a>
+      <a href="#zapytanie">Zapytanie</a>
+      <a href="#panel">Panel sprzedawcy</a>
+    </nav>
+    <div class="dol">
+      <p>Projekt przykładowy – wersja pokazowa, dane są przykładowe.</p>
+      <p>Projekt: Marcin</p>
+    </div>
+  </div>
+</footer>
+</div>
+
+<section id="panel" hidden aria-labelledby="panel-h">
+  <div class="kontener">
+    <div class="panel-gora">
+      <a class="marka" href="#" aria-label="Rządek – wróć na stronę"><svg viewBox="0 0 26 22" aria-hidden="true"><rect width="26" height="5.5" rx="1" fill="#B4234C"/><rect y="8.25" width="26" height="5.5" rx="1" fill="currentColor"/><rect y="16.5" width="26" height="5.5" rx="1" fill="currentColor"/></svg>Rządek</a>
+      <a class="link" href="#konfigurator">Wróć do sklepu</a>
+    </div>
+    <h1 id="panel-h">Panel sprzedawcy</h1>
+    <p class="drobne" style="margin-top:8px">Wersja pokazowa. Zmiany zapisują się tylko w tej przeglądarce.</p>
+    <nav class="zakladki" aria-label="Panel">
+      <a href="#panel" id="zk-zap">Zapytania</a>
+      <a href="#panel-cennik" id="zk-cen">Cennik i warianty</a>
+    </nav>
+    <div id="p-zap">
+      <div class="filtry" id="filtry" role="group" aria-label="Filtr statusu"></div>
+      <ul class="zap-lista" id="zap-lista"></ul>
+    </div>
+    <div id="p-cen" hidden>
+      <form class="cennik" id="cennik" aria-label="Cennik"></form>
+      <p class="przyklad" id="przyklad" aria-live="polite"></p>
+      <h2>Dostępne warianty</h2>
+      <p class="drobne" style="margin-top:8px">Odznacz wariant, którego chwilowo nie sprzedajesz. Zniknie z konfiguratora od razu.</p>
+      <form id="warianty"></form>
+      <div class="panel-akcje">
+        <a class="btn glowny" href="#konfigurator">Zobacz w konfiguratorze</a>
+        <button class="btn" type="button" id="reset">Przywróć ustawienia domyślne</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="oferta" hidden aria-label="Oferta do pobrania">
+  <div class="oferta-pasek">
+    <a class="link" href="#gotowe">Wróć</a>
+    <button class="btn glowny" type="button" id="drukuj">Zapisz jako PDF</button>
+  </div>
+  <p class="drobne oferta-podp">W oknie drukowania wybierz „Zapisz jako PDF”. Wersja pokazowa – nic nie zostanie wysłane.</p>
+  <article class="kartka" id="kartka"></article>
+</section>
+
+<script>
+'use strict';
+const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const zl = n => Math.round(n).toLocaleString('pl-PL') + ' zł';
+const fm = n => n.toLocaleString('pl-PL', {maximumFractionDigits: 1});
+const dataPL = d => new Date(d).toLocaleDateString('pl-PL', {day: 'numeric', month: 'long', year: 'numeric'});
+const spokojnie = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const WYM = {l: [80, 120, 160, 200], w: [40, 60, 80], h: [30, 45, 60, 75]};
+const DREWNO = {
+  sosna:   {n: 'Sosna impregnowana', z: 'z sosny',    kol: '#c9aa70', gest: 520, lata: '8–10 lat',     opis: 'Impregnowana ciśnieniowo, najkorzystniejsza cena.'},
+  modrzew: {n: 'Modrzew syberyjski', z: 'z modrzewia', kol: '#cd8b55', gest: 620, lata: '12–15 lat',    opis: 'Żywiczny i odporny na wilgoć bez impregnatu.'},
+  dab:     {n: 'Dąb',                z: 'z dębu',     kol: '#a9824e', gest: 710, lata: 'ponad 20 lat', opis: 'Najtwardszy i najtrwalszy z trzech.'}
+};
+const KOLOR = {
+  natur:  {n: 'Naturalny', p: 'olej naturalny'},
+  orzech: {n: 'Orzech', p: 'olej w kolorze orzecha', hex: '#6a452b', mix: .74},
+  grafit: {n: 'Grafit', p: 'olej w kolorze grafitu', hex: '#44484b', mix: .9},
+  bialy:  {n: 'Biały',  p: 'olej w kolorze białym',  hex: '#efece3', mix: .84}
+};
+const DODATEK = {
+  kolka:  {n: 'Kółka z hamulcem', opis: 'Komplet 4 sztuk i dno z desek. Na taras i balkon.'},
+  oslona: {n: 'Osłona przed ślimakami', opis: 'Ocynkowany okap wokół górnej krawędzi.'}
+};
+const CENNIK0 = {sosna: 19, modrzew: 31, dab: 58, stala: 119, kolor: 5, kolka: 169, oslona: 26};
+const STATUS = {nowe: 'Nowe', oferta: 'Oferta wysłana', zamowione: 'Zamówione'};
+const rzedy = n => n + (n < 5 ? ' rzędy' : ' rzędów');
+
+function wycena(c, cn) {
+  const rz = c.h / 15, metry = rz * 2 * (c.l + c.w) / 100, obw = 2 * (c.l + c.w) / 100;
+  const poz = [
+    {n: 'Deski ' + DREWNO[c.drewno].z, o: `${fm(metry)} m × ${fm(cn[c.drewno])} zł`, kw: metry * cn[c.drewno]},
+    {n: 'Słupki, wkręty i agrotkanina', o: 'komplet', kw: cn.stala},
+    c.kolor === 'natur' ? {n: 'Olej naturalny', o: 'bezbarwny, do drewna ogrodowego', kw: 0} : {n: 'Kolor: ' + KOLOR[c.kolor].n.toLowerCase(), o: `${fm(metry)} m × ${fm(cn.kolor)} zł`, kw: metry * cn.kolor}
+  ];
+  if (c.kolka) poz.push({n: DODATEK.kolka.n, o: '4 szt. i dno', kw: cn.kolka});
+  if (c.oslona) poz.push({n: DODATEK.oslona.n, o: `${fm(obw)} m × ${fm(cn.oslona)} zł`, kw: obw * cn.oslona});
+  poz.forEach(p => p.kw = Math.round(p.kw));
+  const m3 = metry * .028 * .145 + (c.l >= 160 ? 6 : 4) * .07 * .07 * c.h / 100;
+  const waga = Math.round(m3 * DREWNO[c.drewno].gest) + (c.kolka ? 6 : 0);
+  const poj = Math.round((c.l - 5.6) * (c.w - 5.6) * (c.h - 4.5) / 5000) * 5;
+  return {poz, suma: poz.reduce((s, p) => s + p.kw, 0), metry, rz, poj, waga, wagaZ: Math.round((waga + poj * 1.2) / 10) * 10};
+}
+console.assert(wycena({l: 120, w: 60, h: 45, drewno: 'sosna', kolor: 'natur'}, CENNIK0).suma === 324, 'wycena: 120×60×45 sosna = 324 zł');
+
+const dzienTemu = n => new Date(Date.now() - n * 864e5).toISOString();
+const PRZYKLADY = [
+  ['RZ/2026/0147', 0.3, 'Agnieszka Dudek', 'Wieliczka', {l: 200, w: 80, h: 45, drewno: 'dab', kolor: 'natur', kolka: false, oslona: true}, 'nowe'],
+  ['RZ/2026/0146', 1, 'Paweł Sroka', 'Opole', {l: 80, w: 40, h: 75, drewno: 'sosna', kolor: 'bialy', kolka: true, oslona: false}, 'nowe'],
+  ['RZ/2026/0145', 2, 'Hanna Wilk', 'Pszczyna', {l: 160, w: 80, h: 60, drewno: 'modrzew', kolor: 'natur', kolka: false, oslona: true}, 'oferta'],
+  ['RZ/2026/0144', 4, 'Marta Kubacka', 'Rybnik', {l: 120, w: 40, h: 30, drewno: 'sosna', kolor: 'orzech', kolka: false, oslona: false}, 'oferta'],
+  ['RZ/2026/0143', 6, 'Tomasz Bielak', 'Gliwice', {l: 120, w: 60, h: 45, drewno: 'sosna', kolor: 'grafit', kolka: true, oslona: false}, 'zamowione']
+].map(([nr, dni, imie, miasto, cfg, status]) => ({nr, data: dzienTemu(dni), imie, miasto, cfg, status, wyc: wycena(cfg, CENNIK0)}));
+
+const stan = {
+  cfg: {l: 120, w: 60, h: 45, drewno: 'sosna', kolor: 'natur', kolka: false, oslona: false},
+  cennik: {...CENNIK0}, off: [], zapytania: PRZYKLADY, licznik: 148, ostatnie: null
+};
+const KLUCZ = 'rzadek-demo-v1';
+try { const d = JSON.parse(localStorage.getItem(KLUCZ)); if (d && d.cfg && Array.isArray(d.zapytania)) Object.assign(stan, d, {cennik: {...CENNIK0, ...d.cennik}}); } catch (e) {}
+const zapisz = () => { try { localStorage.setItem(KLUCZ, JSON.stringify(stan)); } catch (e) {} };
+
+// wariant z adresu, np. ?l=160&w=80&h=60&drewno=modrzew&kolor=grafit&kolka=1&oslona=1
+{ const q = new URLSearchParams(location.search);
+  for (const k of ['l', 'w', 'h']) if (WYM[k].includes(+q.get(k))) stan.cfg[k] = +q.get(k);
+  if (DREWNO[q.get('drewno')]) stan.cfg.drewno = q.get('drewno');
+  if (KOLOR[q.get('kolor')]) stan.cfg.kolor = q.get('kolor');
+  for (const k of ['kolka', 'oslona']) if (q.has(k)) stan.cfg[k] = q.get(k) === '1'; }
+
+const WSZYSTKO = {l: WYM.l, w: WYM.w, h: WYM.h, drewno: Object.keys(DREWNO), kolor: Object.keys(KOLOR), dodatek: Object.keys(DODATEK)};
+const dost = g => WSZYSTKO[g].filter(v => !stan.off.includes(g + ':' + v));
+function napraw() {
+  for (const g of ['l', 'w', 'h', 'drewno', 'kolor']) { const d = dost(g); if (!d.includes(stan.cfg[g])) stan.cfg[g] = d[0]; }
+  for (const d of WSZYSTKO.dodatek) if (stan.off.includes('dodatek:' + d)) stan.cfg[d] = false;
+}
+const wymiar = c => `${c.l} × ${c.w} × ${c.h} cm`;
+const opis = c => `${DREWNO[c.drewno].n.toLowerCase()}, ${KOLOR[c.kolor].p}` + (c.kolka ? ', kółka' : '') + (c.oslona ? ', osłona przed ślimakami' : '');
+const mieszaj = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const barwa = c => KOLOR[c.kolor].hex ? mieszaj(DREWNO[c.drewno].kol, KOLOR[c.kolor].hex, KOLOR[c.kolor].mix) : DREWNO[c.drewno].kol;
+
+let model = null, gdy3d;                       // model 3D dochodzi asynchronicznie
+const gotowe3d = new Promise(r => gdy3d = r);
+
+/* ---------- konfigurator: opcje i cena ---------- */
+const PTAK = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>';
+function rysujOpcje() {
+  const c = stan.cfg, zazn = (g, v) => c[g] === v ? ' checked' : '';
+  const chipy = (g, tyt, sub) => `<fieldset><legend>${tyt}</legend><div class="chipy">${dost(g).map(v => `<label class="chip"><input type="radio" name="${g}" value="${v}"${zazn(g, v)}><span>${v} cm${sub ? `<small>${sub(v)}</small>` : ''}</span></label>`).join('')}</div></fieldset>`;
+  const dod = dost('dodatek');
+  $('#opcje').innerHTML = chipy('l', 'Długość') + chipy('w', 'Szerokość') + chipy('h', 'Wysokość', v => rzedy(v / 15)) +
+    `<fieldset><legend>Drewno</legend><div class="karty">${dost('drewno').map(k => `<label class="karta"><input type="radio" name="drewno" value="${k}"${zazn('drewno', k)}><span class="karta-in"><i class="probka" style="--k:${DREWNO[k].kol}"></i><span><b>${DREWNO[k].n}</b><small>${DREWNO[k].opis}</small></span><em data-delta="drewno:${k}"></em></span></label>`).join('')}</div></fieldset>` +
+    `<fieldset><legend>Kolor</legend><div class="chipy kolory">${dost('kolor').map(k => `<label class="chip"><input type="radio" name="kolor" value="${k}"${zazn('kolor', k)}><span><i class="probka" data-probka="${k}"></i>${KOLOR[k].n}</span></label>`).join('')}</div></fieldset>` +
+    (dod.length ? `<fieldset><legend>Dodatki</legend><div class="karty">${dod.map(k => `<label class="karta"><input type="checkbox" name="${k}"${c[k] ? ' checked' : ''}><span class="karta-in"><i class="znak">${PTAK}</i><span><b>${DODATEK[k].n}</b><small>${DODATEK[k].opis}</small></span><em data-delta="${k}"></em></span></label>`).join('')}</div><p class="uwaga" id="uwaga-kolka" role="status" hidden></p></fieldset>` : '');
+}
+$('#opcje').addEventListener('change', e => {
+  const i = e.target;
+  stan.cfg[i.name] = i.type === 'checkbox' ? i.checked : isNaN(+i.value) ? i.value : +i.value;
+  odswiez();
+});
+
+let cenaTeraz = null, cenaRaf = 0, cenaT = 0;
+function liczba(el, na) {           // krótkie przeliczenie kwoty zamiast skoku
+  cancelAnimationFrame(cenaRaf); clearTimeout(cenaT);
+  if (cenaTeraz === null || spokojnie) { cenaTeraz = na; el.textContent = zl(na); return; }
+  const z = cenaTeraz, t0 = performance.now();
+  cenaT = setTimeout(() => { cancelAnimationFrame(cenaRaf); cenaTeraz = na; el.textContent = zl(na); }, 300);   // kwota końcowa także wtedy, gdy przeglądarka wstrzyma klatki
+  const krok = t => { const k = Math.min(1, Math.max(0, (t - t0) / 220)), e = 1 - Math.pow(1 - k, 3); cenaTeraz = z + (na - z) * e; el.textContent = zl(cenaTeraz); if (k < 1) cenaRaf = requestAnimationFrame(krok); else cenaTeraz = na; };
+  cenaRaf = requestAnimationFrame(krok);
+}
+
+function odswiez() {
+  const c = stan.cfg, cn = stan.cennik, w = wycena(c, cn);
+  liczba($('#cena-suma'), w.suma);
+  $('#cena-lista').innerHTML = w.poz.map(p => `<tr><th scope="row">${p.n}<small>${p.o}</small></th><td>${p.kw ? zl(p.kw) : 'w cenie'}</td></tr>`).join('') +
+    `<tr class="razem"><th scope="row">Razem brutto<small>w tym 23% VAT</small></th><td>${zl(w.suma)}</td></tr>`;
+  $('#p-poj').textContent = `${w.poj} l`; $('#p-waga').textContent = `${w.waga} kg`; $('#p-wagaz').textContent = `${w.wagaZ} kg`;
+  const roznica = (el, inny) => { const d = wycena(inny, cn).suma - w.suma; el.textContent = d ? (d > 0 ? '+' : '−') + zl(Math.abs(d)) : ''; };
+  $$('[data-delta]').forEach(el => { const [g, k] = el.dataset.delta.split(':'); if (k) roznica(el, {...c, drewno: k}); else el.textContent = '+' + zl(wycena({...c, [g]: true}, cn).suma - wycena({...c, [g]: false}, cn).suma); });
+  $$('[data-probka]').forEach(el => el.style.setProperty('--k', barwa({...c, kolor: el.dataset.probka})));
+  const u = $('#uwaga-kolka'); if (u) { u.hidden = !(c.kolka && w.wagaZ > 400); u.textContent = `Z mokrą ziemią ta grządka waży około ${w.wagaZ} kg, a komplet kółek ma nośność 400 kg. Wybierz mniejszy wymiar albo zrezygnuj z kółek.`; }
+  $('#wariant-out').innerHTML = `<p class="w-tyt">Grządka ${wymiar(c)}</p><dl>
+    <div><dt>Drewno</dt><dd>${DREWNO[c.drewno].n}</dd></div><div><dt>Wykończenie</dt><dd>${KOLOR[c.kolor].p}</dd></div>
+    <div><dt>Dodatki</dt><dd>${[c.kolka && 'kółka', c.oslona && 'osłona przed ślimakami'].filter(Boolean).join(', ') || 'brak'}</dd></div>
+    <div><dt>Pojemność</dt><dd>ok. ${w.poj} l ziemi</dd></div></dl>
+    <p class="w-cena"><span>Cena brutto</span><b>${zl(w.suma)}</b></p>`;
+  const naj = {l: dost('l')[0], w: dost('w')[0], h: dost('h')[0], kolor: 'natur'};
+  const tani = dost('drewno').map(d => ({...naj, drewno: d})).sort((a, b) => wycena(a, cn).suma - wycena(b, cn).suma)[0];
+  $('#cena-od').innerHTML = `Od <strong>${zl(wycena(tani, cn).suma)}</strong> za skrzynię ${wymiar(tani)} ${DREWNO[tani.drewno].z}.`;
+  $('#tab-drewna').innerHTML = Object.entries(DREWNO).map(([k, d]) => `<tr><th scope="row">${d.n}</th><td>${d.lata}</td><td>${fm(cn[k])} zł</td></tr>`).join('');
+  zapisz();
+  if (model) model.ustaw(c);
+}
+
+$('#zapytaj').addEventListener('click', () => { const w = $('#wariant'); w.classList.remove('blysk'); void w.offsetWidth; w.classList.add('blysk'); });
+if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => document.body.classList.toggle('w-konf', e.isIntersecting), {rootMargin: '-45% 0px -45% 0px'}).observe($('.konf'));
+else document.body.classList.add('w-konf');
+
+/* ---------- galeria ---------- */
+const GAL = [
+  {c: {l: 200, w: 80, h: 45, drewno: 'modrzew', kolor: 'natur', kolka: false, oslona: true}, az: .62, pol: 1.08, t: '#DCE2D2'},
+  {c: {l: 80, w: 40, h: 75, drewno: 'sosna', kolor: 'bialy', kolka: true, oslona: false}, az: -.7, pol: 1.2, t: '#C9D3C4'},
+  {c: {l: 120, w: 60, h: 45, drewno: 'sosna', kolor: 'grafit', kolka: false, oslona: false}, az: .9, pol: 1.0, t: '#E6DFD0'},
+  {c: {l: 160, w: 80, h: 60, drewno: 'dab', kolor: 'natur', kolka: false, oslona: true}, az: -.5, pol: 1.12, t: '#22362C', ciemny: 1},
+  {c: {l: 120, w: 40, h: 30, drewno: 'modrzew', kolor: 'orzech', kolka: true, oslona: false}, az: .5, pol: .95, t: '#E3E5DC'}
+];
+$('#galeria-lista').innerHTML = GAL.map((g, i) => `<button type="button" class="kafel${g.ciemny ? ' ciemny' : ''}" data-i="${i}" style="--t:${g.t}" aria-label="Ustaw w konfiguratorze: grządka ${wymiar(g.c)}, ${opis(g.c)}"><img alt="" width="640" height="480" hidden><span class="kafel-opis"><b>${wymiar(g.c)}</b>${opis(g.c)}</span></button>`).join('');
+$('#galeria-lista').addEventListener('click', e => {
+  const k = e.target.closest('.kafel'); if (!k) return;
+  stan.cfg = {...GAL[k.dataset.i].c}; napraw(); rysujOpcje(); odswiez(); location.hash = '#konfigurator';
+});
+
+/* ---------- formularz, ekran „Gotowe”, oferta ---------- */
+const biezace = () => stan.zapytania.find(z => z.nr === stan.ostatnie) || stan.zapytania[0];
+$('#formularz').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f)), zle = [];
+  const sprawdz = (pole, ok) => { const i = f.elements[pole]; i.setAttribute('aria-invalid', !ok); $('#e-' + pole).hidden = ok; if (!ok) zle.push(i); };
+  sprawdz('imie', d.imie.trim().length >= 3);
+  sprawdz('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim()));
+  if (zle.length) return zle[0].focus();
+  const z = {nr: 'RZ/' + new Date().getFullYear() + '/' + String(stan.licznik++).padStart(4, '0'), data: new Date().toISOString(),
+    imie: d.imie.trim(), email: d.email.trim(), tel: d.tel.trim(), kod: d.kod.trim(), uwagi: d.uwagi.trim(),
+    cfg: {...stan.cfg}, status: 'nowe', wyc: wycena(stan.cfg, stan.cennik)};
+  stan.zapytania.unshift(z); stan.ostatnie = z.nr; zapisz(); f.reset();
+  location.hash = '#gotowe';
+});
+$('#formularz').addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') { e.target.removeAttribute('aria-invalid'); $('#e-' + e.target.name).hidden = true; } });
+
+function rysujGotowe() {
+  const z = biezace();
+  $('#got-tekst').textContent = `Numer zapytania: ${z.nr}. Ofertę z tym wariantem możesz pobrać od razu.`;
+  $('#got-opis').innerHTML = `<b>Grządka ${wymiar(z.cfg)}</b><p>${opis(z.cfg)}</p><strong>${zl(z.wyc.suma)}</strong>`;
+  gotowe3d.then(m => $('#got-img').src = m.fota(z.cfg, .62, 1.1, 720, 480));
+}
+function rysujOferte() {
+  const z = biezace(), w = z.wyc, c = z.cfg, do14 = new Date(new Date(z.data).getTime() + 14 * 864e5);
+  $('#kartka').innerHTML = `
+    <div class="k-gora">
+      <span class="marka"><svg viewBox="0 0 26 22" aria-hidden="true"><rect width="26" height="5.5" rx="1" fill="#B4234C"/><rect y="8.25" width="26" height="5.5" rx="1" fill="currentColor"/><rect y="16.5" width="26" height="5.5" rx="1" fill="currentColor"/></svg>Rządek</span>
+      <p class="k-nr"><b>Oferta ${esc(z.nr)}</b>z dnia ${dataPL(z.data)}<br>ważna do ${dataPL(do14)}</p>
+    </div>
+    <h1>Grządka podwyższona ${wymiar(c)}</h1>
+    <p class="k-dla">Przygotowana dla: <b>${esc(z.imie)}</b>${z.email ? ', ' + esc(z.email) : ''}${z.kod ? ', kod pocztowy ' + esc(z.kod) : z.miasto ? ', ' + esc(z.miasto) : ''}</p>
+    <div class="k-uklad">
+      <img id="k-img" alt="Wizualizacja zamawianego wariantu" width="900" height="600">
+      <dl class="k-spec">
+        <div><dt>Wymiary zewnętrzne</dt><dd>${wymiar(c)}</dd></div>
+        <div><dt>Konstrukcja</dt><dd>${rzedy(w.rz)} desek 28 mm</dd></div>
+        <div><dt>Drewno</dt><dd>${DREWNO[c.drewno].n}</dd></div>
+        <div><dt>Wykończenie</dt><dd>${KOLOR[c.kolor].p}</dd></div>
+        <div><dt>Dodatki</dt><dd>${[c.kolka && 'kółka z hamulcem', c.oslona && 'osłona przed ślimakami'].filter(Boolean).join(', ') || 'brak'}</dd></div>
+        <div><dt>Pojemność</dt><dd>ok. ${w.poj} l ziemi</dd></div>
+        <div><dt>Waga paczki</dt><dd>ok. ${w.waga} kg</dd></div>
+      </dl>
+    </div>
+    <table class="k-tab">
+      <thead><tr><th scope="col">Pozycja</th><th scope="col">Ilość</th><th scope="col">Wartość brutto</th></tr></thead>
+      <tbody>${w.poz.map(p => `<tr><td>${p.n}</td><td>${p.o}</td><td>${p.kw ? zl(p.kw) : 'w cenie'}</td></tr>`).join('')}</tbody>
+      <tfoot>
+        <tr><td colspan="2">Wartość netto</td><td>${zl(w.suma / 1.23)}</td></tr>
+        <tr><td colspan="2">VAT 23%</td><td>${zl(w.suma - Math.round(w.suma / 1.23))}</td></tr>
+        <tr class="brutto"><td colspan="2">Razem brutto</td><td>${zl(w.suma)}</td></tr>
+      </tfoot>
+    </table>
+    <div class="k-war">
+      <p><b>Realizacja:</b> 7–10 dni roboczych od zaksięgowania wpłaty.</p>
+      <p><b>Dostawa:</b> płaska paczka, kurier albo paleta. Koszt podajemy po kodzie pocztowym.</p>
+      <p><b>Gwarancja:</b> 5 lat na konstrukcję.</p>
+      ${z.uwagi ? `<p><b>Twoja wiadomość:</b> ${esc(z.uwagi)}</p>` : ''}
+    </div>
+    <p class="k-stopka">Projekt przykładowy – wersja pokazowa, dane są przykładowe. Dokument nie jest ofertą handlową.</p>`;
+  gotowe3d.then(m => $('#k-img').src = m.fota(c, .62, 1.1, 900, 600));
+}
+$('#drukuj').addEventListener('click', () => print());
+
+/* ---------- panel sprzedawcy ---------- */
+let filtr = '';
+function rysujZapytania() {
+  const ile = s => stan.zapytania.filter(z => !s || z.status === s).length;
+  $('#filtry').innerHTML = [['', 'Wszystkie'], ...Object.entries(STATUS)].map(([k, n]) => `<button type="button" data-f="${k}" aria-pressed="${filtr === k}">${n} ${ile(k)}</button>`).join('');
+  const lista = stan.zapytania.filter(z => !filtr || z.status === filtr);
+  $('#zap-lista').innerHTML = lista.map(z => `<li class="zap">
+    <div class="kto"><b>${esc(z.imie)}</b><small>${esc(z.nr)}, ${dataPL(z.data)}${z.miasto ? ', ' + esc(z.miasto) : ''}</small></div>
+    <p class="co">${wymiar(z.cfg)}, ${opis(z.cfg)}</p>
+    <p class="ile">${zl(z.wyc.suma)}</p>
+    <div class="st"><span class="st-w" data-s="${z.status}"><select data-nr="${esc(z.nr)}" aria-label="Status zapytania ${esc(z.nr)}">${Object.entries(STATUS).map(([k, n]) => `<option value="${k}"${z.status === k ? ' selected' : ''}>${n}</option>`).join('')}</select></span></div>
+  </li>`).join('') || '<li class="pusto">Żadne zapytanie nie ma teraz tego statusu.</li>';
+}
+$('#filtry').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filtr = b.dataset.f; rysujZapytania(); } });
+$('#zap-lista').addEventListener('change', e => {
+  const z = stan.zapytania.find(z => z.nr === e.target.dataset.nr); if (!z) return;
+  z.status = e.target.value; zapisz(); rysujZapytania();
+});
+const POLA_CEN = [['sosna', 'Sosna impregnowana', 'za metr deski'], ['modrzew', 'Modrzew syberyjski', 'za metr deski'], ['dab', 'Dąb', 'za metr deski'],
+  ['stala', 'Słupki, wkręty i agrotkanina', 'opłata stała za komplet'], ['kolor', 'Kolor zamiast oleju naturalnego', 'dopłata za metr deski'],
+  ['kolka', 'Kółka z hamulcem', 'komplet 4 sztuk i dno'], ['oslona', 'Osłona przed ślimakami', 'za metr obwodu']];
+function rysujCennik() {
+  $('#cennik').innerHTML = POLA_CEN.map(([k, n, j]) => `<label><span>${n}<small>${j}</small></span><span class="wpis"><input type="number" name="${k}" min="0" max="9999" step="1" inputmode="decimal" value="${stan.cennik[k]}"></span></label>`).join('');
+  const GR = [['l', 'Długość', v => v + ' cm'], ['w', 'Szerokość', v => v + ' cm'], ['h', 'Wysokość', v => v + ' cm'], ['drewno', 'Drewno', v => DREWNO[v].n], ['kolor', 'Kolor', v => KOLOR[v].n], ['dodatek', 'Dodatki', v => DODATEK[v].n]];
+  $('#warianty').innerHTML = GR.map(([g, tyt, et]) => `<fieldset><legend>${tyt}</legend><div class="chipy">${WSZYSTKO[g].map(v => `<label class="chip"><input type="checkbox" name="${g}:${v}"${stan.off.includes(g + ':' + v) ? '' : ' checked'}><span>${et(v)}</span></label>`).join('')}</div></fieldset>`).join('');
+  przyklad();
+}
+function przyklad() {
+  const c = {l: 120, w: 60, h: 45, drewno: 'sosna', kolor: 'natur'};
+  $('#przyklad').innerHTML = `Grządka ${wymiar(c)} z sosny kosztuje teraz <b>${zl(wycena(c, stan.cennik).suma)}</b>. Zmiany są od razu w konfiguratorze.`;
+}
+$('#cennik').addEventListener('input', e => {
+  const v = parseFloat(e.target.value.replace(',', '.'));
+  if (!(v >= 0 && v <= 9999)) return;          // puste albo błędne pole nie psuje cennika
+  stan.cennik[e.target.name] = v; przyklad(); odswiez();
+});
+$('#warianty').addEventListener('change', e => {
+  const i = e.target, g = i.name.split(':')[0];
+  if (!i.checked && g !== 'dodatek' && dost(g).length <= 1) { i.checked = true; return; }   // w każdej grupie zostaje co najmniej jeden wariant
+  stan.off = i.checked ? stan.off.filter(x => x !== i.name) : [...stan.off, i.name];
+  napraw(); rysujOpcje(); odswiez();
+});
+$('#reset').addEventListener('click', () => { stan.cennik = {...CENNIK0}; stan.off = []; rysujCennik(); rysujOpcje(); odswiez(); });
+
+/* ---------- ekrany pod kotwicami ---------- */
+function ekran() {
+  const h = location.hash, e = h.startsWith('#panel') ? 'panel' : h === '#oferta' ? 'oferta' : 'strona';
+  for (const id of ['strona', 'panel', 'oferta']) $('#' + id).hidden = id !== e;
+  if (e === 'panel') {
+    const cen = h === '#panel-cennik';
+    $('#p-zap').hidden = cen; $('#p-cen').hidden = !cen;
+    cen ? $('#zk-cen').setAttribute('aria-current', 'page') : $('#zk-cen').removeAttribute('aria-current');
+    cen ? $('#zk-zap').removeAttribute('aria-current') : $('#zk-zap').setAttribute('aria-current', 'page');
+    cen ? rysujCennik() : rysujZapytania();
+    scrollTo(0, 0);
+  }
+  if (e === 'oferta') { rysujOferte(); scrollTo(0, 0); }
+  const g = h === '#gotowe';
+  $('#zap-form').hidden = g; $('#gotowe').hidden = !g;
+  if (g) { rysujGotowe(); $('#zapytanie').scrollIntoView({behavior: 'instant', block: 'start'}); $('#gotowe').focus({preventScroll: true}); }
+}
+addEventListener('hashchange', ekran);
+
+napraw(); rysujOpcje(); odswiez(); ekran();
+
+/* ---------- model 3D (Three.js): jeden renderer, widoki kopiowane na płótna 2D ---------- */
+(async function start3d() {
+  let T, renderer;
+  try {
+    T = await import(THREE_URL);
+    renderer = new T.WebGLRenderer({antialias: true, alpha: true});
+  } catch (e) { document.body.classList.add('bez3d'); return; }
+  renderer.setPixelRatio(1);                     // rozdzielczość liczymy sami: najwyżej 2× na widok
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.setScissorTest(true); renderer.setClearColor(0, 0);
+  const gl = renderer.domElement, scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 40), fov = 26 * Math.PI / 180;
+  scene.add(new T.HemisphereLight(0xfff7ea, 0x8a927c, 1.9));
+  const slonce = new T.DirectionalLight(0xfff0d8, 2.5);
+  slonce.position.set(-1.2, 5.4, 2.1); slonce.castShadow = true; slonce.shadow.mapSize.set(1024, 1024);
+  Object.assign(slonce.shadow.camera, {left: -2.2, right: 2.2, top: 2.2, bottom: -2.2, near: .5, far: 12});
+  slonce.shadow.bias = -.0004; slonce.shadow.normalBias = .02; slonce.shadow.radius = 5; scene.add(slonce);
+  const grunt = new T.Mesh(new T.PlaneGeometry(10, 10), new T.ShadowMaterial({opacity: .24}));
+  grunt.rotation.x = -Math.PI / 2; grunt.receiveShadow = true; scene.add(grunt);
+
+  let ziarno = 1; const los = () => (ziarno = ziarno * 16807 % 2147483647) / 2147483647;
+  function tekstura(w, h, rysuj) { const c = document.createElement('canvas'); c.width = w; c.height = h; rysuj(c.getContext('2d')); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; }
+  const mDrewno = new T.MeshStandardMaterial({roughness: .8, vertexColors: true, map: tekstura(512, 128, g => {   // słoje
+    g.fillStyle = '#f3ebdc'; g.fillRect(0, 0, 512, 128);
+    for (let i = 0; i < 80; i++) { const y = los() * 128, k = 1 + Math.floor(los() * 3), am = 1 + los() * 3.5, f = los() * 6; g.strokeStyle = `rgba(92,58,26,${.05 + los() * .16})`; g.lineWidth = .5 + los() * 1.8; g.beginPath(); for (let x = 0; x <= 512; x += 8) g.lineTo(x, y + Math.sin(x / 512 * Math.PI * 2 * k + f) * am); g.stroke(); }
+    for (let i = 0; i < 3; i++) { const x = 60 + los() * 400, y = 24 + los() * 80; for (let r = 9; r > 1; r -= 2) { g.strokeStyle = `rgba(70,40,16,${.1 + (9 - r) * .035})`; g.lineWidth = 1.2; g.beginPath(); g.ellipse(x, y, r * 1.9, r, 0, 0, 7); g.stroke(); } }
+  })});
+  const mZiemia = new T.MeshStandardMaterial({roughness: 1, map: tekstura(128, 128, g => { g.fillStyle = '#3a2a1f'; g.fillRect(0, 0, 128, 128); for (let i = 0; i < 900; i++) { g.fillStyle = los() > .5 ? 'rgba(20,12,8,.5)' : 'rgba(110,84,60,.35)'; g.fillRect(los() * 128, los() * 128, 1 + los() * 2.5, 1 + los() * 2.5); } })});
+  const mat = (color, roughness = .8, flatShading = false) => new T.MeshStandardMaterial({color, roughness, flatShading});
+  const mMetal = mat(0xc9ced1, .4), mGuma = mat(0x25272a, .65), mRzod = mat(0xc2255c, .45), mLisc = [0x93c45c, 0x5c9c48, 0x3d7a4b, 0x77ad50].map(c => mat(c, .85, true));
+  const mLinia = new T.LineBasicMaterial({color: 0x211a14, transparent: true, opacity: .6});
+  const gSalata = new T.IcosahedronGeometry(.085, 1), gKapusta = new T.IcosahedronGeometry(.1, 0), gNac = new T.ConeGeometry(.02, .17, 5), gRzod = new T.SphereGeometry(.027, 8, 6),
+    gKolo = new T.CylinderGeometry(.04, .04, .032, 18), gBlacha = new T.BoxGeometry(.08, .012, .08), gWidelec = new T.BoxGeometry(.05, .06, .008);
+
+  function deska(dl, wys, gr) {                  // każda deska ma własny wycinek słojów i odcień
+    const g = new T.BoxGeometry(dl, wys, gr), uv = g.attributes.uv, u0 = los(), v0 = los(), k = .88 + los() * .18, kol = [];
+    for (let i = 0; i < uv.count; i++) { uv.setXY(i, u0 + uv.getX(i) * dl / 1.15, v0 + uv.getY(i) * .46); kol.push(k, k * .985, k * .96); }
+    g.setAttribute('color', new T.Float32BufferAttribute(kol, 3)); g.userData.wlasna = 1; return g;
+  }
+  function roslina(typ) {
+    const g = new T.Group(), dodaj = (geo, m, x, y, z, s) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); if (s) o.scale.set(...s); g.add(o); return o; };
+    if (typ === 0) { dodaj(gSalata, mLisc[0], 0, .03, 0, [1, .62, 1]); dodaj(gSalata, mLisc[3], .01, .055, 0, [.6, .5, .6]); }
+    else if (typ === 1) for (let i = 0; i < 5; i++) { const a = i * 1.26, o = dodaj(gNac, mLisc[1], Math.cos(a) * .025, .075, Math.sin(a) * .025); o.rotation.set(Math.sin(a) * .35, 0, -Math.cos(a) * .35); }
+    else if (typ === 2) { dodaj(gKapusta, mLisc[2], 0, .045, 0, [1, .7, 1]).rotation.y = los() * 3; }
+    else for (let i = 0; i < 3; i++) { const x = (i - 1) * .075; dodaj(gRzod, mRzod, x, .012, 0); dodaj(gNac, mLisc[3], x - .012, .06, 0, [.9, .55, .9]).rotation.z = .3; dodaj(gNac, mLisc[3], x + .012, .06, .01, [.9, .5, .9]).rotation.z = -.3; }
+    g.rotation.y = los() * 6.3; return g;
+  }
+
+  const korzen = new T.Group(), skrzynia = new T.Group(), kola = new T.Group(), gDeski = new T.Group(), gSrodek = new T.Group(), gOslona = new T.Group(), gWym = new T.Group();
+  skrzynia.add(gDeski, gSrodek, gOslona); korzen.add(skrzynia, kola); scene.add(korzen, gWym);
+  let czesci = [], teraz = null, zastosowane = null, wL, wW, wH, D = {};
+  const wyczysc = g => { for (const c of [...g.children]) { g.remove(c); c.traverse(o => { if (o.geometry && o.geometry.userData.wlasna) o.geometry.dispose(); }); } };
+
+  function buduj(c) {
+    [gDeski, gSrodek, gOslona, kola, gWym].forEach(wyczysc); czesci = []; zastosowane = null; ziarno = 11;
+    const L = c.l / 100, W = c.w / 100, H = c.h / 100, R = c.h / 15, t = .028;
+    const dodaj = (m, rodzic, typ, a, b, off) => { m.traverse(o => { o.castShadow = true; o.receiveShadow = true; }); rodzic.add(m); czesci.push({m, typ, a, b, off, dom: m.position.clone()}); return m; };
+    const px = L / 2 - t - .035, pz = W / 2 - t - .035, slupki = [[-px, -pz], [px, -pz], [-px, pz], [px, pz]];
+    if (c.l >= 160) slupki.push([0, -pz], [0, pz]);
+    slupki.forEach(([x, z], i) => { const m = new T.Mesh(deska(H - .012, .07, .07), mDrewno); m.rotation.z = Math.PI / 2; m.position.set(x, (H - .012) / 2, z); dodaj(m, gDeski, 'wsun', .02 + i * .02, .15 + i * .02, new T.Vector3(0, .8, 0)); });
+    for (let r = 0; r < R; r++) {
+      const y = r * .15 + .075, d = .54 / R, a0 = .18 + r * d;
+      [[L, 0, W / 2 - t / 2, 0, 0, 1], [L, 0, -(W / 2 - t / 2), 0, 0, -1], [W - 2 * t, L / 2 - t / 2, 0, 1, 1, 0], [W - 2 * t, -(L / 2 - t / 2), 0, 1, -1, 0]].forEach(([dl, x, z, obrot, nx, nz], k) => {
+        const m = new T.Mesh(deska(dl, .146, t), mDrewno); m.position.set(x, y, z); if (obrot) m.rotation.y = Math.PI / 2;
+        dodaj(m, gDeski, 'wsun', a0 + k * d * .1, a0 + d * .7 + k * d * .1, new T.Vector3(nx * .5, .1, nz * .5));
+      });
+    }
+    const hz = H - .045, zi = new T.Mesh(new T.BoxGeometry(L - 2 * t, hz, W - 2 * t), mZiemia); zi.geometry.userData.wlasna = 1; zi.position.y = hz / 2;
+    dodaj(zi, gSrodek, 'rosnij', .72, .86).castShadow = false;
+    const nx = Math.max(1, Math.floor((L - .14) / .25)), nz = Math.max(1, Math.floor((W - .1) / .21)), ile = nx * nz;
+    for (let i = 0, n = 0; i < nx; i++) for (let j = 0; j < nz; j++, n++) {
+      const g = roslina((i + j * 2) % 4); g.position.set(((i + .5) / nx - .5) * (L - .2), hz, ((j + .5) / nz - .5) * (W - .16));
+      dodaj(g, gSrodek, 'wyskocz', .86 + n / ile * .08, .92 + n / ile * .08);
+    }
+    if (c.oslona) [[L + .08, 0, W / 2, 0], [L + .08, 0, -W / 2, Math.PI], [W + .08, L / 2, 0, Math.PI / 2], [W + .08, -L / 2, 0, -Math.PI / 2]].forEach(([dl, x, z, ry], k) => {
+      const g = new T.Group(), a = new T.Mesh(new T.BoxGeometry(dl, .005, .042), mMetal), b = new T.Mesh(new T.BoxGeometry(dl, .03, .005), mMetal);
+      a.geometry.userData.wlasna = b.geometry.userData.wlasna = 1; a.position.z = .021; b.position.set(0, -.015, .042); g.add(a, b); g.position.set(x, H - .008, z); g.rotation.y = ry;
+      dodaj(g, gOslona, 'wsun', .8 + k * .02, .9 + k * .02, new T.Vector3(0, .3, 0));
+    });
+    if (c.kolka) slupki.slice(0, 4).forEach(([x, z], i) => {
+      const g = new T.Group(), k = new T.Mesh(gKolo, mGuma), b = new T.Mesh(gBlacha, mMetal), w1 = new T.Mesh(gWidelec, mMetal), w2 = new T.Mesh(gWidelec, mMetal);
+      k.rotation.x = Math.PI / 2; k.position.y = .04; b.position.y = .094; w1.position.set(0, .062, .022); w2.position.set(0, .062, -.022); g.add(k, b, w1, w2);
+      g.position.set(Math.sign(x) * (L / 2 - .075), 0, Math.sign(z) * (W / 2 - .075)); dodaj(g, kola, 'wyskocz', i * .01, .1 + i * .01);
+    });
+    const linia = pts => { const g = new T.BufferGeometry().setFromPoints(pts.map(p => new T.Vector3(...p))); g.userData.wlasna = 1; return new T.LineSegments(g, mLinia); }, k = .035;
+    wL = linia([[-L / 2, 0, 0], [L / 2, 0, 0], [-L / 2, 0, -k], [-L / 2, 0, k], [L / 2, 0, -k], [L / 2, 0, k]]);
+    wW = linia([[0, 0, -W / 2], [0, 0, W / 2], [-k, 0, -W / 2], [k, 0, -W / 2], [-k, 0, W / 2], [k, 0, W / 2]]);
+    wH = linia([[0, 0, 0], [0, H, 0], [-k, 0, 0], [k, 0, 0], [-k, H, 0], [k, H, 0]]);
+    gWym.add(wL, wW, wH); D = {L, W, H, podnies: c.kolka ? .1 : 0};
+  }
+
+  const wolno = t => 1 - Math.pow(1 - t, 3), sprezyna = t => 1 + 2.7 * Math.pow(t - 1, 3) + 1.7 * Math.pow(t - 1, 2);
+  function postep(p) {                           // p = 0 same części w powietrzu, p = 1 złożona grządka
+    if (p === zastosowane) return; zastosowane = p;
+    for (const c of czesci) {
+      const t = p >= c.b ? 1 : p <= c.a ? 0 : (p - c.a) / (c.b - c.a); c.m.visible = t > 0; if (!t) continue;
+      if (c.typ === 'wsun') c.m.position.copy(c.dom).addScaledVector(c.off, 1 - wolno(t));
+      else if (c.typ === 'rosnij') { const e = Math.max(wolno(t), .01); c.m.scale.y = e; c.m.position.y = c.dom.y * e; }
+      else c.m.scale.setScalar(Math.max(sprezyna(t), .01));
+    }
+  }
+
+  const tw = new Map(), widoki = [], kam = {r: 1, y: .2}; let raf = 0, maxW = 0, maxH = 0;
+  function plynnie(klucz, od, na, ustaw, czas = 260) {
+    if (spokojnie || od === na) { tw.delete(klucz); ustaw(na); return; }
+    ustaw(od); tw.set(klucz, {od, na, czas, ustaw, t0: performance.now()}); odrysuj();
+  }
+  function odrysuj(v) { if (v) v.brudny = true; else widoki.forEach(x => x.brudny = true); if (!raf) raf = requestAnimationFrame(klatka); }
+  function klatka(czas) {                        // rysujemy tylko wtedy, gdy coś się zmieniło
+    raf = 0;
+    for (const [k, a] of tw) { const t = Math.min(1, Math.max(0, (czas - a.t0) / a.czas)); a.ustaw(a.od + (a.na - a.od) * wolno(t)); if (t >= 1) tw.delete(k); }
+    for (const v of widoki) if (v.brudny && v.widac) rysuj(v);
+    if (tw.size && !raf) raf = requestAnimationFrame(klatka);
+  }
+  const rzut = new T.Vector3();
+  function rysuj(v, plotno = v.el, ctx = v.ctx) {
+    const w = plotno.width, h = plotno.height; if (!w || !h) return;
+    postep(v.p); gWym.visible = !!v.wym;
+    cam.aspect = w / h;
+    const pol = Math.min(fov / 2, Math.atan(Math.tan(fov / 2) * cam.aspect)), d = kam.r / Math.sin(pol) * v.zoom, sp = Math.sin(v.pol);
+    cam.position.set(d * sp * Math.sin(v.az), kam.y + d * Math.cos(v.pol), d * sp * Math.cos(v.az)); cam.lookAt(0, kam.y, 0); cam.updateProjectionMatrix();
+    let sx, sz;
+    if (v.wym) { sx = cam.position.x >= 0 ? 1 : -1; sz = cam.position.z >= 0 ? 1 : -1;   // linie wymiarowe zawsze od strony patrzącego
+      wL.position.set(0, .004, sz * (D.W / 2 + .13)); wW.position.set(sx * (D.L / 2 + .13), .004, 0); wH.position.set(-sx * (D.L / 2 + .09), D.podnies, sz * D.W / 2); }
+    renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h); renderer.render(scene, cam);
+    ctx.clearRect(0, 0, w, h); ctx.drawImage(gl, 0, maxH - h, w, h, 0, 0, w, h); v.brudny = false;
+    if (v.wym) {
+      const cw = plotno.clientWidth, ch = plotno.clientHeight, c = teraz;
+      [['l', 0, 0, sz * (D.W / 2 + .21), c.l + ' cm'], ['w', sx * (D.L / 2 + .21), 0, 0, c.w + ' cm'], ['h', -sx * (D.L / 2 + .17), D.podnies + D.H / 2, sz * D.W / 2, c.h + ' cm']].forEach(([e, x, y, z, txt]) => {
+        const el = v.etyk[e]; rzut.set(x, y, z).project(cam); el.hidden = false; el.textContent = txt;
+        el.style.transform = `translate(${((rzut.x + 1) / 2 * cw).toFixed(1)}px,${((1 - rzut.y) / 2 * ch).toFixed(1)}px) translate(-50%,-50%)`;
+      });
+    }
+  }
+  function rozmiar() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    for (const v of widoki) { const w = Math.round(v.el.clientWidth * dpr), h = Math.round(v.el.clientHeight * dpr); if (w && h && (w !== v.el.width || h !== v.el.height)) { v.el.width = w; v.el.height = h; v.brudny = true; } }
+    const W = Math.max(960, ...widoki.map(v => v.el.width)), H = Math.max(720, ...widoki.map(v => v.el.height));
+    if (W !== maxW || H !== maxH) { maxW = W; maxH = H; renderer.setSize(W, H, false); widoki.forEach(v => v.brudny = true); }
+    odrysuj();
+  }
+  function widok(id, opcje) {
+    const el = $('#' + id + ' canvas'), v = {el, ctx: el.getContext('2d'), az: .62, pol: 1.1, p: 1, zoom: 1.04, wym: false, brudny: true, widac: false, ...opcje};
+    widoki.push(v);
+    new IntersectionObserver(([e]) => { v.widac = e.isIntersecting; if (v.widac) odrysuj(v); }).observe(el);
+    new ResizeObserver(rozmiar).observe(el);
+    // obracanie: poziomy ruch palca obraca model, pionowy przewija stronę (touch-action: pan-y)
+    let id0 = null, x, y, vx = 0; const klucz = 'bezwl-' + id;
+    const obroc = (dx, dy) => { v.az -= dx * .0085; v.pol = Math.min(1.42, Math.max(.62, v.pol - dy * .006)); odrysuj(v); };
+    el.addEventListener('pointerdown', e => { id0 = e.pointerId; x = e.clientX; y = e.clientY; vx = 0; tw.delete(klucz); el.setPointerCapture(id0); });
+    el.addEventListener('pointermove', e => { if (e.pointerId !== id0) return; obroc(vx = e.clientX - x, e.clientY - y); x = e.clientX; y = e.clientY; });
+    const pusc = e => { if (e.pointerId !== id0) return; id0 = null; if (Math.abs(vx) > 2) plynnie(klucz, v.az, v.az - vx * .07, a => { v.az = a; odrysuj(v); }, 420); };
+    el.addEventListener('pointerup', pusc); el.addEventListener('pointercancel', pusc);
+    el.addEventListener('keydown', e => { const k = {ArrowLeft: [18, 0], ArrowRight: [-18, 0], ArrowUp: [0, 14], ArrowDown: [0, -14]}[e.key]; if (k) { e.preventDefault(); obroc(...k); } });
+    return v;
+  }
+
+  function ustaw(c, odrazu) {
+    if (teraz && !odrazu && JSON.stringify(c) === JSON.stringify(teraz)) return;
+    const p = teraz; teraz = {...c}; buduj(c);
+    const kol = new T.Color(barwa(c)), podnies = c.kolka ? .1 : 0, r = .5 * Math.hypot(c.l, c.w, c.h + podnies * 100) / 100, y = (c.h / 100 + podnies) / 2;
+    if (odrazu || !p || spokojnie) {
+      ['sx', 'sz', 'sy', 'pod', 'kr', 'ky', 'kol', 'osl'].forEach(k => tw.delete(k));
+      korzen.scale.set(1, 1, 1); skrzynia.scale.y = 1; skrzynia.position.y = podnies; gOslona.position.y = 0; kam.r = r; kam.y = y; mDrewno.color.copy(kol);
+    } else {                                     // nowy kształt jest gotowy od razu, a model „dojeżdża” do niego w ćwierć sekundy
+      plynnie('sx', korzen.scale.x * p.l / c.l, 1, v => korzen.scale.x = v);
+      plynnie('sz', korzen.scale.z * p.w / c.w, 1, v => korzen.scale.z = v);
+      plynnie('sy', skrzynia.scale.y * p.h / c.h, 1, v => skrzynia.scale.y = v);
+      plynnie('pod', skrzynia.position.y, podnies, v => skrzynia.position.y = v);
+      plynnie('kr', kam.r, r, v => kam.r = v); plynnie('ky', kam.y, y, v => kam.y = v);
+      if (!mDrewno.color.equals(kol)) { const k0 = mDrewno.color.clone(); plynnie('kol', 0, 1, v => mDrewno.color.copy(k0).lerp(kol, v)); }
+      if (c.oslona && !p.oslona) plynnie('osl', .09, 0, v => gOslona.position.y = v);
+    }
+    odrysuj();
+  }
+  const tmp = document.createElement('canvas'), tctx = tmp.getContext('2d');
+  function fota(c, az, pol, w, h, zoom = .9) {   // nieruchome ujęcie dowolnego wariantu z tego samego modelu
+    const p = teraz; tmp.width = w; tmp.height = h;
+    ustaw(c, true); rysuj({az, pol, p: 1, zoom, wym: false}, tmp, tctx);
+    const url = tmp.toDataURL('image/webp', .9);
+    ustaw(p, true); return url;
+  }
+
+  ustaw(stan.cfg, true);
+  const vHero = widok('w-hero', {zoom: 1.14}), vBud = widok('w-bud', {az: .75, pol: 1.05, zoom: 1.16}),
+    vKonf = widok('w-konf', {wym: true, zoom: 1.3, etyk: Object.fromEntries($$('#w-konf .etyk').map(e => [e.dataset.e, e]))});
+  rozmiar(); addEventListener('resize', rozmiar);
+
+  // opcja A: postęp składania zależy od przewinięcia sekcji
+  const sek = $('#budowa'), kroki = $$('.kroki li'), pasekB = $('.bud-pasek i'); let krok = -1;
+  function przewin() {
+    const r = sek.getBoundingClientRect(), droga = r.height - innerHeight;
+    const p = spokojnie || droga <= 0 ? 1 : Math.min(1, Math.max(0, -r.top / droga / .9));
+    if (p === vBud.p) return;
+    vBud.p = p; pasekB.style.transform = `scaleX(${p})`;
+    const k = p < .18 ? 0 : p < .72 ? 1 : p < .86 ? 2 : 3;
+    if (k !== krok) { krok = k; kroki.forEach((li, i) => li.classList.toggle('akt', spokojnie || i === k)); }
+    odrysuj(vBud);
+  }
+  vBud.p = -1; przewin(); addEventListener('scroll', przewin, {passive: true});
+
+  // galeria: ujęcia powstają dopiero w pobliżu sekcji, po jednym na klatkę
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return; io.disconnect();
+    $$('#galeria-lista img').forEach((img, i) => setTimeout(() => { const g = GAL[i]; img.src = fota(g.c, g.az, g.pol, 640, 480); img.hidden = false; }, 60 * i));
+  }, {rootMargin: '900px'}).observe($('#galeria'));
+
+  model = {ustaw, fota}; gdy3d(model);
+})();
+
+
+
+</script>
+
+</body>
+</html>

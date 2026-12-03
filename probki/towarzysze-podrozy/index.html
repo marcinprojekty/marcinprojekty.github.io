@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F2F4EC">
+<title>Po drodze – znajdź towarzyszy podróży</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='3' width='22' height='18' rx='4' fill='%23fff' stroke='%2315303A' stroke-width='1.5'/%3E%3Crect x='1.8' y='9' width='20.4' height='6' fill='%23F6C02D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F4EC;--card:#fff;--ink:#15303A;--mut:#52676E;--line:#D8DED0;--soft:#E8ECE1;--sun:#F6C02D;--sun2:#EDB416;--sund:#C29208;--red:#C8402F;--blue:#2A6FB0;--green:#2E7D4F;--ok:#DFF0E4;--wait:#FCEFC4;--no:#F8E1DC;--fd:'Bricolage Grotesque',system-ui,sans-serif;--f:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;--e:cubic-bezier(.3,.7,.2,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--f);padding-bottom:calc(68px + env(safe-area-inset-bottom));overflow-x:hidden}
+h1,h2,h3{font-family:var(--fd);line-height:1.1;margin:0;letter-spacing:-.015em;font-weight:700}
+h1{font-size:clamp(30px,8.4vw,54px)}h2{font-size:22px}h3{font-size:18px}
+p{margin:0}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+svg{flex:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;z-index:99}.skip:focus{left:8px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.blz{width:24px;height:18px}
+
+/* pasek górny */
+.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:20px;height:56px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font:700 21px var(--fd);letter-spacing:-.02em;min-height:44px}
+.logo .blz{width:28px;height:21px}
+.nav{display:none;gap:4px;margin-left:12px}
+.nav a{position:relative;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;text-decoration:none;font-weight:600;color:var(--mut);border-radius:10px}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.nav a[aria-current]{color:var(--ink)}
+.nav a[aria-current]::after{content:"";position:absolute;left:12px;right:12px;bottom:-7px;height:4px;border-radius:2px;background:var(--sun)}
+.top-r{margin-left:auto;display:flex;align-items:center;gap:10px}
+.top-r .add{display:none}
+#who{display:flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;text-decoration:none;font-weight:600}
+.bdg{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--red);color:#fff;font:700 12px var(--f)}.bdg:empty{display:none}
+
+/* dolny pasek (telefon) */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:62px;text-decoration:none;font:600 12px var(--f);color:var(--mut)}
+.tabs a .pill{display:grid;place-items:center;width:52px;height:30px;border-radius:15px;transition:background .18s var(--e)}
+.tabs a[aria-current]{color:var(--ink)}.tabs a[aria-current] .pill{background:var(--sun)}
+.tabs .bdg{position:absolute;top:6px;left:calc(50% + 8px)}
+body[data-route=podroz] .tabs,body[data-route=dodaj] .tabs,body[data-route=edytuj] .tabs,body.in-thread .tabs{display:none}
+body.in-thread{padding-bottom:0}body.in-thread .foot{display:none}
+
+/* przyciski, chipsy, pola */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;font:600 15px var(--f);cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .12s var(--e),background .15s,box-shadow .15s}
+.btn:hover{background:var(--soft)}.btn:active{transform:translateY(1px) scale(.98)}
+.btn.main{background:var(--sun);border-color:var(--sun);box-shadow:0 3px 0 var(--sund);min-height:48px;padding:0 22px;font-size:16px}
+.btn.main:hover{background:var(--sun2)}.btn.main:active{box-shadow:0 1px 0 var(--sund);transform:translateY(2px)}
+.btn.quiet{border-color:transparent;background:var(--soft)}.btn.quiet:hover{background:var(--line)}
+.btn.danger{border-color:transparent;background:var(--no);color:#8E2318}
+.btn.wide{width:100%}
+.lnk{background:none;border:0;padding:0;min-height:44px;display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--mut);font-size:14px}
+.lnk:hover{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+label,.lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.inp,textarea.inp,select.inp{display:block;width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;transition:border-color .15s}
+.inp:hover{border-color:#B5BFAE}.inp:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(42,111,176,.28)}
+.inp[aria-invalid=true]{border-color:var(--red)}
+textarea.inp{resize:vertical;line-height:1.45}
+.fld{margin-bottom:16px}.fld .hint{font-size:13px;color:var(--mut);margin-top:5px}
+.err{color:#A32B1E;font-size:14px;font-weight:600;margin-top:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:13px;color:var(--mut)}
+
+/* awatary, gwiazdki, statusy */
+.av{display:inline-grid;place-items:center;border-radius:50%;font:700 12px var(--f);color:var(--ink);flex:none;overflow:hidden;box-shadow:0 0 0 2px #fff}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.stack{display:inline-flex}.stack .av+.av{margin-left:-8px}
+.free{display:inline-grid;place-items:center;border-radius:50%;border:1.5px dashed #9AA9A0;color:var(--mut);flex:none}
+.stars{position:relative;display:inline-block;white-space:nowrap;line-height:0;vertical-align:-2px}
+.stars svg{width:16px;height:16px;fill:currentColor}
+.stars .s0{color:var(--line)}.stars .s1{color:#E3A90C;position:absolute;left:0;top:0;overflow:hidden}
+.st{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-weight:600;font-size:14px;background:var(--soft)}
+.st.ok{background:var(--ok);color:#1C5A36}.st.wait{background:var(--wait);color:#6A4E00}.st.no{background:var(--no);color:#8E2318}
+.st .ic{width:16px;height:16px;stroke-width:2.4}
+
+/* start */
+main{display:block;outline:0}
+main>*{animation:rise .24s var(--e) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.hero{position:relative;padding:22px 0 14px}
+.hero-c{position:absolute;right:-60px;top:-20px;width:min(70vw,560px);color:#C5CFBD;pointer-events:none;z-index:-1}
+.hero-c svg{width:100%;height:auto;display:block}
+.hero .lead{margin:8px 0 16px;color:var(--mut);max-width:34em}
+.search{position:relative;max-width:620px}
+.search>.ic{position:absolute;left:16px;top:17px;color:var(--mut);pointer-events:none}
+.search input{width:100%;height:56px;padding:0 16px 0 48px;border:1.5px solid var(--ink);border-radius:16px;background:#fff;font-size:17px;box-shadow:0 3px 0 var(--line)}
+.search input:focus{outline:0;box-shadow:0 0 0 3px rgba(42,111,176,.3)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.sug{position:absolute;left:0;right:0;top:62px;z-index:20;background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:6px;box-shadow:0 14px 30px rgba(21,48,58,.16);animation:rise .16s var(--e)}
+.sug button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 12px;border:0;background:none;border-radius:10px;text-align:left;cursor:pointer;font-weight:600}
+.sug button:hover,.sug button:focus{background:var(--soft)}.sug small{color:var(--mut);font-weight:400;font-size:13px}
+.sug p{padding:6px 12px 2px;font-size:13px;color:var(--mut)}
+.quick{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:0 16px 4px;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}
+.bar{display:flex;align-items:center;gap:10px;margin:10px 0 12px;flex-wrap:wrap}
+.bar #count{font:700 18px var(--fd);margin-right:auto}
+.fbtn{border-color:var(--ink)}.fbtn .bdg{background:var(--ink)}
+.sort{display:flex;align-items:center;gap:6px;margin:0;font-weight:400;font-size:14px;color:var(--mut)}
+.sort select{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:0 10px;font-weight:600;font-size:14px;max-width:170px}
+.grid{display:grid;gap:12px}
+.grid.in .card{animation:rise .3s var(--e) both}
+.grid.in .card:nth-child(2){animation-delay:.05s}.grid.in .card:nth-child(3){animation-delay:.1s}.grid.in .card:nth-child(4){animation-delay:.15s}.grid.in .card:nth-child(5){animation-delay:.2s}.grid.in .card:nth-child(n+6){animation-delay:.25s}
+
+.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;overflow:hidden;box-shadow:0 2px 0 var(--line);transition:transform .18s var(--e),box-shadow .18s var(--e),border-color .18s}
+a.card:hover{transform:translateY(-3px);border-color:#B5BFAE;box-shadow:0 5px 0 var(--line),0 16px 28px rgba(21,48,58,.1)}
+a.card:active{transform:translateY(0);box-shadow:0 1px 0 var(--line)}
+.card-c{position:absolute;right:-30px;top:-26px;width:170px;color:var(--sc);opacity:.2;pointer-events:none}
+.card-c svg{width:100%;display:block}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;position:relative}
+.tag{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.when{font-weight:600;background:var(--paper);padding:3px 9px;border-radius:8px;white-space:nowrap}
+.card h3{font-size:24px;margin-top:4px;position:relative}
+.card .ctry{color:var(--mut);font-size:14px;margin-top:-4px}
+.card-t{font-size:15px}
+.card-f{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}
+.card-f b{font:700 18px var(--fd)}
+.seats{font-weight:600;color:var(--green)}.seats.full{color:var(--mut)}
+.card-o{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.card-o .stack{margin-left:auto}
+.empty{grid-column:1/-1;background:#fff;border:1.5px dashed #B5BFAE;border-radius:16px;padding:26px 20px;text-align:center}
+.empty h3{font-size:22px;margin-bottom:6px}.empty .acts{display:flex;flex-direction:column;gap:8px;margin-top:16px;align-items:center}
+
+/* filtry */
+.filters h2{font-size:20px}
+.f-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.f-sec{padding:14px 0;border-bottom:1px solid var(--line)}.f-sec:last-of-type{border:0}
+.f-sec .lab{font-size:15px;margin-bottom:10px;display:flex;justify-content:space-between}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.months button{min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font-weight:600;cursor:pointer;transition:background .12s,border-color .12s}
+.months button:hover{border-color:var(--mut)}
+.months button.in{background:var(--wait);border-color:#E7CE7A}
+.months button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0;cursor:pointer}
+.f-foot{display:flex;gap:10px;padding-top:12px;position:sticky;bottom:0;background:#fff;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.f-foot .main{flex:1}
+.scrim{position:fixed;inset:0;background:rgba(21,48,58,.45);opacity:0;pointer-events:none;transition:opacity .22s;z-index:39}.scrim.on{opacity:1;pointer-events:auto}
+@media(max-width:899px){
+ .filters{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-radius:22px 22px 0 0;max-height:88dvh;overflow:auto;padding:10px 16px 0;transform:translateY(104%);visibility:hidden;transition:transform .28s var(--e),visibility 0s .28s}
+ .filters.open{transform:none;visibility:visible;transition:transform .28s var(--e)}
+ .filters::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 8px}
+ .f-desk{display:none}
+}
+
+/* ogłoszenie */
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;text-decoration:none;font-weight:600;color:var(--mut);margin:6px 0 2px -6px;padding-right:10px}.back:hover{color:var(--ink)}
+.d-head h1{font-size:clamp(34px,9vw,56px);margin:10px 0 2px}
+.d-head .ctry{color:var(--mut);font-size:17px}
+.d-head .sub{font:600 19px/1.3 var(--fd);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:18px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.facts div{padding:12px 12px;border-right:1px solid var(--line)}.facts div:last-child{border:0}
+.facts dt{font-size:13px;color:var(--mut)}.facts dd{margin:2px 0 0;font:700 17px/1.2 var(--fd)}.facts small{display:block;font:400 13px var(--f);color:var(--mut);margin-top:2px}
+.sec{padding:22px 0 0}.sec>h2{margin-bottom:12px}
+.sec p.txt{max-width:62ch;font-size:17px;line-height:1.6}
+.plan{list-style:none;margin:0;padding:0;counter-reset:p}
+.plan li{position:relative;counter-increment:p;padding:0 0 16px 44px}
+.plan li::before{content:counter(p);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);display:grid;place-items:center;font:700 14px var(--fd)}
+.plan li::after{content:"";position:absolute;left:14.5px;top:30px;bottom:0;border-left:2px dotted #9AA9A0}.plan li:last-child::after{display:none}
+.costs{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 16px}
+.cost{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.cost b{font-weight:600}.cost small{color:var(--mut);font-size:13px;display:block}
+.cost .amt{font:700 16px var(--fd);text-align:right}
+.cost .bar2{grid-column:1/-1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.cost .bar2 i{display:block;height:100%;border-radius:3px;background:var(--sc)}
+.cost.sum{border:0;font-size:17px}.cost.sum .amt{font-size:22px}
+.map{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.map figcaption{padding:10px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+figure{margin:0}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.org{display:flex;gap:12px;align-items:center}
+.org strong{font:700 18px var(--fd);display:block}
+.org-a{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.org-a .btn{flex:1}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:12px 6px;list-style:none;margin:0;padding:0}
+.people li{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;text-align:center;line-height:1.2}
+.people a{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none}
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.price{line-height:1.2}.price b{font:700 19px var(--fd);display:block}.price span{font-size:13px;color:var(--mut)}.cta-bar .price{margin-right:auto}
+.cta-bar .jb{display:flex;align-items:center;gap:8px}
+.cta-bar .jb .lnk{display:none}
+.d-side .buy{display:none}
+.banner{background:var(--no);color:#8E2318;border-radius:12px;padding:10px 14px;font-weight:600;margin-top:10px}
+
+/* okna i arkusze */
+dialog{border:0;padding:0;background:#fff;color:var(--ink);width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:90dvh;overflow:auto}
+dialog::backdrop{background:rgba(21,48,58,.45)}
+dialog[open]{animation:sheet .28s var(--e)}
+@keyframes sheet{from{transform:translateY(40px);opacity:0}}
+.dlg{padding:20px 18px calc(18px + env(safe-area-inset-bottom));position:relative}
+.dlg h2{margin:0 44px 6px 0;font-size:24px}.dlg>p{color:var(--mut);margin-bottom:14px}
+.dlg .x{position:absolute;right:8px;top:10px;width:44px;height:44px;border:0;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center}.dlg .x:hover{background:var(--soft)}
+.dlg .row{display:flex;gap:10px;margin-top:14px}.dlg .row .btn{flex:1}
+.radio{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;font-size:16px;margin:0;cursor:pointer}
+.radio input{width:20px;height:20px;accent-color:var(--ink)}
+.done{text-align:center;padding:14px 4px 4px}
+.done h2{margin:14px 0 6px;font-size:28px}.done p{color:var(--mut);max-width:34ch;margin:0 auto 18px}
+.done .btn{width:100%;margin-top:8px}
+.mark{width:92px;height:92px;margin:0 auto;position:relative}
+.mark i{position:absolute;inset:0;border-radius:50%;background:var(--sun);animation:pop .34s cubic-bezier(.3,1.5,.5,1) both}
+.mark b{position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--sun);animation:ring .6s .12s var(--e) both}
+.mark svg{position:absolute;inset:22px;width:48px;height:48px;fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .28s .2s var(--e) forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}}@keyframes ring{from{transform:scale(.7);opacity:.9}to{transform:scale(1.25);opacity:0}}@keyframes draw{to{stroke-dashoffset:0}}
+.done>*:not(.mark){animation:rise .3s .22s var(--e) both}.done>.btn{animation-delay:.3s}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--e);z-index:60;max-width:calc(100vw - 32px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* dodawanie */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 18px;list-style:none;padding:0}
+.steps li{font-size:13px;color:var(--mut);font-weight:600;padding-top:9px;border-top:5px solid var(--line);border-radius:2px;transition:border-color .2s}
+.steps li.on{border-color:var(--sun);color:var(--ink)}.steps li.was{border-color:var(--ink)}
+.form-l{display:grid;gap:22px;padding-bottom:96px}
+.form h1{font-size:30px;margin-top:6px}
+.prev .lab{color:var(--mut);margin-bottom:8px}
+.sum-line{display:flex;justify-content:space-between;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:18px}
+.sum-line b{font:700 22px var(--fd)}
+.stepper{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:2px}
+.stepper button{width:44px;height:44px;border:0;background:none;border-radius:10px;font-size:22px;font-weight:600;cursor:pointer}.stepper button:hover{background:var(--soft)}
+.stepper output{min-width:38px;text-align:center;font:700 18px var(--fd)}
+.act-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.act-bar .main{flex:1}
+.done-page{max-width:520px;margin:0 auto;padding:30px 0}
+.done-page .card{text-align:left;margin:6px 0 10px}
+
+/* wiadomości */
+.msgs-l{display:block}
+.th-list{list-style:none;margin:12px 0 0;padding:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.th{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);text-decoration:none;min-height:68px}
+li:last-child>.th{border:0}.th:hover{background:#FAFBF7}.th[aria-current]{background:var(--paper)}
+.th .av{grid-row:1/3}.th b{font-weight:700}.th .t{font-size:13px;color:var(--mut)}
+.th .ex{grid-column:2;font-size:14px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th.un .ex{color:var(--ink);font-weight:600}.th .bdg{grid-column:3;justify-self:end}
+.chat{display:flex;flex-direction:column;height:calc(100dvh - 57px);background:#fff}
+.chat-h{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 4px;border-bottom:1px solid var(--line)}
+.chat-h .back{margin:0}.chat-h b{display:block;line-height:1.2}.chat-h a.trip{font-size:13px;color:var(--mut)}
+.chat-m{flex:1;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:6px;background:var(--paper)}
+.sys{align-self:center;text-align:center;font-size:13px;color:var(--mut);max-width:30em;margin-bottom:8px}
+.bub{max-width:82%;padding:9px 13px;border-radius:16px;background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:5px;overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;background:var(--ink);border-color:var(--ink);color:#fff;border-radius:16px;border-bottom-right-radius:5px}
+.bub small{display:block;font-size:11px;opacity:.65;margin-top:2px;text-align:right}
+.bub.new{animation:rise .2s var(--e)}
+.typing{display:inline-flex;gap:4px;align-items:center;height:22px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.chat-f{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.chat-f .inp{border-radius:24px;min-height:48px}.chat-f .btn{width:48px;padding:0;border-radius:50%;box-shadow:0 2px 0 var(--sund)}
+.chat-0{display:none}
+
+/* moje, profil, admin */
+.pg{padding-top:20px;padding-bottom:10px}.pg>h1{font-size:32px}
+.me-h{display:flex;align-items:center;gap:14px}
+.me-h h1{font-size:28px}
+.seg{display:flex;gap:4px;overflow-x:auto;margin:16px -16px 16px;padding:0 16px;border-bottom:1px solid var(--line);scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.seg a{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 12px;text-decoration:none;font-weight:600;color:var(--mut);white-space:nowrap;border-bottom:4px solid transparent;margin-bottom:-1px}
+.seg a[aria-current]{color:var(--ink);border-color:var(--sun)}
+.seg .bdg{background:var(--ink)}
+.photo{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.mine{margin-bottom:14px}.mine-a{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.row-c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.row-c .hd{display:flex;gap:12px;align-items:center}
+.row-c .hd b{font:700 18px var(--fd);display:block;line-height:1.2}
+.row-c .hd .st{margin-left:auto;align-self:flex-start}
+.row-c q{display:block;quotes:"„" "”";margin:10px 0 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mut)}
+.row-c .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.links{display:flex;flex-direction:column;gap:2px;margin-top:22px;padding-top:10px;border-top:1px solid var(--line)}
+.links a,.links button{display:flex;align-items:center;gap:10px;min-height:48px;text-decoration:none;font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{font:700 30px/1 var(--fd);display:block}.stat span{font-size:13px;color:var(--mut)}
+.tblw{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font:600 13px var(--f);color:var(--mut);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);background:#FAFBF7}
+.tbl td{padding:10px 14px;border-bottom:1px solid var(--line)}.tbl tr:last-child td{border-bottom:0}
+.tbl .who{display:flex;align-items:center;gap:10px}.tbl .who b{display:block;line-height:1.2}.tbl .who small{color:var(--mut)}
+.tbl .acts{display:flex;gap:6px;justify-content:flex-end}
+@media(max-width:759px){
+ .tblw{background:none;border:0;border-radius:0;overflow:visible}
+ .tbl thead{display:none}.tbl,.tbl tbody{display:block}
+ .tbl tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+ .tbl td{padding:0;border:0;font-size:14px}.tbl td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}
+ .tbl td.full{grid-column:1/-1}.tbl td.w{order:-2}.tbl td.s{order:-1}.tbl .acts{justify-content:flex-start}.tbl .acts .btn{flex:1}
+}
+.op{padding:12px 0;border-bottom:1px dashed var(--line)}.op:last-child{border:0}
+.rate{display:flex;gap:2px}.rate button{width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--line);border-radius:10px;transition:transform .12s var(--e),color .12s}
+.rate button svg{width:30px;height:30px;fill:currentColor}.rate button.on{color:#E3A90C}.rate button:active{transform:scale(1.25)}
+.login{max-width:440px;margin:0 auto;padding:26px 0}
+.login h1{font-size:32px;margin-bottom:6px}
+.login .seg{margin:18px 0;padding:0}.login .seg a{padding:0 10px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px;margin:16px 0}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;min-height:44px;cursor:pointer}.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink);flex:none}
+.foot{padding:26px 16px 18px;text-align:center;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:0}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+
+/* komputer */
+@media(min-width:900px){
+ body{padding-bottom:0}
+ .tabs{display:none}.nav{display:flex}.top-in{height:68px}.top-r .add{display:inline-flex}
+ .hero{padding:44px 0 22px}.hero .lead{font-size:18px}
+ .quick,.f-head,.f-foot,.scrim{display:none}
+ .layout{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
+ .filters{position:sticky;top:88px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 18px 10px}
+ .grid{grid-template-columns:1fr 1fr;gap:16px}
+ .bar{margin-top:0}
+ .detail{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:start}
+ .d-side{position:sticky;top:88px;display:grid;gap:14px;margin-top:58px}
+ .d-side .buy{display:block}.d-side .buy .price b{font:700 30px var(--fd)}.d-side .buy .jb{margin-top:14px;display:grid;gap:8px}.d-side .buy .jb .btn{width:100%}
+ .cta-bar{display:none}
+ .d-side .sec{padding:0}.d-side .sec>h2{font-size:18px}
+ dialog{margin:auto;border-radius:22px;max-width:480px}.dlg{padding:26px}
+ .form-l{grid-template-columns:minmax(0,560px) 380px;gap:56px;padding-bottom:40px}
+ .prev{position:sticky;top:96px;align-self:start}
+ .act-bar{position:static;border:0;background:none;padding:8px 0 0}.act-bar .main{flex:none;min-width:220px}
+ .msgs-l{display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:start}
+ .chat{height:calc(100vh - 190px);min-height:420px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+ .chat-h .back{display:none}.chat-h{padding-left:14px}
+ .chat-0{display:grid;place-items:center;height:300px;border:1.5px dashed #B5BFAE;border-radius:16px;color:var(--mut)}
+ .th-list{margin-top:0}
+ body.in-thread .foot{display:flex}
+ .pg{padding-top:34px;padding-bottom:20px}.pg>h1{font-size:40px}
+ .seg{margin:20px 0}.seg,.login .seg{padding:0}
+ .narrow{max-width:760px}
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+ #toast{bottom:32px}
+ .mines{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+}
+@media(min-width:1240px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:899px){.msgs-l.has .th-wrap{display:none}.msgs-l:not(.has) .chat{display:none}.msgs-l.has{margin:0 -16px}.pg.chatpg{padding:0 16px}.pg.chatpg>h1{display:none}.msgs-l:not(.has)~*{display:none}.pg.chatpg.list{padding:20px 16px 10px}.pg.chatpg.list>h1{display:block}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="top"><div class="wrap top-in" id="top"></div></header>
+<main id="tresc" tabindex="-1"></main>
+<footer class="foot">
+  <p>Projekt przykładowy – wersja pokazowa, dane są przykładowe.</p>
+  <nav aria-label="Stopka"><a class="lnk" href="#admin">Panel administratora</a><button class="lnk" data-a="reset">Przywróć dane początkowe</button></nav>
+  <p>Projekt: Marcin</p>
+</footer>
+<nav class="tabs" id="tabs" aria-label="Nawigacja"></nav>
+<div class="scrim" data-a="fclose"></div>
+<dialog id="dlg" aria-label="Okno"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ---------- pomocnicze ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+const zl=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,' ')+' zł';
+const pl=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c;
+const DAY=864e5, NOW=Date.now(), ago=d=>new Date(NOW-d*DAY).toISOString();
+const MS=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
+const p3=d=>d.split('-').map(Number);
+function fmtRange(a,b){if(!a)return'Termin do ustalenia';const[ya,ma,da]=p3(a);if(!b||b===a)return`${da} ${MS[ma-1]} ${ya}`;const[yb,mb,db]=p3(b);return ma===mb&&ya===yb?`${da}–${db} ${MS[ma-1]} ${yb}`:`${da} ${MS[ma-1]} – ${db} ${MS[mb-1]} ${yb}`}
+const nDays=(a,b)=>Math.round((new Date(b)-new Date(a))/DAY)+1;
+const fmtDate=iso=>{const d=new Date(iso);return`${d.getDate()} ${MS[d.getMonth()]} ${d.getFullYear()}`};
+const fmtTime=ts=>{const d=new Date(ts),t=new Date();return d.toDateString()===t.toDateString()?d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}):`${d.getDate()} ${MS[d.getMonth()]}`};
+const today=()=>new Date().toISOString().slice(0,10);
+
+const IC={search:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/>',plus:'<path d="M12 5v14M5 12h14"/>',chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',filter:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>',back:'<path d="M15 5l-7 7 7 7"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',flag:'<path d="M5 21V4h12l-2.5 4L17 12H5"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',send:'<path d="M4 12l16-8-6 16-3-6z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',out:'<path d="M10 4H5v16h5M14 8l4 4-4 4M9 12h9"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const blaze=c=>`<svg class="blz" viewBox="0 0 24 18" aria-hidden="true"><rect x=".75" y=".75" width="22.5" height="16.5" rx="3.5" fill="#fff" stroke="#15303A" stroke-opacity=".3" stroke-width="1.5"/><rect x="1.5" y="6" width="21" height="6" fill="${c}"/></svg>`;
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg>';
+const dec=r=>r.toFixed(1).replace('.',',');
+const stars=r=>`<span class="stars" role="img" aria-label="Ocena ${dec(r)} na 5"><span class="s0">${STAR.repeat(5)}</span><span class="s1" style="width:${r/5*100}%">${STAR.repeat(5)}</span></span>`;
+
+// warstwice jak na mapie turystycznej – rysowane z ziarna, żeby każda karta miała własny „teren”
+function contours(seed,w,h,n){let s=seed*7919%233280;const r=()=>(s=(s*9301+49297)%233280)/233280;let out='';
+  const cx=w*(.35+.3*r()),cy=h*(.35+.3*r()),ph=[r()*6.3,r()*6.3,r()*6.3],am=[.14+.1*r(),.05+.07*r(),.03+.04*r()];
+  for(let i=1;i<=n;i++){const R=i*Math.max(w,h)/(n*1.7),P=[];
+    for(let a=0;a<20;a++){const th=a/20*6.2832,rr=R*(1+am[0]*Math.sin(th+ph[0])+am[1]*Math.sin(2*th+ph[1]+i*.3)+am[2]*Math.sin(3*th+ph[2]));P.push([cx+rr*Math.cos(th),cy+rr*Math.sin(th)*.8])}
+    let d='';for(let j=0;j<20;j++){const a=P[j],b=P[(j+1)%20],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(!j){const z=P[19];d=`M${((z[0]+a[0])/2).toFixed(1)} ${((z[1]+a[1])/2).toFixed(1)}`}d+=`Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`}
+    out+=`<path d="${d}Z"/>`}
+  return`<svg viewBox="0 0 ${w} ${h}" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">${out}</svg>`}
+
+/* ---------- dane ---------- */
+const ST={plecak:{n:'Z plecakiem',c:'#2E7D4F'},city:{n:'City break',c:'#2A6FB0'},gory:{n:'Góry',c:'#C8402F'},luz:{n:'Na luzie',c:'#E3A90C'},kamper:{n:'Kamperem',c:'#26323A'}};
+const COSTS=['Dojazd','Noclegi','Jedzenie','Atrakcje i inne'];
+const CITY={'Kraków':[50.06,19.94],'Warszawa':[52.23,21.01],'Gdańsk':[54.35,18.65],'Poznań':[52.41,16.93],'Łódź':[51.76,19.46],'Katowice':[50.26,19.02],'Lublin':[51.25,22.57],'Szczecin':[53.43,14.55],'Rzeszów':[50.04,22],'Białystok':[53.13,23.16],'Wrocław':[51.11,17.03],'Opole':[50.67,17.93],'Toruń':[53.01,18.6],'Olsztyn':[53.78,20.48],'Bydgoszcz':[53.12,18.01],'Kielce':[50.87,20.63],'Zielona Góra':[51.94,15.5],'Radom':[51.4,21.15]};
+const PLACES=[['Swanetia','Gruzja',43.05,42.73],['Tbilisi','Gruzja',41.72,44.79],['Lizbona','Portugalia',38.72,-9.14],['Porto','Portugalia',41.15,-8.61],['Madera','Portugalia',32.75,-16.95],['Lofoty','Norwegia',68.15,13.6],['Bergen','Norwegia',60.39,5.32],['Bieszczady','Polska',49.15,22.45],['Tatry','Polska',49.23,20],['Karkonosze','Polska',50.75,15.72],['Mazury','Polska',53.8,21.57],['Półwysep Helski','Polska',54.7,18.6],['Białowieża','Polska',52.7,23.87],['Gdańsk','Polska',54.35,18.65],['Kazimierz Dolny','Polska',51.32,21.95],['Himara','Albania',40.1,19.75],['Marrakesz','Maroko',31.63,-7.99],['Hanoi','Wietnam',21.03,105.85],['Istria','Chorwacja',45.2,13.9],['Split','Chorwacja',43.51,16.44],['Islandia','Islandia',63.9,-19],['Wiedeń','Austria',48.21,16.37],['Rzym','Włochy',41.9,12.5],['Dolomity','Włochy',46.41,11.84],['Sycylia','Włochy',37.6,14.02],['Tokio','Japonia',35.68,139.69],['Barcelona','Hiszpania',41.39,2.17],['Teneryfa','Hiszpania',28.29,-16.63],['Paryż','Francja',48.86,2.35],['Praga','Czechy',50.08,14.44],['Budapeszt','Węgry',47.5,19.04],['Ateny','Grecja',37.98,23.73],['Kreta','Grecja',35.24,24.8],['Stambuł','Turcja',41.01,28.98],['Wilno','Litwa',54.69,25.28],['Ryga','Łotwa',56.95,24.1],['Sztokholm','Szwecja',59.33,18.07],['Kopenhaga','Dania',55.68,12.57],['Edynburg','Szkocja',55.95,-3.19],['Bangkok','Tajlandia',13.75,100.5],['Bali','Indonezja',-8.4,115.19],['Nowy Jork','USA',40.71,-74]];
+const REPLIES=['Jasne, pasuje mi. Dam znać wieczorem, jak sprawdzę noclegi.','Dobre pytanie – dopiszę to do planu w ogłoszeniu, żeby wszyscy widzieli.','Super, to jesteśmy w kontakcie. Gdyby coś się zmieniło, napiszę tutaj.','Mnie to odpowiada. Zdzwonimy się całą ekipą na tydzień przed wyjazdem?'];
+const ME='ja', KEY='po-drodze-demo-1';
+
+function seed(){
+  const U=(id,name,city,age,joined,r,n,about,styles,langs,ops)=>({id,name,city,age,joined:ago(joined),r,n,about,styles,langs,ops:ops||[],blocked:false});
+  const T=(id,dest,country,lat,lon,org,from,start,end,costs,style,seats,members,title,desc,plan,cn,cr)=>({id,dest,country,lat,lon,org,from,start,end,costs,style,seats,members,title,desc,plan,cn:cn||[],created:ago(cr),hidden:false});
+  const users=[
+   U('ja','Marta K.','Wrocław',31,410,4.9,7,'Lubię góry poza sezonem i długie śniadania. Zwykle to ja rozpisuję trasę, ale chętnie z niej zbaczam.',['gory','plecak'],'polski, angielski, trochę hiszpańskiego',[{by:'Ania D.',s:5,t:'Marta miała wszystko rozpisane, a i tak było miejsce na spontan. Pojechałabym znowu.'},{by:'Bartek S.',s:5,t:'Punktualna, konkretna, dobrze chodzi po górach.'}]),
+   U('ola','Ola W.','Kraków',29,620,4.8,12,'Przewodniczka beskidzka po godzinach. Kaukaz znam z trzech wyjazdów, a w góry zawsze biorę za dużo herbaty.',['gory','plecak'],'polski, angielski, rosyjski',[{by:'Kuba T.',s:5,t:'Ola zna Swanetię lepiej niż mapy. Spokojne tempo i świetne noclegi.'},{by:'Iga N.',s:5,t:'Wszystko jasno ustalone przed wyjazdem, zero niespodzianek z kosztami.'},{by:'Michał P.',s:4,t:'Dobra organizacja, choć pobudki o 6:00 nie są dla każdego.'}]),
+   U('tomek','Tomek R.','Gdańsk',34,300,4.7,9,'Od pięciu lat jeżdżę własnym kamperem po Skandynawii. Gotuję, zmywam i podobno nie chrapię.',['kamper','luz'],'polski, angielski, podstawy norweskiego',[{by:'Paweł J.',s:5,t:'Kamper zadbany, trasa przemyślana, a zupa rybna Tomka to osobna atrakcja.'}]),
+   U('kasia','Kasia M.','Warszawa',27,150,5,4,'Graficzka. W miastach szukam kawiarni, pchlich targów i punktów widokowych – muzea tylko w deszcz.',['city'],'polski, angielski, portugalski',[{by:'Ewa G.',s:5,t:'Z Kasią zobaczyłam Porto, jakiego nie ma w przewodnikach.'}]),
+   U('bartek','Bartek S.','Poznań',38,800,4.6,15,'Chodzę po górach przez cały rok, zimą też. Lubię schroniska, nie lubię pośpiechu na szlaku.',['gory'],'polski, angielski, niemiecki',[{by:'Ewa G.',s:5,t:'Bartek dopilnował, żeby każdy doszedł w swoim tempie. Czułam się bezpiecznie.'},{by:'Ola W.',s:4,t:'Solidny kompan na szlak, zawsze ma plan B na pogodę.'}]),
+   U('ania','Ania D.','Łódź',33,220,4.9,8,'Nauczycielka. Na urlopie chcę plaży, książki i dobrego jedzenia – zwiedzanie w rozsądnych dawkach.',['luz','city'],'polski, angielski, włoski',[{by:'Zuza L.',s:5,t:'Najspokojniejszy wyjazd w moim życiu. Ania znajduje plaże, na których nikogo nie ma.'}]),
+   U('michal','Michał P.','Katowice',41,500,4.5,6,'Fotografuję, dlatego wstaję przed świtem. W Maroku byłem cztery razy i wciąż mam listę miejsc.',['plecak'],'polski, angielski, francuski',[{by:'Iga N.',s:5,t:'Michał targuje się po francusku i zna każdy zaułek medyny.'}]),
+   U('zuza','Zuza L.','Lublin',25,90,4.8,5,'Po studiach, przed pierwszą „poważną” pracą. Azję objeżdżam z plecakiem 40 l i bez sztywnego planu.',['plecak'],'polski, angielski',[]),
+   U('pawel','Paweł J.','Szczecin',36,260,4.7,11,'Kamper z 1998 roku, ale sprawny. Jeżdżę wolno, staję często, wieczorem gram na ukulele.',['kamper','luz'],'polski, angielski, niemiecki',[{by:'Wojtek B.',s:5,t:'Paweł wie, gdzie stanąć na noc, żeby rano mieć morze za oknem.'}]),
+   U('iga','Iga N.','Rzeszów',30,340,4.9,10,'Geolożka. Islandia to dla mnie plac zabaw – pokażę, gdzie patrzeć pod nogi, a gdzie w niebo.',['plecak','gory'],'polski, angielski, trochę islandzkiego',[{by:'Michał P.',s:5,t:'Iga tłumaczy wulkany tak, że słucha się jak kryminału.'}]),
+   U('wojtek','Wojtek B.','Białystok',45,900,4.8,20,'Sternik jachtowy i przewodnik po Podlasiu. Zabieram ludzi tam, gdzie sam odpoczywam.',['luz'],'polski, angielski, rosyjski',[{by:'Ania D.',s:5,t:'Tydzień na Mazurach bez jednej nerwowej chwili. Wojtek uczy żeglować z anielską cierpliwością.'},{by:'Hania C.',s:5,t:'Żubry były, sauna była, towarzystwo najlepsze.'}]),
+   U('hania','Hania C.','Opole',23,2,4.7,3,'Studentka turystyki. Rower, namiot i termos – więcej nie potrzebuję.',['luz','gory'],'polski, angielski',[]),
+   U('kuba','Kuba T.','Toruń',28,5,4.6,5,'Programista, który musi czasem wyjść z domu. Japonię planuję od trzech lat.',['city','gory'],'polski, angielski, podstawy japońskiego',[]),
+   U('ewa','Ewa G.','Olsztyn',52,700,4.9,14,'Dzieci odchowane, czas na włoskie miasta. Chodzę dużo, jem jeszcze więcej.',['city','luz'],'polski, włoski, angielski',[{by:'Kasia M.',s:5,t:'Ewa zna Rzym jak własną kuchnię. I równie dobrze w nim karmi.'}]),
+   U('konrad','Konrad F.','Radom',39,1,0,0,'Najtańsze wczasy all inclusive! Napisz, a wyślę ofertę mojego biura.',['luz'],'polski',[])
+  ];
+  const trips=[
+   T(1,'Swanetia','Gruzja',43.05,42.73,'ola','Kraków','2027-06-12','2027-06-22',[900,700,600,300],'gory',5,['ola','hania','ja'],'Trekking z Mestii do Uszguli','Cztery dni marszu przez swańskie wioski z kamiennymi wieżami, noclegi w gościńcach u rodzin. Tempo spokojne, 5–7 godzin dziennie, bez wspinaczki. Szukam osób, które lubią chodzić i nie potrzebują hotelu z basenem.',['Przelot do Kutaisi i marszrutka do Mestii','Dzień na aklimatyzację: spacer pod lodowiec Chalaadi','Cztery dni trekkingu: Żabeszi, Adiszi, Iprali, Uszguli','Powrót jeepem do Mestii i dzień zapasu na pogodę','Kutaisi: targ, chaczapuri i lot do domu'],['lot z Krakowa do Kutaisi','gościńce ze śniadaniem i kolacją','','marszrutki i jeep z Uszguli'],9),
+   T(2,'Lizbona','Portugalia',38.72,-9.14,'kasia','Warszawa','2027-03-18','2027-03-22',[650,700,400,150],'city',3,['kasia'],'Długi weekend: Alfama, azulejos i ocean','Pięć dni bez zegarka. Rano kawa i pastel de nata, potem włóczenie się po Alfamie i Graçy, jeden dzień nad oceanem w Cascais. Mieszkanie blisko tramwaju 28, każdy ma swój pokój.',['Przylot po południu, kolacja w Alfamie','Graça, punkty widokowe i pchli targ Feira da Ladra','Belém i LX Factory','Pociągiem do Cascais – plaża i klify','Śniadanie, ostatnie zakupy i lot powrotny'],['lot w obie strony z bagażem podręcznym','mieszkanie na trzy osoby','','komunikacja i wstępy'],4),
+   T(3,'Lofoty','Norwegia',68.15,13.6,'tomek','Gdańsk','2027-07-03','2027-07-17',[1500,600,1300,800],'kamper',4,['tomek','pawel'],'Dwa tygodnie kamperem za koło podbiegunowe','Jedziemy moim kamperem przez Szwecję na Lofoty. Białe noce, wędrówki na Reinebringen i Kvalvikę, łowienie dorszy z brzegu. Śpimy na dziko i na małych kempingach, gotujemy sami.',['Prom Gdańsk – Nynäshamn i dwa dni jazdy na północ','Abisko i przekroczenie koła podbiegunowego','Sześć dni na Lofotach: Henningsvær, Reine, plaże Haukland i Kvalvika','Powrót przez Wybrzeże Wysokie w Szwecji','Prom do Gdańska'],['prom i paliwo dzielone na cztery osoby','kempingi co trzecią noc','gotujemy w kamperze','udział w kosztach kampera'],14),
+   T(4,'Bieszczady','Polska',49.15,22.45,'bartek','Poznań','2027-01-22','2027-01-24',[180,240,180,50],'gory',6,['bartek','kuba','ewa'],'Zimowy weekend na połoninach','Wyjazd w piątek po pracy, w sobotę Połonina Wetlińska, w niedzielę krótka trasa na Rawki. Nocujemy w schronisku pod Małą Rawką. Raczki obowiązkowe, rakiety pożyczę dwóm osobom.',['Piątek: przejazd z Poznania z przesiadką w Rzeszowie','Sobota: Połonina Wetlińska i Chatka Puchatka','Niedziela: Mała i Wielka Rawka, powrót wieczorem'],['pociąg i wspólny bus z Rzeszowa','schronisko, dwie noce','',''],6),
+   T(5,'Himara','Albania',40.1,19.75,'ania','Łódź','2027-09-04','2027-09-13',[800,900,500,200],'luz',4,['ania','zuza'],'Plaże Riwiery Albańskiej po sezonie','Wrzesień to najlepszy moment: woda ciepła, plaże puste, ceny niższe. Baza w Himarze, wypady na Gjipe i do Porto Palermo. Żadnych pobudek – kto chce, śpi do południa.',['Lot do Tirany i przejazd wynajętym autem przez przełęcz Llogara','Cztery dni w Himarze: plaże Livadhi, Jale i Gjipe','Dzień w Gjirokastrze, mieście z kamienia','Ksamil i ruiny Butrintu','Powrót przez Beratu'],['lot i wynajem auta na cztery osoby','apartament 300 m od plaży','',''],11),
+   T(6,'Marrakesz i Atlas','Maroko',31.63,-7.99,'michal','Katowice','2027-04-09','2027-04-18',[1100,700,600,400],'plecak',5,['michal','iga'],'Medyna, góry Atlas i noc na pustyni','Trzy dni w Marrakeszu, potem przez przełęcz Tizi n’Tichka do Ajt Bin Haddu i dalej na wydmy Erg Chebbi. Jeździmy lokalnymi autobusami i wspólnymi taksówkami, śpimy w riadach.',['Marrakesz: medyna, ogrody Majorelle, plac Dżamaa al-Fina','Dolina Ourika i jednodniowy trekking w Atlasie','Ajt Bin Haddu i wąwóz Todra','Merzouga: zachód słońca i noc w obozie na wydmach','Powrót do Marrakeszu, hammam i lot'],['lot z Katowic','riady i jedna noc w obozie','','przejazdy, przewodnik w Atlasie'],8),
+   T(7,'Hanoi – Sajgon','Wietnam',21.03,105.85,'zuza','Lublin','2027-11-05','2027-11-26',[3600,1500,1200,1200],'plecak',3,['zuza'],'Trzy tygodnie z północy na południe','Zaczynamy w Hanoi, kończymy w Sajgonie. Po drodze zatoka Lan Ha, pętla Ha Giang na skuterach (z kierowcami), Hoi An i delta Mekongu. Plan jest luźny – rezerwujemy tylko pierwsze trzy noce.',['Hanoi i trzy dni pętli Ha Giang','Ninh Binh i rejs po zatoce Lan Ha','Nocny pociąg do Hue, potem Hoi An','Lot do Sajgonu, delta Mekongu','Dwa dni zapasu na to, co się spodoba'],['lot z przesiadką','hostele i pensjonaty','','pociągi, skutery z kierowcami, rejs'],3),
+   T(8,'Istria','Chorwacja',45.2,13.9,'pawel','Szczecin','2027-05-21','2027-05-30',[900,450,550,200],'kamper',4,['pawel','wojtek'],'Kamperem po miasteczkach Istrii','Rovinj, Motovun, Pula i zatoczki przylądka Kamenjak, zanim zacznie się sezon. Jedziemy powoli, z postojem w Słowenii nad jeziorem Bled. W kamperze są cztery pełne miejsca do spania.',['Przejazd przez Czechy i Austrię z noclegiem pod Grazem','Bled i wąwóz Vintgar','Rovinj i Limski kanał','Motovun, trufle i winnice','Pula i przylądek Kamenjak, powrót'],['paliwo i winiety dzielone na cztery','kempingi nad morzem','',''],12),
+   T(9,'Południe Islandii','Islandia',63.9,-19,'iga','Rzeszów','2027-08-07','2027-08-17',[2600,1400,1500,700],'plecak',4,['iga','michal'],'Objazd z namiotem: wodospady i laguna lodowcowa','Wynajmujemy auto 4×4 i śpimy na kempingach. Złoty Krąg robimy szybko, żeby mieć czas na Landmannalaugar, Skaftafell i lagunę Jökulsárlón. Sierpień to wciąż długie dni, ale już bez tłumów z lipca.',['Reykjavík i Złoty Krąg','Dwa dni w Landmannalaugar – kolorowe góry i gorące źródła','Skógafoss, Vík i czarne plaże','Skaftafell i laguna Jökulsárlón','Powrót południowym wybrzeżem'],['lot z Krakowa i auto 4×4 na cztery osoby','kempingi, namioty własne','gotujemy sami, jedzenie jest drogie','paliwo i gorące źródła'],5),
+   T(10,'Mazury','Polska',53.8,21.57,'wojtek','Białystok','2027-07-17','2027-07-24',[150,700,400,150],'luz',6,['wojtek','ewa','kuba','ania'],'Tydzień na żaglach, bez pośpiechu','Czarter jachtu z Mikołajek, sześć koi. Płyniemy tam, gdzie wieje: Śniardwy, Bełdany, może Ruciane. Nie trzeba umieć żeglować – nauczę. Wieczorami ognisko albo tawerna.',['Sobota: przejęcie jachtu w Mikołajkach','Śniardwy i dzika zatoka na pierwszą noc','Bełdany, śluza Guzianka, Ruciane-Nida','Powrót przez Tałty, wieczór w Rynie','Sobota: zdanie jachtu do południa'],['pociąg lub wspólne auto','czarter jachtu dzielony na sześć','zakupy na wspólną kuchnię','opłaty portowe'],10),
+   T(11,'Dolina Pięciu Stawów','Polska',49.21,20.05,'ja','Wrocław','2027-05-27','2027-05-30',[160,280,240,100],'gory',5,['ja','ania'],'Boże Ciało w Tatrach: Pięć Stawów i Szpiglasowa','Cztery dni w Tatrach Wysokich z noclegami w schronisku. Jeśli na Szpiglasowej będzie jeszcze śnieg, idziemy niżej – Dolina Roztoki i Rusinowa Polana też są piękne. Wychodzimy wcześnie, żeby minąć tłumy.',['Czwartek: przyjazd do Zakopanego, podejście do Pięciu Stawów','Piątek: Szpiglasowa Przełęcz i Morskie Oko','Sobota: Kozi Wierch albo Dolina Roztoki, zależnie od pogody','Niedziela: zejście przez Rusinową Polanę i powrót'],['pociąg z Wrocławia i bus do Palenicy','schronisko, trzy noce','',''],7),
+   T(12,'Wiedeń','Austria',48.21,16.37,'ja','Wrocław','2027-12-03','2027-12-06',[220,520,380,180],'city',4,['ja'],'Jarmarki, kawiarnie i muzea','Grudniowy weekend w Wiedniu: jarmark pod ratuszem, Kunsthistorisches Museum i długie posiedzenia w kawiarniach. Jedziemy pociągiem, mieszkamy blisko Naschmarktu.',['Piątek: pociąg z Wrocławia, wieczór na jarmarku','Sobota: muzea i Belweder, kolacja w heurigerze','Niedziela: Schönbrunn i Naschmarkt','Poniedziałek: śniadanie w kawiarni i powrót'],['pociąg w obie strony','mieszkanie przy Naschmarkcie','','wstępy do muzeów'],2),
+   T(13,'Rzym','Włochy',41.9,12.5,'ewa','Olsztyn','2027-10-14','2027-10-18',[600,900,550,250],'city',3,['ewa'],'Rzym bez pośpiechu i bez kolejek','Byłam w Rzymie sześć razy i wiem, o której wejść do Panteonu, żeby był pusty. Mieszkamy na Zatybrzu, chodzimy pieszo, jemy tam, gdzie jedzą rzymianie. Watykan tylko dla chętnych.',['Zatybrze i wieczorny spacer na Janiculum','Forum, Kapitol i Panteon o świcie','Villa Borghese i dzielnica Monti','Via Appia rowerami i katakumby','Targ Testaccio i lot do domu'],['lot z Gdańska','mieszkanie na Zatybrzu','','wstępy i rowery'],13),
+   T(14,'Półwysep Helski','Polska',54.7,18.6,'hania','Opole','2027-05-01','2027-05-03',[200,180,120,50],'luz',5,['hania','kuba'],'Majówka na rowerach z Władysławowa na Hel','Trzy dni, około 40 km dziennie po płaskim, ścieżką wzdłuż zatoki. Nocujemy na kempingu w Chałupach. Rowery można wypożyczyć na miejscu, tempo dla każdego.',['Sobota: pociąg do Władysławowa, rozbicie namiotów w Chałupach','Niedziela: rowerem na Hel, fokarium i ryba w porcie','Poniedziałek: plaża od strony otwartego morza i powrót'],['pociąg z rowerem','kemping, dwie noce','',''],1),
+   T(15,'Dolomity','Włochy',46.41,11.84,'bartek','Poznań','2027-09-11','2027-09-19',[700,1300,900,500],'gory',5,['bartek','ola'],'Od schroniska do schroniska: Alta Via 1','Sześć dni na szlaku Alta Via 1, od jeziora Braies do przełęczy Falzarego. Noclegi w rifugiach rezerwuję w styczniu, dlatego skład chcę zamknąć wcześnie. Dziennie 6–8 godzin marszu z plecakiem.',['Przejazd autem do Dobbiaco, nocleg nad jeziorem Braies','Rifugio Biella i płaskowyż Sennes','Fanes, Lagazuoi i tunele z I wojny','Cinque Torri i zejście na przełęcz Falzarego','Dzień odpoczynku w Cortinie i powrót'],['auto dzielone na cztery osoby','rifugia z kolacją i śniadaniem','','kolejki linowe, parkingi'],15),
+   T(16,'Tokio i Kioto','Japonia',35.68,139.69,'kuba','Toruń','2027-04-01','2027-04-14',[4200,3000,1600,1000],'city',3,['kuba'],'Kwitnące wiśnie i kolej Shinkansen','Pierwszy tydzień w Tokio, drugi w Kioto i Narze, z przejazdem Shinkansenem. Trafiamy w szczyt kwitnienia wiśni. Plan rozpisany co do dnia, ale popołudnia zostawiam wolne.',['Tokio: Asakusa, Shibuya, Akihabara i park Ueno','Jednodniowy wypad do Nikko','Shinkansen do Kioto, świątynie Fushimi Inari i Kiyomizu','Nara i jelenie, Osaka wieczorem','Powrót do Tokio i lot'],['lot z Warszawy z przesiadką','hotele kapsułowe i ryokan na dwie noce','','bilet kolejowy i wstępy'],16),
+   T(17,'Białowieża','Polska',52.7,23.87,'wojtek','Białystok','2027-02-12','2027-02-14',[120,220,150,90],'luz',6,['wojtek','hania'],'Żubry o świcie i sauna po spacerze','Zimowy weekend w Puszczy Białowieskiej. W sobotę o świcie jedziemy z przewodnikiem szukać żubrów, potem rezerwat ścisły. Nocleg w drewnianym domu z sauną i kominkiem.',['Piątek: przyjazd, kolacja z kartaczami','Sobota: żubry o 6:00, rezerwat ścisły, sauna','Niedziela: Szlak Dębów Królewskich i powrót'],['wspólne auto z Białegostoku','dom z sauną, dwie noce','','przewodnik po rezerwacie'],17)
+  ];
+  const A=(id,tripId,userId,status,d,msg)=>({id,tripId,userId,status,date:ago(d),msg});
+  const apps=[
+   A('a1',1,ME,'zaakceptowane',12,'Cześć Ola! Chodzę po górach od lat, w zeszłym roku przeszłam Główny Szlak Beskidzki. Chętnie dołączę.'),
+   A('a2',2,ME,'oczekuje',2,'Cześć! Lizbona w marcu to mój plan od dawna. Lubię dużo chodzić i mało planować – pasuje?'),
+   A('a3',3,ME,'odrzucone',20,'Hej Tomek, marzę o Lofotach. Mam prawo jazdy i mogę zmieniać Cię za kierownicą.'),
+   A('a4',11,'hania','oczekuje',1,'Hej! Byłam w Tatrach kilka razy, ale w Pięciu Stawach jeszcze nie. Mam raczki i kondycję po sezonie rowerowym.'),
+   A('a5',11,'kuba','oczekuje',3,'Cześć Marta, chętnie dołączę. Chodzę wolniej pod górę, za to nie marudzę i robię dobrą kawę w schronisku.'),
+   A('a6',12,'ewa','oczekuje',.3,'Dzień dobry, Wiedeń znam słabo, a jarmarki uwielbiam. Mogę zarezerwować stolik w dobrym heurigerze.'),
+   A('a7',4,'kuba','zaakceptowane',6,''),A('a8',5,'zuza','zaakceptowane',5,''),A('a9',10,'ania','zaakceptowane',4,''),A('a10',14,'kuba','zaakceptowane',1,''),A('a11',15,'ola','zaakceptowane',3,''),A('a12',17,'hania','zaakceptowane',2,'')
+  ];
+  const M=(from,d,text)=>({from,t:NOW-d*DAY,text});
+  const threads=[
+   {id:'t1',u:'hania',trip:11,unread:2,msgs:[M('hania',.06,'Hej, zgłosiłam się na Tatry. Mam pytanie: czy pod koniec maja raczki będą potrzebne?'),M('hania',.05,'I jeszcze jedno – śpimy w schronisku czy w Zakopanem?')]},
+   {id:'t2',u:'ola',trip:1,unread:1,msgs:[M(ME,12,'Cześć Ola! Chodzę po górach od lat, w zeszłym roku przeszłam Główny Szlak Beskidzki. Chętnie dołączę.'),M('ola',11.8,'Cześć Marta, brzmi świetnie. Przyjmuję zgłoszenie, witaj w ekipie!'),M(ME,11.7,'Super, dziękuję! Kiedy kupujemy bilety?'),M('ola',.4,'Bilety do Kutaisi bierzemy w styczniu. Dam znać, gdy pojawią się tanie terminy.')]},
+   {id:'t3',u:'kasia',trip:2,unread:0,msgs:[M(ME,2,'Cześć! Lizbona w marcu to mój plan od dawna. Lubię dużo chodzić i mało planować – pasuje?')]},
+   {id:'t4',u:'tomek',trip:3,unread:0,msgs:[M(ME,20,'Hej Tomek, marzę o Lofotach. Mam prawo jazdy i mogę zmieniać Cię za kierownicą.'),M('tomek',19,'Dzięki za zgłoszenie! Niestety kamper ma tylko cztery miejsca, a o dwa ostatnie pytały osoby, z którymi już jeździłem. Jeśli ktoś zrezygnuje, odezwę się najpierw do Ciebie.')]}
+  ];
+  const reports=[{id:'r1',kind:'trip',target:6,by:'kuba',reason:'Organizator prosi o zaliczkę przed poznaniem się',date:ago(1),open:true},{id:'r2',kind:'user',target:'konrad',by:'ania',reason:'Reklama biura podróży w opisie profilu',date:ago(.4),open:true}];
+  return{users,trips,apps,threads,reports,logged:true,myRate:{}};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.trips)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const user=id=>S.users.find(u=>u.id===id)||{id,name:'Konto usunięte',city:'',about:'',styles:[],langs:'',ops:[],r:0,n:0,joined:ago(0)};
+const me=()=>user(ME), trip=id=>S.trips.find(t=>t.id===+id);
+const total=t=>t.costs.reduce((a,b)=>a+(+b||0),0);
+const free=t=>t.seats-t.members.length;
+const visible=()=>S.trips.filter(t=>!t.hidden&&!user(t.org).blocked);
+const rating=u=>{const m=S.myRate[u.id];return m?{r:(u.r*u.n+m)/(u.n+1),n:u.n+1}:{r:u.r,n:u.n}};
+const reqs=()=>S.apps.filter(a=>a.status==='oczekuje'&&trip(a.tripId)?.org===ME);
+const TINT=['#F9DC8C','#BFDDC9','#BCD6EE','#F3C5BB','#D9D2EE','#D2E3A6','#F6CDA0'];
+function av(u,s=36){const i=Math.max(0,S.users.indexOf(u)),ini=u.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  return`<span class="av" style="width:${s}px;height:${s}px;background:${TINT[i%TINT.length]};font-size:${Math.round(s*.36)}px" aria-hidden="true">${u.photo?`<img src="${u.photo}" alt="">`:esc(ini)}</span>`}
+
+/* ---------- wspólne kawałki ---------- */
+function card(t,div){const s=ST[t.style]||{n:'Styl podróży',c:'#9AA9A0'},u=user(t.org),f=free(t),sum=total(t),tag=div?'div':'a';
+  return`<${tag} class="card"${div?'':` href="#podroz/${t.id}"`} style="--sc:${s.c}">
+  <span class="card-c">${contours((t.id||3)+2,170,130,6)}</span>
+  <span class="card-top"><span class="tag">${blaze(s.c)}${s.n}</span><span class="when">${fmtRange(t.start,t.end)}</span></span>
+  <h3>${esc(t.dest||'Dokąd?')}</h3><span class="ctry">${esc(t.country||'Kraj')}</span>
+  <span class="card-t">${esc(t.title||'Krótki tytuł wyjazdu')}</span>
+  <span class="card-f"><span><b>${sum?zl(sum):'– zł'}</b> na osobę</span><span class="seats${f>0?'':' full'}">${f>0?`szuka ${f} ${pl(f,'osoby','osób','osób')}`:'komplet'}</span></span>
+  <span class="card-o">${av(u,28)}<span>${esc(u.name)}, ${esc(u.city)}</span><span class="stack">${t.members.filter(m=>m!==t.org).slice(0,3).map(m=>av(user(m),24)).join('')}</span></span>
+  </${tag}>`}
+const stat={oczekuje:['wait','clock','Czeka na odpowiedź'],zaakceptowane:['ok','check','Zaakceptowane'],odrzucone:['no','x','Odrzucone']};
+const stPill=s=>`<span class="st ${stat[s][0]}">${ic(stat[s][1])}${stat[s][2]}</span>`;
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+const D0=$('#dlg');
+function dlg(html){D0.innerHTML=`<div class="dlg"><button class="x" data-a="close" aria-label="Zamknij">${ic('x')}</button>${html}</div>`;if(!D0.open)D0.showModal()}
+D0.addEventListener('click',e=>{if(e.target===D0)D0.close()});
+const mark='<div class="mark" aria-hidden="true"><b></b><i></i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
+function fail(el,msg){el.setAttribute('aria-invalid','true');const p=document.createElement('p');p.className='err';p.setAttribute('role','alert');p.textContent=msg;(el.closest('.fld')||el.parentNode).appendChild(p)}
+function clean(f){$$('.err',f).forEach(e=>e.remove());$$('[aria-invalid]',f).forEach(e=>e.removeAttribute('aria-invalid'))}
+function go(h){if(location.hash===h)render();else location.hash=h}
+function needLogin(back){if(S.logged)return false;go('#logowanie?wroc='+encodeURIComponent(back||location.hash.slice(1)));toast('Zaloguj się, żeby kontynuować');return true}
+
+/* ---------- mapka kierunku ---------- */
+const PLB=[[14.2,53.92],[15.57,54.18],[16.85,54.58],[17.55,54.76],[18.33,54.83],[18.8,54.6],[18.42,54.74],[18.56,54.5],[18.95,54.34],[19.64,54.45],[19.8,54.44],[22.79,54.36],[23.35,54.25],[23.51,53.95],[23.65,53.5],[23.93,52.7],[23.17,52.28],[23.65,52.08],[23.55,51.55],[23.8,51.15],[24.14,50.86],[23.58,50.27],[22.95,49.8],[22.7,49.4],[22.86,49],[22.03,49.23],[21.67,49.42],[21,49.38],[20.72,49.37],[20.4,49.4],[20.1,49.2],[19.82,49.33],[19.53,49.57],[18.97,49.5],[18.63,49.75],[18.33,49.92],[18,50.02],[17.38,50.3],[17,50.42],[16.9,50.22],[16.7,50.1],[16.35,50.38],[16.2,50.43],[16.33,50.66],[15.8,50.75],[15.3,50.98],[14.82,50.87],[15,51.15],[14.72,51.6],[14.6,52.1],[14.55,52.35],[14.63,52.6],[14.13,52.85],[14.4,53.25]];
+function mapSVG(t){const W=360,H=220,pad=34,o=CITY[t.from],c=(ST[t.style]||{c:'#15303A'}).c;
+  let x0=14,x1=24.3,y0=48.9,y1=54.9;
+  [[t.lon,t.lat]].forEach(([x,y])=>{x0=Math.min(x0,x-1);x1=Math.max(x1,x+1);y0=Math.min(y0,y-1);y1=Math.max(y1,y+1)});
+  const k=Math.cos((y0+y1)/2*Math.PI/180),s=Math.min((W-2*pad)/((x1-x0)*k),(H-2*pad)/(y1-y0)),ox=(W-(x1-x0)*k*s)/2,oy=(H-(y1-y0)*s)/2;
+  const P=(lon,lat)=>[ox+(lon-x0)*k*s,oy+(y1-lat)*s];
+  const span=Math.max(x1-x0,y1-y0),g=span>70?20:span>28?10:span>9?5:2;let grid='';
+  for(let x=Math.ceil((x0-60)/g)*g;x<x1+60;x+=g){const X=P(x,0)[0];if(X>0&&X<W)grid+=`<path d="M${X.toFixed(1)} 0V${H}"/><text x="${(X+3).toFixed(1)}" y="${H-5}">${Math.abs(x)}°${x<0?'W':'E'}</text>`}
+  for(let y=Math.ceil((y0-40)/g)*g;y<y1+40;y+=g){const Y=P(0,y)[1];if(Y>0&&Y<H)grid+=`<path d="M0 ${Y.toFixed(1)}H${W}"/><text x="4" y="${(Y-3).toFixed(1)}">${Math.abs(y)}°${y<0?'S':'N'}</text>`}
+  const pol=PLB.map((p,i)=>(i?'L':'M')+P(p[0],p[1]).map(n=>n.toFixed(1)).join(' ')).join('')+'Z';
+  const d=P(t.lon,t.lat),a=o?P(o[1],o[0]):null;let arc='',od='';
+  if(a){const mx=(a[0]+d[0])/2,my=(a[1]+d[1])/2,dx=d[0]-a[0],dy=d[1]-a[1];arc=`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${(mx-dy*.22).toFixed(1)} ${(my+dx*.22-8).toFixed(1)} ${d[0].toFixed(1)} ${d[1].toFixed(1)}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>`;
+    od=`<circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="4" fill="#fff" stroke="#15303A" stroke-width="2"/><text class="l" x="${(a[0]+(a[0]>W*.7?-8:8)).toFixed(1)}" y="${(a[1]+(a[1]>d[1]?14:-7)).toFixed(1)}" text-anchor="${a[0]>W*.7?'end':'start'}">${esc(t.from)}</text>`}
+  const end=d[0]>W*.62,up=a&&d[1]>a[1];
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapka: ${esc(t.dest)}, ${esc(t.country)}"><style>.g path{stroke:#D8DED0;stroke-width:1}.g text{font:9px Figtree,sans-serif;fill:#8A9A92}.l{font:700 12px Figtree,sans-serif;fill:#15303A;paint-order:stroke;stroke:#F7F8F3;stroke-width:4px;stroke-linejoin:round}</style>
+  <rect width="${W}" height="${H}" fill="#F7F8F3"/><g class="g" fill="none">${grid}</g>
+  <path d="${pol}" fill="#fff" stroke="#15303A" stroke-width="1.5" stroke-linejoin="round"/>${arc}${od}
+  <g transform="translate(${d[0].toFixed(1)} ${d[1].toFixed(1)})"><ellipse cx="0" cy="1" rx="6" ry="2.2" fill="#15303A" opacity=".18"/><path d="M0 0C-9-10-11-15-11-19a11 11 0 0 1 22 0c0 4-2 9-11 19z" fill="${c}" stroke="#fff" stroke-width="1.5"/><circle cy="-19" r="4" fill="#fff"/></g>
+  <text class="l" x="${(d[0]+(end?-15:15)).toFixed(1)}" y="${(d[1]+(up?12:-22)).toFixed(1)}" text-anchor="${end?'end':'start'}">${esc(t.dest)}</text></svg>`}
+function km(t){const o=CITY[t.from];if(!o)return 0;const R=Math.PI/180,a=Math.sin((t.lat-o[0])*R/2)**2+Math.cos(o[0]*R)*Math.cos(t.lat*R)*Math.sin((t.lon-o[1])*R/2)**2;return Math.round(12742*Math.asin(Math.sqrt(a))/10)*10}
+
+/* ---------- START ---------- */
+const BMAX=10000;
+const F={q:'',m1:0,m2:0,max:BMAX,styles:[],sort:'termin'};
+function match(t,f=F){const m1=p3(t.start)[1],m2=p3(t.end)[1];
+  return(!f.q||norm(t.dest+' '+t.country+' '+t.title).includes(norm(f.q)))&&(!f.m1||(p3(t.start)[0]===2027&&m1<=f.m2&&m2>=f.m1))&&(f.max>=BMAX||total(t)<=f.max)&&(!f.styles.length||f.styles.includes(t.style))}
+const SORT={termin:(a,b)=>a.start.localeCompare(b.start),budzet:(a,b)=>total(a)-total(b),nowe:(a,b)=>b.created.localeCompare(a.created),miejsca:(a,b)=>free(b)-free(a)};
+const nF=()=>(F.m1?1:0)+(F.max<BMAX?1:0)+F.styles.length;
+const styleChips=()=>Object.entries(ST).map(([k,s])=>`<button class="chip" data-a="fstyle" data-k="${k}" aria-pressed="false">${blaze(s.c)}${s.n}</button>`).join('');
+function vStart(r){
+  if(r.q.q!=null)F.q=r.q.q;
+  AFTER=()=>{updStart(true);if('filtry' in r.q)ACT.filtry()};
+  return`<div class="wrap"><section class="hero"><div class="hero-c">${contours(11,560,400,11)}</div>
+   <h1>Znajdź ekipę na wyjazd</h1><p class="lead">Ogłoszenia osób, które już wiedzą, dokąd jadą, i szukają towarzystwa.</p>
+   <div class="search" role="search"><label class="vh" for="q">Dokąd chcesz jechać?</label>${ic('search')}<input id="q" data-i="q" type="search" placeholder="Dokąd? Np. Gruzja, Tatry, Lizbona" autocomplete="off" value="${esc(F.q)}" aria-controls="sug"><div class="sug" id="sug" hidden></div></div>
+   <div class="quick" aria-label="Filtry i styl podróży"><button class="chip fbtn" data-a="filtry">${ic('filter')}Filtry<b class="bdg" id="fn"></b></button>${styleChips()}</div></section>
+   <div class="layout">
+    <aside class="filters" id="filters" aria-label="Filtry">
+     <div class="f-head"><h2>Filtry</h2><button class="lnk" data-a="fclose" aria-label="Zamknij filtry">${ic('x')}</button></div>
+     <div class="f-sec"><span class="lab">Kiedy w 2027 roku <span class="mut sm" id="mlab" style="font-weight:400"></span></span><div class="months">${MS.map((m,i)=>`<button data-a="fmonth" data-m="${i+1}" aria-pressed="false">${m}</button>`).join('')}</div><p class="note" style="margin-top:8px">Stuknij miesiąc. Zakres: wybierz pierwszy, potem ostatni.</p></div>
+     <div class="f-sec"><label class="lab" for="bud">Budżet na osobę <b id="blab"></b></label><input id="bud" type="range" data-i="bud" min="500" max="${BMAX}" step="250" value="${F.max}"></div>
+     <div class="f-sec"><span class="lab">Styl podróży</span><div class="chips">${styleChips()}</div></div>
+     <div class="f-desk"><button class="lnk" data-a="fclear">Wyczyść filtry</button></div>
+     <div class="f-foot"><button class="btn quiet" data-a="fclear">Wyczyść</button><button class="btn main" data-a="fclose" id="fshow"></button></div>
+    </aside>
+    <section class="results" aria-label="Ogłoszenia">
+     <div class="bar"><p id="count" aria-live="polite"></p>
+      <label class="sort"><span class="vh">Sortuj</span><select data-i="sort" aria-label="Sortowanie">${[['termin','Najbliższy termin'],['budzet','Najniższy budżet'],['nowe','Najnowsze'],['miejsca','Najwięcej miejsc']].map(([v,l])=>`<option value="${v}"${F.sort===v?' selected':''}>${l}</option>`).join('')}</select></label></div>
+     <div id="list" class="grid"></div>
+    </section></div></div>`}
+function updStart(first){const L=$('#list');if(!L)return;const list=visible().filter(t=>match(t)).sort(SORT[F.sort]),n=list.length;
+  const txt=`${n} ${pl(n,'podróż','podróże','podróży')}`;$('#count').textContent=txt;$('#fshow').textContent=n?`Pokaż ${txt}`:'Brak wyników';
+  L.className='grid'+(first?' in':'');L.innerHTML=n?list.map(t=>card(t)).join(''):emptyHTML();
+  $$('[data-a=fstyle]').forEach(b=>b.setAttribute('aria-pressed',F.styles.includes(b.dataset.k)));
+  $$('[data-a=fmonth]').forEach(b=>{const m=+b.dataset.m;b.setAttribute('aria-pressed',!!F.m1&&(m===F.m1||m===F.m2));b.classList.toggle('in',!!F.m1&&m>F.m1&&m<F.m2)});
+  $('#mlab').textContent=F.m1?(F.m1===F.m2?MS[F.m1-1]:`${MS[F.m1-1]} – ${MS[F.m2-1]}`):'dowolnie';
+  $('#blab').textContent=F.max>=BMAX?'bez limitu':'do '+zl(F.max);$('#bud').value=F.max;$('#fn').textContent=nF()||''}
+function emptyHTML(){const vs=visible(),tries=[];const cnt=f=>vs.filter(t=>match(t,{...F,...f})).length;
+  if(F.max<BMAX)tries.push([cnt({max:BMAX}),'Zdejmij limit budżetu','max']);
+  if(F.m1)tries.push([cnt({m1:0,m2:0}),'Szukaj w dowolnym terminie','m']);
+  if(F.styles.length)tries.push([cnt({styles:[]}),'Pokaż wszystkie style','styles']);
+  if(F.q)tries.push([cnt({q:''}),`Szukaj bez „${esc(F.q)}”`,'q']);
+  const hints=tries.filter(t=>t[0]).sort((a,b)=>b[0]-a[0]).slice(0,2);
+  return`<div class="empty"><h3>Nic nie pasuje do tych filtrów</h3><p class="mut">${hints.length?'Wystarczy poluzować jeden warunek:':'Takiej podróży jeszcze nikt nie ogłosił. Może zaczniesz?'}</p>
+  <div class="acts">${hints.map(h=>`<button class="btn" data-a="relax" data-k="${h[2]}">${h[1]} (${h[0]} ${pl(h[0],'podróż','podróże','podróży')})</button>`).join('')}${nF()||F.q?'<button class="lnk" data-a="fclear">Wyczyść wszystkie filtry</button>':''}<a class="lnk" href="#dodaj">Dodaj własne ogłoszenie</a></div></div>`}
+function sug(){const el=$('#sug'),v=norm(F.q),m=new Map();
+  visible().forEach(t=>[[t.dest,'kierunek'],[t.country,'kraj']].forEach(([n,k])=>{const e=m.get(n)||{n,k,c:0};e.c++;m.set(n,e)}));
+  let o=[...m.values()].filter(e=>v?norm(e.n).includes(v)&&norm(e.n)!==v:e.k==='kraj').sort((a,b)=>b.c-a.c).slice(0,5);
+  el.hidden=!o.length;el.innerHTML=(v?'':'<p>Popularne kierunki</p>')+o.map(e=>`<button type="button" data-a="sug" data-v="${esc(e.n)}">${esc(e.n)}<small>${e.k}, ${e.c} ${pl(e.c,'podróż','podróże','podróży')}</small></button>`).join('')}
+
+/* ---------- OGŁOSZENIE ---------- */
+function joinState(t){if(!S.logged)return free(t)>0?'free':'full';if(t.org===ME)return'own';const a=S.apps.find(a=>a.tripId===t.id&&a.userId===ME);if(a)return a.status;if(t.members.includes(ME))return'zaakceptowane';return free(t)>0?'free':'full'}
+function joinBox(t){const s=joinState(t);return`<div class="jb">${{
+  free:`<button class="btn main" data-a="join" data-id="${t.id}">Chcę dołączyć</button>`,
+  full:'<span class="st">Komplet – brak miejsc</span>',
+  own:`<a class="btn main" href="#edytuj/${t.id}">${ic('edit')}Edytuj ogłoszenie</a>`,
+  oczekuje:`<span class="st wait">${ic('check')}Zgłoszenie wysłane</span><button class="lnk" data-a="unjoin" data-id="${t.id}">Wycofaj zgłoszenie</button>`,
+  zaakceptowane:`<span class="st ok">${ic('check')}Jedziesz z tą ekipą</span>`,
+  odrzucone:`<span class="st no">${ic('x')}Zgłoszenie odrzucone</span>`}[s]}</div>`}
+function vPodroz(r){const t=trip(r.arg);if(!t)return`<div class="wrap pg"><h1>Nie ma takiego ogłoszenia</h1><p class="mut" style="margin:10px 0 18px">Mogło zostać usunięte przez organizatora.</p><a class="btn main" href="#start">Zobacz wszystkie podróże</a></div>`;
+  const s=ST[t.style],u=user(t.org),ra=rating(u),f=free(t),sum=total(t),mx=Math.max(...t.costs),d=km(t);
+  AFTER=()=>{if('dolacz' in r.q)ACT.join({dataset:{id:t.id}});if('wyslane' in r.q)joinDone(t)};
+  const price=`<div class="price"><b>${zl(sum)}</b><span>na osobę, ${f>0?`${f} ${pl(f,'wolne miejsce','wolne miejsca','wolnych miejsc')}`:'komplet'}</span></div>`;
+  return`<div class="wrap" style="--sc:${s.c};padding-bottom:86px"><a class="back" href="#start">${ic('back')}Wszystkie podróże</a>
+  ${t.hidden?'<p class="banner">To ogłoszenie jest ukryte przez moderację i nie widać go na liście.</p>':''}
+  <div class="detail"><div class="d-main">
+   <header class="d-head"><span class="tag">${blaze(s.c)}${s.n}</span><h1>${esc(t.dest)}</h1><p class="ctry">${esc(t.country)}</p><p class="sub">${esc(t.title)}</p>
+    <dl class="facts"><div><dt>Termin</dt><dd>${fmtRange(t.start,t.end).replace(/ 20\d\d$/,'')}<small>${p3(t.start)[0]}, ${nDays(t.start,t.end)} dni</small></dd></div><div><dt>Budżet</dt><dd>${zl(sum)}<small>na osobę</small></dd></div><div><dt>Ekipa</dt><dd>${t.members.length} z ${t.seats}<small>${f>0?`${f} ${pl(f,'wolne','wolne','wolnych')}`:'komplet'}</small></dd></div></dl></header>
+   <section class="sec"><h2>O wyjeździe</h2><p class="txt">${esc(t.desc)}</p></section>
+   ${t.plan.length?`<section class="sec"><h2>Plan</h2><ol class="plan">${t.plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></section>`:''}
+   <section class="sec"><h2>Budżet na osobę</h2><div class="costs">${t.costs.map((c,i)=>c?`<div class="cost"><span><b>${COSTS[i]}</b>${t.cn[i]?`<small>${esc(t.cn[i])}</small>`:''}</span><span class="amt">${zl(c)}</span><span class="bar2"><i style="width:${c/mx*100}%"></i></span></div>`:'').join('')}<div class="cost sum"><b>Razem, orientacyjnie</b><span class="amt">${zl(sum)}</span></div></div><p class="note" style="margin-top:8px">Kwoty szacuje organizator. Każdy płaci za siebie – serwis nie pośredniczy w płatnościach.</p></section>
+   ${t.lat!=null?`<section class="sec"><h2>Gdzie to jest</h2><figure class="map">${mapSVG(t)}<figcaption>${d?`Około ${zl(d).replace('zł','km')} w linii prostej. Start: ${esc(t.from)}.`:`Wyjazd z: ${esc(t.from)}.`}</figcaption></figure></section>`:''}
+  </div>
+  <aside class="d-side">
+   <div class="box buy">${price}${joinBox(t)}</div>
+   <section class="sec"><h2>Organizuje</h2><div class="box"><div class="org">${av(u,56)}<div><strong>${esc(u.name)}</strong><span class="mut sm">${esc(u.city)}${u.age?`, ${u.age} ${pl(u.age,'rok','lata','lat')}`:''}</span><br>${ra.n?`${stars(ra.r)} <b>${dec(ra.r)}</b> <span class="mut sm">(${ra.n} ${pl(ra.n,'opinia','opinie','opinii')})</span>`:'<span class="mut sm">Jeszcze bez opinii</span>'}</div></div>
+    <div class="org-a"><a class="btn" href="#profil/${u.id}">Zobacz profil</a>${t.org!==ME?`<button class="btn" data-a="msg" data-u="${u.id}" data-t="${t.id}">${ic('chat')}Napisz</button>`:''}</div></div></section>
+   <section class="sec"><h2>Kto jedzie</h2><div class="box"><ul class="people">${t.members.map(m=>{const p=user(m);return`<li><a href="#profil/${p.id}">${av(p,48)}<span>${esc(p.name)}${m===t.org?'<br><span class="mut">organizuje</span>':''}</span></a></li>`}).join('')}${Array.from({length:Math.max(0,f)},()=>`<li><span class="free" style="width:48px;height:48px">${ic('plus')}</span><span class="mut">wolne</span></li>`).join('')}</ul></div></section>
+   ${t.org!==ME?`<button class="lnk" data-a="report" data-id="${t.id}">${ic('flag')}Zgłoś to ogłoszenie</button>`:''}
+  </aside></div></div>
+  <div class="cta-bar">${price}${joinBox(t)}</div>`}
+function joinDone(t){const n=user(t.org).name.split(' ')[0];dlg(`<div class="done">${mark}<h2>Zgłoszenie wysłane</h2><p>${esc(n)} dostanie Twoją wiadomość. Odpowiedź znajdziesz w Wiadomościach, a status zgłoszenia w zakładce Moje.</p><a class="btn main" href="#moje/zgloszenia" data-a="close">Zobacz moje zgłoszenia</a><button class="btn quiet" data-a="close">Wróć do ogłoszenia</button></div>`)}
+
+/* ---------- DODAWANIE / EDYCJA ---------- */
+let D=null,step=1,doneId=0;
+function vDodaj(r){if(needLogin(r.name==='edytuj'?'edytuj/'+r.arg:'dodaj'))return'';
+  const id=r.name==='edytuj'?+r.arg:null;
+  if(doneId){const t=trip(doneId),was=doneId;doneId=0;D=null;if(t)return`<div class="wrap"><div class="done-page done">${mark}<h2>${id?'Zmiany zapisane':'Ogłoszenie opublikowane'}</h2><p>${id?'Ogłoszenie jest już zaktualizowane na liście.':'Twoja podróż jest już na liście. Gdy ktoś się zgłosi, zobaczysz to w zakładce Moje.'}</p>${card(t,true)}<a class="btn main" href="#podroz/${was}">Zobacz ogłoszenie</a><a class="btn quiet" href="#moje/ogloszenia">Moje ogłoszenia</a></div></div>`}
+  if(!D||D.id!==id){const t=id&&trip(id);if(id&&(!t||t.org!==ME)){go('#moje/ogloszenia');return''}
+    D=t?{...t,costs:[...t.costs],plan:t.plan.join('\n')}:{id:null,org:ME,members:[ME],dest:'',country:'',from:me().city,start:'',end:'',costs:['','','',''],style:'',seats:3,title:'',desc:'',plan:''};step=1}
+  if(r.q.krok)step=Math.min(3,Math.max(1,+r.q.krok));
+  const v=k=>esc(D[k]),names=['Dokąd i kiedy','Budżet i styl','Opis'];
+  const F1=`<div class="fld"><label for="d-dest">Dokąd jedziesz?</label><input class="inp" id="d-dest" data-d="dest" list="dl-dest" value="${v('dest')}" placeholder="Np. Tatry, Lizbona, Swanetia" autocomplete="off"><datalist id="dl-dest">${PLACES.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join('')}</datalist></div>
+   <div class="two"><div class="fld"><label for="d-country">Kraj</label><input class="inp" id="d-country" data-d="country" list="dl-c" value="${v('country')}" autocomplete="off"><datalist id="dl-c">${[...new Set(PLACES.map(p=>p[1]))].map(c=>`<option value="${c}">`).join('')}</datalist></div>
+   <div class="fld"><label for="d-from">Wyjazd z</label><input class="inp" id="d-from" data-d="from" list="dl-f" value="${v('from')}" autocomplete="off"><datalist id="dl-f">${Object.keys(CITY).map(c=>`<option value="${c}">`).join('')}</datalist></div></div>
+   <div class="two"><div class="fld"><label for="d-start">Od</label><input class="inp" id="d-start" data-d="start" type="date" min="${today()}" value="${v('start')}"></div><div class="fld"><label for="d-end">Do</label><input class="inp" id="d-end" data-d="end" type="date" min="${D.start||today()}" value="${v('end')}"></div></div>`;
+  const F2=`<p class="lab">Ile to mniej więcej kosztuje jedną osobę?</p><div class="two">${COSTS.map((c,i)=>`<div class="fld"><label for="d-c${i}">${c} (zł)</label><input class="inp" id="d-c${i}" data-d="c${i}" type="number" inputmode="numeric" min="0" step="10" value="${esc(D.costs[i])}" placeholder="0"></div>`).join('')}</div>
+   <div class="sum-line fld" id="sumf"><span>Razem na osobę</span><b id="d-sum">${zl(total(D))}</b></div>
+   <div class="fld" id="stylef"><span class="lab" id="sl">Styl podróży</span><div class="chips" role="group" aria-labelledby="sl">${Object.entries(ST).map(([k,s])=>`<button type="button" class="chip" data-a="dstyle" data-k="${k}" aria-pressed="${D.style===k}">${blaze(s.c)}${s.n}</button>`).join('')}</div></div>
+   <div class="fld"><span class="lab" id="sel">Wielkość ekipy (razem z Tobą)</span><div class="stepper" role="group" aria-labelledby="sel"><button type="button" data-a="dseat" data-n="-1" aria-label="Mniej osób">−</button><output id="d-seats">${D.seats}</output><button type="button" data-a="dseat" data-n="1" aria-label="Więcej osób">+</button></div></div>`;
+  const F3=`<div class="fld"><label for="d-title">Tytuł w jednym zdaniu</label><input class="inp" id="d-title" data-d="title" maxlength="60" value="${v('title')}" placeholder="Np. Zimowy weekend na połoninach"></div>
+   <div class="fld"><label for="d-desc">Opis</label><textarea class="inp" id="d-desc" data-d="desc" rows="5" placeholder="Jak wygląda wyjazd, jakie tempo, kogo szukasz?">${v('desc')}</textarea><p class="hint">Minimum 30 znaków. Im konkretniej, tym lepiej dobrana ekipa.</p></div>
+   <div class="fld"><label for="d-plan">Plan w punktach (opcjonalnie)</label><textarea class="inp" id="d-plan" data-d="plan" rows="4" placeholder="Każdy punkt w nowej linii">${v('plan')}</textarea></div>
+   <p class="note">Wersja pokazowa – ogłoszenie zapisze się tylko w tej przeglądarce.</p>`;
+  return`<div class="wrap form"><a class="back" href="${id?'#moje/ogloszenia':'#start'}">${ic('x')}Anuluj</a><h1>${id?'Edytuj ogłoszenie':'Nowa podróż'}</h1>
+  <ol class="steps">${names.map((n,i)=>`<li class="${i+1===step?'on':i+1<step?'was':''}"${i+1===step?' aria-current="step"':''}>${i+1}. ${n}</li>`).join('')}</ol>
+  <div class="form-l"><form data-f="trip" novalidate>${[F1,F2,F3][step-1]}
+   <div class="act-bar">${step>1?'<button type="button" class="btn quiet" data-a="dback">Wstecz</button>':''}<button class="btn main">${step<3?'Dalej':id?'Zapisz zmiany':'Opublikuj ogłoszenie'}</button></div></form>
+   <div class="prev"><p class="lab">Podgląd karty na liście</p><div id="prev">${card(D,true)}</div></div></div></div>`}
+function checkStep(n,f){const bad=[];const need=(k,msg,ok)=>{if(!ok){bad.push(k);if(f&&n===step){const el=$('#d-'+k,f)||$('#'+k,f);if(el)el.matches('input,textarea')?fail(el,msg):(()=>{const p=document.createElement('p');p.className='err';p.setAttribute('role','alert');p.textContent=msg;el.appendChild(p)})()}}};
+  if(n===1){need('dest','Wpisz, dokąd jedziesz.',D.dest.trim().length>1);need('country','Podaj kraj.',D.country.trim().length>1);need('from','Podaj miasto wyjazdu.',D.from.trim().length>1);need('start','Wybierz datę wyjazdu.',!!D.start);need('end',D.end?'Powrót nie może być przed wyjazdem.':'Wybierz datę powrotu.',!!D.end&&D.end>=D.start)}
+  if(n===2){need('sumf','Podaj przynajmniej jedną kwotę.',total(D)>0);need('stylef','Wybierz styl podróży.',!!D.style)}
+  if(n===3){need('title','Tytuł powinien mieć co najmniej 5 znaków.',D.title.trim().length>=5);need('desc','Napisz co najmniej 30 znaków opisu.',D.desc.trim().length>=30)}
+  return!bad.length}
+
+/* ---------- WIADOMOŚCI ---------- */
+const typing=new Set();
+const unread=()=>S.threads.reduce((a,t)=>a+t.unread,0);
+const last=t=>t.msgs[t.msgs.length-1];
+const thSorted=()=>[...S.threads].sort((a,b)=>(last(b)?.t||0)-(last(a)?.t||0));
+function thread(u,tripId){let t=S.threads.find(t=>t.u===u);if(!t){t={id:'t'+Date.now(),u,trip:tripId||null,unread:0,msgs:[]};S.threads.push(t)}else if(tripId)t.trip=tripId;return t}
+const thList=cur=>thSorted().map(t=>{const u=user(t.u),l=last(t),tr=trip(t.trip);return`<li><a class="th${t.unread?' un':''}" href="#wiadomosci/${t.id}"${t.id===cur?' aria-current="true"':''}>${av(u,44)}<span><b>${esc(u.name)}</b>${tr?` <span class="mut sm">${esc(tr.dest)}</span>`:''}</span><span class="t">${l?fmtTime(l.t):''}</span><span class="ex">${l?(l.from===ME?'Ty: ':'')+esc(l.text):'Napisz pierwszą wiadomość'}</span><b class="bdg">${t.unread||''}</b></a></li>`}).join('');
+const bubs=t=>`<p class="sys">Wersja pokazowa – wiadomości zostają w tej przeglądarce, a odpowiedzi są przykładowe.</p>`+t.msgs.map((m,i)=>`<div class="bub${m.from===ME?' me':''}${i===t.msgs.length-1?' new':''}">${esc(m.text)}<small>${fmtTime(m.t)}</small></div>`).join('')+(typing.has(t.id)?'<div class="bub" aria-label="Pisze…"><span class="typing"><i></i><i></i><i></i></span></div>':'');
+function vWiadomosci(r){if(needLogin('wiadomosci'))return'';
+  const wide=matchMedia('(min-width:900px)').matches,id=r.arg||(wide?thSorted()[0]?.id:null),t=S.threads.find(t=>t.id===id);
+  document.body.classList.toggle('in-thread',!!t&&!!r.arg);
+  if(t&&t.unread){t.unread=0;save()}
+  AFTER=()=>{const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight};
+  const u=t&&user(t.u),tr=t&&trip(t.trip);
+  return`<div class="wrap pg chatpg${t&&r.arg?'':' list'}"><h1>Wiadomości</h1><div class="msgs-l${t&&r.arg?' has':''}" style="margin-top:16px">
+   <div class="th-wrap">${S.threads.length?`<ul class="th-list" id="thl">${thList(id)}</ul>`:'<div class="empty"><h3>Nie masz jeszcze rozmów</h3><p class="mut">Napisz do organizatora podróży, która Cię zainteresuje.</p><div class="acts"><a class="btn" href="#start">Przeglądaj podróże</a></div></div>'}</div>
+   ${t?`<section class="chat" aria-label="Rozmowa: ${esc(u.name)}"><header class="chat-h"><a class="back" href="#wiadomosci" aria-label="Wróć do listy rozmów">${ic('back')}</a>${av(u,40)}<div><b><a href="#profil/${u.id}" style="text-decoration:none">${esc(u.name)}</a></b>${tr?`<a class="trip" href="#podroz/${tr.id}">${esc(tr.dest)}, ${fmtRange(tr.start,tr.end)}</a>`:`<span class="mut sm">${esc(u.city)}</span>`}</div></header>
+    <div class="chat-m" id="msgs" aria-live="polite">${bubs(t)}</div>
+    <form class="chat-f" data-f="send" data-id="${t.id}"><label class="vh" for="msg">Wiadomość</label><input class="inp" id="msg" name="msg" placeholder="Napisz wiadomość" autocomplete="off"><button class="btn main" aria-label="Wyślij">${ic('send')}</button></form></section>`:'<div class="chat-0">Wybierz rozmowę z listy</div>'}
+  </div></div>`}
+function chatRefresh(){const r=route();if(r.name!=='wiadomosci')return;const wide=matchMedia('(min-width:900px)').matches,id=r.arg||(wide?thSorted()[0]?.id:null),t=S.threads.find(t=>t.id===id);
+  const l=$('#thl');if(l)l.innerHTML=thList(id);const m=$('#msgs');if(m&&t){m.innerHTML=bubs(t);m.scrollTop=m.scrollHeight}}
+function autoReply(t,text){setTimeout(()=>{typing.add(t.id);chatRefresh()},900);
+  setTimeout(()=>{typing.delete(t.id);t.msgs.push({from:t.u,t:Date.now(),text:text||REPLIES[t.msgs.length%REPLIES.length]});const r=route();
+    if(!(r.name==='wiadomosci'&&(r.arg===t.id||$('#msgs')&&$('.chat-f')?.dataset.id===t.id))){t.unread++;toast('Nowa wiadomość: '+user(t.u).name)}
+    save();chrome();chatRefresh()},3400)}
+
+/* ---------- MOJE ---------- */
+function vMoje(r){if(needLogin('moje'))return'';const u=me(),tab=r.arg||'profil',ra=rating(u),rq=reqs();
+  const mine=S.trips.filter(t=>t.org===ME),apps=S.apps.filter(a=>a.userId===ME).sort((a,b)=>b.date.localeCompare(a.date));
+  const tabs=[['profil','Profil',''],['ogloszenia','Ogłoszenia',mine.length],['zgloszenia','Moje zgłoszenia',apps.length],['prosby','Do moich podróży',rq.length]];
+  let body='';
+  if(tab==='profil')body=`<form data-f="profile" class="narrow" novalidate>
+    <div class="photo">${av(u,72)}<div><label class="btn sm" for="ph" style="margin:0">Zmień zdjęcie</label><input class="vh" id="ph" type="file" accept="image/*" data-i="photo">${u.photo?' <button type="button" class="lnk" data-a="nophoto">Usuń zdjęcie</button>':''}<p class="note" style="margin-top:6px">Zdjęcie zostaje w tej przeglądarce.</p></div></div>
+    <div class="two"><div class="fld"><label for="p-name">Imię</label><input class="inp" id="p-name" name="name" value="${esc(u.name)}" autocomplete="off"></div><div class="fld"><label for="p-city">Miasto</label><input class="inp" id="p-city" name="city" value="${esc(u.city)}" autocomplete="off"></div></div>
+    <div class="fld"><label for="p-about">O mnie</label><textarea class="inp" id="p-about" name="about" rows="3">${esc(u.about)}</textarea></div>
+    <div class="fld"><span class="lab" id="psl">Jak lubię podróżować</span><div class="chips" role="group" aria-labelledby="psl">${Object.entries(ST).map(([k,s])=>`<button type="button" class="chip" data-a="pstyle" data-k="${k}" aria-pressed="${u.styles.includes(k)}">${blaze(s.c)}${s.n}</button>`).join('')}</div></div>
+    <div class="fld"><label for="p-langs">Języki</label><input class="inp" id="p-langs" name="langs" value="${esc(u.langs)}" autocomplete="off"><p class="hint">Oddziel przecinkami.</p></div>
+    <button class="btn main">Zapisz profil</button>
+    <div class="links"><a href="#profil/${ME}">${ic('user')}Zobacz, jak widzą mnie inni<span class="mut sm" style="font-weight:400">${stars(ra.r)} ${dec(ra.r)}</span></a><a href="#admin">${ic('shield')}Panel administratora</a><button type="button" data-a="logout">${ic('out')}Wyloguj się</button></div></form>`;
+  if(tab==='ogloszenia')body=(mine.length?`<div class="mines">${mine.map(t=>{const n=rq.filter(a=>a.tripId===t.id).length;return`<div class="mine">${card(t)}<div class="mine-a"><a class="btn sm" href="#edytuj/${t.id}">${ic('edit')}Edytuj</a><button class="btn sm danger" data-a="del" data-id="${t.id}">${ic('trash')}Usuń</button>${n?`<a class="lnk" href="#moje/prosby" style="margin-left:auto">${n} ${pl(n,'nowe zgłoszenie','nowe zgłoszenia','nowych zgłoszeń')}</a>`:''}</div></div>`}).join('')}</div>`:'<div class="empty"><h3>Nie masz jeszcze ogłoszeń</h3><p class="mut">Opisz wyjazd w trzech krótkich krokach, a chętni sami się zgłoszą.</p></div>')+`<p style="margin-top:14px"><a class="btn main" href="#dodaj">${ic('plus')}Dodaj ogłoszenie</a></p>`;
+  if(tab==='zgloszenia')body=apps.length?`<div class="narrow">${apps.map(a=>{const t=trip(a.tripId);if(!t)return'';const o=user(t.org);return`<div class="row-c"><div class="hd">${av(o,44)}<div><b>${esc(t.dest)}</b><span class="mut sm">${fmtRange(t.start,t.end)}, organizuje ${esc(o.name)}</span></div></div><p style="margin-top:10px">${stPill(a.status)} <span class="mut sm">wysłane ${fmtDate(a.date)}</span></p>${a.msg?`<q>${esc(a.msg)}</q>`:''}<div class="acts"><a class="btn sm" href="#podroz/${t.id}">Zobacz ogłoszenie</a><button class="btn sm" data-a="msg" data-u="${o.id}" data-t="${t.id}">${ic('chat')}Napisz</button>${a.status==='oczekuje'?`<button class="btn sm quiet" data-a="unjoin" data-id="${t.id}">Wycofaj</button>`:''}</div></div>`}).join('')}</div>`:'<div class="empty"><h3>Jeszcze nigdzie się nie zgłaszasz</h3><p class="mut">Znajdź podróż i kliknij „Chcę dołączyć”.</p><div class="acts"><a class="btn main" href="#start">Przeglądaj podróże</a></div></div>';
+  if(tab==='prosby'){const all=S.apps.filter(a=>trip(a.tripId)?.org===ME&&a.msg).sort((a,b)=>(a.status==='oczekuje'?0:1)-(b.status==='oczekuje'?0:1)||b.date.localeCompare(a.date));
+    body=all.length?`<div class="narrow">${all.map(a=>{const p=user(a.userId),t=trip(a.tripId),pr=rating(p);return`<div class="row-c"><div class="hd"><a href="#profil/${p.id}">${av(p,44)}</a><div><b>${esc(p.name)}</b><span class="mut sm">${esc(p.city)} ${pr.n?`${stars(pr.r)} ${dec(pr.r)}`:''}</span></div>${a.status!=='oczekuje'?stPill(a.status):''}</div><p class="sm mut" style="margin-top:8px">chce jechać: <a href="#podroz/${t.id}"><b>${esc(t.dest)}</b></a>, ${fmtRange(t.start,t.end)}</p><q>${esc(a.msg)}</q>${a.status==='oczekuje'?`<div class="acts"><button class="btn sm" data-a="accept" data-id="${a.id}">${ic('check')}Akceptuj</button><button class="btn sm quiet" data-a="reject" data-id="${a.id}">Odrzuć</button><button class="btn sm quiet" data-a="msg" data-u="${p.id}" data-t="${t.id}">${ic('chat')}Napisz</button></div>`:''}</div>`}).join('')}</div>`:'<div class="empty"><h3>Nikt jeszcze się nie zgłosił</h3><p class="mut">Gdy ktoś zechce dołączyć do Twojej podróży, zobaczysz to tutaj.</p></div>'}
+  return`<div class="wrap pg"><div class="me-h">${av(u,56)}<div><h1>${esc(u.name)}</h1><p class="mut">${esc(u.city)}, konto pokazowe</p></div></div>
+  <nav class="seg" aria-label="Sekcje panelu">${tabs.map(([k,l,n])=>`<a href="#moje${k==='profil'?'':'/'+k}"${k===tab?' aria-current="page"':''}>${l}${n?`<b class="bdg">${n}</b>`:''}</a>`).join('')}</nav>${body}</div>`}
+
+/* ---------- PROFIL PUBLICZNY ---------- */
+function vProfil(r){const u=S.users.find(x=>x.id===r.arg);if(!u)return`<div class="wrap pg"><h1>Nie ma takiego profilu</h1><p style="margin-top:16px"><a class="btn" href="#start">Wróć do podróży</a></p></div>`;
+  const ra=rating(u),my=S.myRate[u.id]||0,trips=visible().filter(t=>t.org===u.id);
+  return`<div class="wrap pg"><a class="back" href="javascript:history.back()">${ic('back')}Wróć</a><div class="narrow">
+  <div class="me-h">${av(u,72)}<div><h1>${esc(u.name)}</h1><p class="mut">${esc(u.city)}${u.age?`, ${u.age} ${pl(u.age,'rok','lata','lat')}`:''}. W serwisie od ${fmtDate(u.joined)}.</p></div></div>
+  ${u.blocked?'<p class="banner">To konto jest zablokowane przez moderację.</p>':''}
+  <section class="sec"><p class="txt">${esc(u.about)}</p><div class="chips" style="margin-top:12px">${u.styles.map(k=>`<span class="tag st">${blaze(ST[k].c)}${ST[k].n}</span>`).join('')}</div><p class="mut" style="margin-top:10px">Języki: ${esc(u.langs)}</p>
+   ${u.id!==ME?`<p style="margin-top:16px"><button class="btn main" data-a="msg" data-u="${u.id}">${ic('chat')}Napisz wiadomość</button></p>`:`<p style="margin-top:16px"><a class="btn" href="#moje">${ic('edit')}Edytuj profil</a></p>`}</section>
+  <section class="sec"><h2>Opinie po wspólnych wyjazdach</h2><div class="box">${ra.n?`<p>${stars(ra.r)} <b style="font:700 22px var(--fd)">${dec(ra.r)}</b> <span class="mut">na podstawie ${ra.n} ${pl(ra.n,'opinii','opinii','opinii')}</span></p>`:'<p class="mut">Ten profil nie ma jeszcze opinii.</p>'}
+   ${u.ops.map(o=>`<div class="op"><p>${stars(o.s)} <b>${esc(o.by)}</b></p><p>${esc(o.t)}</p></div>`).join('')}
+   ${u.id!==ME?`<div class="op"><p class="lab" id="rl">${my?'Twoja ocena':'Jechaliście razem? Oceń'}</p><div class="rate" role="group" aria-labelledby="rl">${[1,2,3,4,5].map(n=>`<button data-a="rate" data-u="${u.id}" data-n="${n}" class="${n<=my?'on':''}" aria-label="${n} na 5" aria-pressed="${n===my}">${STAR}</button>`).join('')}</div></div>`:''}</div></section>
+  ${trips.length?`<section class="sec"><h2>Organizuje</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">${trips.map(t=>card(t)).join('')}</div></section>`:''}
+  ${u.id!==ME?`<p style="margin-top:14px"><button class="lnk" data-a="report" data-u="${u.id}">${ic('flag')}Zgłoś ten profil</button></p>`:''}</div></div>`}
+
+/* ---------- LOGOWANIE ---------- */
+function vLogowanie(r){const tab=r.arg||'wejscie',back=r.q.wroc||'';
+  const q=back?'?wroc='+encodeURIComponent(back):'';
+  const seg=`<nav class="seg" aria-label="Logowanie">${[['wejscie','Zaloguj się'],['rejestracja','Załóż konto'],['haslo','Reset hasła']].map(([k,l])=>`<a href="#logowanie${k==='wejscie'?'':'/'+k}${q}"${k===tab?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
+  const mail='<div class="fld"><label for="l-mail">Adres e-mail</label><input class="inp" id="l-mail" name="mail" type="email" autocomplete="off" inputmode="email"></div>';
+  const pass=n=>`<div class="fld"><label for="l-pass">Hasło</label><input class="inp" id="l-pass" name="pass" type="password" autocomplete="off">${n?'<p class="hint">Co najmniej 8 znaków.</p>':''}</div>`;
+  const guest=`<p class="or">albo</p><button type="button" class="btn wide" data-a="guest" data-back="${esc(back)}">Wejdź jako gość – konto pokazowe</button>`;
+  const body={wejscie:`<form data-f="login" data-back="${esc(back)}" novalidate>${mail}${pass()}<button class="btn main wide">Zaloguj się</button>${guest}</form>`,
+   rejestracja:`<form data-f="register" data-back="${esc(back)}" novalidate><div class="fld"><label for="l-name">Imię</label><input class="inp" id="l-name" name="name" autocomplete="off"></div>${mail}${pass(1)}<div class="fld"><label class="chk"><input type="checkbox" name="ok"><span>Akceptuję regulamin i zasady bezpiecznego podróżowania.</span></label></div><button class="btn main wide">Załóż konto</button>${guest}</form>`,
+   haslo:r.q.wyslano!=null?`<div class="done" style="padding-top:0">${mark}<h2>Sprawdź skrzynkę</h2><p>W działającym serwisie przyszedłby teraz e-mail z linkiem do ustawienia nowego hasła. Tutaj nic nie zostało wysłane.</p><a class="btn main" href="#logowanie${q}">Wróć do logowania</a></div>`:`<form data-f="forgot" novalidate><p class="mut" style="margin-bottom:14px">Podaj adres, na który zakładasz konto. Wyślemy link do ustawienia nowego hasła.</p>${mail}<button class="btn main wide">Wyślij link</button></form>`}[tab]||'';
+  return`<div class="wrap"><div class="login"><h1>Miło Cię widzieć</h1><p class="mut">Zaloguj się, żeby dołączać do podróży i pisać do organizatorów.</p>
+  ${S.logged?'<p class="st wait" style="margin-top:12px;border-radius:12px">Jesteś teraz na koncie pokazowym. <button class="lnk" data-a="logout" style="min-height:0;color:inherit">Wyloguj się</button></p>':''}
+  ${seg+body}<p class="note" style="margin-top:16px">Wersja pokazowa – wpisz dowolne dane. Nic nie zostanie wysłane ani zapamiętane.</p></div></div>`}
+function enter(back,name){S.logged=true;if(name)me().name=name;save();toast('Zalogowano na konto pokazowe');go('#'+(back||'start'))}
+
+/* ---------- ADMIN ---------- */
+function vAdmin(r){const tab=r.arg||'uzytkownicy',wk=NOW-7*DAY,open=S.reports.filter(x=>x.open);
+  const st=[[visible().length,'aktywne ogłoszenia'],[S.apps.filter(a=>new Date(a.date)>wk).length,'zgłoszenia do podróży w tym tygodniu'],[S.users.filter(u=>new Date(u.joined)>wk).length,'nowe konta w tym tygodniu'],[open.length,'zgłoszone treści do sprawdzenia']];
+  const tabs=[['uzytkownicy','Użytkownicy',S.users.length],['ogloszenia','Ogłoszenia',S.trips.length],['zgloszone','Zgłoszone treści',open.length]];
+  let body='';
+  if(tab==='uzytkownicy')body=`<div class="tblw"><table class="tbl"><thead><tr><th>Użytkownik</th><th>Dołączył(a)</th><th>Ogłoszenia</th><th>Status</th><th><span class="vh">Akcje</span></th></tr></thead><tbody>${[...S.users].sort((a,b)=>b.joined.localeCompare(a.joined)).map(u=>`<tr><td class="w"><a class="who" href="#profil/${u.id}" style="text-decoration:none">${av(u,36)}<span><b>${esc(u.name)}</b><small>${esc(u.city)}</small></span></a></td><td data-l="Dołączył(a)">${fmtDate(u.joined)}</td><td data-l="Ogłoszenia">${S.trips.filter(t=>t.org===u.id).length}</td><td class="s"><span class="st ${u.blocked?'no':'ok'}">${u.blocked?'Zablokowany':'Aktywny'}</span></td><td class="full"><div class="acts">${u.id===ME?'<span class="mut sm">to Ty</span>':`<button class="btn sm${u.blocked?'':' quiet'}" data-a="block" data-u="${u.id}">${u.blocked?'Odblokuj':'Zablokuj'}</button>`}</div></td></tr>`).join('')}</tbody></table></div>`;
+  if(tab==='ogloszenia')body=`<div class="tblw"><table class="tbl"><thead><tr><th>Ogłoszenie</th><th>Organizator</th><th>Termin</th><th>Status</th><th><span class="vh">Akcje</span></th></tr></thead><tbody>${[...S.trips].sort(SORT.nowe).map(t=>`<tr><td class="w"><a class="who" href="#podroz/${t.id}" style="text-decoration:none">${blaze(ST[t.style].c)}<span><b>${esc(t.dest)}</b><small>${esc(t.country)}</small></span></a></td><td data-l="Organizator">${esc(user(t.org).name)}</td><td data-l="Termin">${fmtRange(t.start,t.end)}</td><td class="s"><span class="st ${t.hidden?'no':'ok'}">${t.hidden?'Ukryte':'Widoczne'}</span></td><td class="full"><div class="acts"><button class="btn sm quiet" data-a="hide" data-id="${t.id}">${t.hidden?'Pokaż':'Ukryj'}</button><button class="btn sm danger" data-a="del" data-id="${t.id}">Usuń</button></div></td></tr>`).join('')}</tbody></table></div>`;
+  if(tab==='zgloszone')body=S.reports.length?`<div class="narrow">${[...S.reports].sort((a,b)=>(b.open-a.open)||b.date.localeCompare(a.date)).map(x=>{const isT=x.kind==='trip',t=isT?trip(x.target):null,u=isT?null:user(x.target);if(isT&&!t)return'';
+    return`<div class="row-c"><div class="hd">${isT?blaze(ST[t.style].c):av(u,44)}<div><b>${isT?`Ogłoszenie: ${esc(t.dest)}`:`Profil: ${esc(u.name)}`}</b><span class="mut sm">zgłasza ${esc(user(x.by).name)}, ${fmtDate(x.date)}</span></div>${x.open?'':'<span class="st">Zamknięte</span>'}</div><q>${esc(x.reason)}</q>
+    ${x.open?`<div class="acts"><a class="btn sm" href="#${isT?'podroz/'+t.id:'profil/'+u.id}">Zobacz</a>${isT?`<button class="btn sm danger" data-a="rhide" data-id="${x.id}">Ukryj ogłoszenie</button>`:`<button class="btn sm danger" data-a="rblock" data-id="${x.id}">Zablokuj konto</button>`}<button class="btn sm quiet" data-a="rdrop" data-id="${x.id}">Odrzuć zgłoszenie</button></div>`:''}</div>`}).join('')}</div>`:'<div class="empty"><h3>Brak zgłoszeń</h3><p class="mut">Nikt niczego nie zgłosił. Spokojny dzień.</p></div>';
+  return`<div class="wrap pg"><h1>Panel administratora</h1><p class="mut" style="margin-top:6px">Podgląd serwisu i moderacja. W wersji pokazowej dostępny bez osobnego logowania.</p>
+  <div class="stats">${st.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+  <nav class="seg" aria-label="Sekcje administracji">${tabs.map(([k,l,n])=>`<a href="#admin${k==='uzytkownicy'?'':'/'+k}"${k===tab?' aria-current="page"':''}>${l}<b class="bdg">${n||''}</b></a>`).join('')}</nav>${body}</div>`}
+
+/* ---------- akcje ---------- */
+function delTrip(id){S.trips=S.trips.filter(t=>t.id!==id);S.apps=S.apps.filter(a=>a.tripId!==id);S.reports=S.reports.filter(x=>!(x.kind==='trip'&&x.target===id));save()}
+const ACT={
+  close(){D0.close()},
+  reset(){try{localStorage.removeItem(KEY)}catch(e){}S=seed();D=null;Object.assign(F,{q:'',m1:0,m2:0,max:BMAX,styles:[],sort:'termin'});toast('Przywrócono dane początkowe');go('#start')},
+  filtry(){$('#filters').classList.add('open');$('.scrim').classList.add('on');$('#filters .lnk').focus()},
+  fclose(){const f=$('#filters');if(f&&f.classList.contains('open')){f.classList.remove('open');$('.scrim').classList.remove('on');$('.fbtn').focus()}},
+  fstyle(b){const k=b.dataset.k,i=F.styles.indexOf(k);i<0?F.styles.push(k):F.styles.splice(i,1);updStart()},
+  fmonth(b){const m=+b.dataset.m;if(F.m1&&F.m1===F.m2&&m>F.m1)F.m2=m;else if(F.m1===m&&F.m2===m)F.m1=F.m2=0;else F.m1=F.m2=m;updStart()},
+  fclear(){Object.assign(F,{q:'',m1:0,m2:0,max:BMAX,styles:[]});$('#q').value='';updStart()},
+  relax(b){({max:()=>F.max=BMAX,m:()=>F.m1=F.m2=0,styles:()=>F.styles=[],q:()=>{F.q='';$('#q').value=''}})[b.dataset.k]();updStart()},
+  sug(b){F.q=b.dataset.v;$('#q').value=F.q;$('#sug').hidden=true;updStart()},
+  join(b){const t=trip(b.dataset.id);if(!t||needLogin('podroz/'+t.id))return;const n=user(t.org).name.split(' ')[0];
+    dlg(`<form data-f="join" data-id="${t.id}" novalidate><h2>Napisz do organizatora</h2><p>${esc(n)} zobaczy Twój profil i tę wiadomość. Wystarczy kilka zdań: skąd jesteś, jak podróżujesz, czego oczekujesz.</p><div class="fld"><label for="jm">Twoja wiadomość</label><textarea class="inp" id="jm" name="msg" rows="4" placeholder="Cześć! Chętnie dołączę, bo…"></textarea></div><p class="note">Wersja pokazowa – nic nie zostanie wysłane poza tę przeglądarkę.</p><div class="row"><button type="button" class="btn quiet" data-a="close">Anuluj</button><button class="btn main">Wyślij zgłoszenie</button></div></form>`);$('#jm').focus()},
+  unjoin(b){const id=+b.dataset.id;S.apps=S.apps.filter(a=>!(a.tripId===id&&a.userId===ME&&a.status==='oczekuje'));save();toast('Zgłoszenie wycofane');render(true)},
+  msg(b){if(needLogin())return;const t=thread(b.dataset.u,+b.dataset.t||null);save();go('#wiadomosci/'+t.id)},
+  report(b){if(needLogin())return;const isT=!!b.dataset.id;dlg(`<form data-f="report" data-kind="${isT?'trip':'user'}" data-target="${esc(isT?b.dataset.id:b.dataset.u)}"><h2>${isT?'Zgłoś ogłoszenie':'Zgłoś profil'}</h2><p>Zgłoszenie trafi do moderacji. Organizator nie dowie się, kto je wysłał.</p>${['Wygląda na reklamę albo ofertę komercyjną','Podejrzana prośba o pieniądze','Nieprawdziwe informacje','Obraźliwe treści'].map((x,i)=>`<label class="radio"><input type="radio" name="why" value="${x}"${i?'':' checked'}>${x}</label>`).join('')}<div class="row"><button type="button" class="btn quiet" data-a="close">Anuluj</button><button class="btn main">Wyślij zgłoszenie</button></div></form>`)},
+  dstyle(b){D.style=b.dataset.k;$$('[data-a=dstyle]').forEach(x=>x.setAttribute('aria-pressed',x===b));clean($('#stylef'));prev()},
+  dseat(b){D.seats=Math.min(8,Math.max(Math.max(2,(D.members||[]).length),D.seats+ +b.dataset.n));$('#d-seats').textContent=D.seats;prev()},
+  dback(){step--;render()},
+  del(b){const t=trip(b.dataset.id);dlg(`<h2>Usunąć ogłoszenie?</h2><p>„${esc(t.dest)}: ${esc(t.title)}” zniknie z listy razem ze zgłoszeniami chętnych. Tego nie da się cofnąć.</p><div class="row"><button class="btn quiet" data-a="close">Zostaw</button><button class="btn danger" data-a="del2" data-id="${t.id}">${ic('trash')}Usuń ogłoszenie</button></div>`)},
+  del2(b){delTrip(+b.dataset.id);D0.close();toast('Ogłoszenie usunięte');route().name==='podroz'?go('#start'):render(true)},
+  accept(b){const a=S.apps.find(a=>a.id===b.dataset.id),t=trip(a.tripId);if(free(t)<1)return toast('Ekipa jest już w komplecie');a.status='zaakceptowane';t.members.push(a.userId);save();toast(`${user(a.userId).name} jedzie z Wami`);render(true)},
+  reject(b){S.apps.find(a=>a.id===b.dataset.id).status='odrzucone';save();toast('Zgłoszenie odrzucone');render(true)},
+  pstyle(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')},
+  nophoto(){delete me().photo;save();render(true)},
+  logout(){S.logged=false;save();toast('Wylogowano');go('#logowanie')},
+  guest(b){enter(b.dataset.back)},
+  rate(b){S.myRate[b.dataset.u]=+b.dataset.n;save();toast('Dziękujemy za ocenę');render(true)},
+  block(b){const u=user(b.dataset.u);u.blocked=!u.blocked;save();toast(u.blocked?'Konto zablokowane':'Konto odblokowane');render(true)},
+  hide(b){const t=trip(b.dataset.id);t.hidden=!t.hidden;save();toast(t.hidden?'Ogłoszenie ukryte':'Ogłoszenie znów widoczne');render(true)},
+  rhide(b){const x=S.reports.find(x=>x.id===b.dataset.id);trip(x.target).hidden=true;x.open=false;save();toast('Ogłoszenie ukryte, zgłoszenie zamknięte');render(true)},
+  rblock(b){const x=S.reports.find(x=>x.id===b.dataset.id);user(x.target).blocked=true;x.open=false;save();toast('Konto zablokowane, zgłoszenie zamknięte');render(true)},
+  rdrop(b){S.reports.find(x=>x.id===b.dataset.id).open=false;save();toast('Zgłoszenie odrzucone');render(true)}
+};
+function prev(){const p=$('#prev');if(p)p.innerHTML=card(D,true);const s=$('#d-sum');if(s)s.textContent=zl(total(D))}
+const FORM={
+  join(f){clean(f);const m=f.msg.value.trim(),t=trip(f.dataset.id);if(m.length<10)return fail(f.msg,'Napisz chociaż jedno zdanie o sobie (min. 10 znaków).'),f.msg.focus();
+    S.apps.push({id:'a'+Date.now(),tripId:t.id,userId:ME,status:'oczekuje',date:new Date().toISOString(),msg:m});
+    const th=thread(t.org,t.id);th.msgs.push({from:ME,t:Date.now(),text:m});save();render(true);joinDone(t);
+    autoReply(th,'Cześć, dzięki za zgłoszenie! Przeczytam Twój profil i odezwę się najpóźniej jutro.')},
+  report(f){S.reports.push({id:'r'+Date.now(),kind:f.dataset.kind,target:f.dataset.kind==='trip'?+f.dataset.target:f.dataset.target,by:ME,reason:f.why.value,date:new Date().toISOString(),open:true});save();D0.close();toast('Zgłoszenie przekazane moderacji')},
+  trip(f){clean(f);if(!checkStep(step,f)){const b=$('[aria-invalid]',f)||$('.err',f);b?.scrollIntoView({block:'center'});b?.focus?.();return}
+    if(step<3){step++;return render()}
+    for(const n of[1,2])if(!checkStep(n)){step=n;render();return toast('Uzupełnij brakujące pola')}
+    const g=PLACES.find(p=>norm(p[0])===norm(D.dest))||PLACES.find(p=>norm(D.dest).includes(norm(p[0])))||PLACES.find(p=>norm(p[1])===norm(D.country));
+    const t={...D,dest:D.dest.trim(),country:D.country.trim(),from:D.from.trim(),title:D.title.trim(),desc:D.desc.trim(),costs:D.costs.map(c=>Math.max(0,+c||0)),plan:D.plan.split('\n').map(s=>s.trim()).filter(Boolean),lat:g?g[2]:null,lon:g?g[3]:null};
+    if(D.id){Object.assign(trip(D.id),t)}else{Object.assign(t,{id:Math.max(0,...S.trips.map(x=>x.id))+1,org:ME,members:[ME],cn:[],created:new Date().toISOString(),hidden:false});S.trips.push(t)}
+    save();doneId=t.id;render()},
+  send(f){const v=f.msg.value.trim(),t=S.threads.find(t=>t.id===f.dataset.id);if(!v||!t)return;t.msgs.push({from:ME,t:Date.now(),text:v});f.msg.value='';save();chatRefresh();autoReply(t)},
+  profile(f){clean(f);const u=me();if(f.name.value.trim().length<2)return fail(f.name,'Podaj imię.'),f.name.focus();
+    Object.assign(u,{name:f.name.value.trim(),city:f.city.value.trim(),about:f.about.value.trim(),langs:f.langs.value.trim(),styles:$$('[data-a=pstyle][aria-pressed=true]',f).map(b=>b.dataset.k)});save();toast('Profil zapisany');render(true)},
+  login(f){clean(f);if(!f.mail.value.trim())return fail(f.mail,'Wpisz adres e-mail.'),f.mail.focus();if(!f.pass.value)return fail(f.pass,'Wpisz hasło.'),f.pass.focus();enter(f.dataset.back)},
+  register(f){clean(f);if(f.name.value.trim().length<2)return fail(f.name,'Podaj imię.'),f.name.focus();if(!/.+@.+\..+/.test(f.mail.value))return fail(f.mail,'Wpisz poprawny adres e-mail.'),f.mail.focus();if(f.pass.value.length<8)return fail(f.pass,'Hasło musi mieć co najmniej 8 znaków.'),f.pass.focus();if(!f.ok.checked)return fail(f.ok,'Zaznacz zgodę, żeby założyć konto.');enter(f.dataset.back,f.name.value.trim())},
+  forgot(f){clean(f);if(!/.+@.+\..+/.test(f.mail.value))return fail(f.mail,'Wpisz poprawny adres e-mail.'),f.mail.focus();go('#logowanie/haslo?wyslano')}
+};
+const INP={
+  q(el){F.q=el.value;updStart();sug()},
+  bud(el){F.max=+el.value;updStart()},
+  sort(el){F.sort=el.value;updStart()},
+  photo(el){const file=el.files[0];if(!file)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);me().photo=c.toDataURL('image/jpeg',.82);save();toast('Zdjęcie zmienione');render(true)};im.src=fr.result};fr.readAsDataURL(file)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&ACT[b.dataset.a]){if(b.tagName!=='A')e.preventDefault();ACT[b.dataset.a](b)}});
+document.addEventListener('submit',e=>{e.preventDefault();FORM[e.target.dataset.f]?.(e.target)});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.i)return INP[el.dataset.i]?.(el);
+  if(el.dataset.d&&D){const k=el.dataset.d;if(k[0]==='c'&&k.length===2)D.costs[+k[1]]=el.value;else D[k]=el.value;
+    if(k==='dest'){const g=PLACES.find(p=>norm(p[0])===norm(el.value));if(g&&!D.country){D.country=g[1];$('#d-country').value=g[1]}}
+    if(k==='start'){const en=$('#d-end');en.min=el.value;if(!D.end||D.end<el.value){D.end=el.value;en.value=el.value}}
+    if(el.hasAttribute('aria-invalid'))clean(el.closest('.fld'));if(k[0]==='c')clean($('#sumf'));prev()}});
+document.addEventListener('change',e=>{if(e.target.dataset.i==='sort'||e.target.dataset.i==='photo')INP[e.target.dataset.i](e.target)});
+document.addEventListener('focusin',e=>{if(e.target.id==='q')sug()});
+document.addEventListener('focusout',e=>{if(e.target.closest?.('.search'))setTimeout(()=>{const s=$('#sug');if(s&&!$('.search').contains(document.activeElement))s.hidden=true},120)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){ACT.fclose();const s=$('#sug');if(s)s.hidden=true}});
+
+/* ---------- router ---------- */
+let AFTER=null;
+const VIEWS={start:vStart,podroz:vPodroz,dodaj:vDodaj,edytuj:vDodaj,wiadomosci:vWiadomosci,moje:vMoje,profil:vProfil,logowanie:vLogowanie,admin:vAdmin};
+const NAVOF={podroz:'start',profil:'start',edytuj:'moje',logowanie:'moje',admin:'moje'};
+function route(){const h=decodeURIComponent(location.hash.slice(1))||'start',[path,qs]=h.split('?'),[name,arg]=path.split('/');return{name,arg,q:Object.fromEntries(new URLSearchParams(qs||''))}}
+function chrome(){const r=route(),cur=NAVOF[r.name]||r.name,n=unread(),q=S.logged?reqs().length:0;
+  const item=(h,l,k,b)=>`<a href="#${h}"${cur===k?' aria-current="page"':''}>${l}${b?`<b class="bdg">${b}</b>`:''}</a>`;
+  $('#top').innerHTML=`<a class="logo" href="#start" aria-label="Po drodze – strona główna">${blaze('#F6C02D')}<span>Po drodze</span></a>
+   <nav class="nav" aria-label="Główna">${item('start','Szukaj','start')}${item('wiadomosci','Wiadomości','wiadomosci',S.logged&&n)}${item('moje','Moje podróże','moje',q)}</nav>
+   <div class="top-r"><a class="btn sm add" href="#dodaj">${ic('plus')}Dodaj ogłoszenie</a>${S.logged?`<a id="who" href="#moje" aria-label="Mój profil: ${esc(me().name)}">${av(me(),36)}</a>`:'<a id="who" href="#logowanie">Zaloguj się</a>'}</div>`;
+  const tab=(h,i,l,k,b)=>`<a href="#${h}"${cur===k?' aria-current="page"':''}><span class="pill">${ic(i)}</span>${l}${b?`<b class="bdg">${b}</b>`:''}</a>`;
+  $('#tabs').innerHTML=tab('start','search','Szukaj','start')+tab('dodaj','plus','Dodaj','dodaj')+tab('wiadomosci','chat','Wiadomości','wiadomosci',S.logged&&n)+tab('moje','user','Moje','moje',q)}
+function render(keep){const r=route();if(!VIEWS[r.name])return location.replace('#start');
+  const y=scrollY;AFTER=null;document.body.dataset.route=r.name;document.body.classList.remove('in-thread');$('.scrim').classList.remove('on');
+  const html=VIEWS[r.name](r);if(!html)return;const m=$('#tresc');m.innerHTML=html;
+  if(keep){m.firstElementChild.style.animation='none';scrollTo(0,y)}else{scrollTo(0,0)}
+  chrome();const sg=$('.seg [aria-current]');if(sg)sg.parentNode.scrollLeft=sg.offsetLeft-60;if(AFTER)AFTER()}
+addEventListener('hashchange',()=>{if(D0.open)D0.close();render()});
+// kontrola własna: filtr, odmiana, termin
+console.assert(pl(1,'a','b','c')==='a'&&pl(3,'a','b','c')==='b'&&pl(12,'a','b','c')==='c'&&pl(22,'a','b','c')==='b','odmiana');
+console.assert(fmtRange('2027-06-28','2027-07-04')==='28 cze – 4 lip 2027'&&zl(12500)==='12 500 zł','format');
+console.assert(seed().trips.filter(t=>match(t,{q:'gruzja',m1:6,m2:6,max:3000,styles:['gory']})).length===1,'filtr');
+render();
+</script>
+</body>
+</html>

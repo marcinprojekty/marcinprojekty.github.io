@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Przesiadka – wymiana aut między kierowcami (projekt przykładowy)</title>
+<meta name="description" content="Projekt przykładowy aplikacji do wymiany samochodów: karty ofert, Match i czat.">
+<meta name="theme-color" content="#15232D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--tlo:#E8EBEE;--karta:#fff;--tusz:#15232D;--tusz2:#4E5E6A;--linia:#D0D7DC;--sygnal:#FFB703;--petrol:#0B5C6B;--ok:#1B7A4B;--zle:#B93221;
+  --ease:cubic-bezier(.3,.7,.2,1);--spr:cubic-bezier(.2,1.5,.4,1);--kond:'Barlow Condensed','Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:400 16px/1.45 Barlow,system-ui,sans-serif;color:var(--tusz);background:var(--tlo);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:var(--petrol)}
+ul,ol{list-style:none;padding:0}
+[hidden]{display:none!important}
+h1{font:700 32px/1.05 var(--kond);margin:4px 0 14px}
+h2{font:700 26px/1.1 var(--kond)}
+.nag{font:600 15px/1.3 Barlow,sans-serif;margin:22px 0 10px}
+:focus-visible{outline:3px solid var(--petrol);outline-offset:2px;border-radius:8px}
+.ik{flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* układ */
+.uklad{height:100%}
+.info,.panel{display:none}
+.app{height:100vh;height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative;background:var(--tlo)}
+.gora{flex:none;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px}
+.marka{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--tusz);font:700 23px/1 var(--kond);letter-spacing:.01em}
+.okr{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--tusz);position:relative;flex:none;text-decoration:none;transition:background .15s}
+.okr:hover{background:rgba(21,35,45,.07)}
+.okr[disabled]{opacity:.35;cursor:default}
+.licz{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--zle);color:#fff;font:600 11px/18px Barlow,sans-serif;text-align:center}
+.licz:empty{display:none}
+#widok{flex:1;min-height:0;overflow:hidden auto;display:flex;flex-direction:column;outline:0}
+.taby{flex:none;display:flex;background:var(--karta);border-top:1px solid var(--linia);padding-bottom:env(safe-area-inset-bottom)}
+.taby a{flex:1;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 12px/1 Barlow,sans-serif;color:var(--tusz2);text-decoration:none;position:relative}
+.taby a[aria-current]{color:var(--tusz);font-weight:600}
+.taby a[aria-current]::before{content:"";position:absolute;top:0;width:36px;height:3px;border-radius:0 0 3px 3px;background:var(--sygnal)}
+.taby .licz{top:6px;right:calc(50% - 24px)}
+.pelny .gora,.pelny .taby{display:none}
+.v{padding:6px 16px 28px;flex:none}
+.nota{font-size:12px;line-height:1.4;color:var(--tusz2);text-align:center}
+@keyframes wej{from{opacity:0;transform:translateY(8px)}}
+.wej>.v>*{animation:wej .26s var(--ease) both}
+.wej>.v>:nth-child(2){animation-delay:30ms}.wej>.v>:nth-child(3){animation-delay:60ms}.wej>.v>:nth-child(4){animation-delay:90ms}.wej>.v>:nth-child(n+5){animation-delay:120ms}
+
+/* przyciski, pola */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;font-weight:600;text-decoration:none;color:var(--tusz);transition:transform .08s,background .15s,box-shadow .15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.gl{background:var(--sygnal);box-shadow:0 1px 0 #C98E00,0 6px 14px -6px rgba(201,142,0,.7)}
+.btn.gl:hover{background:#FFC229}
+.btn.dr{background:var(--karta);box-shadow:inset 0 0 0 1.5px var(--linia)}
+.btn.dr:hover{box-shadow:inset 0 0 0 1.5px var(--tusz2)}
+.btn.tx{color:var(--petrol);padding:0 10px}
+.btn.cal{width:100%}
+.btn[disabled]{opacity:.45;cursor:default}
+.pole{display:block;font-weight:500;font-size:15px;margin-bottom:14px}
+.pole small{display:block;font-weight:400;color:var(--tusz2);margin-top:5px;font-size:13px}
+.pole input,.pole select{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;border:1.5px solid var(--linia);border-radius:12px;background:var(--karta);font-weight:400;font-size:16px}
+.pole input:focus,.pole select:focus{outline:3px solid var(--petrol);outline-offset:1px;border-color:var(--petrol)}
+.blad{color:var(--zle);font-weight:500;font-size:14px;min-height:20px;margin:-4px 0 10px}
+.chipy{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;background:var(--karta);box-shadow:inset 0 0 0 1.5px var(--linia);font-weight:500;transition:background .12s,color .12s}
+.chip[aria-pressed=true]{background:var(--tusz);color:#fff;box-shadow:none}
+.znaczki{display:flex;flex-wrap:wrap;gap:6px}
+.znaczki li{padding:6px 11px;border-radius:9px;background:var(--karta);font-size:14px}
+.seg{display:flex;background:#DAE0E4;border-radius:13px;padding:3px;gap:3px}
+.seg button,.seg a{flex:1;min-height:44px;border-radius:10px;font-weight:500;font-size:14px;text-align:center;display:grid;place-items:center;color:var(--tusz);text-decoration:none;padding:0 6px;line-height:1.15}
+.seg [aria-pressed=true],.seg [aria-current]{background:var(--karta);font-weight:600;box-shadow:0 1px 3px rgba(21,35,45,.18)}
+.suw{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
+.suw output{float:right;font-weight:600;font-variant-numeric:tabular-nums}
+.suw input{display:block;width:100%;height:44px;margin:0;accent-color:var(--petrol)}
+.blok{background:var(--karta);border-radius:16px;padding:16px}
+
+/* tablica rejestracyjna jako znacznik miasta */
+.gdzie{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.tabl{display:inline-flex;align-items:stretch;height:24px;border:1.5px solid var(--tusz);border-radius:4px;overflow:hidden;background:#fff;font:700 16px/21px var(--kond);letter-spacing:.04em}
+.tabl i{width:9px;background:#1B4FA0}
+.tabl b{padding:0 6px 0 5px}
+
+/* talia kart */
+.v-karty{flex:1;min-height:0;display:flex;flex-direction:column}
+.stos{flex:1;min-height:0;position:relative;margin:2px 16px 30px}
+#talia,#lot{position:absolute;inset:0}
+#lot{pointer-events:none;z-index:3}
+.kk{position:absolute;inset:0;background:var(--karta);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(21,35,45,.05),0 14px 26px -16px rgba(21,35,45,.4);--j:calc(var(--i) - var(--p,0));transform:translateY(calc(var(--j)*11px)) scale(calc(1 - var(--j)*.04));transform-origin:50% 100%;user-select:none;-webkit-user-select:none}
+.kk.wierzch{--j:0;touch-action:none;cursor:grab;will-change:transform}
+.kk.wierzch:active{cursor:grabbing}
+.stos.wraca .kk:not(.wierzch){transition:transform .3s var(--ease)}
+.kk.awans{animation:awans .24s var(--ease)}
+@keyframes awans{from{transform:translateY(calc((var(--i) + 1)*11px)) scale(calc(1 - (var(--i) + 1)*.04))}}
+.scena{position:relative;flex:1;min-height:120px;background:linear-gradient(#F0F3F5 0 66%,#D8DEE3 66%);display:flex;align-items:flex-end;justify-content:center;padding:0 5% 6%}
+.scena>.auto{width:100%;max-width:420px;max-height:calc(100% - 46px)}
+.m-k .scena>.auto,.gal .scena>.auto{max-height:92%}
+.scena>.gdzie{position:absolute;left:14px;top:14px}
+.typ{position:absolute;right:14px;top:14px;padding:3px 10px;border-radius:8px;background:rgba(21,35,45,.08);font-size:13px;font-weight:600}
+.typ.zloty{background:var(--sygnal)}
+.auto{display:block;height:auto}
+.lustro{transform:scaleX(-1)}
+.znak{position:absolute;top:52px;padding:6px 14px;border-radius:10px;font:700 24px/1.1 var(--kond);pointer-events:none;opacity:0}
+.znak.tak{left:16px;background:var(--sygnal);transform:rotate(-7deg);opacity:var(--tak,0)}
+.znak.nie{right:16px;background:var(--tusz);color:#fff;transform:rotate(7deg);opacity:var(--nie,0)}
+.kt{flex:none;padding:14px 16px 16px}
+.kt1{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.kt1 h2{min-width:0}
+.cena{font:700 26px/1.1 var(--kond);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dane{display:flex;flex-wrap:wrap;margin:6px 0 0 -9px;color:var(--tusz2);font-size:15px}
+.dane li{padding:0 9px;border-left:1px solid var(--linia);line-height:1.2;margin-top:3px}
+.dane li:first-child{border:0}
+.cyt{font-size:14px;line-height:1.35;color:var(--tusz2);margin-top:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dop{margin-top:12px;padding-top:12px;border-top:1px solid var(--linia)}
+.dop1{display:flex;justify-content:space-between;align-items:baseline;font-weight:500;font-size:15px}
+.dop1 b{font:700 22px/1 var(--kond);font-variant-numeric:tabular-nums}
+.pasek{height:6px;border-radius:3px;background:#DFE4E8;margin:7px 0 10px;overflow:hidden}
+.pasek i{display:block;height:100%;border-radius:3px;background:var(--petrol)}
+.powody{display:flex;flex-wrap:wrap;gap:6px}
+.powody li{padding:4px 9px;border-radius:8px;background:#EEF1F3;font-size:13.5px;line-height:1.25}
+.akcje{flex:none;display:flex;gap:10px;align-items:center;padding:0 16px}
+.akcje .btn{min-width:0;padding:0 12px}.akcje .btn.dr{flex:1}.akcje .btn.gl{flex:1.6}
+.akcje .okr{background:var(--karta);box-shadow:inset 0 0 0 1.5px var(--linia);width:50px;height:50px}
+.v-karty>.nota{padding:9px 12px 8px}
+.pusta{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:24px;border:2px dashed var(--linia);border-radius:22px}
+.pusta p{color:var(--tusz2);max-width:28ch}
+
+/* szczegóły auta */
+.pas{display:flex;align-items:center;gap:6px;margin:0 0 8px -8px;min-height:44px}
+.pas h1{margin:0;font-size:26px}
+.gal{position:relative;margin:0 -16px 14px}
+.gal-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal-t::-webkit-scrollbar{display:none}
+.gal-t figure{flex:0 0 100%;scroll-snap-align:center;height:230px;margin:0}
+.gal-t figcaption{position:absolute;left:16px;top:14px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:8px;background:rgba(21,35,45,.08)}
+.gal .okr{position:absolute;top:50%;margin-top:-22px;background:rgba(255,255,255,.85)}
+.gal .okr.l{left:8px}.gal .okr.p{right:8px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linia);border-radius:14px;overflow:hidden;margin-top:14px}
+.spec div{background:var(--karta);padding:10px 14px}
+.spec dt{font-size:13px;color:var(--tusz2)}
+.spec dd{margin:0;font-weight:600}
+.saldo{display:flex;gap:14px;align-items:center}
+.saldo b{font:700 26px/1 var(--kond);white-space:nowrap}
+.skl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:14px;margin-bottom:9px}
+.skl .pasek{grid-column:1/-1;margin:2px 0 0}
+.skl span:nth-child(2){font-weight:600;font-variant-numeric:tabular-nums}
+.lepkie{position:sticky;bottom:0;z-index:2;margin:10px -16px -28px;padding:18px 16px 14px;background:linear-gradient(rgba(232,235,238,0),var(--tlo) 34%)}
+
+/* Match */
+.v-match{flex:1;background:var(--tusz);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;text-align:center;overflow:hidden;position:relative}
+.v-match::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 46px);height:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 26px,transparent 26px 52px);animation:pasy 1.1s .1s cubic-bezier(.1,.6,.3,1) both}
+@keyframes pasy{from{background-position-x:-260px;opacity:0}}
+.v-match h1{font:700 92px/.86 var(--kond);color:var(--sygnal);margin:0;animation:mH .5s var(--spr) both}
+@keyframes mH{from{opacity:0;transform:scale(.7)}}
+.m-pod{font-size:18px;margin:10px 0 26px;animation:wej .3s .25s var(--ease) both}
+.m-para{position:relative;display:flex;justify-content:center;width:100%;max-width:400px}
+.m-k{flex:1;min-width:0;background:var(--karta);color:var(--tusz);border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 18px 30px -14px rgba(0,0,0,.6)}
+.m-k .scena{min-height:0;height:92px;padding:0 6% 7%}
+.m-k div:last-child{padding:9px 11px 11px;font-size:13px;line-height:1.25;color:var(--tusz2)}
+.m-k b{display:block;font:700 19px/1.1 var(--kond);color:var(--tusz)}
+.m-k strong{display:block;font:700 19px/1.2 var(--kond);color:var(--tusz);font-variant-numeric:tabular-nums}
+.m-l{transform:rotate(-4deg);margin-right:-6px;animation:mL .6s .15s cubic-bezier(.2,.9,.3,1.2) both}
+.m-p{transform:rotate(4deg);margin-left:-6px;animation:mP .6s .15s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes mL{from{transform:translateX(-140%) rotate(-16deg)}}
+@keyframes mP{from{transform:translateX(140%) rotate(16deg)}}
+.m-znak{position:absolute;left:50%;top:46px;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--sygnal);color:var(--tusz);display:grid;place-items:center;z-index:2;animation:mH .4s .6s var(--spr) both}
+.m-znak::before,.m-znak::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--sygnal);opacity:0;animation:fala 1.1s .8s ease-out}
+.m-znak::after{animation-delay:1.05s}
+@keyframes fala{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}
+.m-saldo{width:100%;max-width:400px;margin:26px 0 22px;display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(255,255,255,.2);border-radius:14px;animation:wej .3s .7s var(--ease) both}
+.m-saldo div{padding:11px 8px}
+.m-saldo div+div{border-left:1px solid rgba(255,255,255,.2)}
+.m-saldo span{display:block;font-size:13px;color:#B9C4CC}
+.m-saldo b{font:700 22px/1.2 var(--kond)}
+.v-match .btn{width:100%;max-width:400px;animation:wej .3s .8s var(--ease) both}
+.v-match .btn.tx{color:#fff;margin-top:6px}
+.v-match :focus-visible{outline-color:#fff}
+
+/* czat */
+.lista a,.wiersz{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 12px;border-radius:14px;background:var(--karta);margin-bottom:8px;text-decoration:none;color:var(--tusz);text-align:left}
+.lista a:hover,.wiersz:hover{box-shadow:inset 0 0 0 1.5px var(--linia)}
+.lista .mini{width:76px;background:#EEF1F3;border-radius:10px;padding:6px 4px 3px;flex:none}
+.lista .tx,.wiersz .tx{flex:1;min-width:0}
+.lista b,.wiersz b{display:block;font-weight:600}
+.lista small,.wiersz small{display:block;color:var(--tusz2);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kropka{width:10px;height:10px;border-radius:50%;background:var(--zle);flex:none}
+.wiersz>.ik:first-child{color:var(--tusz2)}
+.rozm{flex:1;min-height:0;display:flex;flex-direction:column}
+.rozm-g{flex:none;display:flex;align-items:center;gap:6px;padding:4px 12px 8px 8px;border-bottom:1px solid var(--linia)}
+.rozm-g .mini{width:64px;flex:none}
+.rozm-g div{flex:1;min-width:0;line-height:1.2}
+.rozm-g small{color:var(--tusz2);font-size:13px}
+#wiad{flex:1;min-height:0;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.dym{max-width:82%;padding:9px 13px;border-radius:16px;line-height:1.35;overflow-wrap:anywhere}
+.dym small{display:block;font-size:11px;opacity:.65;margin-top:2px}
+.dym.on{align-self:flex-start;background:var(--karta);border-bottom-left-radius:5px}
+.dym.ja{align-self:flex-end;background:var(--tusz);color:#fff;border-bottom-right-radius:5px}
+.dym.nowy{animation:wej .2s var(--ease)}
+.sys{align-self:center;font-size:13px;color:var(--tusz2);text-align:center;padding:4px 10px}
+.pisze{align-self:flex-start;color:var(--tusz2);font-size:14px;padding:2px 4px}
+.prop{align-self:stretch;background:var(--karta);border-radius:16px;padding:14px;box-shadow:inset 0 0 0 1.5px var(--linia)}
+.prop.ok{box-shadow:inset 0 0 0 2px var(--ok)}
+.prop.zm{opacity:.6}
+.prop h3{font:600 14px/1.2 Barlow,sans-serif;display:flex;justify-content:space-between;gap:8px}
+.prop h3 span{font-weight:500;color:var(--tusz2)}
+.prop.ok h3 span{color:var(--ok);font-weight:600}
+.prop-a{display:flex;align-items:center;gap:6px;margin:10px 0 6px;color:var(--tusz2)}
+.prop-a div{flex:1;min-width:0;text-align:center;font-size:13px;line-height:1.2;color:var(--tusz)}
+.prop-a .auto{width:100%;max-width:150px;margin:0 auto 2px}
+.prop-k{font:700 24px/1.1 var(--kond);text-align:center;margin-bottom:12px}
+.prop-b{display:flex;gap:8px}
+.prop-b .btn{flex:1;min-height:46px;padding:0 10px;font-size:15px;white-space:normal;line-height:1.15;text-align:center}
+.prop form{margin-top:12px;border-top:1px solid var(--linia);padding-top:12px}
+.prop form .seg{margin-bottom:10px}
+.prop form .pole{margin-bottom:10px}
+.pisz{flex:none;display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--linia);background:var(--karta)}
+.pisz input{flex:1;min-width:0;height:46px;border-radius:23px;border:1.5px solid var(--linia);padding:0 16px;background:var(--tlo);font-size:16px}
+.pisz button{width:46px;height:46px;border-radius:50%;background:var(--tusz);color:#fff;display:grid;place-items:center;flex:none}
+
+/* mój pojazd */
+.moja{background:var(--karta);border-radius:20px;overflow:hidden}
+.moja .scena{height:184px;flex:none}
+.moja .btn{margin-top:14px}
+details.marki{margin-top:10px;background:var(--karta);border-radius:14px}
+details.marki summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;cursor:pointer;font-weight:500;list-style:none}
+details.marki summary::-webkit-details-marker{display:none}
+details.marki summary::after{content:"zmień";color:var(--petrol);font-weight:600;font-size:14px}
+details.marki[open] summary::after{content:"zwiń"}
+details.marki .chipy{padding:4px 12px 14px}
+details.marki .chip{box-shadow:inset 0 0 0 1.5px var(--linia);background:var(--tlo)}
+details.marki .chip[aria-pressed=true]{background:var(--tusz)}
+.teraz{position:sticky;bottom:0;z-index:2;margin:18px -16px -28px;padding:10px 16px 12px;background:var(--tusz);color:#fff}
+.teraz p{font-size:13px;color:#B9C4CC;margin-bottom:6px}
+.teraz ol{display:flex;gap:8px;list-style:none;padding:0}
+.teraz li{flex:1;min-width:0}
+.teraz a{display:block;min-height:44px;background:rgba(255,255,255,.1);border-radius:10px;padding:6px 9px;color:#fff;text-decoration:none;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.teraz b{display:block;font:700 19px/1.1 var(--kond);color:var(--sygnal)}
+.postep{flex:1;display:flex;gap:5px}
+.postep i{flex:1;height:5px;border-radius:3px;background:#D5DBE0}
+.postep i.on{background:var(--tusz)}
+.krokn{font-size:13px;color:var(--tusz2);padding-left:8px;white-space:nowrap}
+.kafle{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.kafle button{background:var(--karta);border-radius:12px;padding:8px 4px 6px;min-height:64px;font-size:13px;font-weight:500;box-shadow:inset 0 0 0 1.5px var(--linia)}
+.kafle button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--tusz);font-weight:600}
+.kafle .auto{width:84%;margin:0 auto}
+.farby{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.farby button{height:44px;border-radius:12px;box-shadow:inset 0 0 0 1.5px rgba(21,35,45,.25)}
+.farby button[aria-pressed=true]{outline:3px solid var(--tusz);outline-offset:2px}
+
+/* rejestracja, płatność, gotowe */
+.v-start{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 22px;max-width:440px;margin:0 auto;width:100%}
+.v-start .marka{margin-bottom:26px}
+.v-start h1{font-size:40px;margin-bottom:10px}
+.v-start>p{color:var(--tusz2);margin-bottom:22px}
+.v-start .nota{margin-top:10px}
+.v-start .btn.tx{margin-top:8px}
+.kod input{font:700 34px/1 var(--kond);letter-spacing:.35em;text-align:center;height:64px}
+.fajka{width:84px;height:84px;border-radius:50%;background:var(--sygnal);display:grid;place-items:center;margin-bottom:20px;animation:mH .45s var(--spr) both}
+.fajka path{stroke-dasharray:30;stroke-dashoffset:30;animation:rys .35s .3s ease-out forwards}
+@keyframes rys{to{stroke-dashoffset:0}}
+.lista-ok{margin-bottom:24px}
+.lista-ok li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;color:var(--tusz)}
+.lista-ok .ik{color:var(--ok);margin-top:1px}
+.pakiet{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--karta);border-radius:16px;padding:14px 16px;margin-bottom:8px;box-shadow:inset 0 0 0 1.5px var(--linia)}
+.pakiet[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--tusz)}
+.pakiet .tx{flex:1}
+.pakiet b{display:block;font-weight:600}
+.pakiet small{color:var(--tusz2);font-size:14px;display:block;line-height:1.3}
+.pakiet strong{font:700 24px/1 var(--kond);white-space:nowrap}
+.radio{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--tusz2);flex:none}
+[aria-pressed=true] .radio{box-shadow:inset 0 0 0 7px var(--tusz)}
+
+/* admin */
+.staty{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.staty div{background:var(--karta);border-radius:14px;padding:12px 14px}
+.staty span{font-size:13px;color:var(--tusz2);display:block}
+.staty b{font:700 30px/1.1 var(--kond);font-variant-numeric:tabular-nums}
+.staty small{display:block;font-size:12px;color:var(--ok)}
+.tydz{background:var(--karta);border-radius:14px;padding:12px 14px;margin-top:8px}
+.tydz p{font-size:13px;color:var(--tusz2)}
+.slupki{display:flex;gap:8px;align-items:flex-end;height:74px;margin-top:8px}
+.slupki li{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;font-size:11px;color:var(--tusz2);height:100%}
+.slupki i{width:100%;border-radius:4px 4px 0 0;background:#B9CCD2}
+.slupki li:last-child i{background:var(--petrol)}
+.adm-tab{margin:16px 0 12px}
+.adm-sek{display:none}
+.adm-sek.on{display:block}
+.adm-sek h2{font-size:22px;margin-bottom:8px;display:none}
+.rek{background:var(--karta);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.rek b{font-weight:600}
+.rek p{font-size:14px;color:var(--tusz2)}
+.rek .flaga{color:var(--zle);font-weight:500}
+.rek .zn{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:13px}
+.zn span{padding:2px 8px;border-radius:7px;background:#E3F1E8;color:#14613B;font-weight:500}
+.zn span.nie{background:#F2E4E1;color:#93271A}
+.rek .prz{display:flex;gap:8px;margin-top:10px}
+.rek .btn{flex:1;min-height:44px;font-size:15px;padding:0 10px}
+.btn.ciemny{background:var(--tusz);color:#fff}
+.puste{color:var(--tusz2);padding:14px;text-align:center;background:var(--karta);border-radius:14px}
+
+#toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,16px);background:var(--tusz);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease);z-index:20;max-width:calc(100vw - 32px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* komputer: kolumna aplikacji + panel czatu, nierozciągnięte */
+@media (min-width:1000px){
+  body{background:#D9DFE3}
+  .uklad{display:grid;grid-template-columns:250px 430px 380px;gap:28px;justify-content:center;align-items:center;padding:24px}
+  .app,.panel{height:min(860px,100vh - 48px);border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px rgba(21,35,45,.08),0 30px 50px -30px rgba(21,35,45,.35)}
+  .app{max-width:none;margin:0;width:100%}
+  .panel{display:flex;flex-direction:column;background:var(--tlo)}
+  .panel .v{flex:1;overflow-y:auto;padding-top:18px}
+  .info{display:block;align-self:center}
+  .info .marka{font-size:30px;margin-bottom:14px}
+  .info p{color:var(--tusz2);font-size:15px;margin-bottom:20px}
+  .info h2{font:600 14px/1.3 Barlow,sans-serif;margin-bottom:8px}
+  .info li{display:flex;align-items:center;gap:10px;font-size:14px;padding:4px 0}
+  .info li a{color:var(--tusz);text-decoration:none;padding:3px 0}
+  .info li a:hover{text-decoration:underline}
+  .info ul{margin-bottom:22px}
+  kbd{font:600 12px/22px Barlow,sans-serif;min-width:26px;height:24px;padding:0 6px;border-radius:6px;background:var(--karta);box-shadow:0 0 0 1px var(--linia),0 2px 0 var(--linia);text-align:center;display:inline-block}
+  .info .nota{text-align:left;margin:0}
+  .taby a[href="#czat"]{display:none}
+  #toast{bottom:40px}
+  .r-admin{grid-column:span 2}
+  .r-admin+.panel{display:none}
+  .r-admin .v{padding:8px 26px 28px}
+  .r-admin .staty{grid-template-columns:repeat(4,1fr)}
+  .r-admin .adm-tab{display:none}
+  .r-admin .adm-siatka{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:20px}
+  .r-admin .adm-sek{display:block}
+  .r-admin .adm-sek h2{display:block}
+  .r-admin .adm-sek:first-child{grid-row:span 2}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gCien" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+  <linearGradient id="gSzyba" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#465C6A"/><stop offset=".5" stop-color="#22313B"/><stop offset="1" stop-color="#18232B"/></linearGradient>
+</defs></svg>
+
+<div class="uklad">
+  <aside class="info">
+    <a class="marka" href="#karty"><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFB703"/><path d="M8 12h15l-4-4M24 20H9l4 4" fill="none" stroke="#15232D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Przesiadka</a>
+    <p>Wymiana aut między kierowcami. Dodajesz swoje auto, przesuwasz karty ofert, a przy wzajemnym zainteresowaniu ustalacie szczegóły na czacie.</p>
+    <h2>Klawiatura</h2>
+    <ul><li><kbd>←</kbd> Pomiń</li><li><kbd>→</kbd> Chcę wymienić</li><li><kbd>Backspace</kbd> Cofnij decyzję</li><li><kbd>Enter</kbd> Szczegóły auta</li></ul>
+    <h2>Ekrany</h2>
+    <ul><li><a href="#karty">Karty ofert</a></li><li><a href="#match">Match</a></li><li><a href="#moj">Mój pojazd i preferencje</a></li><li><a href="#start-konto">Rejestracja</a></li><li><a href="#premium">Pakiety i płatność</a></li><li><a href="#admin">Panel administratora</a></li></ul>
+    <p class="nota">Projekt przykładowy – wersja pokazowa, dane są przykładowe.<br>Projekt: Marcin</p>
+  </aside>
+
+  <div class="app" id="app">
+    <header class="gora">
+      <a class="marka" href="#karty"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFB703"/><path d="M8 12h15l-4-4M24 20H9l4 4" fill="none" stroke="#15232D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Przesiadka</a>
+      <a class="okr" href="#powiadomienia" id="dzw" aria-label="Powiadomienia"><svg class="ik" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span class="licz" id="lPow"></span></a>
+    </header>
+    <main id="widok" tabindex="-1"></main>
+    <nav class="taby" aria-label="Główna nawigacja" id="taby"></nav>
+  </div>
+
+  <aside class="panel" id="panel" aria-label="Dopasowania i czat"></aside>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- dane przykładowe ---------- */
+const MIASTA={Katowice:['SK',50.26,19.02],Gliwice:['SG',50.29,18.67],Tychy:['ST',50.13,18.97],'Bielsko-Biała':['SB',49.82,19.05],'Częstochowa':['SC',50.81,19.12],'Kraków':['KR',50.06,19.94],Opole:['OP',50.67,17.93],'Wrocław':['DW',51.11,17.03],'Łódź':['EL',51.76,19.46],Kielce:['TK',50.87,20.63],Warszawa:['WA',52.23,21.01],'Rzeszów':['RZ',50.04,22],'Poznań':['PO',52.41,16.93],'Gdańsk':['GD',54.35,18.65],Lublin:['LU',51.25,22.57],Bydgoszcz:['CB',53.12,18.01],Szczecin:['ZS',53.43,14.55],'Białystok':['BI',53.13,23.16],'Toruń':['CT',53.01,18.6]};
+const TYPY={hatchback:{n:'hatchback',b:'hatchbacka'},sedan:{n:'sedan',b:'sedana'},kombi:{n:'kombi',b:'kombi'},suv:{n:'SUV',b:'SUV-a'},van:{n:'van',b:'vana'},coupe:{n:'coupé',b:'coupé'}};
+const WYP=['Klimatyzacja automatyczna','Nawigacja','Kamera cofania','Podgrzewane fotele','Tempomat adaptacyjny','Hak holowniczy','Czujniki parkowania','Łączność z telefonem','Skórzana tapicerka','Światła LED','Dach panoramiczny','Dostęp bezkluczykowy','Komplet opon zimowych','Książka serwisowa','Bezwypadkowy','Pierwszy właściciel'];
+// id, marka, model, typ, rocznik, przebieg, paliwo, skrzynia, wartość, miasto, lakier, nazwa lakieru, właściciel, szuka typów, dopłata właściciela (+ dopłaci do, − oczekuje), odwzajemni, wyposażenie, opis
+const AUTA=[
+[1,'Volkswagen','Tiguan','suv',2016,164000,'diesel','automatyczna',61000,'Gliwice','#E7EAEC','biały','Karolina',['kombi','sedan'],-8000,1,[0,2,3,5,9,13],'Garażowany, serwisowany co roku. Dzieci podrosły, wystarczy mi kombi albo sedan.'],
+[2,'Toyota','RAV4','suv',2015,142000,'benzyna','manualna',58000,'Kraków','#AEB6BC','srebrny','Tomasz',['kombi','hatchback'],-5000,1,[0,5,6,12,13,14],'Bezawaryjna, jeżdżona głównie w trasie. Szukam czegoś niższego i oszczędniejszego.'],
+[3,'Volvo','V60','kombi',2018,171000,'diesel','automatyczna',74000,'Tychy','#1F3A5F','granatowy','Michał',['suv'],-20000,0,[0,1,3,4,8,9],'Bogata wersja, komplet dokumentów. Zamienię na SUV-a, bo przeprowadzam się za miasto.'],
+[4,'Mazda','CX-5','suv',2017,118000,'benzyna','automatyczna',79000,'Bielsko-Biała','#A32626','czerwony','Agnieszka',['kombi','sedan'],-25000,1,[0,1,2,3,9,11,14],'Kupiona w polskim salonie, drugi właściciel. Chętnie zamienię na tańsze kombi z dopłatą.'],
+[5,'Ford','Focus','hatchback',2014,189000,'benzyna','manualna',27000,'Częstochowa','#2F6DB5','niebieski','Paweł',['kombi','suv'],20000,0,[0,6,7,12],'Sprawny i zadbany, nowe sprzęgło. Rodzina się powiększa, potrzebuję większego auta i dopłacę.'],
+[6,'BMW','Seria 3','sedan',2013,212000,'diesel','automatyczna',46000,'Opole','#23282C','czarny','Kamil',['kombi'],5000,1,[0,1,3,6,8,14],'Zadbany egzemplarz, wymieniony rozrząd. Szukam kombi z hakiem do przyczepki.'],
+[7,'Opel','Insignia','kombi',2019,133000,'diesel','automatyczna',67000,'Wrocław','#4A5259','grafitowy','Marta',['suv','kombi'],-12000,0,[0,1,2,4,7,9],'Auto po flocie, pełna historia serwisowa. Rozważę SUV-a albo inne kombi.'],
+[8,'Kia','Sportage','suv',2020,78000,'benzyna','manualna',89000,'Łódź','#E7EAEC','biały','Dorota',['kombi'],-35000,1,[0,2,6,7,9,13,15],'Pierwsza właścicielka, na gwarancji do końca roku. Zamienię na tańsze kombi z dopłatą.'],
+[9,'Renault','Trafic','van',2018,204000,'diesel','manualna',72000,'Kielce','#AEB6BC','srebrny','Grzegorz',['kombi','suv'],-18000,1,[0,5,6,12,13],'Dziewięć miejsc, dwie pary drzwi przesuwnych. Firma się zmienia, wystarczy mi kombi.'],
+[10,'Audi','A5','coupe',2012,176000,'benzyna','automatyczna',55000,'Warszawa','#6B7379','szary','Filip',['suv','kombi'],0,0,[0,1,3,8,9],'Sezonowo jeżdżone, garażowane. Czas na coś praktycznego, najlepiej bez dopłat.'],
+[11,'Fiat','500','hatchback',2011,96000,'benzyna','manualna',19500,'Rzeszów','#9AD1C1','miętowy','Ola',[],10000,0,[0,7,12],'Miejskie, mało pali. Zamienię na coś większego, rozważę każdą propozycję.'],
+[12,'Dacia','Duster','suv',2021,54000,'benzyna + LPG','manualna',63000,'Poznań','#C8642A','pomarańczowy','Zbigniew',['kombi','van'],-10000,1,[0,2,5,6,7,15],'Fabryczna instalacja gazowa, tani w utrzymaniu. Potrzebuję dłuższego bagażnika.'],
+[13,'Mercedes-Benz','Klasa E','sedan',2016,198000,'diesel','automatyczna',92000,'Gdańsk','#23282C','czarny','Robert',['suv'],-40000,0,[0,1,2,3,4,8,9,10],'Serwisowany w autoryzowanej stacji, bogate wyposażenie. Zamienię na SUV-a z dopłatą w moją stronę.'],
+[14,'Volkswagen','Golf','hatchback',2019,87000,'benzyna','manualna',64000,'Katowice','#5E7A8C','stalowy','Natalia',['kombi'],-10000,1,[0,2,4,7,9,14],'Mały przebieg, bezwypadkowy. Pies urósł szybciej niż bagażnik, szukam kombi.'],
+[15,'Hyundai','i30','kombi',2018,126000,'benzyna','manualna',49000,'Lublin','#B02A2A','czerwony','Wojciech',['hatchback','suv'],0,0,[0,6,7,12,13],'Prosty, niezawodny silnik bez turbo. Zamienię jeden do jednego.'],
+[16,'Toyota','Yaris','hatchback',2008,187000,'benzyna','manualna',12500,'Bydgoszcz','#AEB6BC','srebrny','Halina',[],5000,0,[12,13],'Od lat w rodzinie, ekonomiczny. Zamienię na nowsze auto i dopłacę.'],
+[17,'Tesla','Model 3','sedan',2021,68000,'elektryczny','automatyczna',139000,'Warszawa','#E7EAEC','biały','Adrian',['suv'],-80000,0,[0,1,2,3,4,10,11],'Zasięg realnie 380 km, bateria w bardzo dobrym stanie. Szukam SUV-a w dieslu na długie trasy.'],
+[18,'Volvo','XC90','suv',2019,112000,'hybryda','automatyczna',179000,'Szczecin','#1F3A5F','granatowy','Ewa',['sedan','kombi'],-120000,0,[0,1,2,3,4,8,9,10,11],'Siedem miejsc, hybryda ładowana z gniazdka. Zamienię na mniejsze auto z dopłatą.'],
+[19,'Ford','Mustang','coupe',2016,61000,'benzyna','automatyczna',119000,'Białystok','#E3B21C','żółty','Marek',['suv'],-60000,0,[0,2,3,8,9],'Weekendowe auto, zimą w garażu. Zamienię na rodzinnego SUV-a.'],
+[20,'Citroën','Berlingo','van',2015,221000,'diesel','manualna',31000,'Toruń','#2F5D50','zielony','Jadwiga',['kombi'],15000,1,[0,5,6,12],'Przesuwne drzwi, ogromny bagażnik. Szukam wygodniejszego kombi, dopłacę.'],
+[21,'Peugeot','3008','suv',2023,21000,'hybryda','automatyczna',128000,'Kraków','#1E6B5C','szmaragdowy','Szymon',['kombi'],-70000,0,[0,1,2,4,7,9,11,15],'Prawie nowy, na gwarancji producenta. Zmieniam pracę, wystarczy mi starsze kombi.']
+].map(([id,marka,model,typ,rok,km,paliwo,skrzynia,wart,miasto,kolor,kn,wl,szuka,dopl,lubi,wyp,opis])=>({id,marka,model,typ,rok,km,paliwo,skrzynia,wart,miasto,kolor,kn,wl,szuka,dopl,lubi,wyp,opis}));
+const A=Object.fromEntries(AUTA.map(c=>[c.id,c]));
+const MODELE={'Škoda':['Octavia','Fabia','Superb','Kodiaq'],Volkswagen:['Golf','Passat','Tiguan','Polo'],Toyota:['Corolla','Yaris','RAV4','Auris'],Ford:['Focus','Mondeo','Kuga','Fiesta'],Opel:['Astra','Insignia','Corsa','Mokka'],Renault:['Clio','Megane','Kadjar','Trafic'],BMW:['Seria 1','Seria 3','Seria 5','X3'],Audi:['A3','A4','A6','Q5'],Kia:['Ceed','Sportage','Rio'],Hyundai:['i30','Tucson','i20'],Mazda:['3','6','CX-5'],Volvo:['V60','XC60','S60'],Dacia:['Duster','Sandero','Logan'],Peugeot:['208','308','3008'],Fiat:['500','Tipo','Panda'],'Mercedes-Benz':['Klasa C','Klasa E','GLC']};
+const KOLORY=[['#E7EAEC','biały'],['#AEB6BC','srebrny'],['#4A5259','grafitowy'],['#23282C','czarny'],['#1F3A5F','granatowy'],['#2F6DB5','niebieski'],['#A32626','czerwony'],['#2F5D50','zielony'],['#E3B21C','żółty'],['#C8642A','pomarańczowy']];
+const ODP=['Cześć! Dobrze, że się zgadało. Auto stoi w mieście {m}, mogę pokazać po 16.','Książka serwisowa jest, ostatni przegląd w październiku. Wysyłam propozycję wymiany.','Pasuje. Ustalmy termin oględzin.','Sobota przed południem będzie w porządku.','Jasne, dam znać wieczorem.'];
+const PAKIETY={wyr:['Wyróżnienie oferty','7 dni na początku talii u pasujących kierowców',19,7],bez:['Przesunięcia bez limitu','30 dni przeglądania bez dziennego limitu kart',29,30]};
+
+/* ---------- stan ---------- */
+const KLUCZ='przesiadka-v1';
+const START=()=>({konto:0,
+  moje:{marka:'Škoda',model:'Octavia',typ:'kombi',rok:2017,km:148000,paliwo:'diesel',skrzynia:'manualna',wart:52000,kolor:'#4A5259',kn:'grafitowy',vin:'TMBJG7NE5H0123456',miasto:'Katowice'},
+  pref:{typy:['suv','kombi'],marki:[],od:40000,do:90000,km:150,tryb:'doplace',kwota:15000},
+  dec:[],mat:[6,9],
+  czaty:{6:{n:1,i:2,w:[{o:'on',t:'Cześć! Octavia kombi to dokładnie to, czego szukam. Jest hak?',g:'18:02'},{o:'ja',t:'Cześć, jest hak i komplet zimówek. Twoje BMW jest bezwypadkowe?',g:'18:10'},{o:'on',t:'Tak, mam pomiary lakieru. Wysyłam propozycję wymiany.',g:'18:14'},{o:'on',p:-5000,st:'czeka',g:'18:14'}]},
+         9:{n:0,i:2,w:[{o:'ja',t:'Dzień dobry, czy Trafic ma dziewięć miejsc?',g:'wczoraj'},{o:'on',t:'Dzień dobry, tak, dziewięć miejsc i dwie pary drzwi przesuwnych. Mogę pokazać w sobotę w Kielcach.',g:'wczoraj'}]}},
+  pow:[{k:'wiad',id:6,t:'Kamil wysłał propozycję wymiany',n:1},{k:'match',id:9,t:'Match: Grzegorz, Renault Trafic',n:0}],
+  premium:{},
+  adm:{st:{of:14,ma:37,pr:412},
+    of:[{n:'Seat Leon 2016',m:'Opole',w:38000,u:'Iwona P.',f:''},{n:'Škoda Fabia 2019',m:'Kielce',w:9000,u:'Darek N.',f:'Cena dużo niższa od rynkowej, konto założone dzisiaj'},{n:'Nissan Qashqai 2018',m:'Lublin',w:71000,u:'Beata S.',f:''}],
+    uz:[{n:'Karolina W.',m:'Gliwice',e:1,t:1,b:0},{n:'Tomasz K.',m:'Kraków',e:1,t:1,b:0},{n:'Darek N.',m:'Kielce',e:0,t:0,b:0},{n:'Filip Z.',m:'Warszawa',e:1,t:0,b:0},{n:'Beata S.',m:'Lublin',e:1,t:1,b:0},{n:'Roman C.',m:'Łódź',e:1,t:1,b:1}],
+    zg:[{t:'Oferta BMW Seria 3: rysunek nie zgadza się z opisem lakieru',k:'zgłasza Marta'},{t:'Filip Z. nie odpowiada od tygodnia po Matchu',k:'zgłasza Wojciech'},{t:'Oferta Fiat 500: błędny rocznik',k:'zgłasza Halina'}]}});
+let S;try{S=JSON.parse(localStorage.getItem(KLUCZ))}catch(e){}
+S=S||START();
+const zapisz=()=>{try{localStorage.setItem(KLUCZ,JSON.stringify(S))}catch(e){}};
+
+/* ---------- pomocnicze ---------- */
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,SZER=matchMedia('(min-width:1000px)');
+const zl=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,' ')+' zł';
+const teraz=()=>new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+const za=d=>new Date(Date.now()+d*864e5).toLocaleDateString('pl-PL',{day:'numeric',month:'long'});
+const esc=t=>String(t).replace(/[&<>"]/g,z=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[z]));
+const IK={karty:'<rect x="4" y="6" width="11" height="14" rx="2.5" transform="rotate(-8 9.5 13)"/><rect x="9.5" y="4" width="11" height="14" rx="2.5" transform="rotate(8 15 11)"/>',czat:'<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4V16A2.5 2.5 0 0 1 4 13.5z"/>',auto:'<path d="M3 13l2-5.5A2.5 2.5 0 0 1 7.4 6h9.2A2.5 2.5 0 0 1 19 7.5l2 5.5v4.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V17h-11v.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M4 12h16"/>',profil:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/>',dzwonek:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',zamiana:'<path d="M4 8h15l-4-4M20 16H5l4 4"/>',cofnij:'<path d="M8 5L4 9l4 4"/><path d="M4 9h10a5.5 5.5 0 0 1 0 11h-3"/>',wstecz:'<path d="M14.5 5l-7 7 7 7"/>',dalej:'<path d="M9.5 5l7 7-7 7"/>',wyslij:'<path d="M12 19V5M6 11l6-6 6 6"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',gwiazda:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>',tarcza:'<path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.500-1.500-7.500-5-7.500-9.500V6z"/>',odnowa:'<path d="M4 12a8 8 0 1 0 2.500-5.800"/><path d="M4 4v5h5"/>',pobierz:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'};
+const ik=(n,s=22)=>`<svg class="ik" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[n]}</svg>`;
+let tT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2400)}
+
+/* ---------- rysunki aut: sylwetki boczne dla typów nadwozia ---------- */
+// b: nadwozie, g: szyby, s: słupki (x), k: koła [tył, przód], r: promień koła, p: próg, gy/by: góra szyb i linia okien, l/t: reflektor i lampa tylna, rel: relingi
+const KSZ={
+hatchback:{b:'M44,126 L40,104 Q40,88 48,80 L70,50 Q78,40 98,38 L212,36 Q236,38 264,66 L270,70 L332,80 Q360,84 364,100 L366,118 Q366,126 358,126 L330,126 A34,34 0 0 0 262,126 L138,126 A34,34 0 0 0 70,126 Z',g:'M74,72 L92,50 Q96,46 104,46 L210,45 Q228,47 252,72 Z',s:[130,190],k:[104,296],r:25,p:126,gy:46,by:72,l:[351,86],t:[42,84]},
+sedan:{b:'M26,126 L22,104 Q22,90 34,86 L84,80 L118,50 Q126,42 146,40 L226,38 Q250,40 278,68 L284,72 L344,82 Q372,86 376,102 L378,118 Q378,126 370,126 L338,126 A34,34 0 0 0 270,126 L130,126 A34,34 0 0 0 62,126 Z',g:'M110,74 L132,51 Q136,47 144,47 L224,46 Q242,48 266,74 Z',s:[150,204],k:[96,304],r:25,p:126,gy:47,by:74,l:[363,90],t:[24,90]},
+kombi:{b:'M26,126 L22,104 Q22,88 30,80 L44,48 Q50,39 68,38 L226,37 Q250,40 278,68 L284,72 L344,82 Q372,86 376,102 L378,118 Q378,126 370,126 L338,126 A34,34 0 0 0 270,126 L130,126 A34,34 0 0 0 62,126 Z',g:'M50,74 L60,51 Q63,46 71,46 L224,46 Q242,48 266,74 Z',s:[138,204],k:[96,304],r:25,p:126,gy:46,by:74,l:[363,90],t:[24,86],rel:[84,214,35]},
+suv:{b:'M32,120 L28,96 Q28,78 36,70 L50,38 Q56,28 74,26 L222,25 Q246,28 272,58 L278,62 L338,72 Q366,76 370,94 L372,112 Q372,120 364,120 L337,120 A37,37 0 0 0 263,120 L137,120 A37,37 0 0 0 63,120 Z',g:'M56,64 L66,40 Q69,35 77,35 L220,34 Q238,36 260,64 Z',s:[134,198],k:[100,300],r:28,p:120,gy:35,by:64,l:[357,80],t:[30,76],rel:[86,212,23]},
+van:{b:'M30,126 L26,100 L28,40 Q30,26 46,24 L250,24 Q268,26 286,44 L318,78 L352,86 Q372,90 374,104 L376,118 Q376,126 368,126 L340,126 A34,34 0 0 0 272,126 L130,126 A34,34 0 0 0 62,126 Z',g:'M44,72 L44,41 Q44,34 52,34 L248,34 Q262,36 274,48 L298,72 Z',s:[114,184,246],k:[96,306],r:25,p:126,gy:34,by:72,l:[361,94],t:[28,82]},
+coupe:{b:'M28,126 L24,106 Q24,92 36,88 L70,82 Q110,54 150,50 L206,49 Q232,52 262,76 L268,78 L340,86 Q372,90 376,104 L378,118 Q378,126 370,126 L334,126 A34,34 0 0 0 266,126 L132,126 A34,34 0 0 0 64,126 Z',g:'M112,78 Q136,60 156,57 L204,56 Q224,58 250,78 Z',s:[192],k:[98,300],r:25,p:126,gy:57,by:78,l:[362,94],t:[26,94]}};
+const jasny=h=>parseInt(h.slice(1,3),16)+parseInt(h.slice(3,5),16)+parseInt(h.slice(5,7),16)>600;
+function auto(c,kl=''){const K=KSZ[c.typ],ya=146-K.r,R=K.r+9,ost=jasny(c.kolor)?.4:.2,gx=+K.g.match(/(\d+),\d+ Z$/)[1];
+  const kolo=x=>`<circle cx="${x}" cy="${ya}" r="${K.r}" fill="#1A2228"/><circle cx="${x}" cy="${ya}" r="${K.r*.64}" fill="#C9D0D5"/>${[0,72,144,216,288].map(a=>`<path d="M${x},${ya} v-${K.r*.6}" stroke="#7F8A92" stroke-width="3.2" transform="rotate(${a} ${x} ${ya})"/>`).join('')}<circle cx="${x}" cy="${ya}" r="${K.r*.2}" fill="#5F6A72"/>`;
+  return `<svg class="auto ${kl}" viewBox="0 0 400 160" role="img" aria-label="${c.marka} ${c.model}, ${TYPY[c.typ].n}, lakier ${c.kn}">
+<ellipse cx="200" cy="148" rx="182" ry="6" fill="#15232D" opacity=".14"/>
+<path d="${K.b}" fill="${c.kolor}"/><path d="${K.g}" fill="url(#gSzyba)"/>
+${K.s.map(x=>`<path d="M${x+2},${K.gy} L${x},${K.by}" stroke="${c.kolor}" stroke-width="7"/>`).join('')}
+<path d="${K.b}" fill="url(#gCien)"/><path d="${K.b}" fill="none" stroke="#15232D" stroke-opacity="${ost}" stroke-width="1.5"/>
+${K.s.concat(gx+8).map(x=>`<path d="M${x},${K.by} V${K.p-5}" stroke="#15232D" stroke-opacity=".3" stroke-width="1.3"/>`).join('')}
+${K.s.map(x=>`<rect x="${x+8}" y="${K.by+9}" width="15" height="3.5" rx="1.75" fill="#15232D" opacity=".45"/>`).join('')}
+<ellipse cx="${gx+1}" cy="${K.by-1}" rx="8" ry="4.5" fill="${c.kolor}" stroke="#15232D" stroke-opacity=".45"/>
+<path d="M${K.k[0]+R},${K.p} H${K.k[1]-R}" stroke="#15232D" stroke-opacity=".4" stroke-width="3"/>
+${K.k.map(x=>`<path d="M${x-R},${K.p} A${R},${R} 0 0 1 ${x+R},${K.p}" fill="#1A2228" stroke="#1A2228" stroke-width="${c.typ=='suv'?5:1.5}"/>`).join('')}
+<ellipse cx="${K.l[0]}" cy="${K.l[1]}" rx="10" ry="5" fill="#FFF1BF" stroke="#15232D" stroke-opacity=".4" transform="rotate(14 ${K.l[0]} ${K.l[1]})"/>
+<rect x="${K.t[0]-2}" y="${K.t[1]}" width="8" height="13" rx="2.5" fill="#C93A2B"/>
+${K.rel?`<path d="M${K.rel[0]},${K.rel[2]} H${K.rel[1]}" stroke="#263139" stroke-width="3.5" stroke-linecap="round"/>`:''}
+${K.k.map(kolo).join('')}</svg>`}
+// widok z przodu / z tyłu do galerii w szczegółach
+function odCzola(c,tyl){const w=/suv|van/.test(c.typ)?14:c.typ=='coupe'?-8:0,y=40-w,ost=jasny(c.kolor)?.4:.2,kod=MIASTA[c.miasto][0];
+  return `<svg class="auto" viewBox="0 0 400 160" role="img" aria-label="${c.marka} ${c.model}, widok ${tyl?'z tyłu':'z przodu'}">
+<ellipse cx="200" cy="149" rx="120" ry="6" fill="#15232D" opacity=".14"/>
+<rect x="112" y="118" width="28" height="30" rx="7" fill="#1A2228"/><rect x="260" y="118" width="28" height="30" rx="7" fill="#1A2228"/>
+<ellipse cx="110" cy="80" rx="10" ry="5.500" fill="${c.kolor}" stroke="#15232D" stroke-opacity=".45"/><ellipse cx="290" cy="80" rx="10" ry="5.500" fill="${c.kolor}" stroke="#15232D" stroke-opacity=".45"/>
+<path id="n${c.id}${tyl?1:0}" d="M108,134 V100 Q108,86 122,84 L138,${y+9} Q142,${y} 154,${y} L246,${y} Q258,${y} 262,${y+9} L278,84 Q292,86 292,100 V134 Z" fill="${c.kolor}"/>
+<path d="M132,84 L146,${y+12} Q148,${y+7} 155,${y+7} L245,${y+7} Q252,${y+7} 254,${y+12} L268,84 Z" fill="url(#gSzyba)"/>
+<use href="#n${c.id}${tyl?1:0}" fill="url(#gCien)"/><use href="#n${c.id}${tyl?1:0}" fill="none" stroke="#15232D" stroke-opacity="${ost}" stroke-width="1.5"/>
+${tyl?`<rect x="114" y="92" width="44" height="12" rx="5" fill="#C93A2B"/><rect x="242" y="92" width="44" height="12" rx="5" fill="#C93A2B"/><path d="M160,98 H240" stroke="#15232D" stroke-opacity=".3" stroke-width="1.5"/>`
+:`<rect x="115" y="92" width="40" height="13" rx="6" fill="#FFF1BF" stroke="#15232D" stroke-opacity=".4"/><rect x="245" y="92" width="40" height="13" rx="6" fill="#FFF1BF" stroke="#15232D" stroke-opacity=".4"/><rect x="164" y="91" width="72" height="15" rx="5" fill="#1A2228"/><path d="M170,96 H230 M170,101 H230" stroke="#56636C" stroke-width="1.500"/>`}
+<rect x="130" y="124" width="140" height="7" rx="3.500" fill="#15232D" opacity=".35"/>
+<rect x="170" y="109" width="60" height="13" rx="2" fill="#fff" stroke="#15232D"/><rect x="170" y="109" width="8" height="13" fill="#1B4FA0"/><text x="204" y="119.500" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="11" fill="#15232D">${kod} ••••</text>
+</svg>`}
+const tablica=m=>`<span class="gdzie"><span class="tabl" aria-hidden="true"><i></i><b>${MIASTA[m][0]}</b></span>${m}</span>`;
+const dane=c=>`<ul class="dane"><li>${c.rok}</li><li>${Math.round(c.km/1000)} tys. km</li><li>${c.paliwo}</li><li>${c.skrzynia}</li></ul>`;
+
+/* ---------- dopasowanie: preferencje obu stron ---------- */
+function odl(c){const a=MIASTA[S.moje.miasto],b=MIASTA[c.miasto],r=Math.PI/180,x=(b[2]-a[2])*r*Math.cos((a[1]+b[1])*r/2),y=(b[1]-a[1])*r;return Math.round(Math.hypot(x,y)*6371/5)*5}
+function dop(c){const P=S.pref,m=S.moje,d=odl(c),r=c.wart-m.wart,ar=Math.abs(r),min0=x=>Math.max(0,x);
+  const sk=[['Typ nadwozia',P.typy.length&&!P.typy.includes(c.typ)?0:25,25],
+    ['Marka',P.marki.length&&!P.marki.includes(c.marka)?0:10,10],
+    ['Wartość w Twoim przedziale',c.wart<P.od?min0(20-(P.od-c.wart)/1500):c.wart>P.do?min0(20-(c.wart-P.do)/1500):20,20],
+    ['Odległość',d<=P.km?12+8*(1-d/P.km):min0(12-(d-P.km)/20),20],
+    ['Dopłata',P.tryb=='doplace'?(r<=P.kwota?10:min0(10-(r-P.kwota)/2000)):P.tryb=='bez'?(ar<=5000?10:min0(10-(ar-5000)/2000)):(r<0?10:2),10],
+    ['Czego szuka właściciel',!c.szuka.length||c.szuka.includes(m.typ)?15:3,15]];
+  const t=Math.round(ar/1000);
+  return {d,r,sk,p:Math.min(97,Math.round(sk.reduce((s,x)=>s+x[1],0))),powody:[
+    t?`wartość ${r>0?'+':'−'}${t} tys. zł`:'zbliżona wartość',
+    d?`${d} km od Ciebie`:'w Twoim mieście',
+    c.szuka.includes(m.typ)?`szuka ${TYPY[m.typ].b}`:!c.szuka.length?'rozważy każde auto':`szuka ${c.szuka.map(x=>TYPY[x].b).join(' lub ')}`]}}
+const talia=()=>AUTA.filter(c=>!S.czaty[c.id]&&!S.dec.some(d=>d.id==c.id)).map(c=>(c.d=dop(c),c)).sort((a,b)=>b.d.p-a.d.p);
+const sug=c=>Math.round((c.wart-S.moje.wart)/500)*500; // dodatnia: dopłacam ja
+const doplTxt=(p,imie)=>p>0?`Dopłacasz ${zl(p)}`:p<0?`${imie} dopłaca Ci ${zl(-p)}`:'Bez dopłaty';
+function zdecyduj(c,k){const prawe=S.dec.filter(d=>d.k>0).length,m=k>0&&!!(c.lubi||prawe%3==2);
+  S.dec.push({id:c.id,k,m});
+  if(m){S.czaty[c.id]={n:0,i:0,w:[]};S.mat.unshift(c.id);S.pow.unshift({k:'match',id:c.id,t:`Match: ${c.wl}, ${c.marka} ${c.model}`,n:1})}
+  zapisz();liczniki();return m}
+
+/* ---------- widoki ---------- */
+const NOTA='<p class="nota">Projekt przykładowy – wersja pokazowa, dane są przykładowe.</p>';
+function karta(c,i){const d=c.d||dop(c);return `<article class="kk${i?'':' wierzch'}" style="--i:${i}" data-id="${c.id}" ${i?'aria-hidden="true"':`tabindex="0" role="button" aria-label="${c.marka} ${c.model}, dopasowanie ${d.p}%. Enter otwiera szczegóły"`}>
+<div class="scena">${tablica(c.miasto)}<span class="typ">${TYPY[c.typ].n}</span>${auto(c)}<span class="znak tak">Chcę wymienić</span><span class="znak nie">Pomiń</span></div>
+<div class="kt"><div class="kt1"><h2>${c.marka} ${c.model}</h2><b class="cena">${zl(c.wart)}</b></div>${dane(c)}<p class="cyt">${c.wl}: „${c.opis}”</p>
+<div class="dop"><div class="dop1"><span>Dopasowanie</span><b>${d.p}%</b></div><div class="pasek"><i style="width:${d.p}%"></i></div><ul class="powody">${d.powody.map(p=>`<li>${p}</li>`).join('')}</ul></div></div></article>`}
+
+const W={
+karty:()=>`<section class="v-karty"><h1 class="vh">Oferty do wymiany</h1><div class="stos" id="stos"><div id="talia"></div><div id="lot"></div></div>
+<div class="akcje"><button class="okr" data-a="cofnij" id="bCof" aria-label="Cofnij ostatnią decyzję">${ik('cofnij')}</button><button class="btn dr" data-a="pomin">${ik('x',20)}Pomiń</button><button class="btn gl" data-a="chce">${ik('zamiana',20)}Chcę wymienić</button></div>${NOTA}</section>`,
+
+auto:id=>{const c=A[id];if(!c)return W.karty();const d=dop(c),m=S.moje,jest=S.czaty[c.id],p=sug(c);
+return `<section class="v"><div class="pas"><a class="okr" href="#karty" aria-label="Wróć do kart">${ik('wstecz')}</a><h1>${c.marka} ${c.model}</h1></div>
+<div class="gal"><div class="gal-t" id="gal" tabindex="0" aria-label="Galeria: trzy ujęcia">${[['Bok',auto(c)],['Przód',odCzola(c)],['Tył',odCzola(c,1)]].map((u,i)=>`<figure class="scena"><figcaption>${u[0]} ${i+1}/3</figcaption>${u[1]}</figure>`).join('')}</div>
+<button class="okr l" data-a="gal" data-k="-1" aria-label="Poprzednie ujęcie">${ik('wstecz')}</button><button class="okr p" data-a="gal" data-k="1" aria-label="Następne ujęcie">${ik('dalej')}</button></div>
+<div class="kt1"><div>${tablica(c.miasto)}<div style="font-size:14px;color:var(--tusz2);margin-top:4px">${d.d?d.d+' km od Ciebie':'w Twoim mieście'}, wystawia ${c.wl}</div></div><b class="cena" style="font-size:32px">${zl(c.wart)}</b></div>
+<dl class="spec">${[['Rocznik',c.rok],['Przebieg',zl(c.km).replace('zł','km')],['Paliwo',c.paliwo],['Skrzynia',c.skrzynia],['Nadwozie',TYPY[c.typ].n],['Lakier',c.kn],['VIN','potwierdzony'],['Dopasowanie',d.p+'%']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
+<h2 class="nag">Wyposażenie</h2><ul class="znaczki">${c.wyp.map(i=>`<li>${WYP[i]}</li>`).join('')}</ul>
+<h2 class="nag">Czego szuka ${c.wl}</h2><div class="blok"><p>${c.opis}</p><ul class="znaczki" style="margin-top:10px">${(c.szuka.length?c.szuka.map(t=>TYPY[t].n):['dowolne nadwozie']).map(t=>`<li style="background:var(--tlo)">${t}</li>`).join('')}</ul></div>
+<h2 class="nag">Dopłata</h2><div class="blok saldo"><b>${zl(Math.abs(p))}</b><p>${p>0?`To auto jest warte więcej niż Twoja ${m.model}. Sugerowana dopłata jest po Twojej stronie.`:p<0?`Twoja ${m.model} jest warta więcej. Sugerowana dopłata jest po stronie właściciela.`:'Auta mają zbliżoną wartość, wymiana bez dopłaty.'} ${c.dopl>0?`${c.wl} deklaruje dopłatę do ${zl(c.dopl)}.`:c.dopl<0?`${c.wl} oczekuje dopłaty około ${zl(-c.dopl)}.`:`${c.wl} woli wymianę bez dopłat.`}</p></div>
+<h2 class="nag">Skąd ${d.p}% dopasowania</h2><div class="blok">${d.sk.map(x=>`<div class="skl"><span>${x[0]}</span><span>${Math.round(x[1])} / ${x[2]}</span><div class="pasek"><i style="width:${x[1]/x[2]*100}%"></i></div></div>`).join('')}</div>
+<div class="akcje lepkie">${jest?`<a class="btn gl cal" href="#czat/${c.id}">${ik('czat',20)}Napisz do właściciela</a>`:`<button class="btn dr" data-a="pomin" data-id="${c.id}">${ik('x',20)}Pomiń</button><button class="btn gl" data-a="chce" data-id="${c.id}">${ik('zamiana',20)}Chcę wymienić</button>`}</div></section>`},
+
+match:id=>{const c=A[id]||A[S.mat[0]]||A[1],m=S.moje,p=sug(c);
+if(!S.czaty[c.id]){S.czaty[c.id]={n:0,i:0,w:[]};S.mat.unshift(c.id);zapisz()}
+return `<section class="v-match"><h1>Match!</h1><p class="m-pod">Ty i ${c.wl} chcecie się zamienić.</p>
+<div class="m-para"><div class="m-k m-l"><div class="scena">${auto(m)}</div><div>Twoje auto<b>${m.marka} ${m.model}</b><strong>${zl(m.wart)}</strong></div></div>
+<div class="m-znak">${ik('zamiana',26)}</div>
+<div class="m-k m-p"><div class="scena">${auto(c,'lustro')}</div><div>Auto: ${c.wl}<b>${c.marka} ${c.model}</b><strong>${zl(c.wart)}</strong></div></div></div>
+<div class="m-saldo"><div><span>Różnica wartości</span><b>${zl(Math.abs(c.wart-m.wart))}</b></div><div><span>Sugerowana dopłata</span><b>${doplTxt(p,c.wl)}</b></div></div>
+<a class="btn gl" href="#czat/${c.id}" id="mNapisz">${ik('czat',20)}Napisz</a><a class="btn tx" href="#karty">Przeglądaj dalej</a></section>`},
+
+czat:id=>czatHTML(id),
+
+moj:(a,b)=>a=='dodaj'?vDodaj(+b||1):vMoj(),
+
+profil:()=>`<section class="v"><h1>Profil</h1>
+<div class="blok" style="margin-bottom:14px"><b style="font-weight:600">${S.konto?'Konto potwierdzone':'Przeglądasz bez konta'}</b><p style="color:var(--tusz2);font-size:15px">${S.konto?'E-mail i telefon zweryfikowane. Inni kierowcy widzą przy Twojej ofercie znak weryfikacji.':'Załóż konto, żeby Twoja oferta miała znak weryfikacji i żeby dostawać powiadomienia.'}</p></div>
+${S.konto?'':wiersz('#start-konto','profil','Załóż konto','E-mail i telefon z kodem SMS')}
+${wiersz('#premium','gwiazda','Pakiety',S.premium.wyr||S.premium.bez?'Aktywne: '+Object.keys(S.premium).map(k=>PAKIETY[k][0].toLowerCase()).join(', '):'Wyróżnienie oferty, przesunięcia bez limitu')}
+${wiersz('#powiadomienia','dzwonek','Powiadomienia','Matche i wiadomości')}
+${wiersz('#admin','tarcza','Panel administratora','Podgląd dla właściciela serwisu')}
+<button class="wiersz" data-a="instaluj" id="bInst" ${instal?'':'hidden'}>${ik('pobierz')}<span class="tx"><b>Zainstaluj aplikację</b><small>Skrót na ekranie telefonu, działa jak aplikacja</small></span></button>
+<button class="wiersz" data-a="reset">${ik('odnowa')}<span class="tx"><b>Zacznij demo od nowa</b><small>Przywraca karty, rozmowy i ustawienia</small></span></button>
+<p class="nota" style="margin-top:18px">Projekt przykładowy – wersja pokazowa, dane są przykładowe.<br>Projekt: Marcin</p></section>`,
+
+powiadomienia:()=>{const h=`<section class="v"><h1>Powiadomienia</h1><div class="lista">${S.pow.length?S.pow.map(p=>`<a href="#czat/${p.id}"><span class="mini">${auto(A[p.id])}</span><span class="tx"><b>${p.t}</b><small>${p.k=='match'?'Wzajemne zainteresowanie, możecie pisać':'Otwórz rozmowę'}</small></span>${p.n?'<i class="kropka" aria-label="nowe"></i>':''}</a>`).join(''):'<p class="puste">Nie ma jeszcze powiadomień. Pojawią się po pierwszym Matchu.</p>'}</div></section>`;
+S.pow.forEach(p=>p.n=0);zapisz();return h},
+
+'start-konto':a=>a=='kod'?`<section class="v-start"><h1>Wpisz kod z SMS-a</h1><p>Kod ma 6 cyfr. To wersja pokazowa: SMS nie został wysłany, zadziała dowolne 6 cyfr.</p>
+<form data-f="kod" novalidate><label class="pole kod"><span class="vh">Kod z SMS-a</span><input name="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" autofocus></label><p class="blad" role="alert"></p><button class="btn gl cal">Potwierdź numer</button></form>
+<a class="btn tx" href="#start-konto">Zmień e-mail lub telefon</a></section>`
+:a=='gotowe'?`<section class="v-start"><div class="fajka"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#15232D" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></div><h1>Konto gotowe</h1>
+<ul class="lista-ok"><li>${ik('ok')}Telefon potwierdzony kodem SMS</li><li>${ik('ok')}E-mail potwierdzony (w wersji pokazowej od razu, bez klikania w link)</li><li>${ik('ok')}Twoja oferta dostaje znak weryfikacji</li></ul>
+<a class="btn gl cal" href="#moj/dodaj/1">Dodaj swoje auto</a><a class="btn tx" href="#karty">Przejdź do kart</a></section>`
+:`<section class="v-start"><a class="marka" href="#karty"><svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFB703"/><path d="M8 12h15l-4-4M24 20H9l4 4" fill="none" stroke="#15232D" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg>Przesiadka</a>
+<h1>Zamień swoje auto na to, którego szukasz</h1><p>Załóż konto albo zaloguj się tym samym formularzem. Bez hasła: wystarczy kod z SMS-a.</p>
+<form data-f="konto" novalidate><label class="pole">E-mail<input name="email" type="email" autocomplete="email" inputmode="email"></label><label class="pole">Telefon<input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="9 cyfr"></label><p class="blad" role="alert"></p>
+<button class="btn gl cal">Wyślij kod SMS</button><p class="nota">Wersja pokazowa – nic nie zostanie wysłane ani zapisane.</p></form>
+<a class="btn tx" href="#karty">Zobacz demo bez rejestracji</a></section>`,
+
+premium:a=>a=='gotowe'?`<section class="v-start"><div class="fajka"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#15232D" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></div><h1>Gotowe</h1>
+<p>${S.premium[kupiony]?`${PAKIETY[kupiony][0]}: aktywne do ${S.premium[kupiony]}.`:'Pakiet jest aktywny.'} Nic nie zostało pobrane – to wersja pokazowa.</p>
+<a class="btn gl cal" href="#karty">Wróć do kart</a><a class="btn tx" href="#moj">Zobacz swoją ofertę</a></section>`
+:`<section class="v"><div class="pas"><a class="okr" href="#profil" aria-label="Wróć do profilu">${ik('wstecz')}</a><h1>Pakiety</h1></div>
+<div role="group" aria-label="Pakiet">${Object.entries(PAKIETY).map(([k,p])=>`<button class="pakiet" data-a="pakiet" data-v="${k}" aria-pressed="${k==kupiony}"><i class="radio"></i><span class="tx"><b>${p[0]}</b><small>${p[1]}</small></span><strong>${p[2]} zł</strong></button>`).join('')}</div>
+<h2 class="nag">Sposób płatności</h2><div class="seg" role="group" aria-label="Sposób płatności"><button data-a="metoda" data-v="blik" aria-pressed="${metoda=='blik'}">BLIK</button><button data-a="metoda" data-v="karta" aria-pressed="${metoda=='karta'}">Karta</button></div>
+<form data-f="plac" novalidate style="margin-top:14px">${metoda=='blik'?`<label class="pole kod">Kod BLIK<input name="blik" inputmode="numeric" maxlength="6" placeholder="••••••"><small>Wersja pokazowa: wpisz dowolne 6 cyfr.</small></label>`:`<p class="blok" style="margin-bottom:14px;font-size:15px;color:var(--tusz2)">W pełnej wersji w tym miejscu otwiera się bezpieczny formularz operatora płatności. Numeru karty nie podajesz w aplikacji.</p>`}
+<p class="blad" role="alert"></p><button class="btn gl cal" id="bPlac">Zapłać ${PAKIETY[kupiony][2]} zł na niby</button><p class="nota" style="margin-top:10px">Wersja pokazowa – nic nie zostanie pobrane.</p></form></section>`,
+
+admin:a=>{const D=S.adm,z=a||'oferty',dni=[...Array(7)].map((_,i)=>new Date(Date.now()-(6-i)*864e5).toLocaleDateString('pl-PL',{weekday:'short'}).replace('.','')),sl=[22,31,27,35,29,41,D.st.ma];
+return `<section class="v"><div class="pas"><a class="okr" href="#profil" aria-label="Wróć do profilu">${ik('wstecz')}</a><h1>Panel administratora</h1></div>
+<div class="staty"><div><span>Nowe oferty dziś</span><b>${D.st.of}</b><small>+3 względem wczoraj</small></div><div><span>Matche dziś</span><b>${D.st.ma}</b><small>+8 względem wczoraj</small></div><div><span>Przychód dziś</span><b>${zl(D.st.pr)}</b><small>pakiety i wyróżnienia</small></div><div><span>Otwarte zgłoszenia</span><b>${D.zg.length}</b><small style="color:var(--tusz2)">${D.of.length} ofert czeka na moderację</small></div></div>
+<div class="tydz"><p>Matche w ostatnich 7 dniach</p><ol class="slupki">${sl.map((v,i)=>`<li>${v}<i style="height:${v}px"></i>${dni[i]}</li>`).join('')}</ol></div>
+<div class="seg adm-tab">${[['oferty','Oferty'],['uzytkownicy','Użytkownicy'],['zgloszenia','Zgłoszenia']].map(x=>`<a href="#admin/${x[0]}" ${x[0]==z?'aria-current="true"':''}>${x[1]}</a>`).join('')}</div>
+<div class="adm-siatka">
+<div class="adm-sek ${z=='uzytkownicy'?'on':''}"><h2>Użytkownicy</h2>${D.uz.map((u,i)=>`<div class="rek"><b>${u.n}</b> <span style="color:var(--tusz2)">${u.m}</span><div class="zn"><span class="${u.e?'':'nie'}">e-mail ${u.e?'potwierdzony':'niepotwierdzony'}</span><span class="${u.t?'':'nie'}">telefon ${u.t?'potwierdzony':'niepotwierdzony'}</span>${u.b?'<span class="nie">zablokowany</span>':''}</div><div class="prz">${u.e&&u.t?'':`<button class="btn dr" data-a="weryf" data-i="${i}">Zweryfikuj ręcznie</button>`}<button class="btn dr" data-a="blok" data-i="${i}">${u.b?'Odblokuj':'Zablokuj'}</button></div></div>`).join('')}</div>
+<div class="adm-sek ${z=='oferty'?'on':''}"><h2>Oferty do moderacji</h2>${D.of.length?D.of.map((o,i)=>`<div class="rek"><b>${o.n}</b> <span style="color:var(--tusz2)">${o.m}, ${zl(o.w)}</span><p>Dodaje: ${o.u}</p>${o.f?`<p class="flaga">${o.f}</p>`:''}<div class="prz"><button class="btn dr" data-a="odrzuc" data-i="${i}">Odrzuć</button><button class="btn ciemny" data-a="zatw" data-i="${i}">Zatwierdź</button></div></div>`).join(''):'<p class="puste">Wszystkie oferty sprawdzone.</p>'}</div>
+<div class="adm-sek ${z=='zgloszenia'?'on':''}"><h2>Zgłoszenia</h2>${D.zg.length?D.zg.map((g,i)=>`<div class="rek"><b>${g.t}</b><p>${g.k}</p><div class="prz"><button class="btn dr" data-a="zamknij" data-i="${i}">Oznacz jako rozpatrzone</button></div></div>`).join(''):'<p class="puste">Brak otwartych zgłoszeń.</p>'}</div>
+</div></section>`}
+};
+const wiersz=(h,i,t,o)=>`<a class="wiersz" href="${h}">${ik(i)}<span class="tx"><b>${t}</b><small>${o}</small></span>${ik('dalej',18)}</a>`;
+let kupiony='wyr',metoda='blik',instal=null;
+
+/* ---------- czat ---------- */
+let panelId=null,kontr=-1;const pisze={};
+function czatHTML(id){const c=A[id],cz=S.czaty[id];
+  if(!c||!cz)return `<section class="v"><h1>Dopasowania</h1><div class="lista">${S.mat.length?S.mat.map(i=>{const a=A[i],w=S.czaty[i].w,o=w[w.length-1];return `<a href="#czat/${i}"><span class="mini">${auto(a)}</span><span class="tx"><b>${a.wl} · ${a.marka} ${a.model}</b><small>${o?(o.p!=null?'Propozycja wymiany':esc(o.t)):'Nowy Match – napisz pierwszą wiadomość'}</small></span>${S.czaty[i].n?'<i class="kropka" aria-label="nieprzeczytane"></i>':''}</a>`}).join(''):'<p class="puste">Tu pojawią się kierowcy, z którymi masz Match. Przesuń w prawo auto, które Ci odpowiada.</p>'}</div></section>`;
+  if(cz.n){cz.n=0;S.pow.forEach(p=>{if(p.id==id)p.n=0});zapisz()}
+  return `<section class="rozm"><div class="rozm-g"><a class="okr" href="#czat" aria-label="Wróć do listy dopasowań">${ik('wstecz')}</a><div><b>${c.wl}</b><br><small>${c.marka} ${c.model}, ${c.miasto}</small></div><a class="mini" href="#auto/${c.id}" aria-label="Szczegóły auta">${auto(c)}</a></div>
+<div id="wiad" data-id="${id}" aria-live="polite">${wiadHTML(id)}</div>
+<form class="pisz" data-f="wiad" data-id="${id}"><input name="t" aria-label="Wiadomość" placeholder="Napisz wiadomość" autocomplete="off" maxlength="400"><button aria-label="Wyślij">${ik('wyslij')}</button></form></section>`}
+function wiadHTML(id,nowy){const c=A[id],cz=S.czaty[id],m=S.moje,n=cz.w.length;
+  return `<p class="sys">Macie Match. Ustalcie szczegóły wymiany tutaj.</p>`+cz.w.map((w,i)=>w.p==null?`<div class="dym ${w.o}${nowy&&i==n-1?' nowy':''}">${esc(w.t)}<small>${w.g}</small></div>`
+  :`<div class="prop ${w.st=='ok'?'ok':w.st=='zm'?'zm':''}"><h3>Propozycja wymiany <span>${w.st=='ok'?'Uzgodniona':w.st=='zm'?'Zastąpiona nową':w.o=='ja'?'Czeka na odpowiedź':'Od: '+c.wl}</span></h3>
+<div class="prop-a"><div>${auto(m)}Twoja ${m.model}</div>${ik('zamiana')}<div>${auto(c,'lustro')}${c.marka} ${c.model}</div></div><p class="prop-k">${doplTxt(w.p,c.wl)}</p>
+${w.st=='ok'?`<p style="font-size:14px;text-align:center;color:var(--tusz2)">Umówcie oględziny i spiszcie umowę zamiany.</p>`:w.st=='czeka'&&w.o=='on'?(kontr==i?`<form data-f="kontr" data-id="${id}" data-i="${i}"><div class="seg" role="group" aria-label="Kto dopłaca"><button type="button" data-a="kto" data-v="1" aria-pressed="${w.p>=0}">Dopłacam ja</button><button type="button" data-a="kto" data-v="-1" aria-pressed="${w.p<0}">Dopłaca ${c.wl}</button></div><label class="pole">Kwota dopłaty w zł<input name="kw" type="number" inputmode="numeric" min="0" step="500" value="${Math.abs(w.p)}"></label><button class="btn ciemny cal">Wyślij propozycję</button></form>`
+:`<div class="prop-b"><button class="btn dr" data-a="inna" data-i="${i}">Proponuję inną dopłatę</button><button class="btn gl" data-a="akcept" data-id="${id}" data-i="${i}">Akceptuję</button></div>`):''}</div>`).join('')+(pisze[id]?`<p class="pisze">${c.wl} pisze…</p>`:'')}
+function odswiezWiad(id,nowy){const e=$(`#wiad[data-id="${id}"]`);if(!e)return false;e.innerHTML=wiadHTML(id,nowy);e.scrollTop=e.scrollHeight;return true}
+function przyszla(id){if(!odswiezWiad(id,1)){S.czaty[id].n=1;S.pow.unshift({k:'wiad',id,t:`Nowa wiadomość: ${A[id].wl}`,n:1});if(trasa().r=='czat'||SZER.matches)rysuj(0)}zapisz();liczniki()}
+function odpowiedz(id,f){setTimeout(()=>{pisze[id]=1;odswiezWiad(id)},350);setTimeout(()=>{pisze[id]=0;f();przyszla(id)},RM?400:1500)}
+function autoOdp(id){const c=A[id],cz=S.czaty[id];odpowiedz(id,()=>{const i=cz.i++;cz.w.push({o:'on',t:ODP[Math.min(i,ODP.length-1)].replace('{m}',c.miasto),g:teraz()});if(i==1)cz.w.push({o:'on',p:sug(c),st:'czeka',g:teraz()})})}
+
+/* ---------- mój pojazd ---------- */
+let szkic=null;
+const mojaHTML=(m,przycisk)=>`<div class="scena">${tablica(m.miasto)}${S.premium.wyr&&przycisk?'<span class="typ zloty">Wyróżniona</span>':`<span class="typ">${TYPY[m.typ].n}</span>`}${auto(m)}</div><div class="kt"><div class="kt1"><h2>${m.marka} ${m.model}</h2><b class="cena">${zl(m.wart||0)}</b></div>${dane(m)}${przycisk?'<a class="btn dr cal" href="#moj/dodaj/1">Zmień auto</a>':''}</div>`;
+function vMoj(){const m=S.moje,P=S.pref,marki=[...new Set(AUTA.map(c=>c.marka))].sort((a,b)=>a.localeCompare(b,'pl'));
+return `<section class="v"><h1>Mój pojazd</h1><div class="moja">${mojaHTML(m,1)}</div>
+<h2 class="nag">Na co chcesz wymienić</h2><div class="chipy" role="group" aria-label="Typ nadwozia">${Object.keys(TYPY).map(t=>`<button class="chip" data-a="ptyp" data-v="${t}" aria-pressed="${P.typy.includes(t)}">${TYPY[t].n}</button>`).join('')}</div>
+<details class="marki"><summary><span>Marki: <b id="markiTxt">${P.marki.join(', ')||'dowolne'}</b></span></summary><div class="chipy" role="group" aria-label="Marki">${marki.map(t=>`<button class="chip" data-a="pmarka" data-v="${t}" aria-pressed="${P.marki.includes(t)}">${t}</button>`).join('')}</div></details>
+<h2 class="nag">Wartość auta, którego szukasz</h2>
+<label class="suw">Od <output id="o-od">${zl(P.od)}</output><input type="range" min="10000" max="180000" step="5000" value="${P.od}" data-w="od"></label>
+<label class="suw">Do <output id="o-do">${zl(P.do)}</output><input type="range" min="10000" max="180000" step="5000" value="${P.do}" data-w="do"></label>
+<h2 class="nag">Lokalizacja</h2>
+<label class="pole">Twoje miasto<select data-w="miasto">${Object.keys(MIASTA).sort((a,b)=>a.localeCompare(b,'pl')).map(x=>`<option ${x==m.miasto?'selected':''}>${x}</option>`).join('')}</select></label>
+<label class="suw">Szukaj w promieniu <output id="o-km">${P.km} km</output><input type="range" min="25" max="600" step="25" value="${P.km}" data-w="km"></label>
+<h2 class="nag">Dopłata</h2><div class="seg" role="group" aria-label="Dopłata">${[['doplace','Mogę dopłacić'],['bez','Bez dopłaty'],['oczekuje','Oczekuję dopłaty']].map(x=>`<button data-a="ptryb" data-v="${x[0]}" aria-pressed="${P.tryb==x[0]}">${x[1]}</button>`).join('')}</div>
+<label class="suw" id="kwotaL" style="margin-top:12px" ${P.tryb=='doplace'?'':'hidden'}>Dopłacę najwyżej <output id="o-kwota">${zl(P.kwota)}</output><input type="range" min="0" max="60000" step="1000" value="${P.kwota}" data-w="kwota"></label>
+<div class="teraz" aria-live="polite"><p>Najlepsze dopasowania przy tych ustawieniach</p><ol id="teraz">${terazHTML()}</ol></div></section>`}
+const terazHTML=()=>{const T=talia().slice(0,3);return T.length?T.map(c=>`<li><a href="#auto/${c.id}"><b>${c.d.p}%</b>${c.marka} ${c.model}</a></li>`).join(''):'<li>Wszystkie oferty już przejrzane.</li>'};
+function prefZmiana(){zapisz();const e=$('#teraz');if(e)e.innerHTML=terazHTML()}
+function vDodaj(k){szkic=szkic||{...S.moje};const z=szkic,opt=(l,w)=>l.map(x=>`<option ${x==w?'selected':''}>${x}</option>`).join('');
+const pola=k==1?`<h1>Jakie masz auto?</h1><form data-f="krok" data-k="1" novalidate>
+<label class="pole">Marka<select name="marka" data-w="marka">${opt(Object.keys(MODELE),z.marka)}</select></label>
+<label class="pole">Model<select name="model" id="fModel">${opt(MODELE[z.marka]||[],z.model)}</select></label>
+<label class="pole">Rocznik<select name="rok">${opt([...Array(22)].map((_,i)=>2026-i),z.rok)}</select></label>`
+:k==2?`<h1>Stan i dane auta</h1><form data-f="krok" data-k="2" novalidate>
+<label class="pole">Przebieg w km<input name="km" type="number" inputmode="numeric" min="0" max="999999" value="${z.km}"></label>
+<label class="pole">Paliwo<select name="paliwo">${opt(['benzyna','diesel','benzyna + LPG','hybryda','elektryczny'],z.paliwo)}</select></label>
+<label class="pole">Skrzynia biegów<select name="skrzynia">${opt(['manualna','automatyczna'],z.skrzynia)}</select></label>
+<label class="pole">Numer VIN<input name="vin" data-w="vin" maxlength="17" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(z.vin)}" style="text-transform:uppercase;letter-spacing:.06em"><small id="vinL">17 znaków z dowodu rejestracyjnego. Wpisano ${z.vin.length} z 17.</small></label>`
+:`<h1>Wygląd i wartość</h1><div class="moja" id="podglad" style="margin-bottom:16px">${mojaHTML(z)}</div><form data-f="krok" data-k="3" novalidate>
+<p class="pole" id="lTyp">Typ nadwozia</p><div class="kafle" role="group" aria-labelledby="lTyp">${Object.keys(TYPY).map(t=>`<button type="button" data-a="styp" data-v="${t}" aria-pressed="${t==z.typ}">${auto({...z,typ:t,marka:'',model:''})}${TYPY[t].n}</button>`).join('')}</div>
+<p class="pole" id="lKol">Lakier</p><div class="farby" role="group" aria-labelledby="lKol">${KOLORY.map(x=>`<button type="button" data-a="skolor" data-v="${x[0]}" aria-label="${x[1]}" aria-pressed="${x[0]==z.kolor}" style="background:${x[0]}"></button>`).join('')}</div>
+<label class="pole">Wartość auta w zł<input name="wart" data-w="wart" type="number" inputmode="numeric" min="1000" step="500" value="${z.wart}"><small>W pełnej wersji dodasz tu zdjęcia z telefonu. W wersji pokazowej auto rysuje się z typu nadwozia i lakieru.</small></label>`;
+return `<section class="v"><div class="pas"><a class="okr" href="${k>1?'#moj/dodaj/'+(k-1):'#moj'}" aria-label="Wstecz">${ik('wstecz')}</a><div class="postep" role="img" aria-label="Krok ${k} z 3">${[1,2,3].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div><span class="krokn">Krok ${k} z 3</span></div>
+${pola}<p class="blad" role="alert"></p><button class="btn gl cal">${k<3?'Dalej':'Opublikuj ofertę'}</button></form></section>`}
+const VIN=/^[A-HJ-NPR-Z0-9]{17}$/; // VIN nie zawiera liter I, O, Q
+
+/* ---------- talia: przeciąganie ---------- */
+const PROG=96;
+function rysujTalie(awans){const el=$('#talia');if(!el)return;const T=talia(),st=$('#stos');st.style.setProperty('--p',0);
+  el.innerHTML=T.length?T.slice(0,3).reverse().map((c,i,a)=>karta(c,a.length-1-i)).join(''):`<div class="pusta"><h2>To wszystkie oferty</h2><p>Zmień preferencje albo zobacz pominięte auta jeszcze raz.</p><button class="btn dr" data-a="odnowa">Pokaż pominięte ponownie</button><a class="btn tx" href="#moj">Zmień preferencje</a></div>`;
+  $('#bCof').disabled=!S.dec.length;$$('.akcje [data-a=pomin],.akcje [data-a=chce]').forEach(b=>b.disabled=!T.length);
+  const g=$('.kk.wierzch',el);if(!g)return;if(awans)$$('.kk',el).forEach(k=>k.classList.add('awans'));chwyt(g,st)}
+function chwyt(el,st){let x0,y0,dx=0,dy=0,t0,akt=false,vx=0,lx,lt;
+  const ust=()=>{el.style.transform=`translate(${dx}px,${dy}px) rotate(${dx*.05}deg)`;const p=Math.min(1,Math.abs(dx)/PROG);el.style.setProperty('--tak',dx>0?p:0);el.style.setProperty('--nie',dx<0?p:0);st.style.setProperty('--p',p)};
+  el.onpointerdown=e=>{if(e.button)return;const m=new DOMMatrix(getComputedStyle(el).transform); // chwyt w trakcie powrotu: ruszamy z bieżącej pozycji
+    el.style.transition='none';st.classList.remove('wraca');dx=m.e;dy=m.f;x0=e.clientX-dx;y0=e.clientY-dy;akt=true;t0=lt=e.timeStamp;lx=e.clientX;vx=0;try{el.setPointerCapture(e.pointerId)}catch(_){}};
+  el.onpointermove=e=>{if(!akt)return;dx=e.clientX-x0;dy=e.clientY-y0;const dt=e.timeStamp-lt;if(dt>0){vx=(e.clientX-lx)/dt;lx=e.clientX;lt=e.timeStamp}ust()};
+  el.onpointerup=el.onpointercancel=e=>{if(!akt)return;akt=false;const puszcz=e.type=='pointerup';
+    if(puszcz&&Math.hypot(dx,dy)<6&&e.timeStamp-t0<500){dx=dy=0;ust();location.hash='auto/'+el.dataset.id;return}
+    if(puszcz&&(Math.abs(dx)>PROG||Math.abs(vx)>.55&&Math.abs(dx)>28&&vx*dx>0))return ruch(dx>0?1:-1,el,1);
+    el.style.transition='transform .3s var(--spr)';st.classList.add('wraca');dx=dy=0;ust()};
+  el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();location.hash='auto/'+el.dataset.id}}}
+function ruch(k,el,palcem){const c=talia()[0];el=el||$('#talia .kk.wierzch');if(!c||!el)return;
+  const m=new DOMMatrix(getComputedStyle(el).transform),a=`translate(${m.e}px,${m.f}px) rotate(${m.e*.05}deg)`,z=`translate(${k*(el.offsetWidth+120)}px,${m.f+50}px) rotate(${k*24}deg)`;
+  $('#lot').append(el);el.classList.remove('wierzch','awans');el.style.transition='none';el.style.setProperty('--tak',k>0?1:0);el.style.setProperty('--nie',k<0?1:0);
+  // z przycisku: krótki zamach w przeciwną stronę, potem wyrzut; z palca: wyrzut od razu, z pędem
+  const ms=RM?1:palcem?230:320;
+  el.animate(palcem?[{transform:a},{transform:z}]:[{transform:a},{transform:`translate(${-k*16}px,0) rotate(${-k*2}deg)`,offset:.25},{transform:z}],{duration:ms,easing:palcem?'cubic-bezier(.2,.6,.5,1)':'cubic-bezier(.5,0,.6,.5)',fill:'forwards'});
+  setTimeout(()=>el.remove(),ms+20); // zegar zamiast onfinish: karta znika także w karcie w tle, gdzie animacje stoją
+  if(zdecyduj(c,k))setTimeout(()=>location.hash='match/'+c.id,RM?0:240);else rysujTalie(1)}
+function cofnij(){const d=S.dec.pop();if(!d)return;if(d.m){delete S.czaty[d.id];S.mat=S.mat.filter(x=>x!=d.id);S.pow=S.pow.filter(p=>!(p.id==d.id&&p.k=='match'))}zapisz();liczniki();rysujTalie();
+  const g=$('#talia .kk.wierzch');if(g&&g.dataset.id==d.id&&!RM)g.animate([{transform:`translate(${d.k*130}%,30px) rotate(${d.k*20}deg)`},{transform:'none'}],{duration:280,easing:'cubic-bezier(.2,1.2,.4,1)'});else toast('Przywrócono: '+A[d.id].marka+' '+A[d.id].model)}
+
+/* ---------- akcje ---------- */
+const AKC={
+  chce:b=>b.dataset.id?zId(b.dataset.id,1):ruch(1),pomin:b=>b.dataset.id?zId(b.dataset.id,-1):ruch(-1),cofnij,
+  odnowa(){S.dec=S.dec.filter(d=>d.k>0);zapisz();rysujTalie()},
+  gal:b=>{const g=$('#gal');g.scrollBy({left:b.dataset.k*g.clientWidth,behavior:RM?'auto':'smooth'})},
+  ptyp:b=>przel(b,S.pref.typy),pmarka:b=>{przel(b,S.pref.marki);$('#markiTxt').textContent=S.pref.marki.join(', ')||'dowolne'},
+  ptryb(b){S.pref.tryb=b.dataset.v;jeden(b);$('#kwotaL').hidden=S.pref.tryb!='doplace';prefZmiana()},
+  styp(b){szkic.typ=b.dataset.v;jeden(b);podglad()},skolor(b){szkic.kolor=b.dataset.v;szkic.kn=b.getAttribute('aria-label');jeden(b);podglad();$$('.kafle button').forEach(k=>k.querySelector('svg').outerHTML=auto({...szkic,typ:k.dataset.v,marka:'',model:''}))},
+  pakiet(b){kupiony=b.dataset.v;jeden(b);$('#bPlac').textContent=`Zapłać ${PAKIETY[kupiony][2]} zł na niby`},metoda(b){metoda=b.dataset.v;rysuj(0)},
+  inna(b){kontr=+b.dataset.i;odswiezWiad($('#wiad').dataset.id);const p=$('#wiad form input');p&&p.focus()},
+  kto:b=>jeden(b),
+  akcept(b){const id=b.dataset.id,cz=S.czaty[id];cz.w[b.dataset.i].st='ok';cz.w.push({o:'ja',t:'Akceptuję propozycję.',g:teraz()});zapisz();odswiezWiad(id,1);toast('Wymiana uzgodniona');odpowiedz(id,()=>cz.w.push({o:'on',t:'Świetnie, to jesteśmy umówieni. Odezwę się w sprawie terminu oględzin.',g:teraz()}))},
+  zatw(b){const o=S.adm.of.splice(b.dataset.i,1)[0];zapisz();rysuj(0);toast('Zatwierdzono: '+o.n)},
+  odrzuc(b){const o=S.adm.of.splice(b.dataset.i,1)[0];zapisz();rysuj(0);toast('Odrzucono: '+o.n)},
+  weryf(b){const u=S.adm.uz[b.dataset.i];u.e=u.t=1;zapisz();rysuj(0);toast(u.n+': konto zweryfikowane')},
+  blok(b){const u=S.adm.uz[b.dataset.i];u.b=!u.b;zapisz();rysuj(0);toast(u.n+(u.b?': konto zablokowane':': konto odblokowane'))},
+  zamknij(b){S.adm.zg.splice(b.dataset.i,1);zapisz();rysuj(0);toast('Zgłoszenie rozpatrzone')},
+  reset(){S=START();zapisz();szkic=null;panelId=null;toast('Demo zaczyna się od nowa');location.hash='karty';rysuj()},
+  instaluj(){instal&&instal.prompt()}
+};
+const zId=(id,k)=>{location.hash=zdecyduj(A[id],k)?'match/'+id:'karty'};
+function przel(b,l){const v=b.dataset.v,i=l.indexOf(v);i<0?l.push(v):l.splice(i,1);b.setAttribute('aria-pressed',i<0);prefZmiana()}
+const jeden=b=>$$('[data-a]',b.parentNode).forEach(x=>x.setAttribute('aria-pressed',x==b));
+const podglad=()=>{const e=$('#podglad');if(e)e.innerHTML=mojaHTML(szkic)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&AKC[b.dataset.a]&&!b.disabled)AKC[b.dataset.a](b)});
+
+const WEJ={
+  od(v){const P=S.pref;P.od=+v;if(P.od>P.do)ustS('do',P.od);wyp('od',zl(P.od))},
+  do(v){const P=S.pref;P.do=+v;if(P.do<P.od)ustS('od',P.do);wyp('do',zl(P.do))},
+  km(v){S.pref.km=+v;wyp('km',v+' km')},kwota(v){S.pref.kwota=+v;wyp('kwota',zl(v))},
+  miasto(v){S.moje.miasto=v;$('.moja').innerHTML=mojaHTML(S.moje,1)},
+  marka(v){$('#fModel').innerHTML=MODELE[v].map(x=>`<option>${x}</option>`).join('')},
+  vin(v){$('#vinL').textContent=`17 znaków z dowodu rejestracyjnego. Wpisano ${v.length} z 17.`},
+  wart(v){szkic.wart=+v||0;podglad()}
+};
+const wyp=(k,t)=>$('#o-'+k).textContent=t;
+function ustS(k,v){S.pref[k]=v;$(`[data-w=${k}]`).value=v;wyp(k,zl(v))}
+document.addEventListener('input',e=>{const k=e.target.dataset.w;if(!WEJ[k])return;WEJ[k](e.target.value);if(k in S.pref||k=='miasto')prefZmiana()});
+
+const FORM={
+  konto(f){const e=f.email.value.trim(),t=f.tel.value.replace(/\D/g,'');
+    if(!/^\S+@\S+\.\S{2,}$/.test(e))return blad(f,'Wpisz poprawny adres e-mail.',f.email);
+    if(t.length!=9)return blad(f,'Numer telefonu powinien mieć 9 cyfr.',f.tel);
+    location.hash='start-konto/kod'},
+  kod(f){if(!/^\d{6}$/.test(f.kod.value.trim()))return blad(f,'Kod ma 6 cyfr.',f.kod);S.konto=1;zapisz();location.hash='start-konto/gotowe'}, // danych z formularza nigdzie nie zapisujemy
+  krok(f){const k=+f.dataset.k,z=szkic;
+    if(k==1){z.marka=f.marka.value;z.model=f.model.value;z.rok=+f.rok.value}
+    if(k==2){const km=+f.km.value,v=f.vin.value.trim().toUpperCase();
+      if(!f.km.value||km<0||km>999999)return blad(f,'Podaj przebieg w kilometrach.',f.km);
+      if(!VIN.test(v))return blad(f,`VIN ma 17 znaków: cyfry i litery bez I, O, Q. Wpisano ${v.length}.`,f.vin);
+      z.km=km;z.vin=v;z.paliwo=f.paliwo.value;z.skrzynia=f.skrzynia.value}
+    if(k==3){if(!(z.wart>=1000))return blad(f,'Podaj wartość auta, co najmniej 1 000 zł.',f.wart);
+      S.moje=z;szkic=null;zapisz();toast('Oferta opublikowana');location.hash='moj';return}
+    location.hash='moj/dodaj/'+(k+1)},
+  plac(f){if(metoda=='blik'&&!/^\d{6}$/.test(f.blik.value.trim()))return blad(f,'Kod BLIK ma 6 cyfr.',f.blik);
+    const b=$('#bPlac'),p=PAKIETY[kupiony];b.disabled=true;b.textContent='Przetwarzanie…';
+    setTimeout(()=>{S.premium[kupiony]=za(p[3]);S.adm.st.pr+=p[2];zapisz();location.hash='premium/gotowe'},RM?50:900)},
+  wiad(f){const t=f.t.value.trim(),id=f.dataset.id;if(!t)return;S.czaty[id].w.push({o:'ja',t,g:teraz()});f.t.value='';zapisz();odswiezWiad(id,1);autoOdp(id)},
+  kontr(f){const id=f.dataset.id,cz=S.czaty[id],c=A[id],st=cz.w[f.dataset.i],kw=Math.round(Math.abs(+f.kw.value||0)/500)*500,p=kw*$('[data-a=kto][aria-pressed=true]',f).dataset.v;
+    st.st='zm';kontr=-1;cz.w.push({o:'ja',p,st:'czeka',g:teraz()});zapisz();odswiezWiad(id,1);const moja=cz.w.length-1;
+    odpowiedz(id,()=>{if(Math.abs(p-st.p)<=3000){cz.w[moja].st='ok';cz.w.push({o:'on',t:'Zgoda, taka dopłata mi pasuje.',g:teraz()})}
+      else{cz.w[moja].st='zm';cz.w.push({o:'on',t:'To za daleko od mojej wyceny. Spotkajmy się w połowie?',g:teraz()},{o:'on',p:Math.round((p+st.p)/1000)*500,st:'czeka',g:teraz()})}})}
+};
+function blad(f,t,pole){$('.blad',f).textContent=t;pole&&pole.focus()}
+document.addEventListener('submit',e=>{e.preventDefault();const f=FORM[e.target.dataset.f];f&&f(e.target)});
+
+document.addEventListener('keydown',e=>{const r=trasa().r,wPolu=/INPUT|SELECT|TEXTAREA/.test(e.target.tagName);if(wPolu||e.metaKey||e.ctrlKey||e.altKey)return;
+  if($('#talia')){if(e.key=='ArrowRight'){e.preventDefault();ruch(1)}else if(e.key=='ArrowLeft'){e.preventDefault();ruch(-1)}else if(e.key=='Backspace'){e.preventDefault();cofnij()}}
+  else if(e.key=='Escape'&&(r=='auto'||r=='match'))location.hash='karty'});
+
+/* ---------- trasy ---------- */
+const TABY=[['karty','karty','Karty'],['czat','czat','Czat'],['moj','auto','Mój pojazd'],['profil','profil','Profil']];
+const trasa=()=>{const [r,a,b]=(location.hash.slice(1)||'karty').split('/');return {r:W[r]?r:'karty',a,b}};
+let ost={r:'karty'};
+function liczniki(){const p=S.pow.filter(x=>x.n).length,c=S.mat.filter(i=>S.czaty[i].n).length;$('#lPow').textContent=p||'';$('#dzw').setAttribute('aria-label','Powiadomienia'+(p?', nowych: '+p:''));const l=$('#lCzat');if(l)l.textContent=c||''}
+function rysuj(zmiana=1){let t=trasa();const w=$('#widok'),sc=w.scrollTop;
+  if(t.r=='czat'&&SZER.matches){panelId=t.a||null;t=ost}else if(t.r!='czat')ost=t; // na komputerze czat mieszka w panelu bocznym
+  kontr=zmiana?-1:kontr;
+  w.innerHTML=W[t.r](t.a,t.b);
+  $('#app').className='app r-'+t.r+(t.r=='match'||t.r=='start-konto'||t.r=='premium'&&t.a=='gotowe'?' pelny':'');
+  const akt=t.r=='auto'||t.r=='match'?'karty':t.r=='czat'?'czat':t.r=='moj'?'moj':t.r=='karty'?'karty':'profil';
+  $('#taby').innerHTML=TABY.map(x=>`<a href="#${x[0]}" ${x[0]==akt?'aria-current="page"':''}>${ik(x[1],24)}${x[2]}${x[0]=='czat'?'<span class="licz" id="lCzat"></span>':''}</a>`).join('');
+  if(SZER.matches)$('#panel').innerHTML=czatHTML(panelId);
+  liczniki();rysujTalie();
+  const wi=$('#wiad');if(wi)wi.scrollTop=wi.scrollHeight;
+  if(zmiana){w.scrollTop=0;w.classList.remove('wej');void w.offsetWidth;w.classList.add('wej');const af=$('[autofocus]',w);af&&af.focus()}else w.scrollTop=sc}
+addEventListener('hashchange',()=>rysuj());SZER.addEventListener('change',()=>rysuj(0));
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instal=e;const b=$('#bInst');if(b)b.hidden=false});
+rysuj();
+// pierwsze wejście: karta lekko się wychyla, żeby podpowiedzieć gest
+if(!S.dec.length&&!RM){const g=$('.kk.wierzch');g&&g.animate([{transform:'none'},{transform:'translate(30px,0) rotate(1.5deg)'},{transform:'none'}],{duration:800,delay:600,easing:'ease-in-out'})}
+if(location.protocol!='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
