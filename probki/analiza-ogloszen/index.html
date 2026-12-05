@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#EDF1F3">
+<title>Baczny – sprawdź ogłoszenie, zanim wpłacisz zaliczkę (projekt przykładowy)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M15 3h18l12 12v18L33 45H15L3 33V15z' fill='%23101B2D'/%3E%3Cpath d='M14 24.5l7 7 13-14' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tlo:#EDF1F3; --karta:#fff; --tusz:#101B2D; --tusz2:#465367; --szary:#5C6878; --linia:#D4DBE2; --linia2:#E4E9ED;
+  --kob:#1B45C4; --kob-c:#14349A; --kob-j:#E3EAFC;
+  --ok:#14633A; --ok-j:#DCF0E3; --ok-z:#1E8A4E;
+  --uw:#734A00; --uw-j:#FFF0C4; --uw-z:#F4B41A;
+  --ry:#A1261B; --ry-j:#FBE4E0; --ry-z:#C8321F;
+  --f:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --e:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tlo);color:var(--tusz);font:16px/1.5 var(--f);word-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{margin:0;font-stretch:88%;font-weight:750;line-height:1.08;letter-spacing:-.01em;word-spacing:.07em;text-wrap:balance}
+h1{font-size:30px}
+h2{font-size:22px;font-weight:700}
+h3{font-size:17px;font-weight:700;letter-spacing:-.005em;line-height:1.25}
+p,ul,ol,dl,dd,fieldset{margin:0;padding:0;border:0}
+ul,ol{list-style:none}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block;flex:none}
+:focus-visible{outline:2.5px solid var(--kob);outline-offset:2px;border-radius:4px}
+h1:focus{outline:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.w{max-width:1120px;margin:0 auto;padding:0 16px}
+.waski{max-width:640px}
+.lead{color:var(--tusz2);font-size:17px;margin-top:12px;max-width:52ch}
+.maly{font-size:14px;color:var(--tusz2)}
+.licz{font-variant-numeric:tabular-nums}
+
+/* nagłówek */
+.gora{position:sticky;top:0;z-index:10;background:rgba(237,241,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linia)}
+.gora .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:800;font-stretch:88%;font-size:19px;letter-spacing:-.02em}
+.gora nav{display:flex;margin-right:-8px}
+.gora nav a{display:grid;place-items:center;min-height:44px;padding:0 9px;text-decoration:none;font-size:14.5px;font-weight:550;color:var(--tusz2);position:relative}
+.gora nav a:hover{color:var(--tusz)}
+.gora nav a[aria-current]{color:var(--tusz)}
+.gora nav a[aria-current]::after{content:"";position:absolute;left:9px;right:9px;bottom:5px;height:2.5px;border-radius:2px;background:var(--tusz)}
+.gora nav a{white-space:nowrap}
+.gora nav i{display:none;font-style:normal}
+.gora nav b{font-weight:inherit}
+
+/* ekrany */
+.ekran{display:none;padding:22px 0 56px;scroll-margin-top:999px}
+.ekran.akt{display:block;animation:wej .22s var(--e)}
+@keyframes wej{from{opacity:0;transform:translateY(6px)}}
+.wstecz{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-10px 0 4px -4px;padding:0 4px;font-weight:600;font-size:15px;text-decoration:none;color:var(--tusz2)}
+.wstecz:hover{color:var(--tusz)}
+
+/* przyciski, pola */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:10px;border:1.5px solid transparent;font-weight:650;font-size:16.5px;text-decoration:none;text-align:center;transition:background .15s,border-color .15s,transform .1s var(--e),opacity .15s}
+.btn:active{transform:scale(.98)}
+.glowny{background:var(--kob);color:#fff;width:100%}
+.glowny:hover{background:var(--kob-c)}
+.glowny:disabled{background:#B9C2CE;color:#fff;cursor:not-allowed;transform:none}
+.drugi{background:var(--karta);border-color:var(--linia);color:var(--tusz)}
+.drugi:hover{border-color:var(--szary)}
+.maly-btn{min-height:44px;padding:0 14px;font-size:15px}
+.tekst{background:none;border:0;padding:0 2px;min-height:44px;font-weight:600;color:var(--kob-c);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;display:inline-flex;align-items:center}
+.grozny{color:var(--ry)}
+label.et{display:block;font-weight:650;margin:18px 0 6px}
+.pole{width:100%;height:54px;padding:0 14px;border:1.5px solid #B9C3CE;border-radius:10px;background:var(--karta);font-size:16px;transition:border-color .15s,box-shadow .15s}
+.pole:focus{outline:0;border-color:var(--kob);box-shadow:0 0 0 3px rgba(27,69,196,.2)}
+.pole[aria-invalid=true]{border-color:var(--ry)}
+.pole::placeholder{color:#8792A0}
+.pod{font-size:14px;color:var(--szary);margin-top:6px}
+.blad{color:var(--ry);font-size:14.5px;font-weight:600;margin-top:10px}
+.blad:empty{display:none}
+.karta{background:var(--karta);border:1px solid var(--linia);border-radius:14px;padding:18px}
+.nota{display:flex;gap:10px;padding:12px 14px;border-radius:10px;background:#E1E7EC;font-size:14.5px;line-height:1.45;color:var(--tusz)}
+.nota svg{margin-top:1px;color:var(--tusz2)}
+.nota b{font-weight:650}
+
+/* przełącznik Auta / Mieszkania */
+.przel{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#DDE3E9;border-radius:12px;max-width:340px}
+.przel label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:9px;font-weight:650;color:var(--tusz2);cursor:pointer;transition:background .15s,color .15s}
+.przel input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.przel label:has(:checked){background:var(--karta);color:var(--tusz);box-shadow:0 1px 2px rgba(16,27,45,.16)}
+.przel label:has(:focus-visible){outline:2.5px solid var(--kob);outline-offset:1px}
+
+/* strona główna */
+.hero{display:grid;gap:36px;padding-top:8px}
+.hero h1{font-size:clamp(34px,9.6vw,62px);font-weight:800;font-stretch:84%;line-height:.98;letter-spacing:-.018em;text-wrap:balance}
+.hero form{margin-top:20px}
+.przyklady{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.przyklady span{font-size:14px;color:var(--tusz2);width:100%}
+.chip{min-height:44px;padding:0 12px;border-radius:22px;border:1.5px solid var(--linia);background:var(--karta);font-size:14px;font-weight:600;word-spacing:0;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--szary)}
+.chip[aria-pressed=true]{border-color:var(--tusz);background:var(--tusz);color:#fff}
+.zdj{margin-top:16px;padding-top:16px;border-top:1px solid var(--linia)}
+.zdj .btn{width:100%}
+#pliki:focus-visible+label{outline:2.5px solid var(--kob);outline-offset:2px}
+#miniatury{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#miniatury:empty{display:none}
+#miniatury li{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;background:#D5DCE2;animation:wej .2s var(--e) both}
+#miniatury img{width:100%;height:100%;object-fit:cover;display:block}
+#miniatury button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;display:grid;place-items:start end;padding:4px}
+#miniatury button span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(16,27,45,.82);color:#fff;font-size:15px;line-height:1}
+.hero form>.glowny{margin-top:18px}
+.podglad{display:block;text-decoration:none;background:var(--karta);border-radius:18px;padding:22px;border:1px solid var(--linia);box-shadow:0 1px 0 rgba(16,27,45,.04),0 24px 48px -28px rgba(16,27,45,.4);transition:transform .2s var(--e),box-shadow .2s}
+.podglad:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(16,27,45,.04),0 30px 56px -28px rgba(16,27,45,.5)}
+.podglad .ety{font-size:13.5px;font-weight:600;color:var(--szary)}
+.podglad .wer{display:flex;align-items:center;gap:14px;margin:12px 0 4px}
+.podglad .wer strong{font-size:30px;font-weight:800;font-stretch:84%;letter-spacing:-.015em;word-spacing:.07em;line-height:1}
+.podglad ul{margin-top:14px;border-top:1px solid var(--linia2)}
+.podglad li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--linia2);font-weight:600;font-size:15.5px}
+.podglad .wiecej{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:14.5px;color:var(--tusz2)}
+.podglad .wiecej b{color:var(--kob-c);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.pas{margin-top:56px}
+.pas>h2{margin-bottom:16px}
+.skala{background:var(--karta);border:1px solid var(--linia);border-radius:14px}
+.skala li{display:flex;gap:14px;align-items:center;padding:16px 18px}
+.skala li+li{border-top:1px solid var(--linia2)}
+.skala b{display:block;font-weight:750;font-stretch:88%;font-size:18px}
+.skala span{color:var(--tusz2);font-size:15px}
+.plany{display:grid;gap:12px}
+.plany .karta ul{margin-top:12px}
+.plany li{display:flex;gap:10px;padding:5px 0;color:var(--tusz2)}
+.plany li svg{margin-top:4px;color:var(--tusz)}
+.plany .cena{float:right;font-weight:750;font-stretch:88%;font-size:17px}
+.jak{display:grid;gap:0;border-top:1px solid var(--linia)}
+.jak div{padding:16px 0;border-bottom:1px solid var(--linia)}
+.jak dt{font-weight:700}
+.jak dd{color:var(--tusz2);margin-top:2px;max-width:46ch}
+.stopka{margin-top:56px;padding:20px 0 28px;border-top:1px solid var(--linia);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:13.5px;color:var(--szary)}
+
+/* zgody */
+.zrodlo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.zrodlo p{min-width:0;overflow-wrap:anywhere}
+.zgoda{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--linia);cursor:pointer;line-height:1.45}
+.zgoda input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--kob)}
+.szczeg{margin-top:6px}
+.szczeg summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--kob-c);cursor:pointer;font-size:15px}
+.szczeg p{color:var(--tusz2);font-size:15px;padding-bottom:8px}
+.zapis{margin-top:12px;border:1.5px dashed #AEB9C5;border-radius:12px;padding:14px 16px;animation:wej .22s var(--e)}
+.zapis[hidden]{display:none}
+.zapis h3{display:flex;align-items:center;gap:8px;font-size:15.5px}
+.zapis dl,.dane{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:8px;font-size:14.5px}
+.zapis dt,.dane dt{color:var(--szary)}
+.zapis dd,.dane dd{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dol{position:sticky;bottom:0;margin:24px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(237,241,243,.95);border-top:1px solid var(--linia)}
+.dol .pod{text-align:center}
+
+/* analiza */
+.postep{height:6px;border-radius:3px;background:#D5DCE2;margin:18px 0 20px;overflow:hidden}
+.postep i{display:block;height:100%;width:0;background:var(--kob);border-radius:3px;transition:width .4s var(--e)}
+.etap{background:var(--karta);border:1px solid var(--linia);border-radius:14px;padding:16px 18px;transition:opacity .25s}
+.etap+.etap{margin-top:12px}
+.etap.czeka{opacity:.55}
+.etap h2{font-size:18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.etap h2 small{font-size:13.5px;font-weight:600;font-stretch:100%;letter-spacing:0;color:var(--szary);white-space:nowrap}
+.etap ol{margin-top:10px}
+.etap li{display:flex;gap:12px;padding:7px 0;font-size:15.5px;line-height:1.4;color:var(--szary);transition:color .2s}
+.etap li.trwa,.etap li.jest{color:var(--tusz)}
+.etap li small{display:block;font-size:14px;color:var(--tusz2)}
+.kr{width:22px;height:22px;border-radius:50%;border:2px solid #C3CCD6;flex:none;margin-top:0;display:grid;place-items:center}
+.trwa .kr{border-color:#C3CCD6;border-top-color:var(--kob);animation:obr .7s linear infinite}
+.jest .kr{border-color:var(--kob);background:var(--kob)}
+.jest .kr::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2.2px 2.2px;transform:rotate(-45deg) translate(1px,-1px)}
+@keyframes obr{to{transform:rotate(360deg)}}
+.analiza-akcje{margin-top:18px;display:flex;justify-content:center}
+
+/* wynik */
+.wynik-siatka{display:grid;gap:24px}
+.wynik-gl>*{animation:wej .26s var(--e) both;animation-delay:calc(var(--i,0)*45ms)}
+.ogl{font-size:15px;color:var(--tusz2);margin-bottom:10px;overflow-wrap:anywhere}
+.ogl b{color:var(--tusz);font-weight:650}
+.werdykt{border-radius:18px;padding:22px 20px}
+.werdykt .rz{display:flex;align-items:center;gap:16px}
+.werdykt h1{font-size:clamp(34px,10vw,48px);font-weight:800;font-stretch:84%;letter-spacing:-.018em;line-height:.98}
+.werdykt .et{font-size:14px;font-weight:600;margin-bottom:3px;opacity:.85}
+.werdykt p.uz{margin-top:14px;font-size:16.5px;line-height:1.45;max-width:56ch}
+.werdykt ul{margin-top:12px;display:grid;gap:4px;font-size:15px}
+.werdykt li{display:flex;gap:8px}
+.werdykt li svg{margin-top:4px}
+.w-ok{background:var(--ok-j);color:#0E3F25}
+.w-uwaga{background:var(--uw-j);color:#4A3000}
+.w-ryzyko{background:var(--ry-j);color:#5E140D}
+.noty{margin-top:12px;border-radius:10px;background:#E1E7EC}
+.noty .nota{background:none;border-radius:0}
+.noty .nota+.nota{border-top:1px solid #CFD7DE}
+.wynik-gl>.btn{margin-top:16px}
+.wynik-gl h2{margin:30px 0 12px;display:flex;align-items:baseline;gap:8px}
+.wynik-gl h2 small{font-size:15px;font-weight:600;font-stretch:100%;letter-spacing:0;color:var(--szary)}
+.flaga{background:var(--karta);border:1px solid var(--linia);border-radius:12px}
+.flaga+.flaga{margin-top:8px}
+.flaga summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:14px 16px;border-radius:12px}
+.flaga summary::-webkit-details-marker{display:none}
+.flaga summary strong{grid-column:1;font-size:17px;font-weight:700;font-stretch:92%;line-height:1.25}
+.flaga summary .strz{grid-column:2;grid-row:1/4;transition:transform .2s var(--e);color:var(--szary)}
+.flaga[open] summary .strz{transform:rotate(180deg)}
+.waga{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:650}
+.waga i{display:inline-block;width:5px;border-radius:1.5px;background:#CBD3DB}
+.waga i:nth-child(1){height:8px}.waga i:nth-child(2){height:12px}.waga i:nth-child(3){height:16px;margin-right:2px}
+.waga i,.waga{align-items:flex-end}
+.g3{color:var(--ry)}.g3 i{background:var(--ry-z)}
+.g2{color:var(--uw)}.g2 i:nth-child(-n+2){background:#D99A00}
+.g1{color:var(--tusz2)}.g1 i:nth-child(1){background:var(--szary)}
+.zr{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--tusz2);margin-top:3px}
+.zr.dodana{color:var(--kob-c);font-weight:600}
+.flaga .tresc{padding:2px 16px 16px;display:grid;gap:10px}
+.flaga h4{font-size:13.5px;font-weight:650;font-stretch:100%;letter-spacing:0;color:var(--szary);margin-bottom:2px}
+.flaga .tresc p{font-size:15.5px;line-height:1.5}
+.flaga.zamek{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#F5F7F9;border-style:dashed}
+.zamek .lin{flex:1;display:grid;gap:7px}
+.zamek .lin b{display:block;height:9px;border-radius:5px;background:#D9E0E6}
+.zamek .lin b:last-child{width:62%}
+.zamek svg{color:var(--szary)}
+.plat-karta{margin-top:14px;background:var(--tusz);color:#fff;border-radius:16px;padding:22px 20px}
+.plat-karta h3{font-size:22px;font-weight:750;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.plat-karta ul{margin:12px 0 18px;display:grid;gap:6px;color:#C9D2DD}
+.plat-karta li{display:flex;gap:10px}
+.plat-karta li svg{margin-top:4px;color:#fff}
+.plat-karta .pod{color:#A9B5C3;text-align:center;margin-top:10px}
+.plat-karta .glowny{background:#fff;color:var(--tusz)}
+.plat-karta .glowny:hover{background:#E3EAFC}
+.pytania{background:var(--karta);border:1px solid var(--linia);border-radius:12px;padding:6px 16px;counter-reset:p}
+.pytania li{counter-increment:p;display:flex;gap:12px;padding:11px 0;line-height:1.4}
+.pytania li+li{border-top:1px solid var(--linia2)}
+.pytania li::before{content:counter(p);font-weight:700;color:var(--szary);font-variant-numeric:tabular-nums;min-width:14px}
+.bok{display:grid;gap:12px;align-content:start}
+.bok h3{margin-bottom:8px}
+.bok .karta{padding:16px 18px}
+.przebieg{display:grid;gap:8px;font-size:15px}
+.przebieg b{font-weight:650}
+.przebieg .odrz{padding:10px 12px;border-radius:8px;background:#F0F3F6;font-size:14.5px;color:var(--tusz2)}
+.przebieg .odrz s{color:var(--tusz)}
+
+/* płatność */
+.zam{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-top:20px}
+.zam b{font-size:20px;font-weight:750;font-stretch:88%;white-space:nowrap}
+.metody{margin:22px 0 4px}
+#blik{font-size:26px;font-weight:650;letter-spacing:.14em;text-align:center;height:64px;font-variant-numeric:tabular-nums}
+.kartat{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid #B9C3CE;border-radius:10px;background:var(--karta);margin-top:8px}
+.kartat .pl{width:46px;height:32px;border-radius:5px;background:var(--tusz);position:relative}
+.kartat .pl::after{content:"";position:absolute;left:6px;top:8px;width:11px;height:8px;border-radius:2px;background:var(--uw-z)}
+.kartat b{font-variant-numeric:tabular-nums;font-weight:650;display:block}
+.sukces{text-align:center;padding-top:32px}
+.sukces .znak{display:inline-block;animation:pop .32s var(--e) both}
+.sukces .znak path{stroke-dasharray:40;stroke-dashoffset:40;animation:rys .3s .18s var(--e) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes rys{to{stroke-dashoffset:0}}
+.sukces h1{margin-top:18px}
+.sukces .lead{margin-inline:auto}
+.sukces .akcje{display:grid;gap:10px;margin-top:28px}
+
+/* checklista */
+.lista-gora{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.lista-gora .przel{flex:1;min-width:220px}
+.ile{display:flex;align-items:center;gap:12px;margin-top:18px;font-weight:650}
+.ile .postep{flex:1;margin:0}
+.ile.komplet .postep i{background:var(--ok-z)}
+.grupa{margin-top:26px}
+.grupa h2{font-size:18px;margin-bottom:6px}
+.punkt{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--linia);cursor:pointer;line-height:1.42;min-height:48px}
+.punkt input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--kob)}
+.punkt:has(:checked) span{color:var(--szary);text-decoration:line-through;text-decoration-color:#AEB9C5}
+.komplet-info{margin-top:20px;display:flex;gap:10px;align-items:center;padding:14px 16px;border-radius:12px;background:var(--ok-j);color:#0E3F25;font-weight:600;animation:wej .25s var(--e)}
+.komplet-info[hidden]{display:none}
+.lista-dol{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:18px}
+
+/* raporty */
+.rap{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:16px 18px}
+.rap+.rap{margin-top:10px}
+.rap h3{overflow-wrap:anywhere;text-wrap:wrap}
+.rap .meta{font-size:14.5px;color:var(--tusz2);margin-top:3px}
+.rap .meta b{font-weight:650;color:var(--tusz)}
+.rap .licznik{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;font-weight:600;color:var(--tusz2)}
+.rap .licznik.blisko{color:var(--ry)}
+.rap .akcje{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:6px;border-top:1px solid var(--linia2)}
+.pusto{text-align:center;padding:36px 20px}
+.pusto p{color:var(--tusz2);margin:6px auto 16px;max-width:36ch}
+
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:30;background:var(--tusz);color:#fff;border-radius:12px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:10px;min-height:52px;width:max-content;max-width:calc(100vw - 32px);font-size:15px;transition:opacity .2s,transform .2s var(--e)}
+#toast.pokaz{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{background:none;border:0;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 10px}
+#toast:not(:has(button)){padding-right:16px}
+
+@media (min-width:520px){
+  .gora nav a{padding:0 14px}
+  .gora nav a[aria-current]::after{left:14px;right:14px}
+  .gora nav i{display:inline}
+  .gora nav b{display:none}
+  .plany{grid-template-columns:1fr 1fr}
+  .sukces .akcje{grid-template-columns:1fr 1fr}
+  .zdj .btn{width:auto}
+}
+@media (min-width:640px){
+  .rap{grid-template-columns:auto 1fr auto}
+  .rap .akcje{grid-column:3;grid-row:1;flex-direction:column;align-items:flex-end;border:0;margin:0;padding:0}
+}
+@media (min-width:900px){
+  h1{font-size:38px}
+  .ekran{padding:44px 0 72px}
+  .w{padding:0 32px}
+  .hero{grid-template-columns:1.08fr .92fr;gap:72px;align-items:center;padding-top:20px}
+  .przyklady span{width:auto}
+  .hero .lead{margin-top:20px;font-size:18px}
+  .hero form{margin-top:28px}
+  .hero form>.glowny{width:auto;min-width:260px}
+  .pas{margin-top:88px}
+  .skala{display:grid;grid-template-columns:repeat(3,1fr)}
+  .skala li{padding:22px 24px;align-items:flex-start}
+  .skala li+li{border-top:0;border-left:1px solid var(--linia2)}
+  .jak{grid-template-columns:1fr 1fr;column-gap:56px}
+  .wynik-siatka{grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+  .bok{position:sticky;top:76px}
+  .werdykt{padding:30px 32px}
+  .dol{position:static;margin:28px 0 0;padding:0;background:none;border:0}
+}
+@media print{
+  .gora,.wstecz,.btn,.plat-karta,.zamek,#toast,.stopka,.bok .tekst{display:none!important}
+  body{background:#fff}
+  .ekran{padding:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .trwa .kr{animation:none;border-color:var(--kob)}
+}
+</style>
+</head>
+<body>
+
+<header class="gora"><div class="w">
+  <a class="logo" href="#start" aria-label="Baczny – strona główna">
+    <svg width="40" height="14" viewBox="0 0 40 14" aria-hidden="true"><circle cx="6" cy="7" r="6" fill="#1E8A4E"/><path d="M20 1.6l6.2 10.9H13.8z" fill="#F4B41A" stroke="#F4B41A" stroke-width="1.6" stroke-linejoin="round"/><path d="M31.5 1h5L40 4.5v5L36.5 13h-5L28 9.5v-5z" fill="#C8321F"/></svg>
+    Baczny
+  </a>
+  <nav aria-label="Główna"><a href="#start">Sprawdź</a><a href="#checklista">Checklista</a><a href="#raporty"><b>Raporty</b><i>Moje raporty</i></a></nav>
+</div></header>
+
+<main>
+<!-- START -->
+<section class="ekran" id="start"><div class="w">
+  <div class="hero">
+    <div>
+      <h1 tabindex="-1">Sprawdź ogłoszenie, zanim wpłacisz <span id="h-slowo">zaliczkę</span>.</h1>
+      <p class="lead" id="h-lead"></p>
+      <form id="f-start" novalidate>
+        <fieldset class="przel"><legend class="sr">Rodzaj ogłoszenia</legend>
+          <label><input type="radio" name="typ1" value="auta">Auta</label>
+          <label><input type="radio" name="typ1" value="mieszkania">Mieszkania</label>
+        </fieldset>
+        <label class="et" for="link">Link do ogłoszenia</label>
+        <input class="pole" id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" aria-describedby="link-pod start-blad">
+        <p class="pod" id="link-pod"></p>
+        <div class="przyklady"><span>Użyj przykładowego linku:</span><div id="chipy" style="display:contents"></div></div>
+        <div class="zdj">
+          <input class="sr" id="pliki" type="file" accept="image/*" multiple>
+          <label class="btn drugi" for="pliki"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2.5"/><circle cx="7" cy="8.5" r="1.4"/><path d="M3 14l4.5-4 3.5 3 2.5-2 3.5 3"/></svg>Dodaj zdjęcia ogłoszenia</label>
+          <ul id="miniatury" aria-label="Dodane zdjęcia"></ul>
+          <p class="pod">Najwyżej 8 zdjęć lub zrzutów ekranu. Zostają w przeglądarce – nic nie jest wysyłane.</p>
+        </div>
+        <p class="blad" id="start-blad" role="alert"></p>
+        <button class="btn glowny">Sprawdź ogłoszenie</button>
+      </form>
+    </div>
+    <a class="podglad" href="#wynik" id="podglad"></a>
+  </div>
+
+  <div class="pas">
+    <h2>Trzy możliwe werdykty</h2>
+    <ul class="skala" id="skala"></ul>
+  </div>
+
+  <div class="pas">
+    <h2>Co jest za darmo</h2>
+    <div class="plany">
+      <div class="karta"><h3>Za darmo <span class="cena">0 zł</span></h3><ul id="plan-0"></ul></div>
+      <div class="karta"><h3>Pełny raport <span class="cena">19 zł</span></h3><ul id="plan-1"></ul></div>
+    </div>
+  </div>
+
+  <div class="pas" id="jak">
+    <h2>Jak to działa w wersji docelowej</h2>
+    <dl class="jak">
+      <div><dt>Aplikacja: Next.js (React)</dt><dd>Jedna szybka strona na telefon i komputer – od wklejenia linku do raportu bez przeładowań.</dd></div>
+      <div><dt>Dwa przebiegi AI: OpenAI i Claude</dt><dd>OpenAI analizuje ogłoszenie, a Claude sprawdza wynik: potwierdza, łagodzi albo odrzuca flagi i dodaje pominięte.</dd></div>
+      <div><dt>Płatność: Stripe (BLIK i karta)</dt><dd>Pełny raport odblokowuje się od razu po potwierdzeniu płatności. Dane karty nie trafiają na serwer aplikacji.</dd></div>
+      <div><dt>Dane: Supabase, usuwane po 7 dniach</dt><dd>Raporty, zdjęcia i zapis zgody (data, adres IP) znikają automatycznie po 7 dniach albo wcześniej – jednym kliknięciem.</dd></div>
+    </dl>
+  </div>
+
+  <footer class="stopka"><span>Projekt przykładowy – wersja pokazowa, dane są przykładowe.</span><span>Projekt: Marcin</span></footer>
+</div></section>
+
+<!-- ZGODY -->
+<section class="ekran" id="zgody"><div class="w waski">
+  <a class="wstecz" href="#start"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg>Wróć</a>
+  <h1 tabindex="-1">Dwie zgody przed analizą</h1>
+  <div class="karta zrodlo"><p id="zrodlo-opis"></p><a class="tekst" href="#start">Zmień</a></div>
+  <form id="f-zgody">
+    <label class="zgoda"><input type="checkbox" id="zg1"><span>Akceptuję regulamin i politykę prywatności serwisu Baczny.</span></label>
+    <label class="zgoda"><input type="checkbox" id="zg2"><span>Wiem, że raport tworzy sztuczna inteligencja (AI) i ma charakter informacyjny – nie jest ekspertyzą ani poradą prawną.</span></label>
+    <details class="szczeg"><summary>Co zapisujemy i na jak długo?</summary><p>Link lub zdjęcia ogłoszenia, wynik analizy oraz zapis zgody: datę, godzinę i adres IP. Wszystko jest usuwane automatycznie po 7 dniach; raport możesz też usunąć wcześniej w „Moich raportach”.</p></details>
+    <div class="zapis" id="zapis" hidden aria-live="polite">
+      <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>Zapis zgody</h3>
+      <dl><dt>Data i godzina</dt><dd id="zapis-czas"></dd><dt>Adres IP</dt><dd>83.24.•••.••• (przykładowy)</dd><dt>Regulamin</dt><dd>wersja 1.0 (przykładowa)</dd></dl>
+      <p class="pod">W wersji docelowej ten zapis trafia do bazy razem z raportem.</p>
+    </div>
+    <div class="dol">
+      <button class="btn glowny" id="b-analiza" disabled>Rozpocznij analizę</button>
+      <p class="pod" id="zg-pod">Zaznacz obie zgody, żeby rozpocząć.</p>
+    </div>
+  </form>
+</div></section>
+
+<!-- ANALIZA -->
+<section class="ekran" id="analiza"><div class="w waski">
+  <h1 tabindex="-1">Analiza w dwóch przebiegach</h1>
+  <p class="nota" style="margin-top:14px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M9 8.2v4.3M9 5.6v.1"/></svg><span><b>W prototypie wyniki są przykładowe.</b> W wersji docelowej ogłoszenie analizuje OpenAI, a wynik sprawdza drugi model (Claude). Poniżej widać kolejność kroków.</span></p>
+  <div class="postep" role="progressbar" aria-label="Postęp analizy" aria-valuemin="0" aria-valuemax="100"><i id="an-pasek"></i></div>
+  <div id="etapy"></div>
+  <div class="analiza-akcje"><button class="btn drugi maly-btn" id="b-pomin" type="button">Pomiń i pokaż wynik</button></div>
+</div></section>
+
+<!-- WYNIK -->
+<section class="ekran" id="wynik"><div class="w" id="wynik-tresc"></div></section>
+
+<!-- PŁATNOŚĆ -->
+<section class="ekran" id="platnosc"><div class="w waski" id="plat-tresc"></div></section>
+
+<!-- CHECKLISTA -->
+<section class="ekran" id="checklista"><div class="w waski">
+  <h1 tabindex="-1" id="cl-tyt"></h1>
+  <p class="lead">Darmowa lista rzeczy do sprawdzenia. Zaznaczenia zapisują się na tym urządzeniu.</p>
+  <div class="lista-gora">
+    <fieldset class="przel"><legend class="sr">Rodzaj ogłoszenia</legend>
+      <label><input type="radio" name="typ2" value="auta">Auta</label>
+      <label><input type="radio" name="typ2" value="mieszkania">Mieszkania</label>
+    </fieldset>
+  </div>
+  <div class="ile" id="cl-ile"><span class="licz" id="cl-licz" aria-live="polite"></span><div class="postep"><i id="cl-pasek"></i></div></div>
+  <div id="cl-grupy"></div>
+  <p class="komplet-info" id="cl-komplet" hidden></p>
+  <div class="lista-dol"><button class="tekst" id="cl-wyczysc" type="button">Wyczyść zaznaczenia</button><a class="btn drugi maly-btn" href="#start">Sprawdź ogłoszenie</a></div>
+</div></section>
+
+<!-- RAPORTY -->
+<section class="ekran" id="raporty"><div class="w waski">
+  <h1 tabindex="-1">Moje raporty</h1>
+  <p class="lead">Każdy raport – razem ze zdjęciami i zapisem zgody – jest usuwany automatycznie po 7 dniach od utworzenia.</p>
+  <div id="rap-lista" style="margin-top:22px"></div>
+</div></section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DZIEN=864e5, TTL=7*DZIEN, CENA='19 zł', IP='83.24.•••.••• (przykładowy)';
+const NOTA_AI='Raport wygenerowała sztuczna inteligencja (AI). Ma charakter informacyjny – nie jest ekspertyzą, wyceną ani poradą prawną.';
+const NOTA_PROTO='W prototypie wyniki są przykładowe. W wersji docelowej ogłoszenie analizuje OpenAI, a wynik sprawdza drugi model (Claude).';
+const WER={ok:'Wygląda OK',uwaga:'Uwaga',ryzyko:'Wysokie ryzyko'};
+const WER_OPIS={ok:'Nie widać sygnałów typowych dla oszustw. Zostają zwykłe oględziny.',uwaga:'Brakuje ważnych informacji albo coś się nie zgadza. Dopytaj przed wyjazdem.',ryzyko:'Kilka sygnałów naraz pasuje do znanego schematu. Nie wpłacaj pieniędzy.'};
+const WAGA={3:'wysoka',2:'średnia',1:'niska'};
+const ZR={oba:'Potwierdzona przez oba modele',dodana:'Dodana w weryfikacji',zlag:'Złagodzona w weryfikacji'};
+const TYP={
+  auta:{slowo:'zaliczkę',kto:'sprzedającego',pod:'Np. z OTOMOTO albo OLX.',dane:'cena, rocznik, przebieg, VIN',lista:'Zanim wpłacisz zaliczkę',pyt:'Pytania do sprzedającego'},
+  mieszkania:{slowo:'kaucję',kto:'właściciela',pod:'Np. z Otodom albo OLX – wynajem lub zakup.',dane:'cena, metraż, lokalizacja, stan prawny',lista:'Zanim wpłacisz kaucję lub zadatek',pyt:'Pytania do właściciela'}
+};
+
+/* scenariusze przykładowe: flaga = [waga, źródło, tytuł, dlaczego to ważne, co sprawdzić] */
+const SCEN={
+a1:{typ:'auta',w:'ryzyko',chip:'Passat 2018',link:'https://moto.example/oferta/volkswagen-passat-b8-2018-ID6Hq2v',
+  tyt:'Volkswagen Passat B8 2.0 TDI, 2018 r., 96 000 km',cena:'38 900 zł',
+  uz:'Kilka sygnałów naraz układa się w typowy schemat wyłudzenia zaliczki. Nie wpłacaj żadnych pieniędzy przed obejrzeniem auta i dokumentów.',
+  odrz:['Konto sprzedającego założone niedawno','w ogłoszeniu nie ma żadnych danych o koncie, więc ta flaga nie miała podstaw'],
+  flagi:[
+   [3,'oba','Zaliczka przed oględzinami','Sprzedający prosi o 2 000 zł „rezerwacji” przelewem, zanim pokaże auto. To najczęstszy schemat oszustwa – po wpłacie kontakt się urywa.','Nie wpłacaj nic przed oględzinami. Zadatek tylko na miejscu, na podstawie pisemnej umowy i po sprawdzeniu dokumentów.'],
+   [3,'oba','Cena wyraźnie poniżej rynku','Podobne egzemplarze kosztują zwykle 55–65 tys. zł. Różnica rzędu 35% rzadko jest okazją – częściej oznacza ukrytą wadę albo ogłoszenie-przynętę.','Zapytaj wprost, skąd tak niska cena. Porównaj ofertę z kilkoma ogłoszeniami tego samego rocznika i silnika.'],
+   [3,'oba','Brak numeru VIN','Bez VIN nie sprawdzisz przebiegu, liczby właścicieli ani szkód w bezpłatnej rządowej usłudze „Historia pojazdu”.','Poproś o VIN, numer rejestracyjny i datę pierwszej rejestracji. Odmowa to wystarczający powód, żeby zrezygnować.'],
+   [2,'dodana','Zdjęcia z innej pory roku i z innymi tablicami','Zdjęcia zrobiono o innej porze roku niż data ogłoszenia, a na jednym widać zagraniczne tablice. Mogły zostać skopiowane z innej oferty.','Poproś o aktualne zdjęcie auta z kartką z dzisiejszą datą oraz o zdjęcie dowodu rejestracyjnego.'],
+   [2,'oba','„Pilnie, wyjazd za granicę”','Presja czasu i sprzedający, który „już wyjechał”, tłumaczą, dlaczego auta nie da się obejrzeć. To stały element fałszywych ogłoszeń.','Zapytaj, kto i pod jakim adresem pokaże auto. Jeśli nikt – zakończ rozmowę.'],
+   [1,'zlag','Przebieg niski jak na rocznik','96 tys. km w kilkuletnim dieslu to mało, ale samo w sobie nie dowodzi cofniętego licznika. Weryfikacja obniżyła wagę tej flagi z wysokiej na niską.','Porównaj przebieg z odczytami z badań technicznych w „Historii pojazdu” i z wpisami w książce serwisowej.']],
+  pyt:['Jaki jest numer VIN i numer rejestracyjny auta?','Gdzie i kiedy mogę obejrzeć auto osobiście?','Kto jest właścicielem wpisanym w dowodzie rejestracyjnym?','Skąd tak niska cena – czy auto miało szkodę albo wymaga naprawy?','Czy mogę sprawdzić auto w wybranej przeze mnie stacji diagnostycznej?','Czy zadatek możemy spisać dopiero przy oględzinach, w umowie?']},
+a2:{typ:'auta',w:'uwaga',chip:'Octavia 2017',link:'https://moto.example/oferta/skoda-octavia-iii-2017-ID6Jm8t',
+  tyt:'Škoda Octavia III 1.6 TDI, 2017 r., 142 000 km',cena:'41 500 zł',
+  uz:'Ogłoszenie wygląda wiarygodnie, ale brakuje w nim kilku informacji, które warto uzupełnić, zanim pojedziesz na oględziny.',
+  plusy:['Zdjęcia spójne – to samo miejsce i te same tablice','Sprzedający podaje telefon i zaprasza na oględziny'],
+  odrz:['Zdjęcia skopiowane z innego ogłoszenia','zdjęcia są spójne (to samo otoczenie, te same tablice), więc nie ma podstaw do tej flagi'],
+  flagi:[
+   [2,'oba','Brak numeru VIN w ogłoszeniu','Bez VIN nie sprawdzisz przed wyjazdem przebiegu, liczby właścicieli ani szkód w bezpłatnej rządowej usłudze „Historia pojazdu”.','Poproś o VIN, numer rejestracyjny i datę pierwszej rejestracji – uczciwy sprzedający poda je od ręki.'],
+   [2,'oba','„Bezwypadkowy” bez potwierdzenia','Sama deklaracja nic nie kosztuje, a na zdjęciach widać różnicę odcienia między przednim błotnikiem a drzwiami.','Zapytaj, które elementy były lakierowane. Na oględziny weź miernik lakieru albo umów się w stacji diagnostycznej.'],
+   [2,'dodana','Auto sprowadzone, brak informacji o rejestracji w Polsce','Jeśli auto nie jest zarejestrowane w kraju, dochodzą koszty (akcyza, tłumaczenia, przegląd, rejestracja) i ryzyko braków w dokumentach.','Zapytaj, czy auto jest zarejestrowane w Polsce i na kogo. Poproś o zdjęcie dowodu rejestracyjnego.'],
+   [1,'oba','Brak historii serwisowej','W opisie nie ma słowa o serwisie. Przy tym przebiegu ważne są wymiany rozrządu, oleju i sprzęgła.','Poproś o faktury albo wpisy z książki serwisowej z ostatnich lat.'],
+   [1,'zlag','Cena nieco poniżej średniej','Cena jest o ok. 8% niższa od podobnych ofert. Weryfikacja uznała to za zwykły rozrzut cen i obniżyła wagę flagi ze średniej na niską.','Wystarczy porównać z kilkoma ogłoszeniami o podobnym przebiegu.']],
+  pyt:['Jaki jest numer VIN?','Które elementy nadwozia były lakierowane lub wymieniane?','Czy auto jest zarejestrowane w Polsce i od kiedy?','Czy są faktury z serwisu z ostatnich lat (rozrząd, olej, sprzęgło)?','Ilu było właścicieli w Polsce?','Czy mogę przyjechać z mechanikiem albo umówić oględziny w stacji diagnostycznej?']},
+a3:{typ:'auta',w:'ok',chip:'Yaris 2016',link:'https://moto.example/oferta/toyota-yaris-iii-2016-ID6Kc4p',
+  tyt:'Toyota Yaris III 1.33, 2016 r., 87 000 km',cena:'39 900 zł',
+  uz:'Nie widać sygnałów typowych dla oszustw ani wyraźnych braków. To nie zastępuje oględzin – obejrzyj auto i dokumenty na miejscu.',
+  plusy:['VIN podany w ogłoszeniu','Cena w typowym przedziale dla rocznika i przebiegu','Zdjęcia spójne – to samo miejsce i te same tablice','Sprzedający zaprasza na oględziny w stacji diagnostycznej'],
+  odrz:['Cena poniżej rynku','cena mieści się w typowym przedziale dla tego rocznika i przebiegu'],
+  flagi:[
+   [1,'oba','„Pierwszy właściciel” – do potwierdzenia','Ogłoszenie podaje jednego właściciela od nowości. Przy tym przebiegu to wiarygodne, ale łatwo to sprawdzić.','Porównaj z liczbą właścicieli w „Historii pojazdu” i z danymi w dowodzie rejestracyjnym.'],
+   [1,'oba','Brak zdjęć komory silnika i podwozia','Zdjęcia pokazują nadwozie i wnętrze. Wycieki i korozję widać dopiero pod maską i od spodu.','Poproś o dodatkowe zdjęcia albo obejrzyj auto na podnośniku.'],
+   [1,'dodana','Ostatni wpis serwisowy sprzed dwóch lat','Przy małych rocznych przebiegach to częste, ale olej starzeje się także z czasem.','Zapytaj o datę ostatniej wymiany oleju i filtrów. Wlicz serwis w koszt zakupu.']],
+  pyt:['Czy mogę zobaczyć książkę serwisową i faktury?','Kiedy ostatnio wymieniano olej i filtry?','Czy auto ma dwa kluczyki?','Czy możemy podpisać umowę w dniu oględzin, po jeździe próbnej?']},
+m1:{typ:'mieszkania',w:'ryzyko',chip:'Kawalerka, Kraków',link:'https://dom.example/wynajem/kawalerka-krakow-krowodrza-ID9Rt3w',
+  tyt:'Kawalerka 28 m², Kraków, Krowodrza – wynajem',cena:'1 400 zł/mies.',
+  uz:'Ogłoszenie pasuje do schematu „kaucja za klucze”: niska cena, właściciel za granicą i wpłata przed obejrzeniem. Nie przelewaj pieniędzy.',
+  odrz:['Błędy językowe w opisie','to pojedyncze literówki, opis nie wygląda na tłumaczenie maszynowe'],
+  flagi:[
+   [3,'oba','Kaucja przed obejrzeniem mieszkania','Właściciel „jest za granicą” i prosi o przelew 2 800 zł kaucji, a klucze ma wysłać kurierem. W takich przypadkach mieszkanie zwykle nie istnieje albo należy do kogoś innego.','Nie wpłacaj nic przed obejrzeniem lokalu i podpisaniem umowy. Poproś o spotkanie na miejscu – także z osobą upoważnioną.'],
+   [3,'oba','Cena wyraźnie poniżej rynku','Podobne kawalerki w tej dzielnicy kosztują zwykle 2 200–2 600 zł miesięcznie. Tak duża różnica ma przyciągnąć wielu chętnych naraz.','Porównaj z kilkoma ogłoszeniami z tej samej okolicy i zapytaj o powód niskiej ceny.'],
+   [3,'dodana','Link do „bezpiecznej rezerwacji” poza serwisem','W opisie jest odnośnik do zewnętrznej strony płatności. Takie strony podszywają się pod znane serwisy i wyłudzają dane karty.','Nie klikaj i nie podawaj danych karty. Płać dopiero po podpisaniu umowy, przelewem na konto właściciela.'],
+   [2,'oba','Kontakt wyłącznie przez komunikator','Brak telefonu i prośba o przejście na komunikator utrudniają ustalenie, z kim rozmawiasz, i omijają zabezpieczenia serwisu ogłoszeniowego.','Poproś o rozmowę telefoniczną albo wideo z mieszkania.'],
+   [2,'oba','Zdjęcia jak z katalogu','Brak zdjęć klatki, widoku z okna i liczników. Zdjęcia mogą pochodzić z innej oferty albo z wizualizacji.','Poproś o krótki film z mieszkania nagrany dzisiaj, z widokiem z okna.'],
+   [1,'zlag','Brak dokładnego adresu','W ogłoszeniach najmu adres często jest pomijany. Weryfikacja obniżyła wagę tej flagi ze średniej na niską.','Poproś o adres przed spotkaniem i sprawdź okolicę na mapie.']],
+  pyt:['Kiedy mogę obejrzeć mieszkanie osobiście?','Kto pokaże lokal i czy ma do tego upoważnienie?','Czy pokaże Pan/Pani dokument potwierdzający prawo do lokalu?','Na czyje konto ma trafić kaucja i kiedy jest zwracana?','Jaką umowę podpisujemy – najem zwykły czy okazjonalny?','Dlaczego cena jest niższa niż w okolicy?']},
+m2:{typ:'mieszkania',w:'uwaga',chip:'3 pokoje, Łódź',link:'https://dom.example/sprzedaz/3-pokoje-lodz-baluty-ID9Sv7k',
+  tyt:'Mieszkanie 3-pokojowe 54 m², Łódź, Bałuty – sprzedaż',cena:'389 000 zł',
+  uz:'Oferta wygląda zwyczajnie, ale stan prawny lokalu nie jest opisany. Wyjaśnij go, zanim wpłacisz zadatek.',
+  plusy:['Cena zbliżona do ofert z tej samej okolicy','Podany telefon i dokładny adres'],
+  odrz:['Podejrzanie krótki opis','sama długość opisu nie jest sygnałem ryzyka'],
+  flagi:[
+   [2,'oba','Brak numeru księgi wieczystej','Bez numeru KW nie sprawdzisz właściciela, hipoteki, służebności ani roszczeń. Księgi wieczyste można bezpłatnie przeglądać w internecie.','Poproś o numer KW przed oglądaniem. Sprawdź dział II (właściciel), III (roszczenia) i IV (hipoteki).'],
+   [2,'dodana','„Spółdzielcze własnościowe” bez wyjaśnienia','Takie prawo do lokalu może nie mieć księgi wieczystej. Wtedy potrzebne jest zaświadczenie ze spółdzielni, a kredyt bywa trudniejszy.','Zapytaj, czy lokal ma księgę wieczystą. Jeśli nie – poproś o aktualne zaświadczenie ze spółdzielni.'],
+   [2,'oba','Zadatek 10% „od ręki” u pośrednika','Zadatek przepada, jeśli się wycofasz. Zwykła umowa pisemna chroni Cię słabiej niż umowa przedwstępna u notariusza.','Wpłać zadatek dopiero po sprawdzeniu księgi wieczystej, najlepiej przy umowie przedwstępnej w formie aktu notarialnego.'],
+   [1,'oba','Brak informacji o czynszu i zaległościach','Nieznane opłaty miesięczne zmieniają realny koszt, a zaległości mogą opóźnić sprzedaż.','Poproś o ostatnie rozliczenie i zaświadczenie o braku zaległości.'],
+   [1,'zlag','Cena za metr poniżej średniej','7 200 zł/m² to ok. 10% mniej niż w okolicy. Weryfikacja uznała, że parter i stan do remontu to tłumaczą, i obniżyła wagę ze średniej na niską.','Wlicz koszt remontu i porównaj z ofertami w podobnym stanie.']],
+  pyt:['Jaki jest numer księgi wieczystej?','Czy to własność, czy spółdzielcze własnościowe prawo do lokalu?','Czy lokal jest obciążony hipoteką albo służebnością?','Ile wynosi czynsz administracyjny i czy są zaległości?','Czy w lokalu jest ktoś zameldowany?','Czy umowę przedwstępną możemy podpisać u notariusza?']},
+m3:{typ:'mieszkania',w:'ok',chip:'2 pokoje, Poznań',link:'https://dom.example/wynajem/2-pokoje-poznan-jezyce-ID9Tb1n',
+  tyt:'Mieszkanie 2-pokojowe 42 m², Poznań, Jeżyce – wynajem',cena:'2 600 zł/mies. + opłaty',
+  uz:'Nie widać sygnałów typowych dla oszustw. Zostały zwykłe ustalenia, które warto mieć na piśmie przed podpisaniem umowy.',
+  plusy:['Cena w typowym przedziale dla dzielnicy','Właściciel zaprasza na oglądanie i podaje telefon','Kaucja płatna przy podpisaniu umowy','Zdjęcia obejmują klatkę i widok z okna'],
+  odrz:['Cena poniżej rynku','cena mieści się w typowym przedziale dla tej dzielnicy i metrażu'],
+  flagi:[
+   [1,'oba','Nie podano rodzaju umowy','Najem okazjonalny wymaga wizyty u notariusza i wskazania lokalu, do którego wyprowadzisz się po zakończeniu umowy.','Zapytaj o rodzaj umowy i o to, kto pokrywa koszt notariusza.'],
+   [1,'oba','Kaucja w wysokości dwóch czynszów','To typowa kwota, ale ogłoszenie nie mówi nic o warunkach zwrotu.','Ustal w umowie termin zwrotu kaucji i spisz protokół ze zdjęciami.'],
+   [1,'dodana','Opłaty „według zużycia” bez szacunku','Bez orientacyjnych kwot trudno porównać realny koszt z innymi ofertami.','Poproś o rachunki z ostatnich miesięcy.']],
+  pyt:['Jaki to rodzaj umowy i na jak długo?','Ile wynosiły opłaty za media w ostatnich miesiącach?','Kiedy i na jakich warunkach wraca kaucja?','Czy mogę zameldować się w lokalu?']}
+};
+const LISTY={
+auta:[['Zanim pojedziesz',['Poproś o VIN, numer rejestracyjny i datę pierwszej rejestracji.','Sprawdź auto w bezpłatnej rządowej usłudze „Historia pojazdu”: przebiegi z badań technicznych, liczba właścicieli, szkody.','Porównaj cenę z kilkoma podobnymi ogłoszeniami (rocznik, silnik, przebieg).','Zadzwoń, zamiast tylko pisać. Zapytaj, na kogo auto jest zarejestrowane.']],
+ ['Na oględzinach',['Porównaj VIN na nadwoziu z numerem w dowodzie rejestracyjnym.','Sprawdź, czy sprzedający jest właścicielem z dowodu rejestracyjnego albo ma pełnomocnictwo.','Zmierz grubość lakieru albo umów oględziny w stacji diagnostycznej.','Zrób jazdę próbną na zimnym silniku – także z prędkością trasową.','Sprawdź, czy są dwa kluczyki, książka serwisowa i faktury.']],
+ ['Zanim zapłacisz',['Nie wpłacaj zaliczki przed obejrzeniem auta i dokumentów.','Spisz umowę z danymi z dowodów osobistych, numerem VIN, przebiegiem i ceną.','Wpisz do umowy oświadczenie, że auto nie jest obciążone kredytem, leasingiem ani zastawem.','Zapłać przelewem albo gotówką przy podpisaniu umowy. Zadatek tylko na piśmie.']],
+ ['Po zakupie',['W 14 dni złóż deklarację PCC-3 i zapłać 2% podatku (nie dotyczy zakupu na fakturę VAT).','W 30 dni zarejestruj auto na siebie i sprawdź, do kiedy ważne jest OC.']]],
+mieszkania:[['Zanim pojedziesz',['Porównaj cenę z podobnymi ogłoszeniami w tej samej dzielnicy.','Zadzwoń do ogłoszeniodawcy – nie ograniczaj się do komunikatora.','Poproś o dokładny adres i termin oglądania na żywo.']],
+ ['Na miejscu',['Obejrzyj mieszkanie osobiście (albo poproś zaufaną osobę) – także klatkę, piwnicę i liczniki.','Poproś o dokument potwierdzający prawo do lokalu i porównaj dane z dowodem osobistym.','Zapytaj o wysokość opłat i poproś o ostatnie rozliczenie.']],
+ ['Przy wynajmie',['Nie wpłacaj kaucji przed obejrzeniem lokalu i podpisaniem umowy.','Ustal na piśmie wysokość kaucji i termin jej zwrotu.','Spisz protokół zdawczo-odbiorczy ze zdjęciami i stanami liczników.','Płać przelewem na konto właściciela – tytuł przelewu jest dowodem wpłaty.']],
+ ['Przy zakupie',['Sprawdź księgę wieczystą: dział II (właściciel), III (roszczenia, służebności), IV (hipoteki).','Poproś o zaświadczenie o braku zaległości w opłatach i o braku osób zameldowanych.','Umowę przedwstępną z zadatkiem podpisz u notariusza.','Pieniądze przekazuj wyłącznie przelewem – żadnej „rezerwacji” gotówką bez umowy.']]]
+};
+const PRZYKLADY=[{id:'B4K7TQ',scen:'a1',wiek:1.1},{id:'B3M9XD',scen:'m2',wiek:3.2,pelny:true},{id:'B1C5RW',scen:'a3',wiek:6.3}];
+
+/* stan: P trwały (localStorage), S ulotny */
+const KLUCZ='baczny-demo-1';
+let P={typ:'auta',raporty:[],ukryte:[],odbl:{},biez:null,lista:{}};
+try{Object.assign(P,JSON.parse(localStorage.getItem(KLUCZ))||{})}catch(e){}
+const zapisz=()=>{try{localStorage.setItem(KLUCZ,JSON.stringify(P))}catch(e){}};
+const S={zdj:[],zrodlo:null,czasZgody:null,wToku:null,biez:null,pelny:false,timer:0};
+const Q=new URLSearchParams(location.search);
+P.raporty=P.raporty.filter(r=>SCEN[r.scen]&&r.utw+TTL>Date.now()); // automatyczne usuwanie po 7 dniach
+
+const bilans=s=>[['oba','potwierdzona','potwierdzone','potwierdzonych'],['zlag','złagodzona','złagodzone','złagodzonych'],['odrz','odrzucona','odrzucone','odrzuconych'],['dodana','dodana','dodane','dodanych']].map(([k,...f])=>[k==='odrz'?1:s.flagi.filter(x=>x[1]===k).length,f]).filter(x=>x[0]).map(([n,f])=>odm(n,...f)).join(', ');
+const odm=(n,a,b,c)=>n+' '+(n===1?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c);
+const kiedy=(t,sek)=>new Date(t).toLocaleString('pl-PL',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',...(sek?{second:'2-digit'}:{})});
+const nowyId=()=>'B'+Date.now().toString(36).toUpperCase().slice(-5);
+const scenDla=(typ,w)=>Object.keys(SCEN).find(k=>SCEN[k].typ===typ&&SCEN[k].w===w);
+const tymczasowy=scen=>({id:'B0WZOR',scen,utw:Date.now(),zgoda:Date.now(),tymcz:true});
+const raporty=()=>PRZYKLADY.filter(p=>!P.ukryte.includes(p.id)).map(p=>({...p,utw:Date.now()-p.wiek*DZIEN,zgoda:Date.now()-p.wiek*DZIEN,wzor:true})).concat(P.raporty).sort((a,b)=>b.utw-a.utw);
+const biezacy=()=>S.biez||raporty().find(r=>r.id===P.biez)||(S.biez=tymczasowy(scenDla(P.typ,'ryzyko')));
+const czyPelny=r=>!!(r.pelny||P.odbl[r.id]||(r.tymcz&&S.pelny));
+function zaIle(r){const z=r.utw+TTL-Date.now();return z<DZIEN?'za '+Math.max(1,Math.ceil(z/36e5))+' godz.':'za '+odm(Math.ceil(z/DZIEN),'dzień','dni','dni')}
+
+const IK={
+  ptak:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>',
+  oba:'<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7.5l3 3 6-7M8.5 10.5l6.5-7.5"/></svg>',
+  dodana:'<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg>',
+  zlag:'<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v9M3 7.5L7 11.5l4-4"/></svg>',
+  strz:'<svg class="strz" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>',
+  zamek:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 016 0V9"/></svg>',
+  info:'<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M9 8.2v4.3M9 5.6v.1"/></svg>',
+  kosz:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.2 1.5"/></svg>'
+};
+function znak(w,r=48){
+  const s={ok:'<circle cx="24" cy="24" r="22" fill="#1E8A4E"/><path d="M14 24.5l7 7 13-14" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    uwaga:'<path d="M24 6l19.5 34.5h-39z" fill="#F4B41A" stroke="#F4B41A" stroke-width="5" stroke-linejoin="round"/><path d="M24 17.5v11.5" stroke="#2E1F00" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="36" r="2.6" fill="#2E1F00"/>',
+    ryzyko:'<path d="M15.5 2h17L46 15.5v17L32.5 46h-17L2 32.5v-17z" fill="#C8321F"/><path d="M16.5 16.5l15 15M31.5 16.5l-15 15" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>'}[w];
+  return `<svg class="znak" width="${r}" height="${r}" viewBox="0 0 48 48" aria-hidden="true">${s}</svg>`;
+}
+const waga=(n,sam)=>`<span class="waga g${n}"><i></i><i></i><i></i>${sam?'':'Waga: '+WAGA[n]}</span>`;
+
+let toastT;
+function toast(t,akcja,fn){
+  const el=$('#toast');el.innerHTML=esc(t)+(akcja?`<button type="button">${akcja}</button>`:'');
+  if(akcja)$('button',el).onclick=()=>{el.classList.remove('pokaz');fn()};
+  el.classList.add('pokaz');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('pokaz'),akcja?6000:3200);
+}
+
+/* typ ogłoszeń */
+function ustawTyp(t,zZapisem=true){
+  P.typ=t;if(zZapisem)zapisz();
+  $$('.przel input').forEach(i=>i.checked=i.value===t);
+  const T=TYP[t];
+  $('#h-slowo').textContent=T.slowo;
+  $('#h-lead').textContent=`Wklej link albo dodaj zdjęcia. Po chwili dostaniesz prosty werdykt, listę flag i pytania do ${T.kto}.`;
+  $('#link-pod').textContent=T.pod;
+  const wzory=Object.values(SCEN).filter(s=>s.typ===t);
+  if(wzory.every(s=>s.link!==$('#link').value)&&/\.example\//.test($('#link').value))$('#link').value='';
+  $('#chipy').innerHTML=wzory.map(s=>`<button type="button" class="chip" data-link="${s.link}" aria-pressed="${$('#link').value===s.link}">${s.chip}</button>`).join('');
+  const s=SCEN[scenDla(t,'ryzyko')];
+  $('#podglad').innerHTML=`<span class="ety">Przykładowy wynik</span><div class="wer">${znak('ryzyko',44)}<strong>${WER.ryzyko}</strong></div><span class="maly">${s.tyt} – ${s.cena}</span>
+    <ul>${s.flagi.slice(0,2).map(f=>`<li>${waga(f[0],1)}${f[2]}</li>`).join('')}</ul>
+    <span class="wiecej"><span>+ ${odm(s.flagi.length-2,'flaga','flagi','flag')} w pełnym raporcie</span><b>Zobacz raport</b></span>`;
+  $('#plan-1').innerHTML=['Wszystkie flagi z wyjaśnieniami',T.pyt,'Raport PDF do pobrania'].map(x=>`<li>${IK.ptak}${x}</li>`).join('');
+  if($('#checklista').classList.contains('akt'))rysujListe();
+}
+$$('.przel input').forEach(i=>i.onchange=()=>ustawTyp(i.value));
+$('#skala').innerHTML=Object.keys(WER).map(k=>`<li>${znak(k,40)}<div><b>${WER[k]}</b><span>${WER_OPIS[k]}</span></div></li>`).join('');
+$('#plan-0').innerHTML=['Werdykt z uzasadnieniem','Dwie najważniejsze flagi','Checklista przed wpłatą'].map(x=>`<li>${IK.ptak}${x}</li>`).join('');
+
+/* start: link, przykłady, zdjęcia */
+$('#chipy').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$('#link').value=b.dataset.link;$('#link').removeAttribute('aria-invalid');$('#start-blad').textContent='';$$('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))};
+$('#link').oninput=()=>{$$('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.link===$('#link').value));$('#link').removeAttribute('aria-invalid');$('#start-blad').textContent=''};
+function dodajZdjecia(pliki){
+  for(const f of pliki){if(S.zdj.length>=8){toast('Najwyżej 8 zdjęć na jedno ogłoszenie.');break}if(f.type.startsWith('image/'))S.zdj.push({n:f.name,u:URL.createObjectURL(f)})}
+  rysujZdjecia();$('#start-blad').textContent='';
+}
+function rysujZdjecia(){
+  $('#miniatury').innerHTML=S.zdj.map((z,i)=>`<li><img src="${z.u}" alt="${esc(z.n)}"><button type="button" data-i="${i}" aria-label="Usuń zdjęcie ${i+1}"><span aria-hidden="true">×</span></button></li>`).join('');
+}
+$('#pliki').onchange=e=>{dodajZdjecia(e.target.files);e.target.value=''};
+$('#miniatury').onclick=e=>{const b=e.target.closest('button');if(!b)return;URL.revokeObjectURL(S.zdj.splice(+b.dataset.i,1)[0].u);rysujZdjecia()};
+$('#podglad').onclick=()=>{S.biez=tymczasowy(scenDla(P.typ,'ryzyko'));S.pelny=false};
+$('#f-start').onsubmit=e=>{
+  e.preventDefault();
+  const link=$('#link').value.trim(), blad=t=>{$('#start-blad').textContent=t;if(link)$('#link').setAttribute('aria-invalid','true');$('#link').focus()};
+  if(!link&&!S.zdj.length)return blad('Wklej link do ogłoszenia albo dodaj zdjęcia.');
+  let u=null;if(link){try{u=new URL(link)}catch(x){}if(!u||!/^https?:$/.test(u.protocol)||!u.hostname.includes('.'))return blad('To nie wygląda na link do ogłoszenia. Wklej pełny adres zaczynający się od https://')}
+  const wzor=Object.keys(SCEN).find(k=>SCEN[k].link===link);
+  S.zrodlo={scen:wzor||scenDla(P.typ,'uwaga'),zdj:S.zdj.length,wlasne:wzor?null:(u?(u.hostname+u.pathname).replace(/\/$/,'').slice(0,60):'zdjęcia')};
+  location.hash='#zgody';
+};
+const opisZrodla=z=>[z.wlasne&&z.wlasne!=='zdjęcia'?esc(z.wlasne):(!z.wlasne?SCEN[z.scen].link.replace('https://',''):''),z.zdj?odm(z.zdj,'zdjęcie','zdjęcia','zdjęć'):''].filter(Boolean).join(' + ');
+
+/* zgody */
+function rysujZgody(){
+  if(!S.zrodlo)S.zrodlo={scen:scenDla(P.typ,'ryzyko'),zdj:0,wlasne:null};
+  $('#zrodlo-opis').innerHTML='<span class="maly">Do analizy</span><br><b>'+opisZrodla(S.zrodlo)+'</b>';
+  $('#zg1').checked=$('#zg2').checked=false;stanZgod();
+}
+function stanZgod(){
+  const ok=$('#zg1').checked&&$('#zg2').checked;
+  if(ok&&!S.czasZgody)S.czasZgody=Date.now();if(!ok)S.czasZgody=null;
+  $('#zapis').hidden=!ok;$('#b-analiza').disabled=!ok;
+  $('#zapis-czas').textContent=ok?kiedy(S.czasZgody,true):'';
+  $('#zg-pod').textContent=ok?'Analiza zajmuje kilka sekund.':'Zaznacz obie zgody, żeby rozpocząć.';
+}
+$('#zg1').onchange=$('#zg2').onchange=stanZgod;
+$('#f-zgody').onsubmit=e=>{
+  e.preventDefault();if(!S.czasZgody)return;
+  S.wToku={id:nowyId(),scen:S.zrodlo.scen,utw:Date.now(),zgoda:S.czasZgody,wlasne:S.zrodlo.wlasne,zdj:S.zrodlo.zdj};
+  location.hash='#analiza';
+};
+
+/* analiza: dwa etapy, kroki odhaczane po kolei */
+function rysujAnalize(){
+  const r=S.wToku||biezacy(), s=SCEN[r.scen], n1=s.flagi.filter(f=>f[1]!=='dodana').length+1;
+  const zl=s.flagi.find(f=>f[1]==='zlag'), dod=s.flagi.find(f=>f[1]==='dodana');
+  const et=[['1. Analiza (OpenAI)',['Odczytanie treści ogłoszenia i zdjęć','Dane z ogłoszenia: '+TYP[s.typ].dane,'Porównanie z typowymi schematami oszustw','Wstępna lista: '+odm(n1,'flaga','flagi','flag')]],
+    ['2. Weryfikacja drugim modelem (Claude)',['Sprawdzenie każdej flagi z treścią ogłoszenia',`Odrzucona flaga<small>„${s.odrz[0]}” – ${s.odrz[1]}</small>`,zl&&`Złagodzona flaga<small>„${zl[2]}”</small>`,`Dodana flaga<small>„${dod[2]}”</small>`,'Ustalenie werdyktu'].filter(Boolean)]];
+  $('#etapy').innerHTML=et.map((e,i)=>`<div class="etap${i?' czeka':''}"><h2>${e[0]}<small></small></h2><ol>${e[1].map(k=>`<li><span class="kr"></span><span>${k}</span></li>`).join('')}</ol></div>`).join('');
+  const kroki=$$('#etapy li'), stop=Q.has('krok')&&!S.krokByl?+Q.get('krok'):-1;S.krokByl=true; // ?krok=N zatrzymuje pokaz na N-tym kroku (do linkowania), tylko raz
+  let i=0;
+  const ustaw=()=>{
+    kroki.forEach((k,j)=>k.className=j<i?'jest':j===i?'trwa':'');
+    $$('.etap').forEach(e=>{const li=$$('li',e),g=li.filter(l=>l.className==='jest').length;e.classList.toggle('czeka',!li.some(l=>l.className));$('small',e).textContent=g===li.length?'gotowe':g||li.some(l=>l.className)?`${g} z ${li.length}`:'czeka'});
+    const p=Math.round(i/kroki.length*100);$('#an-pasek').style.width=p+'%';$('.postep',$('#analiza')).setAttribute('aria-valuenow',p);
+  };
+  clearInterval(S.timer);ustaw();
+  if(stop>=0){i=Math.min(stop,kroki.length);return ustaw()}
+  S.timer=setInterval(()=>{i++;ustaw();if(i>=kroki.length){clearInterval(S.timer);S.timer=setTimeout(koniecAnalizy,650)}},560);
+}
+function koniecAnalizy(){
+  clearInterval(S.timer);clearTimeout(S.timer);
+  if(S.wToku){P.raporty.push(S.wToku);P.biez=S.wToku.id;S.biez=null;S.wToku=null;S.zrodlo=null;S.czasZgody=null;$('#link').value='';S.zdj.forEach(z=>URL.revokeObjectURL(z.u));S.zdj=[];rysujZdjecia();ustawTyp(P.typ);zapisz()}
+  location.hash='#wynik';
+}
+$('#b-pomin').onclick=koniecAnalizy;
+
+/* wynik */
+function flagaHtml(f,i){
+  return `<details class="flaga"${i<2?' open':''}><summary>${waga(f[0])}<strong>${f[2]}</strong><span class="zr ${f[1]}">${IK[f[1]]}${ZR[f[1]]}</span>${IK.strz}</summary>
+    <div class="tresc"><div><h4>Dlaczego to ważne</h4><p>${f[3]}</p></div><div><h4>Co sprawdzić</h4><p>${f[4]}</p></div></div></details>`;
+}
+function rysujWynik(){
+  const r=biezacy(), s=SCEN[r.scen], pelny=czyPelny(r), T=TYP[s.typ], n=s.flagi.length;
+  const n1=s.flagi.filter(f=>f[1]!=='dodana').length+1;
+  const zrodlo=r.wlasne?`<p class="ogl">Twoje ogłoszenie: <b>${r.wlasne==='zdjęcia'?odm(r.zdj,'zdjęcie','zdjęcia','zdjęć'):esc(r.wlasne)}</b></p>`:`<p class="ogl"><b>${s.tyt}</b> – ${s.cena}</p>`;
+  const notaWlasna=r.wlasne?`<p class="nota">${IK.info}<span><b>To wynik przykładowy.</b> Prototyp nie pobiera ani nie czyta Twojego ogłoszenia – pokazujemy raport dla oferty „${s.tyt}”.</span></p>`:'';
+  $('#wynik-tresc').innerHTML=`<div class="wynik-siatka"><div class="wynik-gl">
+    ${zrodlo}
+    <div class="werdykt w-${s.w}" style="--i:1"><div class="rz">${znak(s.w,64)}<div><p class="et">Werdykt</p><h1 tabindex="-1">${WER[s.w]}</h1></div></div>
+      <p class="uz">${s.uz}</p>${s.plusy?`<ul>${s.plusy.map(p=>`<li>${IK.ptak}${p}</li>`).join('')}</ul>`:''}</div>
+    <div class="noty" style="--i:2">${notaWlasna}<p class="nota">${IK.info}<span>${NOTA_AI}</span></p>${r.wlasne?'':`<p class="nota">${IK.info}<span><b>Wersja pokazowa.</b> ${NOTA_PROTO}</span></p>`}</div>
+    ${pelny?`<button class="btn glowny" id="b-pdf" type="button" style="--i:3">Pobierz raport PDF</button>`:''}
+    <h2 style="--i:3">Flagi <small>${pelny?n:`2 z ${n}`}</small></h2>
+    <div style="--i:4">${s.flagi.slice(0,pelny?n:2).map(flagaHtml).join('')}
+    ${pelny?'':s.flagi.slice(2).map(f=>`<div class="flaga zamek">${waga(f[0])}<span class="lin"><b></b><b></b></span>${IK.zamek}<span class="sr">Flaga dostępna w pełnym raporcie</span></div>`).join('')}</div>
+    ${pelny?`<h2 style="--i:5">${T.pyt}</h2><ol class="pytania" style="--i:5">${s.pyt.map(p=>`<li>${p}</li>`).join('')}</ol>`
+    :`<div class="plat-karta" style="--i:5"><h3>Pełny raport <span>${CENA}</span></h3>
+      <ul><li>${IK.ptak}${n>2?`Pozostałe ${odm(n-2,'flaga','flagi','flag')} z wyjaśnieniami`:'Wszystkie flagi z wyjaśnieniami'}</li><li>${IK.ptak}${odm(s.pyt.length,'pytanie','pytania','pytań')} do ${T.kto}</li><li>${IK.ptak}Raport PDF do pobrania</li></ul>
+      <a class="btn glowny" href="#platnosc">Odblokuj pełny raport – ${CENA}</a>
+      <p class="pod">Wersja pokazowa – płatność jest symulowana, nic nie zostanie pobrane.</p></div>`}
+  </div>
+  <aside class="bok">
+    <div class="karta"><h3>Jak powstał ten wynik</h3><div class="przebieg">
+      <p><b>1. Analiza (OpenAI):</b> ${odm(n1,'flaga','flagi','flag')}</p>
+      <p><b>2. Weryfikacja (Claude):</b> ${bilans(s)}</p>
+      <p class="odrz">Odrzucona: <s>${s.odrz[0]}</s> – ${s.odrz[1]}.</p>
+      <p class="maly">W prototypie to przykład. W wersji docelowej oba przebiegi wykonują prawdziwe modele.</p></div></div>
+    <div class="karta"><h3>Zapis zgody</h3><dl class="dane"><dt>Raport</dt><dd>${r.id}</dd><dt>Zgody</dt><dd>${kiedy(r.zgoda,true)}</dd><dt>Adres IP</dt><dd>${IP}</dd><dt>Usunięcie</dt><dd>automatycznie ${zaIle(r)}</dd></dl></div>
+    <a class="tekst" href="#checklista">Darmowa checklista: ${T.lista.toLowerCase()}</a>
+  </aside></div>`;
+  if(pelny)$('#b-pdf').onclick=pobierzPdf;
+}
+
+/* płatność (symulowana) */
+function rysujPlatnosc(){
+  const r=biezacy(), s=SCEN[r.scen], el=$('#plat-tresc');
+  if(Q.get('stan')==='ok'&&!S.platPokazana){S.platPokazana=true;S.pelny=true;return sukces()}
+  if(czyPelny(r))return sukces(true);
+  const karta=Q.get('metoda')==='karta';
+  el.innerHTML=`<a class="wstecz" href="#wynik"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg>Wróć do wyniku</a>
+    <h1 tabindex="-1">Pełny raport</h1>
+    <div class="karta zam"><p><span class="maly">Raport ${r.id}</span><br>${r.wlasne?'Twoje ogłoszenie':s.tyt}</p><b>19,00 zł</b></div>
+    <form id="f-plat" novalidate>
+      <fieldset class="przel metody"><legend class="sr">Metoda płatności</legend>
+        <label><input type="radio" name="met" value="blik"${karta?'':' checked'}>BLIK</label>
+        <label><input type="radio" name="met" value="karta"${karta?' checked':''}>Karta</label></fieldset>
+      <div id="m-blik"${karta?' hidden':''}><label class="et" for="blik">Kod BLIK</label>
+        <input class="pole licz" id="blik" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" aria-describedby="blik-pod plat-blad">
+        <p class="pod" id="blik-pod">Wpisz dowolne 6 cyfr – w wersji pokazowej kod nie jest nigdzie wysyłany.</p></div>
+      <div id="m-karta"${karta?'':' hidden'}><p class="et" style="font-weight:650;margin:20px 0 6px">Karta testowa</p>
+        <div class="kartat"><span class="pl" aria-hidden="true"></span><p><b>•••• •••• •••• 4242</b><span class="maly">ważna do 12/29</span></p></div>
+        <p class="pod">W wersji docelowej pola karty wyświetla Stripe, więc dane karty nie trafiają na serwer aplikacji.</p></div>
+      <p class="blad" id="plat-blad" role="alert"></p>
+      <div class="dol"><button class="btn glowny" id="b-zaplac">Zapłać 19 zł</button>
+        <p class="pod">Wersja pokazowa – płatność jest symulowana, nic nie zostanie pobrane.</p></div>
+    </form>`;
+  $$('[name=met]',el).forEach(i=>i.onchange=()=>{$('#m-blik').hidden=i.value!=='blik';$('#m-karta').hidden=i.value!=='karta';$('#plat-blad').textContent=''});
+  $('#blik').oninput=e=>{const c=e.target.value.replace(/\D/g,'').slice(0,6);e.target.value=c.length>3?c.slice(0,3)+' '+c.slice(3):c;$('#plat-blad').textContent='';e.target.removeAttribute('aria-invalid')};
+  $('#f-plat').onsubmit=e=>{
+    e.preventDefault();
+    if($('[name=met]:checked').value==='blik'&&$('#blik').value.replace(/\D/g,'').length!==6){$('#plat-blad').textContent='Kod BLIK ma 6 cyfr.';$('#blik').setAttribute('aria-invalid','true');return $('#blik').focus()}
+    const b=$('#b-zaplac');b.disabled=true;b.textContent='Potwierdzanie płatności…';
+    setTimeout(()=>{
+      if(r.tymcz||r.wzor){if(r.tymcz){r.id=nowyId();delete r.tymcz;P.raporty.push(r);P.biez=r.id;S.biez=null}}
+      P.odbl[r.id]=true;zapisz();sukces();
+    },900);
+  };
+  function sukces(juz){
+    const rr=biezacy();
+    el.innerHTML=`<div class="sukces">${znak('ok',76)}<h1 tabindex="-1">${juz?'Raport jest odblokowany':'Zapłacono – raport odblokowany'}</h1>
+      <p class="lead">${juz?'Ten raport ma już pełną wersję.':'Płatność 19 zł była symulowana, nic nie zostało pobrane.'} Raport ${rr.id} czeka w „Moich raportach” do automatycznego usunięcia.</p>
+      <div class="akcje"><a class="btn glowny" href="#wynik">Otwórz pełny raport</a><button class="btn drugi" type="button" id="b-pdf2">Pobierz raport PDF</button></div></div>`;
+    $('#b-pdf2').onclick=pobierzPdf;$('h1',el).focus({preventScroll:true});
+  }
+}
+
+/* checklista */
+function rysujListe(){
+  const t=P.typ, k=t[0];
+  $('#cl-tyt').textContent=TYP[t].lista;
+  let i=0;
+  $('#cl-grupy').innerHTML=LISTY[t].map(g=>`<div class="grupa"><h2>${g[0]}</h2>${g[1].map(p=>{const id=k+(i++);return `<label class="punkt"><input type="checkbox" data-id="${id}"${P.lista[id]?' checked':''}><span>${p}</span></label>`}).join('')}</div>`).join('');
+  licznikListy();
+}
+function licznikListy(){
+  const b=$$('#cl-grupy input'), n=b.filter(x=>x.checked).length, kom=n===b.length;
+  $('#cl-licz').textContent=`${n} z ${b.length}`;$('#cl-pasek').style.width=n/b.length*100+'%';
+  $('#cl-ile').classList.toggle('komplet',kom);$('#cl-komplet').hidden=!kom;
+  $('#cl-komplet').innerHTML=IK.ptak+(P.typ==='auta'?'Wszystko sprawdzone. Teraz możesz rozmawiać o zaliczce.':'Wszystko sprawdzone. Teraz możesz rozmawiać o kaucji lub zadatku.');
+}
+$('#cl-grupy').onchange=e=>{P.lista[e.target.dataset.id]=e.target.checked;zapisz();licznikListy()};
+$('#cl-wyczysc').onclick=()=>{const k=P.typ[0],stare={...P.lista};Object.keys(P.lista).forEach(id=>{if(id[0]===k)delete P.lista[id]});zapisz();rysujListe();toast('Zaznaczenia wyczyszczone.','Cofnij',()=>{P.lista=stare;zapisz();rysujListe()})};
+
+/* moje raporty */
+function rysujRaporty(){
+  const l=raporty();
+  $('#rap-lista').innerHTML=l.length?l.map(r=>{const s=SCEN[r.scen],z=r.utw+TTL-Date.now();
+    return `<article class="karta rap">${znak(s.w,36)}<div><h3>${r.wlasne?(r.wlasne==='zdjęcia'?'Ogłoszenie ze zdjęć':esc(r.wlasne)):s.tyt}</h3>
+      <p class="meta"><b>${WER[s.w]}</b>, ${odm(s.flagi.length,'flaga','flagi','flag')} – ${czyPelny(r)?'pełny raport':'wersja darmowa'}</p>
+      <p class="meta">${kiedy(r.utw)}</p>
+      <p class="licznik${z<2*DZIEN?' blisko':''}">${IK.kosz}usunięcie ${zaIle(r)}</p></div>
+      <div class="akcje"><button class="tekst grozny" type="button" data-usun="${r.id}">Usuń teraz</button><a class="btn drugi maly-btn" href="#wynik" data-otworz="${r.id}">Otwórz</a></div></article>`}).join('')
+   :`<div class="karta pusto"><h2>Nie ma tu żadnych raportów</h2><p>Raporty znikają po 7 dniach albo wtedy, gdy je usuniesz.</p><a class="btn glowny" href="#start" style="width:auto">Sprawdź ogłoszenie</a>${P.ukryte.length?'<br><button class="tekst" type="button" id="b-przywroc" style="margin-top:8px">Przywróć przykładowe raporty</button>':''}</div>`;
+}
+$('#rap-lista').onclick=e=>{
+  const o=e.target.closest('[data-otworz]'), u=e.target.closest('[data-usun]');
+  if(o){P.biez=o.dataset.otworz;S.biez=null;S.pelny=false;zapisz()}
+  if(u){const id=u.dataset.usun, kopia=JSON.stringify([P.raporty,P.ukryte]);
+    P.raporty=P.raporty.filter(r=>r.id!==id);if(PRZYKLADY.some(p=>p.id===id))P.ukryte.push(id);zapisz();rysujRaporty();
+    toast('Raport usunięty.','Cofnij',()=>{[P.raporty,P.ukryte]=JSON.parse(kopia);zapisz();rysujRaporty()})}
+  if(e.target.id==='b-przywroc'){P.ukryte=[];zapisz();rysujRaporty()}
+};
+
+/* PDF: tekstowy, jsPDF + osadzona czcionka Archivo (polskie znaki); biblioteka i czcionki ładowane dopiero po kliknięciu */
+const JSPDF='https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js', JSPDF_SRI='sha384-GwHhSt8QjC7J+v0zZ0Flfho/T76YHEcCL9w4rvjTIUHauh6gWJeBSIi3vWXxNhtA';
+const FONT='https://cdn.jsdelivr.net/npm/@expo-google-fonts/archivo@0.2.3/Archivo_';
+let pdfZasoby;
+const b64=b=>{let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+function zaladujPdf(){
+  return pdfZasoby||(pdfZasoby=Promise.all([
+    new Promise((ok,zle)=>{const s=document.createElement('script');s.src=JSPDF;s.integrity=JSPDF_SRI;s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>zle(Error('biblioteka PDF'));document.head.append(s)}),
+    ...['400Regular','700Bold'].map(n=>fetch(FONT+n+'.ttf').then(r=>{if(!r.ok)throw Error('czcionka PDF');return r.arrayBuffer()}).then(b64))
+  ]).catch(e=>{pdfZasoby=null;throw e}));
+}
+async function zrobPdf(r){
+  const [,reg,bold]=await zaladujPdf(), s=SCEN[r.scen], T=TYP[s.typ];
+  const d=new jspdf.jsPDF({unit:'mm',format:'a4'});
+  d.addFileToVFS('a.ttf',reg);d.addFont('a.ttf','Archivo','normal');d.addFileToVFS('ab.ttf',bold);d.addFont('ab.ttf','Archivo','bold');
+  d.setLineHeightFactor(1.4);
+  const L=18,SZ=174,DOL=274,MM=.3528,TUSZ='#101B2D',SZARY='#5C6878';
+  const KOL={ok:['#DCF0E3','#1E8A4E','#0E3F25'],uwaga:['#FFF0C4','#F4B41A','#4A3000'],ryzyko:['#FBE4E0','#C8321F','#5E140D']}[s.w];
+  let y=18;
+  const font=(rozm,b,c)=>{d.setFont('Archivo',b?'bold':'normal');d.setFontSize(rozm);d.setTextColor(c||TUSZ)};
+  const wys=(t,rozm,w,b)=>{font(rozm,b);return d.splitTextToSize(t,w).length*rozm*MM*1.4};
+  const miejsce=h=>{if(y+h>DOL){d.addPage();y=20}};
+  const pisz=(t,{x=L,rozm=10,b=false,c,w=SZ-(x-L),po=2}={})=>{const h=wys(t,rozm,w,b);miejsce(h);font(rozm,b,c);d.text(d.splitTextToSize(t,w),x,y,{baseline:'top'});y+=h+po};
+  const sekcja=t=>{miejsce(24);y+=5;pisz(t,{rozm:13,b:true,po:1.5});d.setDrawColor('#D4DBE2');d.setLineWidth(.3);d.line(L,y,L+SZ,y);y+=4};
+  const znakPdf=(cx,cy,R)=>{
+    d.setFillColor(KOL[1]);d.setLineCap('round');d.setLineJoin('round');
+    if(s.w==='ok'){d.circle(cx,cy,R,'F');d.setDrawColor('#FFFFFF');d.setLineWidth(R*.2);d.lines([[R*.32,R*.32],[R*.6,-R*.66]],cx-R*.46,cy+R*.04,[1,1],'S')}
+    if(s.w==='uwaga'){d.triangle(cx,cy-R,cx+R*1.08,cy+R*.86,cx-R*1.08,cy+R*.86,'F');d.setDrawColor('#2E1F00');d.setLineWidth(R*.2);d.line(cx,cy-R*.3,cx,cy+R*.25);d.setFillColor('#2E1F00');d.circle(cx,cy+R*.58,R*.11,'F')}
+    if(s.w==='ryzyko'){const a=R*.414,k=R-a;d.lines([[2*a,0],[k,k],[0,2*a],[-k,k],[-2*a,0],[-k,-k],[0,-2*a],[k,-k]],cx-a,cy-R,[1,1],'F',true);d.setDrawColor('#FFFFFF');d.setLineWidth(R*.2);const q=R*.36;d.line(cx-q,cy-q,cx+q,cy+q);d.line(cx+q,cy-q,cx-q,cy+q)}
+  };
+  // nagłówek
+  d.setFillColor('#1E8A4E');d.circle(L+2,y+3,2,'F');d.setFillColor('#F4B41A');d.triangle(L+7,y+1,L+9.2,y+5,L+4.8,y+5,'F');
+  d.setFillColor('#C8321F');d.lines([[1.7,0],[1.15,1.15],[0,1.7],[-1.15,1.15],[-1.7,0],[-1.15,-1.15],[0,-1.7],[1.15,-1.15]],L+11.15,y+1,[1,1],'F',true);
+  font(17,true);d.text('Baczny',L+17,y,{baseline:'top'});
+  font(9,false,SZARY);d.text(['Raport z analizy ogłoszenia','nr '+r.id+', '+kiedy(r.utw)],L+SZ,y,{baseline:'top',align:'right'});
+  y+=11;d.setDrawColor(TUSZ);d.setLineWidth(.5);d.line(L,y,L+SZ,y);y+=7;
+  // ogłoszenie
+  pisz(r.wlasne?'Ogłoszenie przykładowe: '+s.tyt:s.tyt,{rozm:13,b:true,po:1});
+  pisz('Cena z ogłoszenia: '+s.cena+(r.wlasne?'':'     Źródło: '+s.link.replace('https://','')),{rozm:9.5,c:SZARY,po:5});
+  // werdykt
+  const hu=wys(s.uz,10.5,SZ-16), hp=s.plusy?s.plusy.length*5.2+2:0, hw=10+16+hu+hp+6;
+  d.setFillColor(KOL[0]);d.roundedRect(L,y,SZ,hw,3.5,3.5,'F');
+  znakPdf(L+15,y+15,7.5);
+  font(9,false,KOL[2]);d.text('Werdykt',L+27,y+7.2,{baseline:'top'});
+  font(22,true,KOL[2]);d.text(WER[s.w],L+27,y+11.8,{baseline:'top'});
+  const yPo=y+hw+6;y+=27;pisz(s.uz,{x:L+8,rozm:10.5,c:KOL[2],w:SZ-16,po:2});
+  (s.plusy||[]).forEach(p=>{font(9.5,false,KOL[2]);d.text('+  '+p,L+8,y,{baseline:'top'});y+=5.2});
+  y=yPo;
+  // flagi
+  sekcja('Flagi ('+s.flagi.length+')');
+  s.flagi.forEach((f,i)=>{
+    const W=SZ-8, h=6+wys(f[2],11.5,W,true)+2*(4.5+1)+wys(f[3],10,W)+wys(f[4],10,W)+10;
+    miejsce(h);
+    const kol=f[0]===3?'#C8321F':f[0]===2?'#D99A00':'#5C6878';
+    [0,1,2].forEach(j=>{d.setFillColor(j<f[0]?kol:'#CBD3DB');d.rect(L+j*1.9,y+3.2-(j+1)*1,1.2,(j+1)*1+.2,'F')});
+    font(8.5,true,f[0]===3?'#A1261B':f[0]===2?'#734A00':'#465367');d.text('Waga: '+WAGA[f[0]],L+7,y,{baseline:'top'});
+    font(8.5,false,SZARY);d.text(ZR[f[1]],L+SZ,y,{baseline:'top',align:'right'});
+    y+=5.5;pisz((i+1)+'. '+f[2],{rozm:11.5,b:true,po:1.5});
+    pisz('Dlaczego to ważne',{x:L+8,rozm:8.5,b:true,c:SZARY,po:.3});pisz(f[3],{x:L+8,po:1.5});
+    pisz('Co sprawdzić',{x:L+8,rozm:8.5,b:true,c:SZARY,po:.3});pisz(f[4],{x:L+8,po:3});
+    if(i<s.flagi.length-1){d.setDrawColor('#E4E9ED');d.setLineWidth(.2);d.line(L,y,L+SZ,y);y+=4}
+  });
+  // pytania
+  sekcja(T.pyt);
+  s.pyt.forEach((p,i)=>{miejsce(7);font(10,true,SZARY);d.text((i+1)+'.',L,y,{baseline:'top'});pisz(p,{x:L+7,po:1.8})});
+  // przebieg
+  const n1=s.flagi.filter(f=>f[1]!=='dodana').length+1;
+  sekcja('Jak powstał ten wynik');
+  pisz('1. Analiza (OpenAI): '+odm(n1,'flaga','flagi','flag')+' na wstępnej liście.');
+  pisz('2. Weryfikacja drugim modelem (Claude): '+bilans(s)+'.');
+  pisz('Odrzucona flaga: „'+s.odrz[0]+'” – '+s.odrz[1]+'.',{c:'#465367'});
+  // zgoda i zastrzeżenia
+  sekcja('Zapis zgody');
+  [['Data i godzina zgód',kiedy(r.zgoda,true)],['Adres IP','83.24.xxx.xxx (przykładowy)'],['Zakres','regulamin i polityka prywatności (wersja 1.0, przykładowa); świadomość, że raport tworzy AI i ma charakter informacyjny'],['Usunięcie danych','automatycznie po 7 dniach: '+kiedy(r.utw+TTL)]]
+    .forEach(([a,b])=>{const h=wys(b,10,SZ-44);miejsce(h);font(10,false,SZARY);d.text(a,L,y,{baseline:'top'});pisz(b,{x:L+44,po:1.5})});
+  sekcja('Ważne');
+  pisz(NOTA_AI+' Decyzję o zakupie lub wpłacie podejmujesz samodzielnie.');
+  pisz('Wersja pokazowa. '+NOTA_PROTO,{c:'#465367'});
+  // stopki
+  const str=d.getNumberOfPages();
+  for(let i=1;i<=str;i++){d.setPage(i);d.setDrawColor('#D4DBE2');d.setLineWidth(.3);d.line(L,283,L+SZ,283);font(8,false,SZARY);
+    d.text('Baczny – raport nr '+r.id+'. Raport wygenerowany przez AI, ma charakter informacyjny.',L,285.5,{baseline:'top'});
+    d.text('Strona '+i+' z '+str,L+SZ,285.5,{baseline:'top',align:'right'})}
+  return d;
+}
+async function pobierzPdf(e){
+  const b=e.currentTarget, napis=b.textContent, r=biezacy();
+  b.disabled=true;b.textContent='Przygotowuję PDF…';
+  try{(await zrobPdf(r)).save('Baczny-raport-'+r.id+'.pdf');toast('Raport PDF zapisany.')}
+  catch(x){ // zapas bez sieci: drukowanie raportu z okna przeglądarki
+    if(location.hash!=='#wynik'){location.hash='#wynik';await new Promise(f=>setTimeout(f,60))}
+    $$('#wynik details').forEach(dt=>dt.open=true);toast('Nie udało się pobrać czcionki do PDF. Wybierz „Zapisz jako PDF” w oknie drukowania.');setTimeout(()=>print(),400)}
+  b.disabled=false;b.textContent=napis;
+}
+
+/* trasy */
+const EKRANY={start:0,zgody:rysujZgody,analiza:rysujAnalize,wynik:rysujWynik,platnosc:rysujPlatnosc,checklista:rysujListe,raporty:rysujRaporty};
+function trasa(){
+  let h=location.hash.slice(1), cel=null;
+  if(h==='jak'){cel=h;h='start'}
+  if(!(h in EKRANY))h='start';
+  if(h!=='analiza'){clearInterval(S.timer);clearTimeout(S.timer)}
+  $$('.ekran').forEach(e=>e.classList.toggle('akt',e.id===h));
+  $$('.gora nav a').forEach(a=>{const m=a.getAttribute('href')==='#'+(h==='checklista'||h==='raporty'?h:'start');m?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  EKRANY[h]&&EKRANY[h]();
+  if(cel)$('#'+cel)?.scrollIntoView();else scrollTo(0,0);
+  $('#'+h+' h1')?.focus({preventScroll:true});
+}
+/* parametry do linkowania stanów: ?typ=auta|mieszkania  ?w=ok|uwaga|ryzyko  ?pelny=1 */
+if(TYP[Q.get('typ')])P.typ=Q.get('typ');
+if(WER[Q.get('w')]){S.biez=tymczasowy(scenDla(P.typ,Q.get('w')));S.pelny=Q.get('pelny')==='1'}
+else if(Q.get('pelny')==='1'){S.biez=tymczasowy(scenDla(P.typ,'ryzyko'));S.pelny=true}
+ustawTyp(P.typ,false);
+addEventListener('hashchange',trasa);trasa();
+/* samosprawdzenie PDF: ?test=pdf wstawia gotowy plik (base64) do ukrytego elementu #pdf-test */
+if(Q.get('test')==='pdf')zrobPdf(biezacy()).then(d=>d.output('datauristring'),e=>'BLAD '+e).then(t=>{const p=document.createElement('pre');p.id='pdf-test';p.hidden=true;p.textContent=t;document.body.append(p)});
+</script>
+</body>
+</html>
