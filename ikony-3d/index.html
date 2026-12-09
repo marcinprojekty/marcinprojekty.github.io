@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>Zestaw ikon 3D: kawiarnia (projekt przykładowy)</title>
+<style>
+:root{--tlo:#fff;--kafel:#ECEEF1;--tusz:#1F2328;--szary:#5F6772;--akcent:#0B8377;--linia:#E1E4E8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tlo);color:var(--tusz);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1160px;margin:0 auto;padding:56px 24px 72px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px}
+.lead{color:var(--szary);max-width:60ch;margin:0;font-size:18px}
+.fakty{display:flex;flex-wrap:wrap;gap:8px 28px;list-style:none;margin:28px 0 40px;padding:18px 0;border-block:1px solid var(--linia);color:var(--szary);font-size:15px}
+.fakty b{color:var(--tusz);font-weight:600}
+.siatka{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px;list-style:none;margin:0;padding:0}
+figure{margin:0}
+.kafel{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:var(--kafel);cursor:pointer;transition:transform .18s ease-out,box-shadow .18s ease-out}
+.kafel img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kafel .hover{opacity:0;transition:opacity .18s ease-out}
+.kafel:hover,.kafel:focus-visible{transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(31,35,40,.45)}
+.kafel:hover .hover,.kafel:focus .hover{opacity:1}
+.kafel:focus-visible{outline:2.5px solid var(--tusz);outline-offset:3px}
+figcaption{padding:12px 2px 0;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+figcaption b{font-weight:600;display:block}
+figcaption span{color:var(--szary);font-size:14px}
+.wariant{color:var(--akcent);font-size:13px;white-space:nowrap}
+footer{margin-top:48px;color:var(--szary);font-size:14px}
+@media (max-width:900px){.siatka{grid-template-columns:repeat(2,1fr);gap:22px 14px}main{padding:36px 16px 56px}.kafel{border-radius:16px}figcaption{flex-direction:column;gap:2px}}
+@media (prefers-reduced-motion:reduce){.kafel,.kafel .hover{transition:none}.kafel:hover,.kafel:focus-visible{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Zestaw ikon 3D: kawiarnia</h1>
+  <p class="lead">Projekt przykładowy. Osiem realistycznych ikon produktów zrobionych w Blenderze: jedna perspektywa, jedno światło i jeden kolor akcentu. Najedź na ikonę albo jej dotknij, żeby zobaczyć wersję hover.</p>
+  <ul class="fakty">
+    <li><b>8 ikon</b>, każda w 2 wersjach</li>
+    <li><b>512 px</b>, PNG i WebP</li>
+    <li><b>3 warianty</b> kubka z jednego modelu</li>
+    <li><b>Blender</b>, plik źródłowy w komplecie</li>
+  </ul>
+  <ul class="siatka">
+    <li><figure><div class="kafel" tabindex="0"><img src="ikony/kubek-bialy.webp" width="512" height="512" alt="Kubek na wynos z białego papieru z opaską kraft"><img class="hover" src="ikony/kubek-bialy-hover.webp" width="512" height="512" alt=""></div><figcaption><div><b>Kubek na wynos</b><span>biały papier</span></div><span class="wariant">wariant 1 z 3</span></figcaption></figure></li>
+    <li><figure><div class="kafel" tabindex="0"><img src="ikony/kubek-kraft.webp" width="512" height="512" alt="Kubek na wynos z papieru kraft z falistą opaską"><img class="hover" src="ikony/kubek-kraft-hover.webp" width="512" height="512" alt=""></div><figcaption><div><b>Kubek na wynos</b><span>kraft, opaska falista</span></div><span class="wariant">wariant 2 z 3</span></figcaption></figure></li>
+    <li><figure><div class="kafel" tabindex="0"><img src="ikony/kubek-czarny.webp" width="512" height="512" alt="Kubek na wynos, czarny mat"><img class="hover" src="ikony/kubek-czarny-hover.webp" width="512" height="512" alt=""></div><figcaption><div><b>Kubek na wynos</b><span>czarny mat</span></div><span class="wariant">wariant 3 z 3</span></figcaption></figure></li>
+    <li><figure><div class="kafel" tabindex="0"><img src="ikony/filizanka.webp" width="512" height="512" alt="Filiżanka z kawą na spodku"><img class="hover" src="ikony/filizanka-hover.webp" width="512" height="512" alt=""></div><figcaption><div><b>Filiżanka</b><span>ceramika</span></div></figcaption></figure></li>
+    <li><figure><div class="kafel" tabindex="0"><img src="ikony/kawiarka.webp" width="512" height="512" alt="Aluminiowa kawiarka"><img class="hover" src="ikony/kawiarka-hover.webp" width="512" height="512" alt=""></div><figcaption><div><b>Kawiarka</b><span>aluminium</span></div></figcaption></figure></li>
+    <li><figure><div class="kafel" tabindex="0"><img src="ikony/dripper.webp" width="512" height="512" alt="Ceramiczny dripper na szklanym serwerze z kawą"><img class="hover" src="ikony/dripper-hover.webp" width="512" height="512" alt=""></div><figcaption><div><b>Dripper z serwerem</b><span>ceramika, szkło</span></div></figcaption></figure></li>
+    <li><figure><div class="kafel" tabindex="0"><img src="ikony/french-press.webp" width="512" height="512" alt="French press ze szkła i stali"><img class="hover" src="ikony/french-press-hover.webp" width="512" height="512" alt=""></div><figcaption><div><b>French press</b><span>szkło, stal</span></div></figcaption></figure></li>
+    <li><figure><div class="kafel" tabindex="0"><img src="ikony/torebka-kawy.webp" width="512" height="512" alt="Papierowa torebka kawy z etykietą i trzema ziarnami obok"><img class="hover" src="ikony/torebka-kawy-hover.webp" width="512" height="512" alt=""></div><figcaption><div><b>Torebka kawy</b><span>papier</span></div></figcaption></figure></li>
+  </ul>
+  <footer>Projekt przykładowy. Modele, materiały i rendery: Blender (Cycles).</footer>
+</main>
+</body>
+</html>
