@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marcin – projekty: strony, aplikacje webowe, Excel</title>
-<meta name="description" content="Działające dema projektów: salon Lamborghini w 3D, konfigurator 3D, generator ofert PDF, strony firmowe, raporty w Excelu, gra przeglądarkowa i projekty UI w Figmie. Strony, aplikacje webowe i automatyzacje dla małych firm.">
+<meta name="description" content="Działające projekty przykładowe: salon Lamborghini w 3D, konfiguratory 3D, aplikacje na telefon, sklep z kasą, strony z rezerwacją, generator ofert PDF, Arkusze Google z automatami i projekty UI w Figmie.">
 <meta property="og:title" content="Marcin – projekty">
 <meta property="og:description" content="Działające dema: konfigurator 3D, generator ofert PDF, strony firmowe, raporty w Excelu.">
 <meta property="og:image" content="img-konfigurator-3d.jpg">
@@ -61,6 +61,26 @@
   .card .links { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
   .card .links a { font-size: 14px; padding: 8px 14px; }
 
+  .jump { margin: 28px 0 22px; }
+  .jump ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .jump a { font-weight: 700; font-size: 16px; text-decoration: none; border-bottom: 2px solid var(--line); padding-bottom: 2px; }
+  .jump a:hover { border-color: var(--accent); }
+
+  section.cat { padding: 40px 0 18px; scroll-margin-top: 12px; }
+  .cat-head { display: flex; align-items: baseline; gap: 14px; border-top: 2px solid var(--ink); padding-top: 14px; margin-bottom: 4px; }
+  .cat-head .num { font-weight: 800; font-size: 14px; letter-spacing: .08em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .cat-head h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.015em; line-height: 1.1; margin: 0; }
+  .cat-head .count { margin-left: auto; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .cat .lead { max-width: 62ch; }
+
+  @media (min-width: 900px) {
+    .grid.top { grid-template-columns: repeat(6, 1fr); }
+    .grid.top .card { grid-column: span 2; }
+    .grid.top .card.big { grid-column: span 3; }
+    .grid.top .card.big h3 { font-size: 23px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card .shot img { transition: none; } .card:hover .shot img { transform: none; } }
+
   .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
   .how div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   .how b { display: block; margin-bottom: 4px; }
@@ -85,29 +105,57 @@
 <main class="wrap">
   <section class="hero">
     <h1>Strony, aplikacje webowe i&nbsp;arkusze, które oszczędzają czas</h1>
-    <p>Tworzę narzędzia dla małych firm: konfiguratory produktów, generatory ofert, strony firmowe, raporty w Excelu i automatyzacje. Poniżej są działające dema – można je klikać, zmieniać dane i sprawdzić, jak działają na telefonie.</p>
+    <p>Tworzę narzędzia dla małych firm: konfiguratory produktów, generatory ofert, strony firmowe, raporty w Excelu i automatyzacje. Poniżej są działające projekty przykładowe – można je klikać, zmieniać dane i sprawdzić, jak działają na telefonie.</p>
     <div class="actions">
-      <a class="btn primary" href="#projekty">Zobacz projekty</a>
+      <a class="btn primary" href="#najlepsze">Zobacz projekty</a>
       <a class="btn ghost" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów przez Useme</a>
     </div>
     <ul class="skills" aria-label="Technologie">
-      <li>JavaScript</li><li>HTML / CSS</li><li>three.js (3D)</li><li>WordPress</li><li>WooCommerce</li><li>Excel i Arkusze Google</li><li>Apps Script</li><li>PDF</li><li>SEO</li><li>Figma</li><li>UI / UX</li>
+      <li>JavaScript</li><li>HTML / CSS</li><li>three.js (3D)</li><li>WordPress</li><li>WooCommerce</li><li>Excel i Arkusze Google</li><li>Power BI</li><li>Apps Script</li><li>PDF</li><li>SEO</li><li>Figma</li><li>UI / UX</li>
     </ul>
-    <p class="note">Wszystkie projekty poniżej to dema z fikcyjnymi danymi i nazwami firm – pokazują, jak działa gotowe rozwiązanie.</p>
+    <nav class="jump" aria-label="Kategorie projektów"><ul>
+      <li><a href="#najlepsze">Najlepsze projekty</a></li>
+      <li><a href="#strony">Strony internetowe</a></li>
+      <li><a href="#aplikacje">Aplikacje webowe</a></li>
+      <li><a href="#konfiguratory">Konfiguratory, kalkulatory i 3D</a></li>
+      <li><a href="#arkusze">Arkusze, raporty i e-maile</a></li>
+      <li><a href="#ui">Projekty UI – Figma i prototypy</a></li>
+    </ul></nav>
+    <p class="note">Wszystkie projekty poniżej to projekty przykładowe z fikcyjnymi danymi i nazwami firm – pokazują, jak działa gotowe rozwiązanie.</p>
   </section>
 
-  <section id="projekty" aria-labelledby="proj-h">
-    <h2 id="proj-h">Projekty</h2>
-    <p class="lead">Kliknij „Otwórz demo”, żeby przetestować w przeglądarce.</p>
-    <div class="grid">
+  <section id="najlepsze" class="cat" aria-labelledby="najlepsze-h">
+    <div class="cat-head"><span class="num">01</span><h2 id="najlepsze-h">Najlepsze projekty</h2><span class="count">5</span></div>
+    <p class="lead">Od tych warto zacząć: 3D w przeglądarce, aplikacje dla firm i zamawianie części z rysunku.</p>
+    <div class="grid top">
 
-      <article class="card">
+      <article class="card big">
         <a class="shot" href="obroty/"><img src="img-obroty.jpg" alt="Strona salonu aut sportowych Obroty z modelem 3D Lamborghini Aventador SVJ na laptopie i telefonie" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Salon Lamborghini w 3D</h3>
           <p>Strona salonu aut sportowych z prawdziwymi modelami 3D do obracania. Konfigurator lakieru, felg i zacisków z ceną i ratą leasingu, dźwięk odpalenia V12 zgrany z obrotomierzem i galeria zdjęć z plenerów odsłaniana przy przewijaniu.</p>
           <ul class="tags"><li>3D w przeglądarce</li><li>konfigurator</li><li>animacje</li></ul>
           <div class="links"><a class="btn primary" href="obroty/">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card big">
+        <a class="shot" href="prognoza-gotowki/"><img src="img-prognoza-gotowki.jpg" alt="Panel gotówki firmy: saldo łączne i dwóch rachunków, alert progu, wykres prognozy na 13 tygodni i harmonogram rat" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Panel gotówki i prognoza na 13 tygodni</h3>
+          <p>Salda dwóch rachunków firmowych, najbliższe płatności i alert, gdy prognoza spada poniżej progu. Import wyciągów CSV i MT940 z kontrolą salda, rejestr leasingów i kredytów z ratami w prognozie, a rata zapłacona przelewem liczy się tylko raz. Widok tygodniowy i dzienny, role właściciel i administracja, eksport CSV.</p>
+          <ul class="tags"><li>aplikacja webowa</li><li>finanse firmy</li><li>import wyciągów</li></ul>
+          <div class="links"><a class="btn primary" href="prognoza-gotowki/">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="czesci-do-plugow/"><img src="img-czesci-zamienne.jpg" alt="Sklep z częściami do pługów: rysunek pługa z klikanymi częściami, lista części z cenami i zamówienie" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Zamawianie części zamiennych online</h3>
+          <p>Klient wybiera markę pługa, klika część na rysunku i od razu widzi pasujące zamienniki z ceną. Komplet części na sezon liczony na liczbę korpusów, kalkulator oszczędności na hektar, konfigurator agregatu z ceną, ceny dla dealera i wersja niemiecka. Zamówienie trafia do działu części bez dzwonienia.</p>
+          <ul class="tags"><li>katalog części</li><li>B2B</li><li>kalkulator</li><li>PL / DE</li></ul>
+          <div class="links"><a class="btn primary" href="czesci-do-plugow/">Otwórz demo</a></div>
         </div>
       </article>
 
@@ -122,14 +170,22 @@
       </article>
 
       <article class="card">
-        <a class="shot" href="prognoza-gotowki/"><img src="img-prognoza-gotowki.jpg" alt="Panel gotówki firmy: saldo łączne i dwóch rachunków, alert progu, wykres prognozy na 13 tygodni i harmonogram rat" loading="lazy" width="960" height="600"></a>
+        <a class="shot" href="probki/grzadki-3d/"><img src="img-grzadki-3d.jpg" alt="Konfigurator 3D drewnianej grządki podwyższonej z wyborem wymiarów, drewna i ceną" loading="lazy" width="960" height="600"></a>
         <div class="body">
-          <h3>Panel gotówki i prognoza na 13 tygodni</h3>
-          <p>Salda dwóch rachunków firmowych, najbliższe płatności i alert, gdy prognoza spada poniżej progu. Import wyciągów CSV i MT940 z kontrolą salda, rejestr leasingów i kredytów z ratami w prognozie, a rata zapłacona przelewem liczy się tylko raz. Widok tygodniowy i dzienny, role właściciel i administracja, eksport CSV.</p>
-          <ul class="tags"><li>aplikacja webowa</li><li>finanse firmy</li><li>import wyciągów</li></ul>
-          <div class="links"><a class="btn primary" href="prognoza-gotowki/">Otwórz demo</a></div>
+          <h3>Konfigurator 3D grządek na wymiar</h3>
+          <p>Grządka zbudowana z pojedynczych desek zmienia się od razu po wyborze wymiaru, drewna, koloru i dodatków, a cena przelicza się na bieżąco. Wybrany wariant trafia do zapytania, oferta zapisuje się jako PDF, a właściciel ma prosty panel cen i zapytań.</p>
+          <ul class="tags"><li>3D w przeglądarce</li><li>konfigurator</li><li>wycena na żywo</li></ul>
+          <div class="links"><a class="btn primary" href="probki/grzadki-3d/">Otwórz demo</a></div>
         </div>
       </article>
+
+    </div>
+  </section>
+
+  <section id="strony" class="cat" aria-labelledby="strony-h">
+    <div class="cat-head"><span class="num">02</span><h2 id="strony-h">Strony internetowe</h2><span class="count">10</span></div>
+    <p class="lead">Strony firmowe i sprzedażowe z rezerwacją, wyszukiwarką, kalkulatorem albo formularzem zamówienia.</p>
+    <div class="grid">
 
       <article class="card">
         <a class="shot" href="willa.html"><img src="img-willa.jpg" alt="Strona luksusowej willi na wynajem z basenem nad morzem" loading="lazy" width="960" height="600"></a>
@@ -172,6 +228,16 @@
       </article>
 
       <article class="card">
+        <a class="shot" href="probki/kancelaria/"><img src="img-kancelaria.jpg" alt="Minimalistyczna strona kancelarii radcy prawnego z logo typograficznym" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Strona i logo kancelarii</h3>
+          <p>Minimalistyczna, biznesowa strona radcy prawnego: główna, o mnie, specjalizacje, blog i kontakt z RODO. Do tego logo typograficzne z mini księgą znaku – wersje logo, kolory, czcionki i wizytówka. Układ w sekcjach gotowych do odtworzenia w WordPressie.</p>
+          <ul class="tags"><li>strona firmowa</li><li>logo</li><li>księga znaku</li></ul>
+          <div class="links"><a class="btn primary" href="probki/kancelaria/">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
         <a class="shot" href="maszyny.html"><img src="img-maszyny.png" alt="Strona dla producentów maszyn rolniczych z kalkulatorem doboru do ciągnika" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Katalog i kalkulator dla producenta maszyn</h3>
@@ -182,32 +248,12 @@
       </article>
 
       <article class="card">
-        <a class="shot" href="ikony-3d/"><img src="img-ikony-3d.jpg" alt="Zestaw realistycznych ikon 3D produktów kawiarni w wersji zwykłej i hover" loading="lazy" width="960" height="600"></a>
+        <a class="shot" href="probki/akademia-szkolen/"><img src="img-akademia-szkolen.jpg" alt="Moduł szkoleń: lista terminów z wolnymi miejscami i zapis z płatnością" loading="lazy" width="960" height="600"></a>
         <div class="body">
-          <h3>Zestaw ikon 3D produktów</h3>
-          <p>Realistyczne ikony produktów z jednej sceny w Blenderze: ta sama perspektywa, światło i jasne tło w całym zestawie. Każda ikona ma wersję zwykłą i hover, a warianty (papier, kraft, czarny mat) powstają z jednego modelu przez zmianę materiału.</p>
-          <ul class="tags"><li>Blender</li><li>3D</li><li>WebP</li></ul>
-          <div class="links"><a class="btn primary" href="ikony-3d/">Otwórz projekt</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="shot" href="konfigurator-3d.html"><img src="img-konfigurator-3d.jpg" alt="Konfigurator 3D zestawu automatów z modułami" loading="lazy" width="960" height="600"></a>
-        <div class="body">
-          <h3>Konfigurator 3D produktu</h3>
-          <p>Klient składa zestaw z modułów (terminal, skrytki, szuflady, roleta), zmienia ich liczbę i kolory, obraca model myszą lub palcem. Wymiary liczą się na bieżąco, a konfigurację można zapisać jako obraz PNG i plik JSON.</p>
-          <ul class="tags"><li>three.js</li><li>WebGL</li><li>JavaScript</li></ul>
-          <div class="links"><a class="btn primary" href="konfigurator-3d.html">Otwórz demo</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="shot" href="generator-ofert.html"><img src="img-generator-ofert.jpg" alt="Generator ofert PDF z wyborem spółki i tabelą pozycji" loading="lazy" width="960" height="600"></a>
-        <div class="body">
-          <h3>Generator ofert PDF</h3>
-          <p>Wybór spółki wystawiającej (logo i dane zmieniają się automatycznie), pozycje z różnymi stawkami VAT, sumy netto/brutto i kwota słownie. Gotowa oferta w PDF jednym kliknięciem.</p>
-          <ul class="tags"><li>JavaScript</li><li>PDF</li><li>formularze</li></ul>
-          <div class="links"><a class="btn primary" href="generator-ofert.html">Otwórz demo</a></div>
+          <h3>Zapisy na szkolenia z płatnością</h3>
+          <p>Lista szkoleń z terminami, cenami i liczbą wolnych miejsc, strona szkolenia z programem, sylwetki prowadzących i zapis w kilku krokach z kodem rabatowym, BLIK-iem lub przelewem. Panel biura pokazuje obłożenie, uczestników i płatności.</p>
+          <ul class="tags"><li>zapisy online</li><li>płatności</li><li>panel biura</li></ul>
+          <div class="links"><a class="btn primary" href="probki/akademia-szkolen/">Otwórz demo</a></div>
         </div>
       </article>
 
@@ -232,12 +278,166 @@
       </article>
 
       <article class="card">
-        <a class="shot" href="raport-dzienny-sklepow.xlsx"><img src="img-raport.jpg" alt="Raport dzienny sklepów w Excelu – podsumowanie miesiąca" loading="lazy" width="960" height="600"></a>
+        <a class="shot" href="probki/loteria-vue/"><img src="img-loteria-vue.jpg" alt="Strona loterii promocyjnej Rześkie Lato z odliczaniem i formularzem paragonu" loading="lazy" width="960" height="600"></a>
         <div class="body">
-          <h3>Raport dzienny sklepów (Excel)</h3>
-          <p>Arkusz dla właściciela kilku sklepów: dzienne wydatki na Meta Ads i sprzedaż z WooCommerce, automatyczne ROAS, CPA i udział reklam w sprzedaży oraz podsumowanie miesiąca i koszty z wyciągu.</p>
-          <ul class="tags"><li>Excel</li><li>formuły</li><li>raporty</li></ul>
-          <div class="links"><a class="btn primary" href="raport-dzienny-sklepow.xlsx" download>Pobierz plik .xlsx</a></div>
+          <h3>Strona loterii promocyjnej (Vue)</h3>
+          <p>Strona akcji z paragonem: odliczanie do startu, nagrody, formularz zgłoszenia z walidacją, lista laureatów i regulamin. Strona ma trzy stany: przed startem, w trakcie i po zakończeniu akcji.</p>
+          <ul class="tags"><li>Vue</li><li>formularz</li><li>loteria</li></ul>
+          <div class="links"><a class="btn primary" href="probki/loteria-vue/">Otwórz demo</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="aplikacje" class="cat" aria-labelledby="aplikacje-h">
+    <div class="cat-head"><span class="num">03</span><h2 id="aplikacje-h">Aplikacje webowe</h2><span class="count">8</span></div>
+    <p class="lead">Narzędzia, które działają w przeglądarce i na telefonie – z panelem właściciela, płatnościami i zapisem danych.</p>
+    <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="probki/wymiana-aut/"><img src="img-wymiana-aut.jpg" alt="Aplikacja Przesiadka do wymiany aut: karty samochodów przesuwane palcem i dopasowanie" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Aplikacja do wymiany aut</h3>
+          <p>Karty aut przesuwa się palcem, przy wzajemnym zainteresowaniu pojawia się dopasowanie, a potem rozmowa z propozycją wymiany i dopłaty. Kolejność kart liczy się z preferencji obu stron. Do tego rejestracja z kodem SMS, pakiety płatne i panel administratora.</p>
+          <ul class="tags"><li>aplikacja mobilna (PWA)</li><li>dopasowanie</li><li>panel admina</li></ul>
+          <div class="links"><a class="btn primary" href="probki/wymiana-aut/">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="probki/analiza-ogloszen/"><img src="img-analiza-ogloszen.jpg" alt="Aplikacja Baczny: sprawdzanie ogłoszenia auta lub mieszkania z werdyktem i listą flag" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Sprawdzanie ogłoszeń przed zaliczką</h3>
+          <p>Użytkownik wkleja link do ogłoszenia auta albo mieszkania i dostaje werdykt, listę flag i pytania do sprzedającego. Zgody z zapisem daty, płatny pełny raport w PDF, darmowa checklista i „Moje raporty” z automatycznym usunięciem po 7 dniach.</p>
+          <ul class="tags"><li>aplikacja webowa</li><li>raport PDF</li><li>płatności</li></ul>
+          <div class="links"><a class="btn primary" href="probki/analiza-ogloszen/">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="probki/planer-finansow/"><img src="img-planer-finansow.jpg" alt="Planer domowych finansów Słoik: pulpit z budżetem miesiąca i dziennym limitem" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Planer domowych finansów</h3>
+          <p>Po trzech pytaniach aplikacja układa budżet, a pulpit pokazuje, ile zostało do końca miesiąca i ile można bezpiecznie wydać dziennie. Wydatek w trzy stuknięcia, limity, cele, stałe opłaty i rozliczenia domowników. Plany Darmowy / Plus / Rodzina i panel właściciela.</p>
+          <ul class="tags"><li>aplikacja webowa (PWA)</li><li>budżet</li><li>subskrypcje</li></ul>
+          <div class="links"><a class="btn primary" href="probki/planer-finansow/">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="probki/towarzysze-podrozy/"><img src="img-towarzysze-podrozy.jpg" alt="Portal Po drodze z ogłoszeniami podróży, wyszukiwarką i filtrami" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Portal ogłoszeń – towarzysze podróży</h3>
+          <p>Ogłoszenia z wyszukiwarką i filtrami (kierunek, termin, budżet, styl podróży), strona podróży ze zgłoszeniem chęci dołączenia, dodawanie ogłoszenia w trzech krokach, wiadomości, oceny organizatorów oraz panel użytkownika i administratora.</p>
+          <ul class="tags"><li>portal</li><li>wyszukiwarka i filtry</li><li>panel admina</li></ul>
+          <div class="links"><a class="btn primary" href="probki/towarzysze-podrozy/">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="probki/wyroznienia/"><img src="img-wyroznienia.jpg" alt="Sprzedaż wyróżnień postów w grupie ogłoszeń: kalendarz wolnych terminów i płatność" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Sprzedaż wyróżnień postów</h3>
+          <p>Cała ścieżka zakupu: link do posta, wybór czasu i dnia startu (kalendarz pokazuje tylko wolne miejsca), BLIK albo karta i potwierdzenie. Rezerwacja trzyma termin 15 minut. Panel właściciela z listą „dziś przypnij / odepnij”, zamówieniami i cennikiem.</p>
+          <ul class="tags"><li>płatności</li><li>rezerwacja terminu</li><li>panel właściciela</li></ul>
+          <div class="links"><a class="btn primary" href="probki/wyroznienia/">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="generator-ofert.html"><img src="img-generator-ofert.jpg" alt="Generator ofert PDF z wyborem spółki i tabelą pozycji" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Generator ofert PDF</h3>
+          <p>Wybór spółki wystawiającej (logo i dane zmieniają się automatycznie), pozycje z różnymi stawkami VAT, sumy netto/brutto i kwota słownie. Gotowa oferta w PDF jednym kliknięciem.</p>
+          <ul class="tags"><li>JavaScript</li><li>PDF</li><li>formularze</li></ul>
+          <div class="links"><a class="btn primary" href="generator-ofert.html">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="probki/gra-2d-prototyp/"><img src="img-gra-2d-prototyp.jpg" alt="Gra 2D Orbita: mały księżyc przeskakuje między orbitami i zbiera iskry" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Gra 2D „Orbita”</h3>
+          <p>Prototyp gry zręcznościowej na telefon i komputer: przeskakiwanie między orbitami, iskry z mnożnikiem, meteory i rekord. Stała pętla gry niezależna od szybkości urządzenia, sterowanie dotykiem, myszą i klawiaturą.</p>
+          <ul class="tags"><li>HTML5 canvas</li><li>gra</li><li>dotyk</li></ul>
+          <div class="links"><a class="btn primary" href="probki/gra-2d-prototyp/">Zagraj</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="wirtualny-kot.html"><img src="img-wirtualny-kot.jpg" alt="Gra przeglądarkowa – wirtualny kot" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Gra przeglądarkowa „Wirtualny kot”</h3>
+          <p>Mała gra w czystym JavaScripcie: kot rysowany na canvasie, potrzeby, które spadają z czasem (też gdy strona jest zamknięta), głaskanie kursorem i rzucanie piłką. Stan gry zapisuje się w przeglądarce.</p>
+          <ul class="tags"><li>HTML5 canvas</li><li>JavaScript</li><li>gra</li></ul>
+          <div class="links"><a class="btn primary" href="wirtualny-kot.html">Otwórz demo</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="konfiguratory" class="cat" aria-labelledby="konfiguratory-h">
+    <div class="cat-head"><span class="num">04</span><h2 id="konfiguratory-h">Konfiguratory, kalkulatory i 3D</h2><span class="count">4</span></div>
+    <p class="lead">Klient sam ustawia wymiary i warianty, widzi rysunek albo model 3D i od razu zna cenę.</p>
+    <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="konfigurator-3d.html"><img src="img-konfigurator-3d.jpg" alt="Konfigurator 3D zestawu automatów z modułami" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Konfigurator 3D produktu</h3>
+          <p>Klient składa zestaw z modułów (terminal, skrytki, szuflady, roleta), zmienia ich liczbę i kolory, obraca model myszą lub palcem. Wymiary liczą się na bieżąco, a konfigurację można zapisać jako obraz PNG i plik JSON.</p>
+          <ul class="tags"><li>three.js</li><li>WebGL</li><li>JavaScript</li></ul>
+          <div class="links"><a class="btn primary" href="konfigurator-3d.html">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="demo-ogrodzenia/"><img src="img-ogrodzenia.jpg" alt="Kalkulator ogrodzenia betonowego: długość, wysokość, podgląd przęseł i cena" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Kalkulator ogrodzenia z zapytaniem</h3>
+          <p>Klient podaje długość i wysokość ogrodzenia, a strona od razu pokazuje liczbę przęseł i słupków, rysunek i orientacyjną cenę netto lub brutto, z montażem albo bez. Zapytanie wysyła jednym kliknięciem, a firma dostaje maila z kompletem danych.</p>
+          <ul class="tags"><li>kalkulator</li><li>wycena na żywo</li><li>formularz</li></ul>
+          <div class="links"><a class="btn primary" href="demo-ogrodzenia/">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="probki/konfigurator-segmentow/"><img src="img-konfigurator-segmentow.jpg" alt="Konfigurator konstrukcji z segmentów z podglądem z przodu i podsumowaniem ceny" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Konfigurator konstrukcji na wymiar</h3>
+          <p>Klient ustawia wspólną głębokość, dodaje segmenty i ich wymiary, a skosy między segmentami o różnej wysokości dopasowują się same. Podgląd z przodu z wymiarami, cena liczona na bieżąco i komplet danych przekazywany do koszyka sklepu.</p>
+          <ul class="tags"><li>konfigurator</li><li>rysunek z wymiarami</li><li>koszyk</li></ul>
+          <div class="links"><a class="btn primary" href="probki/konfigurator-segmentow/">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="ikony-3d/"><img src="img-ikony-3d.jpg" alt="Zestaw realistycznych ikon 3D produktów kawiarni w wersji zwykłej i hover" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Zestaw ikon 3D produktów</h3>
+          <p>Realistyczne ikony produktów z jednej sceny w Blenderze: ta sama perspektywa, światło i jasne tło w całym zestawie. Każda ikona ma wersję zwykłą i hover, a warianty (papier, kraft, czarny mat) powstają z jednego modelu przez zmianę materiału.</p>
+          <ul class="tags"><li>Blender</li><li>3D</li><li>WebP</li></ul>
+          <div class="links"><a class="btn primary" href="ikony-3d/">Otwórz projekt</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="arkusze" class="cat" aria-labelledby="arkusze-h">
+    <div class="cat-head"><span class="num">05</span><h2 id="arkusze-h">Arkusze, raporty i e-maile</h2><span class="count">6</span></div>
+    <p class="lead">Power BI, Excel i Arkusze Google z automatami w Apps Script oraz szablony i stopki wiadomości e-mail.</p>
+    <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="raport-power-bi/"><img src="img-raport-power-bi.jpg" alt="Raport Power BI: podsumowanie sprzedaży sieci sklepów ze wskaźnikami, przychodem miesięcznym na tle planu i rankingiem sklepów" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Raport sprzedaży sieci sklepów w Power BI</h3>
+          <p>Trzy strony raportu dla zarządu: podsumowanie ze wskaźnikami, sklepy i regiony z realizacją planu oraz produkty. W środku model gwiazdy, 17 miar DAX z porównaniem rok do roku i import danych w Power Query. Plik .pbix i dane CSV do pobrania, dane syntetyczne.</p>
+          <ul class="tags"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>raporty</li></ul>
+          <div class="links"><a class="btn primary" href="raport-power-bi/">Zobacz raport</a></div>
         </div>
       </article>
 
@@ -262,20 +462,40 @@
       </article>
 
       <article class="card">
-        <a class="shot" href="wirtualny-kot.html"><img src="img-wirtualny-kot.jpg" alt="Gra przeglądarkowa – wirtualny kot" loading="lazy" width="960" height="600"></a>
+        <a class="shot" href="raport-dzienny-sklepow.xlsx"><img src="img-raport.jpg" alt="Raport dzienny sklepów w Excelu – podsumowanie miesiąca" loading="lazy" width="960" height="600"></a>
         <div class="body">
-          <h3>Gra przeglądarkowa „Wirtualny kot”</h3>
-          <p>Mała gra w czystym JavaScripcie: kot rysowany na canvasie, potrzeby, które spadają z czasem (też gdy strona jest zamknięta), głaskanie kursorem i rzucanie piłką. Stan gry zapisuje się w przeglądarce.</p>
-          <ul class="tags"><li>HTML5 canvas</li><li>JavaScript</li><li>gra</li></ul>
-          <div class="links"><a class="btn primary" href="wirtualny-kot.html">Otwórz demo</a></div>
+          <h3>Raport dzienny sklepów (Excel)</h3>
+          <p>Arkusz dla właściciela kilku sklepów: dzienne wydatki na Meta Ads i sprzedaż z WooCommerce, automatyczne ROAS, CPA i udział reklam w sprzedaży oraz podsumowanie miesiąca i koszty z wyciągu.</p>
+          <ul class="tags"><li>Excel</li><li>formuły</li><li>raporty</li></ul>
+          <div class="links"><a class="btn primary" href="raport-dzienny-sklepow.xlsx" download>Pobierz plik .xlsx</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="email-alert.html"><img src="img-email-alert.jpg" alt="Szablon e-maila z pilnym komunikatem dla sieci sprzedaży, w trybie jasnym i ciemnym" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Szablon e-maila HTML</h3>
+          <p>Pilny komunikat dla sieci sprzedaży zbudowany tak, żeby wyglądał dobrze w Outlooku, w trybie ciemnym i na telefonie: tabele zamiast nowoczesnego CSS, tekst podglądu w skrzynce i czytelna lista kroków.</p>
+          <ul class="tags"><li>e-mail HTML</li><li>Outlook</li><li>tryb ciemny</li></ul>
+          <div class="links"><a class="btn primary" href="email-alert.html">Otwórz szablon</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="stopki/"><img src="img-stopki.jpg" alt="Dwie animowane stopki mailowe dla fikcyjnych firm pokazane w treści maila" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Animowane stopki mailowe</h3>
+          <p>Dwie stopki dla fikcyjnych firm: kancelarii i sklepu internetowego. Delikatna animacja zdjęcia, logo i baneru promocji, a całość to obrazek w prostej tabeli, więc wyświetla się w Gmailu, Outlooku i Apple Mail.</p>
+          <ul class="tags"><li>stopka e-mail</li><li>animacja</li><li>Outlook / Gmail</li></ul>
+          <div class="links"><a class="btn primary" href="stopki/">Zobacz stopki</a></div>
         </div>
       </article>
 
     </div>
   </section>
 
-  <section id="projekty-ui" aria-labelledby="ui-h">
-    <h2 id="ui-h">Projekty UI – Figma i klikalne prototypy</h2>
+  <section id="ui" class="cat" aria-labelledby="ui-h">
+    <div class="cat-head"><span class="num">06</span><h2 id="ui-h">Projekty UI – Figma i prototypy</h2><span class="count">2</span></div>
     <p class="lead">Projekty koncepcyjne stron akcji promocyjnych dla fikcyjnych marek: po 10 ekranów na telefon i komputer w Figmie oraz prototyp, w którym działają formularz, głosowanie i stany.</p>
     <div class="grid">
 
@@ -325,7 +545,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Marcin · Projekty demonstracyjne – nazwy firm, dane i ceny są fikcyjne. · Szablony Excel po polsku: <a href="https://projekty8.gumroad.com">projekty8.gumroad.com</a></div>
+  <div class="wrap">© 2026 Marcin · Projekty przykładowe – nazwy firm, dane i ceny są fikcyjne. · Szablony Excel po polsku: <a href="https://projekty8.gumroad.com">projekty8.gumroad.com</a></div>
 </footer>
 </body>
 </html>
