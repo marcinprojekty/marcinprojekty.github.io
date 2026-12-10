@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raport sprzedaży sieci sklepów w Power BI – projekt przykładowy</title>
+<meta name="description" content="Projekt przykładowy w Power BI na danych syntetycznych: model gwiazdy, miary DAX, Power Query, trzy strony raportu. Plik .pbix do pobrania.">
+<style>
+  :root { --tlo:#F3F5F8; --karta:#fff; --ramka:#E2E6EC; --tekst:#14213D; --tekst2:#5B6475; --akcent:#1F4E79; --akcent2:#2E9C8F;
+    font-family:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color:var(--tekst); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--tlo); line-height:1.55; }
+  .wrap { max-width:1120px; margin:0 auto; padding:40px 20px 64px; }
+  .znaczek { display:inline-block; font-size:13px; font-weight:600; color:#1F4E79; background:#E6EEF6; border:1px solid #C9D9EA;
+    padding:4px 12px; border-radius:999px; }
+  h1 { font-size:clamp(26px,4vw,38px); line-height:1.15; margin:14px 0 10px; letter-spacing:-.01em; }
+  .lead { font-size:17px; color:var(--tekst2); max-width:760px; margin:0 0 24px; }
+  .przyciski { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:8px; font-weight:600; font-size:15px;
+    text-decoration:none; border:1px solid var(--ramka); background:var(--karta); color:var(--tekst);
+    transition:transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform:translateY(-1px); box-shadow:0 4px 14px rgba(20,33,61,.08); }
+  .btn.glowny { background:var(--akcent); color:#fff; border-color:var(--akcent); }
+  .btn small { font-weight:400; opacity:.8; }
+  figure { margin:0 0 28px; background:var(--karta); border:1px solid var(--ramka); border-radius:12px; overflow:hidden; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:12px 16px; font-size:14px; color:var(--tekst2); border-top:1px solid var(--ramka); }
+  figcaption b { color:var(--tekst); }
+  h2 { font-size:22px; margin:44px 0 14px; }
+  .siatka { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+  .kafel { background:var(--karta); border:1px solid var(--ramka); border-radius:12px; padding:16px 18px; }
+  .kafel h3 { margin:0 0 6px; font-size:16px; }
+  .kafel p, .kafel ul { margin:0; font-size:14.5px; color:var(--tekst2); }
+  .kafel ul { padding-left:18px; }
+  pre { margin:0; background:#0F1B33; color:#E8EEF7; border-radius:12px; padding:18px 20px; overflow:auto;
+    font:13.5px/1.6 Consolas,"Cascadia Mono",monospace; }
+  .k { color:#7FB3E6; } .f { color:#F2C46D; } .c { color:#8FA3BF; }
+  .uwaga { font-size:14px; color:var(--tekst2); margin-top:14px; }
+  footer { margin-top:48px; font-size:13px; color:var(--tekst2); }
+  @media (prefers-reduced-motion:reduce) { .btn { transition:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="znaczek">Projekt przykładowy na danych syntetycznych</span>
+  <h1>Raport sprzedaży sieci sklepów w Power BI</h1>
+  <p class="lead">Sieć 12 sklepów z wyposażeniem domu, 30 produktów w 6 kategoriach, dzienna sprzedaż od stycznia 2025 do listopada 2026 (176 tys. wierszy), plan sprzedaży i paragony. Model gwiazdy, miary DAX z analizą czasu i trzy strony raportu dla zarządu.</p>
+
+  <div class="przyciski">
+    <a class="btn glowny" href="Raport_sprzedazy_sieci_sklepow.pbix" download>Pobierz plik .pbix <small>(Power BI Desktop, 0,5 MB)</small></a>
+    <a class="btn" href="dane-csv.zip" download>Dane źródłowe CSV <small>(1 MB)</small></a>
+  </div>
+
+  <figure>
+    <img src="zrzuty/1-podsumowanie.jpg" alt="Strona Podsumowanie: karty z przychodem, marżą, realizacją planu, zmianą rok do roku i średnim koszykiem; wykres miesięczny z planem i rokiem poprzednim; przychód wg sklepu" width="1443" height="802">
+    <figcaption><b>Podsumowanie</b> – najważniejsze wskaźniki, przychód miesięczny na tle planu i roku poprzedniego, przychód wg sklepu. Fragmentatory: rok, region, kategoria.</figcaption>
+  </figure>
+  <figure>
+    <img src="zrzuty/2-sklepy-i-regiony.jpg" alt="Strona Sklepy i regiony: przychód i plan wg regionu, średni koszyk w czasie, tabela wyników sklepów z paskami danych i kolorem realizacji planu" width="1443" height="802" loading="lazy">
+    <figcaption><b>Sklepy i regiony</b> – ranking sklepów, paski danych i kolor realizacji planu sterowany miarą DAX.</figcaption>
+  </figure>
+  <figure>
+    <img src="zrzuty/3-produkty.jpg" alt="Strona Produkty: przychód wg kategorii, wykres punktowy wolumen a marża, tabela produktów wg przychodu" width="1443" height="802" loading="lazy">
+    <figcaption><b>Produkty</b> – przychód wg kategorii, wolumen a marża dla każdego produktu, tabela produktów.</figcaption>
+  </figure>
+
+  <h2>Co jest w środku</h2>
+  <div class="siatka">
+    <div class="kafel"><h3>Model danych</h3><ul><li>schemat gwiazdy: 3 tabele faktów, 3 wymiary</li><li>7 relacji 1:*, filtrowanie jednokierunkowe</li><li>tabela dat oznaczona jako tabela dat</li><li>ukryte klucze, sortowanie miesięcy</li></ul></div>
+    <div class="kafel"><h3>DAX</h3><ul><li>17 miar w folderach, z opisami</li><li>r/r za te same dni (rok bieżący jest niepełny)</li><li>RANKX z ALLSELECTED, REMOVEFILTERS</li><li>miara koloru do formatowania warunkowego</li></ul></div>
+    <div class="kafel"><h3>Power Query</h3><ul><li>import CSV z parametrem folderu</li><li>typy kolumn niezależne od ustawień regionalnych</li><li>gotowe do zmiany źródła na SQL lub SharePoint</li></ul></div>
+    <div class="kafel"><h3>Wygląd</h3><ul><li>własny motyw kolorów</li><li>formaty pl-PL: zł, procenty, tysiące</li><li>jednolity układ trzech stron</li></ul></div>
+  </div>
+
+  <h2>Przykładowe miary</h2>
+<pre><span class="c">// rok poprzedni tylko za dni, za które w tym roku są już dane (dane kończą się 30.11)</span>
+Przychód PY =
+<span class="f">CALCULATE</span> ( [Przychód],
+    <span class="f">CALCULATETABLE</span> ( <span class="f">SAMEPERIODLASTYEAR</span> ( <span class="k">'Data'[Data]</span> ), <span class="k">'Data'[ZDanymi]</span> = <span class="f">TRUE</span> () ) )
+
+<span class="c">// r/r liczone tylko w obrębie jednego roku</span>
+r/r % =
+<span class="f">IF</span> ( <span class="f">HASONEVALUE</span> ( <span class="k">'Data'[Rok]</span> ) &amp;&amp; <span class="f">NOT ISBLANK</span> ( [Przychód PY] ),
+    <span class="f">DIVIDE</span> ( [Przychód] - [Przychód PY], [Przychód PY] ) )
+
+<span class="c">// plan jest na poziomie sklep × miesiąc, więc przy filtrze produktu nie porównujemy</span>
+Realizacja planu % =
+<span class="f">IF</span> ( <span class="f">ISFILTERED</span> ( <span class="k">Produkt</span> ), <span class="f">BLANK</span> (), <span class="f">DIVIDE</span> ( [Przychód], [Plan przychodu] ) )
+
+Ranking sklepu =
+<span class="f">IF</span> ( <span class="f">HASONEVALUE</span> ( <span class="k">Sklep[Sklep]</span> ),
+    <span class="f">RANKX</span> ( <span class="f">ALLSELECTED</span> ( <span class="k">Sklep[Sklep]</span>, <span class="k">Sklep[Region]</span> ), [Przychód], , <span class="f">DESC</span>, <span class="f">DENSE</span> ) )
+
+<span class="c">// paragon obejmuje wszystkie kategorie, więc liczymy od pełnego przychodu</span>
+Średni koszyk = <span class="f">DIVIDE</span> ( <span class="f">CALCULATE</span> ( [Przychód], <span class="f">REMOVEFILTERS</span> ( <span class="k">Produkt</span> ) ), [Liczba paragonów] )</pre>
+  <p class="uwaga">Plik .pbix zawiera wczytane dane. Aby odświeżyć je z CSV, rozpakuj archiwum do <code>C:\Dane\RaportSprzedazy\</code> albo wskaż inny folder w Przekształć dane → Edytuj parametry → <code>FolderDanych</code> (ścieżka kończy się znakiem <code>\</code>).</p>
+
+  <footer>Projekt przykładowy. Dane są syntetyczne, wygenerowane na potrzeby prezentacji – nie dotyczą żadnej rzeczywistej firmy.</footer>
+</div>
+</body>
+</html>
