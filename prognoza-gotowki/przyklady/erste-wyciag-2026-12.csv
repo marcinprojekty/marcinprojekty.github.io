@@ -1,0 +1,14 @@
+﻿Rachunek;PL27 0000 0000 0000 0000 0000 1001
+Okres;01.12.2026 - 10.12.2026
+
+Data operacji;Data waluty;Kwota;Waluta;Kontrahent;Tytuł;Saldo po operacji
+01.12.2026;01.12.2026;48600,00;PLN;"Logistik Hoffmann GmbH";"Zapłata FV 2026/11/041 fracht Poznań-Hamburg";261080,15
+02.12.2026;02.12.2026;-31750,20;PLN;"Karta flotowa - rozliczenie";"Rozliczenie kart paliwowych 11/2026";229329,95
+03.12.2026;03.12.2026;36900,00;PLN;"Baltic Cargo Partners sp. z o.o.";"FV 2026/11/038";266229,95
+04.12.2026;04.12.2026;-8912,46;PLN;"FinLease S.A.";"Rata 12/36 umowa L/2024/118";257317,49
+05.12.2026;05.12.2026;-4318,00;PLN;"Opłaty drogowe";"Opłaty drogowe PL/DE 11/2026";252999,49
+08.12.2026;08.12.2026;52300,00;PLN;"Komis Motor-Line sp. z o.o.";"Sprzedaż samochodu FV 2026/12/003";305299,49
+08.12.2026;08.12.2026;-64200,00;PLN;"Auto Import Rheinland GmbH";"Zakup samochodu FV 114/12/2026";241099,49
+09.12.2026;09.12.2026;-3150,00;PLN;"Fundusz Pożyczkowy Region";"Rata 10/24 pożyczka P/2025/07";237949,49
+09.12.2026;09.12.2026;-1840,00;PLN;"Serwis Ciężarowy Tarnowo";"FV S/1209 serwis ciągnika";236109,49
+10.12.2026;10.12.2026;27450,00;PLN;"Agro-Trans Mazury sp.j.";"FV 2026/11/044";263559,49
