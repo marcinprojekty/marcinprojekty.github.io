@@ -7,442 +7,543 @@
 <meta name="description" content="Katalogi maszyn PL/EN/DE, karty techniczne, kalkulatory doboru maszyny do ciągnika i konfiguratory 3D dla producentów maszyn rolniczych. Działające przykłady.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600..900&family=Sofia+Sans:ital,wght@0,400..700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&family=Sofia+Sans:ital,wght@0,400..700;1,400&display=swap">
 <style>
-/* Koncepcja: karta techniczna z hali producenta. Stal ocynkowana, lakier maszynowy, rysunek z linią wymiarową.
-   Najmocniejszy element: rysunek brony w karcie maszyny, który zmienia szerokość razem z wybranym modelem. */
+/* Koncepcja: rozdziały w kolorach hali producenta – stal ocynkowana, grafit, lakier maszynowy, biały arkusz karty katalogowej.
+   Każde narzędzie ma własne pole koloru, jak tabliczka znamionowa przykręcona do maszyny. */
 :root{
-  --stal:#d8dbd6;      /* tło: stal ocynkowana */
-  --arkusz:#f3f4f1;    /* karty techniczne */
+  --stal:#d8dbd6;      /* stal ocynkowana */
+  --stal-2:#cdd1cb;
+  --arkusz:#f3f4f1;    /* karta katalogowa */
+  --bialy:#ffffff;
   --grafit:#22262b;    /* tekst, kreska */
-  --szary:#555b62;     /* tekst pomocniczy */
-  --rysa:#b9bdb7;      /* cienkie linie */
-  --lakier:#e2560f;    /* lakier maszynowy: akcent */
-  --lakier-d:#b9430a;
-  --ziemia:#5b4632;    /* gleba */
+  --grafit-2:#2e3339;
+  --czern:#121417;     /* tekst na lakierze */
+  --szary:#4d535a;     /* tekst pomocniczy */
+  --lakier:#e2560f;    /* lakier maszynowy */
+  --lakier-d:#c2470b;
   --disp:"Big Shoulders Display","Arial Narrow","Roboto Condensed",sans-serif;
   --body:"Sofia Sans","Segoe UI",system-ui,sans-serif;
+  --s-small:15px; --s-body:17px; --s-lead:21px; --s-h3:30px;
+  --s-h2:clamp(42px,5.6vw,80px); --s-h1:clamp(46px,5.6vw,80px);
+  --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;font-family:var(--body);font-size:17px;line-height:1.5;background:var(--stal);color:var(--grafit);overflow-x:hidden}
+html{scroll-padding-top:16px}
+body{margin:0;font-family:var(--body);font-size:var(--s-body);line-height:1.5;background:var(--stal);color:var(--grafit);overflow-x:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
-a{color:var(--grafit)}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid var(--lakier);outline-offset:2px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,3.5vw,40px)}
-h1,h2,h3,h4{margin:0;font-family:var(--disp);font-weight:800;line-height:.95;letter-spacing:.005em;text-wrap:balance}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+h1,h2,h3,h4{margin:0;font-family:var(--disp);font-weight:800;line-height:.92;letter-spacing:.005em;text-wrap:balance}
 p{margin:0}
 .num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 
 /* nagłówek */
-header.top{border-bottom:2px solid var(--grafit)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;line-height:1.2}
-.logo .m{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--lakier);color:var(--grafit);font-family:var(--disp);font-weight:900;font-size:26px;border:2px solid var(--grafit)}
-nav{display:flex;gap:26px}
-nav a{text-decoration:none;font-weight:600;font-size:16px;padding:6px 0;border-bottom:3px solid transparent}
-nav a:hover{border-bottom-color:var(--lakier)}
+header.top{background:var(--stal)}
+header.top .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;line-height:1.2;text-decoration:none}
+.logo .m{display:inline-grid;place-items:center;width:40px;height:40px;background:var(--grafit);color:var(--bialy);font-family:var(--disp);font-weight:900;font-size:var(--s-lead)}
+nav{margin-left:auto;display:flex;gap:26px}
+nav a{position:relative;text-decoration:none;font-weight:600;font-size:16px;padding:6px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--lakier);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--ease)}
+nav a:hover::after{transform:none}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid var(--grafit);background:transparent;color:var(--grafit);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;border-radius:0}
-.btn:hover{background:var(--grafit);color:#fff}
-.btn-paint{background:var(--lakier);border-color:var(--lakier);color:var(--grafit)}
-.btn-paint:hover{background:var(--lakier-d);border-color:var(--lakier-d);color:#fff}
-.btn-dark{background:var(--grafit);color:#fff}
-.btn-dark:hover{background:#3a4047}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:0;background:var(--grafit);color:var(--bialy);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;border-radius:0;transition:background-color .15s,transform .12s var(--ease)}
+.btn:hover{background:#3a4047}
+.btn:active{transform:scale(.97)}
+.btn-paint{background:var(--lakier);color:var(--czern)}
+.btn-paint:hover{background:var(--lakier-d);color:var(--bialy)}
+.btn-light{background:var(--bialy);color:var(--grafit)}
+.btn-light:hover{background:var(--arkusz)}
+.btn-line{background:transparent;color:var(--grafit);box-shadow:inset 0 0 0 2px var(--grafit)}
+.btn-line:hover{background:var(--grafit);color:var(--bialy)}
+.btn.loading{pointer-events:none}
+.btn.loading::after{content:"";width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* hero */
-.hero{padding:56px 0 64px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px 56px;align-items:end}
-.hero h1{font-size:clamp(44px,6.3vw,86px);font-weight:800;line-height:.92}
-.hero p{font-size:19px;max-width:56ch;margin:24px 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero{padding:28px 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px 56px;align-items:stretch}
+.hero-txt{display:flex;flex-direction:column;justify-content:center;padding:24px 0 40px}
+.hero h1{font-size:var(--s-h1)}
+.hero-txt p{font-size:var(--s-lead);line-height:1.4;max-width:34ch;margin:28px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-pic{position:relative;margin:0;min-height:600px}
+.hero-pic .ph{position:absolute;inset:0;overflow:hidden}
+.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1) translateX(-2%)}}
 /* tabliczka znamionowa */
-.plate{position:relative;background:var(--arkusz);border:2px solid var(--grafit);padding:22px 26px 18px}
-.plate::before,.plate::after,.plate .rv::before,.plate .rv::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#c3c7c1;border:1.5px solid var(--grafit)}
-.plate::before{top:8px;left:8px}.plate::after{top:8px;right:8px}
-.plate .rv::before{bottom:8px;left:8px}.plate .rv::after{bottom:8px;right:8px}
-.plate-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--grafit);padding:0 8px 10px;margin-bottom:4px}
-.plate-h b{font-family:var(--disp);font-weight:800;font-size:28px;line-height:1}
-.plate-h span{font-size:14px;color:var(--szary)}
-.plate ul{list-style:none;margin:0;padding:0 8px}
-.plate li{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rysa);font-weight:600}
-.plate li:last-child{border-bottom:0}
-.plate li::before{content:"";width:10px;height:10px;background:var(--lakier);flex:none}
+.plate{position:absolute;left:-40px;bottom:-40px;width:min(380px,82%);background:var(--grafit);color:var(--bialy);padding:22px 30px 24px}
+.plate::before,.plate::after,.plate .rv::before,.plate .rv::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#7c838b}
+.plate::before{top:10px;left:10px}.plate::after{top:10px;right:10px}
+.plate .rv::before{bottom:10px;left:10px}.plate .rv::after{bottom:10px;right:10px}
+.plate-h{font-family:var(--disp);font-weight:800;font-size:var(--s-h3);line-height:1;margin:2px 0 14px}
+.plate dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0;font-size:var(--s-small)}
+.plate dt{color:#b9bfc6}
+.plate dd{margin:0;font-weight:700}
 
-/* sekcje */
-section{padding:72px 0}
-.sec-h{font-size:clamp(38px,5vw,64px);margin-bottom:12px}
-.lead{color:var(--szary);max-width:62ch;margin-bottom:32px;font-size:18px}
-
-/* arkusz demo */
-.demo{background:var(--arkusz);border:2px solid var(--grafit);margin-bottom:40px}
-.demo-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:0 18px 0 0;background:var(--grafit);color:#fff}
-.demo-head h3{display:flex;align-items:center;gap:16px;font-size:clamp(24px,2.8vw,32px);font-weight:800;line-height:1.05;padding:10px 0}
-.demo-head h3 .no{display:grid;place-items:center;align-self:stretch;min-width:56px;background:var(--lakier);color:var(--grafit);font-size:34px;margin:-10px 0}
-.head-r{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 0}
-.tag{font-size:14px;color:#c9cdd1;white-space:nowrap}
-.lang{display:flex;border:1.5px solid #8d949b}
-.lang button{border:0;border-left:1.5px solid #8d949b;background:transparent;color:#fff;min-width:44px;min-height:36px;font-weight:700;font-size:14px;cursor:pointer}
-.lang button:first-child{border-left:0}
-.lang button.on{background:#fff;color:var(--grafit)}
-.demo-body{padding:28px clamp(16px,3vw,32px) 32px}
-.why{font-size:16px;color:var(--szary);max-width:76ch;margin:0 0 26px;padding-left:14px;border-left:4px solid var(--lakier)}
-.why b{color:var(--grafit)}
+/* rozdziały */
+.chapter{padding:140px 0}
+.ch-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:56px}
+.ch-head h2{font-size:var(--s-h2)}
+.ch-head p{font-size:var(--s-body);max-width:52ch}
+.ch-head p b{font-weight:700}
+.dark{background:var(--grafit);color:var(--bialy)}
+.paper{background:var(--arkusz)}
+.paint{background:var(--lakier);color:var(--czern)}
+#przyklady{padding-top:140px}
 
 /* 1. kalkulator */
-.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px}
-.field{margin-bottom:20px}
-.field label,.field .lbl{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
-.field select,.field input[type=number]{width:100%;min-height:46px;padding:8px 12px;border:2px solid var(--grafit);background:#fff;font-size:16px;border-radius:0}
-.readout{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
-.readout output{font-family:var(--disp);font-weight:900;font-size:64px;line-height:.9;font-variant-numeric:tabular-nums}
-.readout small{font-size:14px;color:var(--szary)}
-input[type=range]{width:100%;accent-color:var(--lakier);height:28px;margin:0}
-.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--szary);border-top:1px solid var(--grafit);padding-top:3px;background:repeating-linear-gradient(90deg,var(--grafit) 0 1px,transparent 1px 10%) top/100% 6px no-repeat}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--grafit)}
-.seg button{border:0;border-left:2px solid var(--grafit);background:#fff;min-height:48px;padding:6px 4px;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.seg button:first-child{border-left:0}
-.seg button i{width:14px;height:14px;border:1.5px solid var(--grafit);flex:none}
-.seg button.on{background:var(--grafit);color:#fff}
-.seg button.on i{border-color:#fff}
-.note{font-size:14px;color:var(--szary)}
-.res-title{font-family:var(--disp);font-weight:800;font-size:28px;line-height:1;margin:0 0 14px}
-.res{display:grid;gap:0;border-top:2px solid var(--grafit)}
-.res-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:14px 0 16px 18px;border-bottom:1px solid var(--rysa);position:relative}
-.res-item.best{background:#fff}
-.res-item.best::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--lakier)}
-.res-item .nm{font-family:var(--disp);font-weight:800;font-size:30px;line-height:1}
-.res-item .nm small{font-family:var(--body);font-weight:600;font-size:16px;color:var(--szary);margin-left:6px}
-.res-item .meta{grid-column:1/-1;font-size:15px;color:var(--szary)}
-.badge{font-size:14px;font-weight:700;white-space:nowrap;padding-right:14px}
+.calc{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px 64px;align-items:start}
+.field{margin-bottom:26px}
+.field label,.field .lbl{display:block;font-weight:700;font-size:var(--s-small);margin-bottom:8px}
+.field select,.field input[type=number]{width:100%;min-height:50px;padding:8px 12px;border:2px solid var(--grafit);background:var(--bialy);color:var(--grafit);font-size:var(--s-body);border-radius:0}
+.dark .field select{border-color:var(--bialy)}
+.readout{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:10px}
+.readout label{margin:0}
+.readout output{font-family:var(--disp);font-weight:900;font-size:var(--s-h2);line-height:.9;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--lakier);height:30px;margin:0}
+.scale{display:flex;justify-content:space-between;font-size:var(--s-small);color:#b9bfc6;margin-top:2px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.seg button{border:0;background:var(--grafit-2);color:var(--bialy);min-height:52px;padding:6px 4px;font-size:16px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background-color .15s}
+.seg button:hover{background:#3d434a}
+.seg button i{width:14px;height:14px;flex:none}
+.seg button.on{background:var(--bialy);color:var(--grafit)}
+.note{font-size:var(--s-small);color:#c3c8ce}
+.res-panel{background:var(--arkusz);color:var(--grafit);padding:28px 32px 32px}
+.res-title{font-family:var(--disp);font-weight:800;font-size:var(--s-h3);line-height:1;margin:0 0 20px}
+.res{display:grid;gap:3px}
+.res-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:16px 18px 18px;background:var(--bialy);position:relative;animation:fadeup .3s var(--ease) both;animation-delay:var(--d,0ms)}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+.res-item.best{box-shadow:inset 8px 0 0 var(--lakier);padding-left:28px}
+.res-item .nm{white-space:nowrap;font-family:var(--disp);font-weight:800;font-size:var(--s-h3);line-height:1}
+.badge{font-size:var(--s-small);font-weight:700;white-space:nowrap;text-align:right}
 .res-item.best .badge{color:var(--lakier-d)}
-.pct{font-size:14px;font-weight:700;padding-right:14px;white-space:nowrap;align-self:center;margin-top:6px}
-.bar{grid-column:1/2;margin:6px 0 0 0;height:14px;border:1.5px solid var(--grafit);background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--rysa) calc(10% - 1px) 10%) #fff;position:relative}
-.bar i{display:block;height:100%;background:var(--grafit)}
+.bar{grid-column:1/-1}
+.bar{height:12px;background:var(--stal);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0;background:var(--grafit);transform-origin:left;transform:scaleX(var(--w));transition:transform .35s var(--ease)}
 .res-item.best .bar i{background:var(--lakier)}
-.empty{color:var(--szary);font-size:16px;padding:18px;border:2px dashed var(--rysa);margin-top:14px;background:#fff}
+.pct{font-size:var(--s-small);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.res-item .meta{grid-column:1/-1;font-size:var(--s-small)}
+.empty{font-size:16px;padding:20px;background:var(--bialy)}
 
 /* 2. karta maszyny */
-.machine{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
-.draw{background:#fff;border:1.5px solid var(--grafit);background-image:linear-gradient(var(--arkusz) 1px,transparent 1px),linear-gradient(90deg,var(--arkusz) 1px,transparent 1px);background-size:20px 20px;padding:10px}
+.machine{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.draw{background:var(--bialy);padding:32px 28px 20px}
+.machine>div:first-child{position:sticky;top:24px}
 .draw svg{display:block;width:100%;height:auto}
 .draw svg text{font-family:var(--body)}
 .draw svg .dim{font-family:var(--disp);font-weight:800}
-.draw-cap{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--szary);margin-top:8px}
-.model{font-size:clamp(56px,7vw,92px);font-weight:900;line-height:.85}
-.fam-n{font-weight:700;font-size:18px;margin:8px 0 6px}
-.machine .sub{color:var(--szary);margin:0 0 18px}
-.variants{display:flex;flex-wrap:wrap;margin:0 0 20px;border-top:2px solid var(--grafit);border-left:2px solid var(--grafit)}
-.variants button{flex:1 0 auto;min-width:72px;min-height:44px;border:0;border-right:2px solid var(--grafit);border-bottom:2px solid var(--grafit);background:#fff;font-family:var(--disp);font-weight:800;font-size:20px;cursor:pointer;padding:0 10px}
-.variants button.on{background:var(--lakier)}
-table.spec{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:22px}
-table.spec th,table.spec td{padding:9px 0;border-bottom:1px solid var(--rysa);text-align:left;vertical-align:baseline}
-table.spec th{color:var(--szary);font-weight:400;width:55%;padding-right:14px}
+.model-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.model{font-family:var(--disp);font-size:var(--s-h2);font-weight:900;line-height:.85;margin:0}
+.lang{display:flex;gap:3px}
+.lang button{border:0;background:var(--stal);color:var(--grafit);min-width:48px;min-height:42px;font-weight:700;font-size:15px;cursor:pointer;transition:background-color .15s}
+.lang button:hover{background:var(--stal-2)}
+.lang button.on{background:var(--grafit);color:var(--bialy)}
+.fam-n{font-weight:700;font-size:var(--s-lead);margin:14px 0 6px}
+.machine .sub{margin:0 0 22px;max-width:52ch}
+.variants{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 24px}
+.variants button{flex:1 0 auto;min-width:76px;min-height:48px;border:0;background:var(--stal);font-family:var(--disp);font-weight:800;font-size:21px;cursor:pointer;padding:0 10px;transition:background-color .15s}
+.variants button:hover{background:var(--stal-2)}
+.variants button.on{background:var(--lakier);color:var(--czern)}
+table.spec{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:26px}
+table.spec th,table.spec td{padding:10px 0;border-bottom:1px solid #d4d7d1;text-align:left;vertical-align:baseline}
+table.spec th{font-weight:400;width:55%;padding-right:14px}
 table.spec td{font-weight:700;font-variant-numeric:tabular-nums}
 table.spec tr:first-child th,table.spec tr:first-child td{border-top:2px solid var(--grafit)}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+#mDraw svg{animation:fade .25s var(--ease)}
+@keyframes fade{from{opacity:.2}}
 
 /* 3. katalog */
-.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:6px}
+.cat-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 32px;margin-bottom:24px}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,240px));gap:16px}
 .filters .field{margin:0}
-.count{font-size:15px;color:var(--szary);margin:12px 0 16px}
-.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.cat-card{position:relative;background:#fff;border:2px solid var(--grafit);display:flex;flex-direction:column}
-.cat-card::before,.cat-card::after{content:"";position:absolute;top:7px;width:8px;height:8px;border-radius:50%;background:#c3c7c1;border:1.5px solid var(--grafit)}
-.cat-card::before{left:7px}.cat-card::after{right:7px}
-.cat-card .pic{height:104px;display:grid;place-items:center;border-bottom:1.5px solid var(--grafit);padding:14px 24px 8px}
-.cat-card .pic svg{width:78%;height:auto}
-.cat-card .in{padding:12px 16px 14px;flex:1;display:flex;flex-direction:column}
-.cat-card .fam{font-size:14px;color:var(--szary);font-weight:600}
-.cat-card .nm{font-family:var(--disp);font-weight:900;font-size:34px;line-height:1;margin:2px 0 10px}
-.cat-card ul{margin:0 0 12px;padding:0;list-style:none;font-size:15px}
-.cat-card li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--rysa)}
-.cat-card li span{color:var(--szary)}
-.cat-card li b{font-variant-numeric:tabular-nums}
-.cat-card a{margin-top:auto;align-self:flex-start;font-size:15px;font-weight:700;text-decoration:none;border-bottom:3px solid var(--lakier);padding:2px 0}
-.cat-card a:hover{color:var(--lakier-d)}
+.count{font-family:var(--disp);font-weight:800;font-size:var(--s-h3);line-height:1;margin:0 0 14px}
+table.cat{width:100%;border-collapse:collapse;background:var(--bialy);font-size:16px}
+.cat th{text-align:left;font-size:var(--s-small);font-weight:700;padding:14px 14px;border-bottom:2px solid var(--grafit);white-space:nowrap}
+.cat td{padding:12px 14px;border-top:1px solid #e1e3df;vertical-align:middle}
+.cat tr{transition:background-color .12s}
+.cat tbody tr:hover{background:var(--arkusz)}
+.cat .pic{width:110px}
+.cat .pic svg{display:block;width:96px;height:auto}
+.cat .nm{font-family:var(--disp);font-weight:900;font-size:var(--s-lead);line-height:1;white-space:nowrap}
+.cat .fam{display:block;font-size:var(--s-small);color:var(--szary)}
+.cat td.num{white-space:nowrap}
+.cat a{font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:inset 0 -3px 0 var(--lakier);padding:2px 0;transition:color .15s}
+.cat a:hover{color:var(--lakier-d)}
 
-/* inne projekty */
-.more-h{font-size:clamp(30px,3.4vw,42px);margin:56px 0 16px}
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--grafit)}
-.more a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;padding:20px 24px 22px 0;text-decoration:none;border-bottom:1px solid var(--rysa)}
-.more a+a{padding-left:24px;border-left:1px solid var(--rysa)}
-.more a svg{grid-row:1/4;width:40px;height:40px;color:var(--lakier-d)}
-.more h3{font-size:30px}
-.more p{color:var(--szary);font-size:16px}
-.more .go{font-weight:700;border-bottom:3px solid var(--lakier);justify-self:start;margin-top:6px}
-.more a:hover h3{color:var(--lakier-d)}
+/* pas zdjęcia */
+.band{margin:0;position:relative}
+.band img{width:100%;height:min(78vh,720px);object-fit:cover;object-position:50% 60%}
+.band figcaption{position:absolute;right:clamp(20px,4vw,56px);bottom:22px;background:var(--arkusz);padding:10px 16px;font-size:var(--s-small);max-width:min(420px,80%)}
 
 /* co robię */
-#co-robie{background:var(--arkusz);border-top:2px solid var(--grafit);border-bottom:2px solid var(--grafit)}
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
-.svc div{padding:20px 0 26px;border-top:2px solid var(--grafit)}
-.svc h3{font-size:28px;margin-bottom:8px}
-.svc p{color:var(--szary);font-size:16px}
+.svc-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px 80px;align-items:start}
+.svc-side{position:sticky;top:32px}
+.svc-side h2{font-size:var(--s-h2);margin-bottom:22px}
+.svc-side p{max-width:44ch;margin-bottom:28px}
+.svc{list-style:none;margin:0;padding:0;display:grid;gap:56px}
+.svc h3{font-size:clamp(34px,3.2vw,46px);margin-bottom:12px}
+.svc p{max-width:54ch}
+.more{margin-top:80px;display:grid;gap:3px}
+.more-h{font-size:var(--s-h3);margin-bottom:14px}
+.more a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:22px 26px;background:var(--bialy);text-decoration:none;transition:background-color .15s}
+.more a:hover{background:var(--stal)}
+.more a b{font-family:var(--disp);font-weight:800;font-size:var(--s-h3);line-height:1}
+.more a span{grid-column:1/2;font-size:16px}
+.more a i{grid-row:1/3;grid-column:2;font-style:normal;font-weight:700;box-shadow:inset 0 -3px 0 var(--lakier);transition:transform .15s var(--ease)}
+.more a:hover i{transform:translateX(4px)}
 
-/* kroki */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;counter-reset:s}
-.steps li{counter-increment:s;border-top:2px solid var(--grafit);padding-top:14px}
-.steps li::before{content:counter(s);display:block;font-family:var(--disp);font-weight:900;font-size:88px;line-height:.85;color:var(--lakier);margin-bottom:10px}
-.steps h3{font-size:30px;margin-bottom:8px}
-.steps p{color:var(--szary);font-size:16px}
+/* jak pracuję */
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
+/* fragmenty interfejsu (data-ui) */
+.ui{background:var(--bialy);color:var(--grafit);font-size:16px}
+.ui-bar{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;background:var(--stal-2);font-size:var(--s-small)}
+.ui-body{padding:20px 22px 22px}
+.ui-subj{font-family:var(--disp);font-weight:800;font-size:var(--s-h3);line-height:1;margin-bottom:16px}
+.ui dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 16px}
+.ui dt{color:var(--szary)}
+.ui dd{margin:0;font-weight:700}
+.ui-msg{background:var(--arkusz);padding:12px 14px;margin-bottom:16px}
+.ui-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:var(--s-small);color:var(--szary)}
+.ui-btn{background:var(--lakier);color:var(--czern);font-weight:700;padding:8px 14px}
+.review .ui-body{list-style:none;margin:0;display:grid;gap:14px}
+.review li{display:grid;grid-template-columns:12px 1fr;gap:12px;align-items:start}
+.review li i{width:12px;height:12px;margin-top:5px;background:#9aa0a6}
+.review li i.hi{background:var(--lakier)}
+.review li i.lo{background:var(--stal-2)}
+.review li b{display:block}
+.review li span{font-size:var(--s-small);color:var(--szary)}
+.ui-foot{padding:0 22px 20px;font-size:var(--s-small);color:var(--szary)}
+.how h2{font-size:var(--s-h2);margin-bottom:40px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:36px}
+.steps h3{font-size:var(--s-h3);margin-bottom:8px;color:var(--bialy)}
+.steps p{max-width:48ch;color:#e4e7ea}
 
 /* kontakt */
-.contact{background:var(--lakier);border:2px solid var(--grafit);padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
-.contact h2{font-size:clamp(38px,5vw,64px);margin-bottom:12px}
-.contact p{max-width:58ch;font-size:18px}
-.contact .btn{word-break:break-all;text-align:center;min-height:56px}
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 64px;align-items:end}
+.contact h2{font-size:var(--s-h2)}
+.contact p{font-size:var(--s-lead);line-height:1.4;max-width:38ch;margin-top:24px}
+.contact .btn{min-height:64px;font-size:var(--s-body);width:100%;word-break:break-all;text-align:center}
+.contact .small{font-size:var(--s-small);margin-top:12px}
 
-footer{padding:28px 0 44px;border-top:2px solid var(--grafit);font-size:15px;color:var(--szary)}
-footer .note{display:block;margin-top:6px}
+footer{padding:80px 0 44px;background:var(--stal)}
+.f-name{font-family:var(--disp);font-weight:900;font-size:clamp(64px,13vw,200px);line-height:.85;margin-bottom:32px}
+.f-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;font-size:var(--s-small)}
+.f-grid p{max-width:64ch}
+.credits a{color:var(--grafit)}
 
 /* modal */
-.modal{position:fixed;inset:0;background:rgba(34,38,43,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+.modal{position:fixed;inset:0;background:rgba(18,20,23,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
 .modal.on{display:flex}
-.modal .box{background:var(--arkusz);border:2px solid var(--grafit);max-width:460px;width:100%;max-height:94vh;overflow:auto}
-.modal .box-h{background:var(--grafit);color:#fff;padding:14px 22px}
-.modal h4{font-size:30px;font-weight:800}
-.modal .box-h .note{color:#d0d4d8;margin-top:4px}
-.modal form,.modal .ok{margin:20px 22px 22px}
-.modal .field input,.modal .field textarea{width:100%;padding:10px 12px;border:2px solid var(--grafit);font:inherit;background:#fff;border-radius:0}
-.modal .ok{display:none;border-left:6px solid var(--lakier);background:#fff;padding:14px 16px;font-weight:600}
+.modal .box{background:var(--arkusz);max-width:480px;width:100%;max-height:94vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.modal .box-h{background:var(--grafit);color:var(--bialy);padding:18px 24px}
+.modal h4{font-size:var(--s-h3);font-weight:800}
+.modal .box-h .note{margin-top:4px}
+.modal form,.modal .ok{margin:22px 24px 24px}
+.modal .field input,.modal .field textarea{width:100%;padding:10px 12px;border:2px solid var(--grafit);font:inherit;background:var(--bialy);border-radius:0}
+.modal .ok{display:none;background:var(--lakier);color:var(--czern);padding:20px 22px;font-weight:600}
+.modal .ok.on{display:block;animation:pop .4s var(--ease)}
+.modal .ok b{display:block;font-family:var(--disp);font-weight:800;font-size:var(--s-h3);line-height:1;margin-bottom:8px}
+@keyframes pop{from{opacity:0;transform:scale(.95)}}
 
-@media (max-width:900px){
+/* wejścia */
+/* wejście tylko ruchem: treść jest widoczna także zanim animacja się odpali */
+.js [data-rise]{transform:translateY(28px);transition:transform .6s var(--ease);transition-delay:var(--rd,0ms)}
+.js [data-rise].in{transform:none}
+
+@media (max-width:1000px){
   nav{display:none}
-  .hero .wrap,.calc,.machine,.contact{grid-template-columns:minmax(0,1fr)}
-  .svc,.steps{grid-template-columns:minmax(0,1fr)}
-  .more{grid-template-columns:minmax(0,1fr)}
-  .more a+a{padding-left:0;border-left:0}
-  .filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .filters .field:first-child{grid-column:1/-1}
-  .steps li{padding-bottom:24px}
+  header.top .btn{margin-left:auto}
+  .hero .wrap,.calc,.machine,.contact,.ch-head,.svc-wrap,.how,.f-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-pic{min-height:0;aspect-ratio:4/3;margin-bottom:60px}
+  .plate{left:16px;bottom:-48px}
+  .svc-side,.machine>div:first-child{position:static}
+  .filters{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
 }
-@media (max-width:520px){
-  .demo-head{padding:0}
-  .demo-head h3{padding-right:12px}
-  .head-r{padding:0 12px 12px 72px;width:100%}
+@media (max-width:640px){
+  .chapter{padding:96px 0}
+  #przyklady{padding-top:96px}
   .filters{grid-template-columns:minmax(0,1fr)}
-  .readout output{font-size:54px}
-  .logo .t{font-size:15px}
-  .plate{padding:20px 16px 16px}
-  .variants button{min-width:64px;font-size:18px}
+  .res-panel{padding:20px 16px}
+  .cat th:nth-child(1),.cat td:nth-child(1),.cat th:nth-child(4),.cat td:nth-child(4),.cat th:nth-child(5),.cat td:nth-child(5){display:none}
+  .cat td,.cat th{padding:12px 8px}
+  .cat td:first-child,.cat th:first-child{padding-left:12px}
+  .mob{display:block;font-size:var(--s-small)}
+  .hero-pic{aspect-ratio:1/1}
+  .plate{position:relative;left:auto;bottom:auto;width:auto;margin:-40px 16px 0}
+  .hero-pic{margin-bottom:0}
+  .hero-pic .ph{position:relative;aspect-ratio:4/3}
+  .hero-pic{aspect-ratio:auto}
+  .band img{height:56vh}
+  .band figcaption{position:static;max-width:none;margin:0 20px}
+  .more a{grid-template-columns:minmax(0,1fr)}
+  .more a i{grid-row:auto;grid-column:1;justify-self:start}
+}
+@media (min-width:641px){.mob{display:none}}
+@media (max-width:420px){
+  header.top .btn{padding:0 14px;font-size:15px}
+  .logo .t{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
+  .js [data-rise]{transform:none}
 }
 @media print{
-  .pf-bar,header.top,.hero,#co-robie,#jak,#kontakt,footer,.modal,#przyklady>.wrap>.sec-h,#przyklady>.wrap>.lead,#kalkulator,#katalog,.more-h,.more,.demo-head .head-r,.actions,.variants,.why{display:none!important}
+  .pf-bar,header.top,.hero,.chapter:not(#karta),.band,footer,.modal,.ch-head,.actions,.variants,.lang{display:none!important}
   body{background:#fff}
-  section{padding:0}
-  .demo{border:0;margin:0}
-  .demo-head{background:#fff;color:#000}
-  .demo-head h3 .no{display:none}
+  #karta{padding:0;background:#fff}
   .machine{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:24px}
   .model{font-size:60px}
 }
 </style>
-<style id="pf-bar">.pf-bar{position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;height:30px;padding:0 12px;background:#1f3a5f;color:#fff;font:600 13px/30px "Segoe UI",system-ui,Arial,sans-serif}.pf-bar a{color:#fff;text-decoration:none}.pf-bar a:hover{text-decoration:underline}.pf-bar span{opacity:.75;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<style id="pf-bar">.pf-bar{position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;height:30px;padding:0 20px;background:#1f3a5f;color:#fff;font:600 13px/30px "Segoe UI",system-ui,Arial,sans-serif}.pf-bar a{color:#fff;text-decoration:none}.pf-bar a:hover{text-decoration:underline}.pf-bar span{opacity:.75;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny</span></div>
 
 <header class="top">
   <div class="wrap">
-    <div class="logo"><span class="m" aria-hidden="true">M</span><span class="t">Marcin, strony i narzędzia dla producentów</span></div>
+    <a class="logo" href="#"><span class="m" aria-hidden="true">M</span><span class="t">Marcin – strony dla producentów maszyn rolniczych</span></a>
     <nav aria-label="Sekcje">
-      <a href="#przyklady">Przykłady</a>
+      <a href="#kalkulator">Kalkulator</a>
+      <a href="#karta">Karta maszyny</a>
+      <a href="#katalog">Katalog</a>
       <a href="#co-robie">Co robię</a>
-      <a href="#kontakt">Kontakt</a>
     </nav>
+    <a class="btn btn-paint" href="#kontakt">Bezpłatny przegląd</a>
   </div>
 </header>
 
 <main>
 <div class="hero">
   <div class="wrap">
-    <div>
-      <h1>Strona, która sprzedaje maszyny także wtedy, gdy handlowiec śpi</h1>
-      <p>Przygotowuję dla producentów maszyn rolniczych katalogi online w kilku językach, czytelne karty techniczne, kalkulatory doboru maszyny do ciągnika i konfiguratory 3D. Poniżej działające przykłady – można w nich klikać.</p>
+    <div class="hero-txt">
+      <h1>Strony, które sprzedają maszyny</h1>
+      <p>Katalogi w kilku językach, karty techniczne i kalkulatory doboru do ciągnika dla producentów maszyn rolniczych – pracują także wtedy, gdy handlowiec śpi.</p>
       <div class="cta">
-        <a class="btn btn-paint" href="#przyklady">Zobacz przykłady</a>
-        <a class="btn" href="#kontakt">Zapytaj o bezpłatny przegląd strony</a>
+        <a class="btn btn-paint" href="#kalkulator">Wypróbuj kalkulator doboru</a>
+        <a class="btn btn-line" href="#kontakt">Zapytaj o bezpłatny przegląd</a>
       </div>
     </div>
-    <div class="plate" aria-label="W skrócie"><i class="rv" aria-hidden="true"></i>
-      <div class="plate-h"><b>W skrócie</b><span>dla producentów maszyn</span></div>
-      <ul>
-        <li>Katalog PL / EN / DE</li>
-        <li>Dane z Państwa folderów</li>
-        <li>Bez abonamentu</li>
-        <li>Pełne dostępy u Państwa</li>
-      </ul>
-    </div>
+    <figure class="hero-pic">
+      <div class="ph"><img src="media/maszyny/ciagnik-wieczorem.jpg" width="1600" height="1200" alt="Sylwetka ciągnika na polu o zachodzie słońca"></div>
+      <div class="plate" aria-label="Tabliczka znamionowa oferty"><i class="rv" aria-hidden="true"></i>
+        <p class="plate-h">Tabliczka znamionowa</p>
+        <dl>
+          <dt>Dla</dt><dd>producentów maszyn rolniczych</dd>
+          <dt>Języki</dt><dd>PL / EN / DE i kolejne</dd>
+          <dt>Dane</dt><dd>z Państwa folderów i tabel</dd>
+          <dt>Abonament</dt><dd>brak</dd>
+          <dt>Dostępy</dt><dd>w 100% u Państwa</dd>
+        </dl>
+      </div>
+    </figure>
   </div>
 </div>
 
-<section id="przyklady">
+<section id="przyklady" class="chapter" style="padding-bottom:0">
   <div class="wrap">
-    <h2 class="sec-h">Działające przykłady</h2>
-    <p class="lead">To projekty przykładowe na fikcyjnych danych (marka „Agro-Przykład”). W prawdziwym wdrożeniu wstawiam Państwa modele, parametry, zdjęcia i kolory firmy.</p>
-
-    <!-- KALKULATOR -->
-    <div class="demo" id="kalkulator">
-      <div class="demo-head"><h3><span class="no">1</span>Kalkulator „Dobierz maszynę do ciągnika”</h3><div class="head-r"><span class="tag">Projekt przykładowy</span></div></div>
-      <div class="demo-body">
-        <p class="why"><b>Po co:</b> rolnik i diler w kilka sekund widzą, który model pasuje do ich ciągnika – zamiast dzwonić z pytaniem albo kupić u konkurencji maszynę, którą łatwiej było dobrać.</p>
-        <div class="calc">
-          <div>
-            <div class="field">
-              <label for="hp">Moc ciągnika</label>
-              <div class="readout"><output id="hpOut" for="hp">140 KM</output><small>60–320 KM</small></div>
-              <input type="range" id="hp" min="60" max="320" step="5" value="140">
-            </div>
-            <div class="field">
-              <label for="work">Rodzaj pracy</label>
-              <select id="work">
-                <option value="talerz">Uprawa pożniwna – brona talerzowa</option>
-                <option value="kult">Uprawa ścierniska – kultywator</option>
-                <option value="aus">Uprawa przedsiewna – agregat uprawowo-siewny</option>
-                <option value="glebosz">Głęboszowanie</option>
-              </select>
-            </div>
-            <div class="field">
-              <span class="lbl" id="soilL">Gleba</span>
-              <div class="seg" id="soil" role="group" aria-labelledby="soilL">
-                <button type="button" data-v="0.85" aria-pressed="false"><i style="background:#c8a76e"></i>Lekka</button><button type="button" data-v="1" class="on" aria-pressed="true"><i style="background:#8a6a45"></i>Średnia</button><button type="button" data-v="1.2" aria-pressed="false"><i style="background:#4b3828"></i>Ciężka</button>
-              </div>
-            </div>
-            <p class="note">Zapotrzebowanie mocy liczone z tabel producenta i poprawki na glebę. Reguły doboru ustalam zawsze z działem technicznym firmy.</p>
-          </div>
-          <div>
-            <p class="res-title" id="resTitle">Pasujące modele</p>
-            <div class="res" id="res" aria-live="polite"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- KARTA MASZYNY -->
-    <div class="demo" id="karta">
-      <div class="demo-head">
-        <h3><span class="no">2</span>Karta maszyny w trzech językach</h3>
-        <div class="head-r"><div class="lang" id="langCard" role="group" aria-label="Język karty"><button type="button" data-l="pl" class="on" aria-pressed="true">PL</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="de" aria-pressed="false">DE</button></div><span class="tag">Projekt przykładowy</span></div>
-      </div>
-      <div class="demo-body">
-        <p class="why"><b>Po co:</b> parametry jako tekst, a nie zdjęcie strony folderu – Google je czyta, klient z zagranicy widzi je w swoim języku, a diler pobiera kartę PDF jednym kliknięciem.</p>
-        <div class="machine">
-          <div>
-            <div class="draw" id="mDraw"></div>
-          </div>
-          <div>
-            <h4 class="model" id="mModel"></h4>
-            <p class="fam-n" id="mName"></p>
-            <p class="sub" id="mSub"></p>
-            <div class="variants" id="variants" role="group" aria-label="Model"></div>
-            <table class="spec" id="spec"></table>
-            <div class="actions">
-              <button type="button" class="btn btn-paint" id="askBtn"></button>
-              <button type="button" class="btn" id="pdfBtn"></button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- KATALOG -->
-    <div class="demo" id="katalog">
-      <div class="demo-head">
-        <h3><span class="no">3</span>Katalog online z filtrami</h3>
-        <div class="head-r"><div class="lang" id="langCat" role="group" aria-label="Język katalogu"><button type="button" data-l="pl" class="on" aria-pressed="true">PL</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="de" aria-pressed="false">DE</button></div><span class="tag">Projekt przykładowy</span></div>
-      </div>
-      <div class="demo-body">
-        <p class="why"><b>Po co:</b> każda maszyna jest o jedno kliknięcie od menu, z aktualnymi danymi – bez starego katalogu PDF i bez kart, w które nie da się kliknąć.</p>
-        <div class="filters">
-          <div class="field"><label id="fTypeL" for="fType"></label><select id="fType"></select></div>
-          <div class="field"><label id="fWidthL" for="fWidth"></label><select id="fWidth"></select></div>
-          <div class="field"><label id="fHpL" for="fHp"></label><input type="number" id="fHp" min="50" max="400" step="10" placeholder="np. 150" inputmode="numeric"></div>
-        </div>
-        <p class="count" id="count" aria-live="polite"></p>
-        <div class="cat" id="cat"></div>
-      </div>
-    </div>
-
-    <h3 class="more-h">Inne moje projekty przykładowe</h3>
-    <div class="more">
-      <a href="konfigurator-3d.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>
-        <h3>Konfigurator 3D</h3>
-        <p>Klient obraca produkt, zmienia wymiary i wyposażenie, a na końcu wysyła gotowe zapytanie. Dla maszyn: wybór szerokości, wału, opcji i koloru.</p>
-        <span class="go">Otwórz demo</span>
-      </a>
-      <a href="generator-ofert.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
-        <h3>Generator ofert PDF</h3>
-        <p>Handlowiec wybiera maszynę i opcje, a narzędzie liczy cenę i tworzy ofertę PDF z logo firmy – w minutę zamiast pół godziny w Wordzie.</p>
-        <span class="go">Otwórz demo</span>
-      </a>
+    <div class="ch-head">
+      <h2>Działające przykłady</h2>
+      <p>To projekty przykładowe na fikcyjnych danych (marka „Agro-Przykład”). W prawdziwym wdrożeniu wstawiam Państwa modele, parametry, zdjęcia i kolory firmy. Wszystko poniżej można klikać.</p>
     </div>
   </div>
 </section>
 
-<section id="co-robie">
+<!-- KALKULATOR -->
+<section id="kalkulator" class="chapter dark" style="margin-top:56px">
   <div class="wrap">
-    <h2 class="sec-h">Co mogę zrobić dla Państwa firmy</h2>
-    <p class="lead">Najczęściej zaczynamy od jednej rzeczy, która od razu przynosi zapytania, a resztę dokładamy etapami.</p>
-    <div class="svc">
-      <div><h3>Wersje językowe, które widzi Google</h3><p>Osobne adresy dla PL, EN, DE i innych języków, przetłumaczone opisy maszyn i poprawne oznaczenia – żeby diler z zagranicy znalazł Państwa w swojej wyszukiwarce.</p></div>
-      <div><h3>Katalog i karty techniczne</h3><p>Wszystkie maszyny z folderu jako czytelne karty z parametrami w tekście, wariantami i kartą PDF do pobrania. Aktualizacja w panelu, bez drukowania nowego katalogu.</p></div>
-      <div><h3>Kalkulator doboru</h3><p>Dobór maszyny do mocy ciągnika, rodzaju pracy i gleby, z przyciskiem „Zapytaj o cenę”. Zapytanie trafia do Państwa z gotowymi danymi klienta.</p></div>
-      <div><h3>Konfigurator 3D</h3><p>Maszyna do obejrzenia z każdej strony, z wyborem szerokości i wyposażenia – na stronę i na targi, na tablet przy stoisku.</p></div>
-      <div><h3>Porządek na obecnej stronie</h3><p>Naprawa martwych linków i pustych podstron, brakujących opisów dla Google, nieklikalnych kart i niespójnych nazw modeli.</p></div>
-      <div><h3>Formularze dla dilerów</h3><p>Zapytanie ofertowe, zamówienie części albo zgłoszenie serwisowe – z numerem maszyny i zdjęciami, prosto na skrzynkę działu sprzedaży.</p></div>
+    <div class="ch-head">
+      <h2>Kalkulator doboru do ciągnika</h2>
+      <p><b>Po co:</b> rolnik i diler w kilka sekund widzą, który model pasuje do ich ciągnika – zamiast dzwonić z pytaniem albo kupić u konkurencji maszynę, którą łatwiej było dobrać.</p>
+    </div>
+    <div class="calc">
+      <div data-rise>
+        <div class="field">
+          <div class="readout"><label for="hp">Moc ciągnika</label><output id="hpOut" for="hp">140 KM</output></div>
+          <input type="range" id="hp" min="60" max="320" step="5" value="140">
+          <div class="scale" aria-hidden="true"><span>60 KM</span><span>320 KM</span></div>
+        </div>
+        <div class="field">
+          <label for="work">Rodzaj pracy</label>
+          <select id="work">
+            <option value="talerz">Uprawa pożniwna – brona talerzowa</option>
+            <option value="kult">Uprawa ścierniska – kultywator</option>
+            <option value="aus">Uprawa przedsiewna – agregat uprawowo-siewny</option>
+            <option value="glebosz">Głęboszowanie</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="lbl" id="soilL">Gleba</span>
+          <div class="seg" id="soil" role="group" aria-labelledby="soilL">
+            <button type="button" data-v="0.85" aria-pressed="false"><i style="background:#c8a76e"></i>Lekka</button><button type="button" data-v="1" class="on" aria-pressed="true"><i style="background:#8a6a45"></i>Średnia</button><button type="button" data-v="1.2" aria-pressed="false"><i style="background:#4b3828"></i>Ciężka</button>
+          </div>
+        </div>
+        <p class="note">Zapotrzebowanie mocy liczone z tabel producenta i poprawki na glebę. Reguły doboru ustalam zawsze z działem technicznym firmy.</p>
+      </div>
+      <div class="res-panel" data-rise style="--rd:120ms">
+        <p class="res-title" id="resTitle">Pasujące modele</p>
+        <div class="res" id="res" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="jak">
+<!-- KARTA MASZYNY -->
+<section id="karta" class="chapter paper">
   <div class="wrap">
-    <h2 class="sec-h">Jak pracuję</h2>
-    <p class="lead">Konkretnie, etapami i bez abonamentów.</p>
-    <ol class="steps">
-      <li><h3>Bezpłatny przegląd strony</h3><p>Sprawdzam Państwa stronę tak, jak zobaczy ją klient i Google, i wysyłam listę konkretnych rzeczy, które warto poprawić.</p></li>
-      <li><h3>Propozycja z ceną</h3><p>Jedna stała kwota i termin dla wybranego zakresu. Najpierw makieta lub demo na Państwa danych do akceptacji.</p></li>
-      <li><h3>Wdrożenie i przekazanie</h3><p>Wdrażam etapami, testuję na telefonie i komputerze, przekazuję pełne dostępy i krótką instrukcję. Strona jest w 100% Państwa.</p></li>
-    </ol>
+    <div class="ch-head">
+      <h2>Karta maszyny w trzech językach</h2>
+      <p><b>Po co:</b> parametry jako tekst, a nie zdjęcie strony folderu – Google je czyta, klient z zagranicy widzi je w swoim języku, a diler pobiera kartę PDF jednym kliknięciem.</p>
+    </div>
+    <div class="machine">
+      <div data-rise>
+        <div class="draw" id="mDraw"></div>
+      </div>
+      <div data-rise style="--rd:120ms">
+        <div class="model-row"><p class="model" id="mModel"></p><div class="lang" id="langCard" role="group" aria-label="Język karty"><button type="button" data-l="pl" class="on" aria-pressed="true">PL</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="de" aria-pressed="false">DE</button></div></div>
+        <p class="fam-n" id="mName"></p>
+        <p class="sub" id="mSub"></p>
+        <div class="variants" id="variants" role="group" aria-label="Model"></div>
+        <table class="spec" id="spec"></table>
+        <div class="actions">
+          <button type="button" class="btn btn-paint" id="askBtn"></button>
+          <button type="button" class="btn btn-line" id="pdfBtn"></button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="kontakt" style="padding-top:0">
+<!-- KATALOG -->
+<section id="katalog" class="chapter">
   <div class="wrap">
-    <div class="contact">
-      <div>
-        <h2>Bezpłatny przegląd Państwa strony</h2>
-        <p>Proszę napisać, jaką stronę mam sprawdzić – w ciągu 2 dni roboczych odeślę listę konkretnych poprawek i propozycję z ceną.</p>
+    <div class="ch-head">
+      <h2>Katalog online z filtrami</h2>
+      <p><b>Po co:</b> każda maszyna jest o jedno kliknięcie od menu, z aktualnymi danymi – bez starego katalogu PDF i bez kart, w które nie da się kliknąć.</p>
+    </div>
+    <div class="cat-top">
+      <div class="filters">
+        <div class="field"><label id="fTypeL" for="fType"></label><select id="fType"></select></div>
+        <div class="field"><label id="fWidthL" for="fWidth"></label><select id="fWidth"></select></div>
+        <div class="field"><label id="fHpL" for="fHp"></label><input type="number" id="fHp" min="50" max="400" step="10" placeholder="np. 150" inputmode="numeric"></div>
       </div>
-      <a class="btn btn-dark" href="mailto:marcin.projekty.www@gmail.com?subject=Przegl%C4%85d%20strony">marcin.projekty.www@gmail.com</a>
+      <div class="lang" id="langCat" role="group" aria-label="Język katalogu"><button type="button" data-l="pl" class="on" aria-pressed="true">PL</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="de" aria-pressed="false">DE</button></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="cat"></div>
+  </div>
+</section>
+
+<figure class="band"><img src="media/maszyny/rzysko-wieczorem.jpg" width="1024" height="768" alt="Rżysko w wieczornym świetle, na skraju pola drzewa" loading="lazy"><figcaption>Diler szuka maszyny wieczorem, po pracy w polu. Strona odpowiada mu od razu.</figcaption></figure>
+
+<section id="co-robie" class="chapter paper">
+  <div class="wrap svc-wrap">
+    <div class="svc-side">
+      <h2>Co mogę zrobić</h2>
+      <p>Sześć rzeczy, które robię dla producentów maszyn. Najczęściej zaczynamy od jednej rzeczy, która od razu przynosi zapytania, a resztę dokładamy etapami.</p>
+      <div class="ui mail" data-ui data-rise aria-label="Przykład: zapytanie z kalkulatora w skrzynce działu sprzedaży">
+        <div class="ui-bar"><b>Skrzynka działu sprzedaży</b><span>dziś, 21:47</span></div>
+        <div class="ui-body">
+          <p class="ui-subj">Nowe zapytanie ze strony: BT 400</p>
+          <dl>
+            <dt>Model</dt><dd>Brona talerzowa BT 400, 4,0 m</dd>
+            <dt>Ciągnik</dt><dd>140 KM, gleba średnia</dd>
+            <dt>Źródło</dt><dd>kalkulator doboru, wersja DE</dd>
+            <dt>Kontakt</dt><dd>Jan Przykładowy, e-mail</dd>
+          </dl>
+          <p class="ui-msg">„Czy da się dostarczyć przed żniwami? Mamy też drugi ciągnik 180 KM.”</p>
+          <div class="ui-act"><span class="ui-btn">Odpowiedz</span><span>Przypisz do: handlowiec DE</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ul class="svc">
+        <li data-rise><h3>Wersje językowe, które widzi Google</h3><p>Osobne adresy dla PL, EN, DE i innych języków, przetłumaczone opisy maszyn i poprawne oznaczenia – żeby diler z zagranicy znalazł Państwa w swojej wyszukiwarce.</p></li>
+        <li data-rise><h3>Katalog i karty techniczne</h3><p>Wszystkie maszyny z folderu jako czytelne karty z parametrami w tekście, wariantami i kartą PDF do pobrania. Aktualizacja w panelu, bez drukowania nowego katalogu.</p></li>
+        <li data-rise><h3>Kalkulator doboru</h3><p>Dobór maszyny do mocy ciągnika, rodzaju pracy i gleby, z przyciskiem „Zapytaj o cenę”. Zapytanie trafia do Państwa z gotowymi danymi klienta.</p></li>
+        <li data-rise><h3>Konfigurator 3D</h3><p>Maszyna do obejrzenia z każdej strony, z wyborem szerokości i wyposażenia – na stronę i na targi, na tablet przy stoisku.</p></li>
+        <li data-rise><h3>Porządek na obecnej stronie</h3><p>Naprawa martwych linków i pustych podstron, brakujących opisów dla Google, nieklikalnych kart i niespójnych nazw modeli.</p></li>
+        <li data-rise><h3>Formularze dla dilerów</h3><p>Zapytanie ofertowe, zamówienie części albo zgłoszenie serwisowe – z numerem maszyny i zdjęciami, prosto na skrzynkę działu sprzedaży.</p></li>
+      </ul>
+      <div class="more">
+        <h3 class="more-h">Inne moje projekty przykładowe</h3>
+        <a href="konfigurator-3d.html"><b>Konfigurator 3D</b><span>Klient obraca produkt, zmienia wymiary i wyposażenie, a na końcu wysyła gotowe zapytanie. Dla maszyn: wybór szerokości, wału, opcji i koloru.</span><i>Otwórz demo</i></a>
+        <a href="generator-ofert.html"><b>Generator ofert PDF</b><span>Handlowiec wybiera maszynę i opcje, a narzędzie liczy cenę i tworzy ofertę PDF z logo firmy – w minutę zamiast pół godziny w Wordzie.</span><i>Otwórz demo</i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="jak" class="chapter dark">
+  <div class="wrap how">
+    <div class="ui review" data-ui data-rise aria-label="Przykład: lista z bezpłatnego przeglądu strony">
+      <div class="ui-bar"><b>Przegląd strony: agro-przyklad.pl</b><span>przykład</span></div>
+      <ul class="ui-body">
+        <li><i class="hi"></i><div><b>Karty maszyn są zdjęciami stron folderu</b><span>Google nie widzi parametrów 16 modeli.</span></div></li>
+        <li><i class="hi"></i><div><b>Wersja DE ma 7 z 16 maszyn</b><span>Dilerzy z Niemiec nie znajdą reszty oferty.</span></div></li>
+        <li><i></i><div><b>14 martwych linków w katalogu</b><span>Głównie do starych plików PDF.</span></div></li>
+        <li><i></i><div><b>Formularz zapytania nie działa na telefonie</b><span>Przycisk „Wyślij” jest poza ekranem.</span></div></li>
+        <li><i class="lo"></i><div><b>Brak opisów stron dla Google</b><span>Na 23 podstronach.</span></div></li>
+      </ul>
+      <p class="ui-foot">Lista przychodzi mailem w ciągu 2 dni roboczych, z propozycją ceny.</p>
+    </div>
+    <div>
+      <h2>Jak pracuję</h2>
+      <ol class="steps">
+        <li><h3>Najpierw bezpłatny przegląd strony</h3><p>Sprawdzam Państwa stronę tak, jak zobaczy ją klient i Google, i wysyłam listę konkretnych rzeczy, które warto poprawić.</p></li>
+        <li><h3>Potem propozycja z ceną</h3><p>Jedna stała kwota i termin dla wybranego zakresu. Najpierw makieta lub demo na Państwa danych do akceptacji.</p></li>
+        <li><h3>Na koniec wdrożenie i przekazanie</h3><p>Wdrażam etapami, testuję na telefonie i komputerze, przekazuję pełne dostępy i krótką instrukcję. Strona jest w 100% Państwa.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="chapter paint">
+  <div class="wrap contact">
+    <div>
+      <h2>Bezpłatny przegląd Państwa strony</h2>
+      <p>Proszę napisać, jaką stronę mam sprawdzić – w ciągu 2 dni roboczych odeślę listę konkretnych poprawek i propozycję z ceną.</p>
+    </div>
+    <div>
+      <a class="btn" href="mailto:marcin.projekty.www@gmail.com?subject=Przegl%C4%85d%20strony">marcin.projekty.www@gmail.com</a>
+      <p class="small">Odpowiadam w dni robocze. Bez zobowiązań i bez abonamentu.</p>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">Marcin, strony, katalogi i narzędzia dla producentów maszyn. <a href="index.html">Pozostałe projekty</a><span class="note">Wszystkie przykłady na tej stronie to projekty przykładowe na fikcyjnych danych.</span></div></footer>
+<footer><div class="wrap">
+  <p class="f-name" aria-hidden="true">Marcin</p>
+  <div class="f-grid">
+    <p>Strony, katalogi i narzędzia dla producentów maszyn rolniczych. Wszystkie przykłady na tej stronie to projekty przykładowe na fikcyjnych danych. <a href="index.html">Pozostałe projekty</a></p>
+    <p class="credits">Zdjęcia: <a href="https://commons.wikimedia.org/w/index.php?curid=134043972">„Evening light on a stubble field”</a>, Philip Halling, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=9978442">„Sunset tractor silhouette”</a>, Adrian Lilburn, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
+  </div>
+</div></footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <div class="box">
+  <div class="box" id="mBox">
     <div class="box-h"><h4 id="mTitle"></h4><p class="note" id="mInfo"></p></div>
     <form id="mForm">
       <div class="field"><label id="mL1" for="mF1"></label><input id="mF1" required autocomplete="name"></div>
       <div class="field"><label id="mL2" for="mF2"></label><input id="mF2" type="email" required autocomplete="email"></div>
       <div class="field"><label id="mL3" for="mF3"></label><textarea id="mF3" rows="3"></textarea></div>
-      <div class="actions"><button class="btn btn-paint" type="submit" id="mSend"></button><button class="btn" type="button" id="mClose"></button></div>
+      <div class="actions"><button class="btn btn-paint" type="submit" id="mSend"></button><button class="btn btn-line" type="button" id="mClose"></button></div>
     </form>
     <div class="ok" id="mOk" role="status"></div>
   </div>
 </div>
 
 <script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
 /* ---------- dane fikcyjne „Agro-Przykład” ---------- */
 // kw = zapotrzebowanie mocy w KM na metr (lub na ząb dla głębosza), speed = prędkość robocza km/h
 const FAM = {
@@ -459,7 +560,7 @@ const fmt = (x,d=0)=>x.toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFr
 const press=(sel,btn)=>document.querySelectorAll(sel).forEach(x=>{const on=x===btn;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
 
 /* ---------- 1. kalkulator ---------- */
-let soil = 1;
+let soil = 1, lastKey='';
 const hp = document.getElementById('hp'), hpOut = document.getElementById('hpOut'), work = document.getElementById('work');
 function need(f,m){ return Math.round((f.unit==='z'? f.kw*m.teeth : f.kw*m.w) * soil); }
 function calc(){
@@ -474,20 +575,29 @@ function calc(){
     box.innerHTML = '<div class="empty">' + (smaller
       ? 'Ciągnik ma zapas mocy – najbliżej pasuje '+smaller.m.n+' (potrzebuje ok. '+smaller.req+' KM). Przy tej mocy warto zapytać o większą szerokość lub wersję zawieszaną.'
       : 'Najmniejszy model potrzebuje ok. '+list[0].req+' KM. Proszę o kontakt – dobierzemy rozwiązanie do Państwa ciągnika.') + '</div>';
+    lastKey='';return;
+  }
+  const key=fit.map(x=>x.m.n).join();
+  // gdy zestaw modeli się nie zmienia, przesuwamy tylko paski; nowy zestaw wjeżdża po kolei
+  if(key===lastKey){
+    fit.forEach((x,i)=>{const it=box.children[i];const load=Math.min(100,Math.round(x.req/P*100));
+      it.querySelector('.bar i').style.setProperty('--w',load/100);it.querySelector('.pct').textContent=load+'% mocy';it.querySelector('.bar').setAttribute('aria-label','Wykorzystanie mocy ciągnika: '+load+'%');
+      it.querySelector('.meta').textContent='Szerokość '+fmt(x.m.w,1)+' m. '+meta(f,x)});
     return;
   }
+  lastKey=key;
   box.innerHTML = fit.map((x,i)=>{
-    const ha = x.m.w * f.speed * 0.75 / 10;
     const load = Math.min(100, Math.round(x.req/P*100));
-    return '<div class="res-item'+(i===0?' best':'')+'">'
-      + '<div class="nm">'+x.m.n+'<small>'+fmt(x.m.w,1)+' m</small></div>'
-      + '<span class="badge">'+(i===0?'Najlepiej pasuje':'Pasuje')+'</span>'
-      + '<div class="meta">Potrzebna moc ok. '+x.req+' KM, wydajność ok. '+fmt(ha,1)+' ha/h, masa '+fmt(x.m.kg)+' kg</div>'
-      + '<div class="bar" role="img" aria-label="Wykorzystanie mocy ciągnika: '+load+'%" title="Wykorzystanie mocy ciągnika: '+load+'%"><i style="width:'+load+'%"></i></div><span class="pct" aria-hidden="true">'+load+'% mocy</span>'
+    return '<div class="res-item'+(i===0?' best':'')+'" style="--d:'+(i*60)+'ms">'
+      + '<div class="nm">'+x.m.n+'</div>'
+      + '<span class="badge">'+(i===0?'Najlepiej pasuje':'Pasuje')+', <span class="pct">'+load+'% mocy</span></span>'
+      + '<div class="bar" role="img" aria-label="Wykorzystanie mocy ciągnika: '+load+'%"><i style="--w:'+(load/100)+'"></i></div>'
+      + '<div class="meta">Szerokość '+fmt(x.m.w,1)+' m. '+meta(f,x)+'</div>'
       + '</div>';
   }).join('');
 }
-hp.addEventListener('input',calc); work.addEventListener('change',calc);
+function meta(f,x){const ha=x.m.w*f.speed*0.75/10;return 'Potrzebna moc ok. '+x.req+' KM, wydajność ok. '+fmt(ha,1)+' ha/h, masa '+fmt(x.m.kg)+' kg.'}
+hp.addEventListener('input',calc); work.addEventListener('change',()=>{lastKey='';calc()});
 document.querySelectorAll('#soil button').forEach(b=>b.addEventListener('click',()=>{
   press('#soil button',b); soil=+b.dataset.v; calc();
 }));
@@ -498,17 +608,17 @@ const T = {
   pl:{sub:'Brona talerzowa zawieszana do uprawy pożniwnej i przedsiewnej. Talerze na łożyskach bezobsługowych, wał doprowadzający do wyboru.',
       rows:['Szerokość robocza','Liczba talerzy','Średnica talerzy','Masa','Zapotrzebowanie mocy','Prędkość robocza','Wydajność'],
       ask:'Zapytaj o ofertę',pdf:'Pobierz kartę PDF',hpU:'KM',hU:'ha/h',view:'Widok z góry',
-      mT:'Zapytanie ofertowe',mI:'Model: ',l1:'Imię i nazwisko / firma',l2:'E-mail',l3:'Wiadomość (np. moc ciągnika, termin)',send:'Wyślij zapytanie',close:'Zamknij',
+      mT:'Zapytanie ofertowe',mI:'Model: ',l1:'Imię i nazwisko / firma',l2:'E-mail',l3:'Wiadomość (np. moc ciągnika, termin)',send:'Wyślij zapytanie',close:'Zamknij',sending:'Wysyłam',okH:'Zapytanie wysłane',
       ok:'Dziękujemy! W prawdziwym wdrożeniu zapytanie trafiłoby teraz do działu sprzedaży razem z wybranym modelem.'},
   en:{sub:'Mounted disc harrow for stubble and seedbed cultivation. Maintenance-free disc bearings, choice of rear rollers.',
       rows:['Working width','Number of discs','Disc diameter','Weight','Power requirement','Working speed','Output'],
       ask:'Request a quote',pdf:'Download PDF data sheet',hpU:'HP',hU:'ha/h',view:'Top view',
-      mT:'Request a quote',mI:'Model: ',l1:'Name / company',l2:'E-mail',l3:'Message (e.g. tractor power, date)',send:'Send request',close:'Close',
+      mT:'Request a quote',mI:'Model: ',l1:'Name / company',l2:'E-mail',l3:'Message (e.g. tractor power, date)',send:'Send request',close:'Close',sending:'Sending',okH:'Request sent',
       ok:'Thank you! In a real website the request would now go to the sales team together with the selected model.'},
   de:{sub:'Angebaute Scheibenegge für Stoppel- und Saatbettbearbeitung. Wartungsfreie Scheibenlager, Nachläufer nach Wahl.',
       rows:['Arbeitsbreite','Anzahl der Scheiben','Scheibendurchmesser','Gewicht','Leistungsbedarf','Arbeitsgeschwindigkeit','Flächenleistung'],
       ask:'Angebot anfragen',pdf:'Datenblatt als PDF',hpU:'PS',hU:'ha/h',view:'Draufsicht',
-      mT:'Angebot anfragen',mI:'Modell: ',l1:'Name / Firma',l2:'E-Mail',l3:'Nachricht (z. B. Traktorleistung, Termin)',send:'Anfrage senden',close:'Schließen',
+      mT:'Angebot anfragen',mI:'Modell: ',l1:'Name / Firma',l2:'E-Mail',l3:'Nachricht (z. B. Traktorleistung, Termin)',send:'Anfrage senden',close:'Schließen',sending:'Wird gesendet',okH:'Anfrage gesendet',
       ok:'Vielen Dank! Auf einer echten Website ginge die Anfrage jetzt mit dem gewählten Modell an den Vertrieb.'}
 };
 let cLang='pl', cIdx=1;
@@ -517,26 +627,21 @@ function drawing(m,t,num){
   const ink='#22262b',paint='#e2560f',steel='#aeb4ba',W=560,cx=W/2,px=82*m.w,x0=cx-px/2,x1=cx+px/2,n=m.disc/2,sp=px/n;
   let s=`<svg viewBox="0 0 ${W} 330" role="img" aria-label="${t.view}: ${m.n}, ${t.rows[0].toLowerCase()} ${num(m.w,1)} m">`;
   s+=`<defs><pattern id="roll" width="8" height="26" patternUnits="userSpaceOnUse"><rect width="8" height="26" fill="#fff"/><rect width="2" height="26" fill="${ink}"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="${ink}"/></marker></defs>`;
-  // zaczep trzypunktowy
   s+=`<path d="M${cx-34} 74 L${cx-14} 26 L${cx+14} 26 L${cx+34} 74" fill="none" stroke="${ink}" stroke-width="3"/><rect x="${cx-20}" y="16" width="40" height="14" fill="${paint}" stroke="${ink}" stroke-width="2"/>`;
-  // rama
   s+=`<rect x="${x0-6}" y="72" width="${px+12}" height="16" fill="${paint}" stroke="${ink}" stroke-width="2"/>`;
-  // dwie sekcje talerzy
   [[112,16],[156,-16]].forEach(([y,a],r)=>{
     s+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${ink}" stroke-width="3"/>`;
     for(let i=0;i<n;i++){const x=x0+sp*(i+.5)+(r?sp/4:-sp/4);
       s+=`<ellipse cx="${x.toFixed(1)}" cy="${y}" rx="3.2" ry="14" transform="rotate(${a} ${x.toFixed(1)} ${y})" fill="${steel}" stroke="${ink}" stroke-width="1.3"/>`;}
     s+=`<line x1="${x0+4}" y1="88" x2="${x0+4}" y2="${y}" stroke="${ink}" stroke-width="2"/><line x1="${x1-4}" y1="88" x2="${x1-4}" y2="${y}" stroke="${ink}" stroke-width="2"/>`;
   });
-  // wał doprowadzający
   s+=`<line x1="${x0+4}" y1="156" x2="${x0+4}" y2="200" stroke="${ink}" stroke-width="2"/><line x1="${x1-4}" y1="156" x2="${x1-4}" y2="200" stroke="${ink}" stroke-width="2"/><rect x="${x0}" y="198" width="${px}" height="26" fill="url(#roll)" stroke="${ink}" stroke-width="2"/>`;
-  // linia wymiarowa
   s+=`<line x1="${x0}" y1="228" x2="${x0}" y2="292" stroke="${ink}" stroke-width="1" stroke-dasharray="4 3"/><line x1="${x1}" y1="228" x2="${x1}" y2="292" stroke="${ink}" stroke-width="1" stroke-dasharray="4 3"/>`;
   s+=`<line x1="${x0+1}" y1="282" x2="${x1-1}" y2="282" stroke="${ink}" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
-  s+=`<rect x="${cx-46}" y="256" width="92" height="22" fill="#fff"/><text class="dim" x="${cx}" y="276" text-anchor="middle" font-size="28" fill="${ink}">${num(m.w,1)} m</text><text x="${cx}" y="312" text-anchor="middle" font-size="14" fill="#555b62">${t.rows[0]}</text>`;
-  // kierunek jazdy
+  s+=`<rect x="${cx-46}" y="256" width="92" height="22" fill="#fff"/><text class="dim" x="${cx}" y="276" text-anchor="middle" font-size="28" fill="${ink}">${num(m.w,1)} m</text><text x="${cx}" y="312" text-anchor="middle" font-size="14" fill="#4d535a">${t.rows[0]}</text>`;
   s+=`<g fill="none" stroke="${ink}" stroke-width="1.5"><line x1="${W-24}" y1="70" x2="${W-24}" y2="22" marker-end="url(#ar)"/></g>`;
-  return s+'</svg><div class="draw-cap"><span>'+t.view+'</span><span>'+m.n+'</span></div>';
+  s+=`<text x="0" y="14" font-size="14" fill="#4d535a">${t.view}: ${m.n}</text>`;
+  return s+'</svg>';
 }
 function card(){
   const f=FAM.talerz, m=f.models[cIdx], t=T[cLang];
@@ -560,31 +665,35 @@ document.getElementById('pdfBtn').addEventListener('click',()=>window.print());
 card();
 
 /* modal */
-const modal=document.getElementById('modal');let lastFocus=null;
+const modal=document.getElementById('modal');let lastFocus=null,mLang='pl',ptr=null;
+document.addEventListener('pointerdown',e=>{ptr=[e.clientX,e.clientY]},true);
 function openModal(model,lang){
-  const t=T[lang||'pl'];
+  mLang=lang||'pl';const t=T[mLang];
   document.getElementById('mTitle').textContent=t.mT; document.getElementById('mInfo').textContent=t.mI+model;
   document.getElementById('mL1').textContent=t.l1; document.getElementById('mL2').textContent=t.l2; document.getElementById('mL3').textContent=t.l3;
-  document.getElementById('mSend').textContent=t.send; document.getElementById('mClose').textContent=t.close;
-  document.getElementById('mOk').textContent=t.ok; document.getElementById('mOk').style.display='none'; document.getElementById('mForm').style.display='block';
-  modal.setAttribute('lang',lang||'pl');
+  const send=document.getElementById('mSend');send.textContent=t.send;send.classList.remove('loading');document.getElementById('mClose').textContent=t.close;
+  const ok=document.getElementById('mOk');ok.innerHTML='<b></b>';ok.firstChild.textContent=t.okH;ok.appendChild(document.createTextNode(t.ok));ok.classList.remove('on');document.getElementById('mForm').style.display='block';
+  modal.setAttribute('lang',mLang);
   lastFocus=document.activeElement; modal.classList.add('on'); document.getElementById('mF1').focus();
+  if(!RM.matches){const box=document.getElementById('mBox'),r=box.getBoundingClientRect();if(ptr)box.style.transformOrigin=(ptr[0]-r.left)+'px '+(ptr[1]-r.top)+'px';
+    box.animate([{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'});}
 }
 function closeModal(){if(!modal.classList.contains('on'))return;modal.classList.remove('on');if(lastFocus)lastFocus.focus()}
 document.getElementById('askBtn').addEventListener('click',()=>openModal(FAM.talerz.models[cIdx].n,cLang));
 document.getElementById('mClose').addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-document.getElementById('mForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('mForm').style.display='none';document.getElementById('mOk').style.display='block';setTimeout(closeModal,3500)});
+document.getElementById('mForm').addEventListener('submit',e=>{e.preventDefault();const b=document.getElementById('mSend');b.classList.add('loading');b.textContent=T[mLang].sending;
+  setTimeout(()=>{document.getElementById('mForm').style.display='none';document.getElementById('mOk').classList.add('on');setTimeout(closeModal,3500)},RM.matches?0:650)});
 
 /* ---------- 3. katalog ---------- */
 const CT = {
   pl:{type:'Rodzaj maszyny',width:'Szerokość robocza',hp:'Moc ciągnika (KM)',all:'Wszystkie',w1:'do 3 m',w2:'3–4 m',w3:'ponad 4 m',
-      found:n=>'Znaleziono maszyn: '+n,wid:'Szerokość',pow:'Moc',mass:'Masa',more:'Karta maszyny',none:'Brak maszyn dla wybranych filtrów.'},
+      found:n=>'Znaleziono maszyn: '+n,model:'Model',wid:'Szerokość',pow:'Moc',mass:'Masa',more:'Karta maszyny',none:'Brak maszyn dla wybranych filtrów.',pic:'Rysunek'},
   en:{type:'Machine type',width:'Working width',hp:'Tractor power (HP)',all:'All',w1:'up to 3 m',w2:'3–4 m',w3:'over 4 m',
-      found:n=>'Machines found: '+n,wid:'Width',pow:'Power',mass:'Weight',more:'Data sheet',none:'No machines match the selected filters.'},
+      found:n=>'Machines found: '+n,model:'Model',wid:'Width',pow:'Power',mass:'Weight',more:'Data sheet',none:'No machines match the selected filters.',pic:'Drawing'},
   de:{type:'Maschinentyp',width:'Arbeitsbreite',hp:'Traktorleistung (PS)',all:'Alle',w1:'bis 3 m',w2:'3–4 m',w3:'über 4 m',
-      found:n=>'Gefundene Maschinen: '+n,wid:'Breite',pow:'Leistung',mass:'Gewicht',more:'Datenblatt',none:'Keine Maschinen für die gewählten Filter.'}
+      found:n=>'Gefundene Maschinen: '+n,model:'Modell',wid:'Breite',pow:'Leistung',mass:'Gewicht',more:'Datenblatt',none:'Keine Maschinen für die gewählten Filter.',pic:'Zeichnung'}
 };
 const ICON = {
   talerz:'<svg viewBox="0 0 120 60" aria-hidden="true"><rect x="10" y="12" width="100" height="8" fill="#e2560f" stroke="#22262b" stroke-width="1.5"/><g fill="#aeb4ba" stroke="#22262b" stroke-width="1.3"><ellipse cx="25" cy="34" rx="5" ry="11"/><ellipse cx="42" cy="34" rx="5" ry="11"/><ellipse cx="59" cy="34" rx="5" ry="11"/><ellipse cx="76" cy="34" rx="5" ry="11"/><ellipse cx="93" cy="34" rx="5" ry="11"/></g><circle cx="35" cy="52" r="6" fill="#fff" stroke="#22262b" stroke-width="2.5"/><circle cx="85" cy="52" r="6" fill="#fff" stroke="#22262b" stroke-width="2.5"/></svg>',
@@ -612,11 +721,13 @@ function catalog(){
   const hpU = kLang==='pl'?'KM':kLang==='en'?'HP':'PS';
   const num=(x,d=0)=>x.toLocaleString(kLang==='en'?'en-GB':kLang==='de'?'de-DE':'pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d});
   document.getElementById('count').textContent=t.found(list.length);
-  document.getElementById('cat').innerHTML = list.length ? list.map(x=>
-    '<div class="cat-card"><div class="pic">'+ICON[x.k]+'</div><div class="in">'
-    +'<div class="fam">'+x.f[kLang].replace(/ [A-Z]+$/,'')+'</div><div class="nm">'+x.m.n+'</div>'
-    +'<ul><li><span>'+t.wid+'</span><b>'+num(x.m.w,1)+' m</b></li><li><span>'+t.pow+'</span><b>'+x.req+'–'+Math.round(x.req*1.25)+' '+hpU+'</b></li><li><span>'+t.mass+'</span><b>'+num(x.m.kg)+' kg</b></li></ul>'
-    +'<a href="#karta" data-k="'+x.k+'" aria-label="'+t.more+' '+x.m.n+'">'+t.more+'</a></div></div>').join('')
+  document.getElementById('cat').innerHTML = list.length ?
+    '<table class="cat"><thead><tr><th class="pic"><span class="sr">'+t.pic+'</span></th><th>'+t.model+'</th><th>'+t.wid+'</th><th>'+t.pow+'</th><th>'+t.mass+'</th><th><span class="sr">'+t.more+'</span></th></tr></thead><tbody>'
+    + list.map(x=>'<tr><td class="pic">'+ICON[x.k]+'</td>'
+      +'<td><span class="nm">'+x.m.n+'</span><span class="fam">'+x.f[kLang].replace(/ [A-Z]+$/,'')+'</span><span class="mob">'+x.req+'–'+Math.round(x.req*1.25)+' '+hpU+', '+num(x.m.kg)+' kg</span></td>'
+      +'<td class="num">'+num(x.m.w,1)+' m</td><td class="num">'+x.req+'–'+Math.round(x.req*1.25)+' '+hpU+'</td><td class="num">'+num(x.m.kg)+' kg</td>'
+      +'<td><a href="#karta" data-k="'+x.k+'" data-n="'+x.m.n+'" aria-label="'+t.more+' '+x.m.n+'">'+t.more+'</a></td></tr>').join('')
+    + '</tbody></table>'
     : '<div class="empty">'+t.none+'</div>';
 }
 ['fType','fWidth'].forEach(id=>document.getElementById(id).addEventListener('change',catalog));
@@ -624,7 +735,16 @@ document.getElementById('fHp').addEventListener('input',catalog);
 document.querySelectorAll('#langCat button').forEach(b=>b.addEventListener('click',()=>{
   press('#langCat button',b); kLang=b.dataset.l; fillFilters(); catalog();
 }));
+// „Karta maszyny” przy bronie talerzowej od razu ustawia ten model w karcie
+document.getElementById('cat').addEventListener('click',e=>{const a=e.target.closest('a[data-n]');if(!a||a.dataset.k!=='talerz')return;
+  const i=FAM.talerz.models.findIndex(m=>m.n===a.dataset.n);if(i>=0){cIdx=i;card()}});
 fillFilters(); catalog();
+
+/* ---------- wejścia sekcji ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('[data-rise]').forEach(el=>io.observe(el));
+// zapas: przy szybkim przewijaniu (skok kotwicą, klawisz End) odsłaniamy wszystko, co już minęło
+let rq=0;addEventListener('scroll',()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;document.querySelectorAll('[data-rise]').forEach(el=>{if(!el.classList.contains('in')&&el.getBoundingClientRect().top<innerHeight){el.classList.add('in');io.unobserve(el)}})})},{passive:true});
 </script>
 </body>
 </html>
