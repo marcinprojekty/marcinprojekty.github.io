@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tekst SEO na landing inwestycji mieszkaniowej – projekt przykładowy</title>
+<meta name="description" content="Przykładowy tekst SEO na stronę inwestycji: frazy lokalne, struktura H1–H3, meta title i description, FAQ. Inwestycja „Zielone Tarasy” jest fikcyjna.">
+<meta name="theme-color" content="#1F2A22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Wydruk korekty: po lewej tekst, który trafi na stronę, po prawej marginesy redaktora –
+   gdzie stoi fraza, ile znaków ma meta, po co jest dany akapit. Zielony to tylko zakreślacz fraz. */
+:root{
+  --papier:#F6F4EE; --arkusz:#FFFEFA; --druk:#1F2A22; --szary:#5E655F; --linia:#DEDAD0;
+  --zakres:#D9EBC4; --zakres-mocny:#B9D99A; --akcent:#3E6B2F;
+  --szeryf:'Newsreader',Georgia,serif; --prosty:Inter,'Segoe UI',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--druk);font:400 1.0625rem/1.65 var(--prosty);-webkit-font-smoothing:antialiased}
+a{color:var(--akcent)}
+.pasek{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:1180px;margin:0 auto;padding:1rem 20px;font-size:.875rem;color:var(--szary)}
+.pasek a{color:var(--druk);text-decoration:none}
+.pasek a:hover{text-decoration:underline}
+.uklad{max-width:1180px;margin:0 auto 4rem;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:2.5rem;align-items:start}
+.arkusz{background:var(--arkusz);border:1px solid var(--linia);border-radius:4px;padding:clamp(1.5rem,4vw,3.5rem);box-shadow:0 1px 0 rgba(0,0,0,.03),0 12px 32px -18px rgba(31,42,34,.25)}
+.serp{border:1px solid var(--linia);border-radius:8px;padding:1rem 1.125rem;margin:0 0 2.5rem;font-family:Arial,sans-serif;background:#fff}
+.serp small{display:block;color:#4d5156;font-size:.8125rem}
+.serp b{display:block;color:#1a0dab;font-weight:400;font-size:1.25rem;line-height:1.3;margin:.2rem 0}
+.serp span{color:#4d5156;font-size:.875rem;line-height:1.5}
+.etykieta{font:600 .75rem/1 var(--prosty);letter-spacing:.08em;text-transform:uppercase;color:var(--szary);margin:0 0 .75rem}
+h1,h2,h3{font-family:var(--szeryf);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,3.4vw,2.875rem);margin:.25rem 0 1.25rem}
+h2{font-size:clamp(1.5rem,2.2vw,1.875rem);margin:2.75rem 0 .75rem}
+h3{font-size:1.25rem;margin:1.75rem 0 .5rem}
+.arkusz p,.arkusz li{max-width:68ch}
+.lead{font-family:var(--szeryf);font-size:1.3rem;line-height:1.5}
+.arkusz ul{padding-left:1.2rem}
+.arkusz li{margin:.35rem 0}
+.cta{display:inline-block;margin:1rem 0 .5rem;padding:.8rem 1.25rem;background:var(--druk);color:#fff;border-radius:3px;text-decoration:none;font-weight:600}
+.faq details{border-top:1px solid var(--linia);padding:.9rem 0}
+.faq details:last-child{border-bottom:1px solid var(--linia)}
+.faq summary{cursor:pointer;font-weight:600;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--szary);transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:.6rem 0 0}
+mark{background:transparent;color:inherit;transition:background-color .2s ease}
+body.frazy mark{background:var(--zakres);border-radius:2px;box-shadow:0 0 0 2px var(--zakres)}
+body.frazy mark.glowna{background:var(--zakres-mocny);box-shadow:0 0 0 2px var(--zakres-mocny)}
+.margines{position:sticky;top:1rem;font-size:.9375rem}
+.notka{border-left:2px solid var(--druk);padding:.25rem 0 .25rem 1rem;margin:0 0 1.75rem}
+.notka h2{font:600 .75rem/1 var(--prosty);letter-spacing:.08em;text-transform:uppercase;color:var(--szary);margin:0 0 .6rem}
+.notka p,.notka li{margin:.3rem 0;color:var(--druk)}
+.notka ul{margin:0;padding-left:1rem}
+.liczby{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1rem;margin:0}
+.liczby dt{color:var(--szary);font-size:.8125rem}
+.liczby dd{margin:0 0 .4rem;font:600 1.25rem/1.2 var(--szeryf)}
+.przelacz{display:flex;align-items:center;gap:.6rem;width:100%;padding:.75rem .9rem;border:1px solid var(--druk);background:transparent;border-radius:3px;font:600 .9375rem var(--prosty);color:var(--druk);cursor:pointer;margin:0 0 1.75rem}
+.przelacz:hover{background:#fff}
+.przelacz:active{transform:scale(.98)}
+.przelacz i{width:2.25rem;height:1.25rem;border-radius:1rem;background:var(--linia);position:relative;transition:background-color .2s ease;flex:none}
+.przelacz i::after{content:"";position:absolute;top:2px;left:2px;width:1rem;height:1rem;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.przelacz[aria-pressed=true] i{background:var(--akcent)}
+.przelacz[aria-pressed=true] i::after{transform:translateX(1rem)}
+.stopka{max-width:1180px;margin:0 auto;padding:0 20px 3rem;color:var(--szary);font-size:.875rem}
+@media (max-width:900px){.uklad{grid-template-columns:minmax(0,1fr)}.pasek{flex-wrap:wrap}.margines{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="frazy">
+<div class="pasek">
+  <a href="../../">← Marcin – wszystkie projekty</a>
+  <span>Projekt przykładowy – inwestycja „Zielone Tarasy” i dane są fikcyjne</span>
+</div>
+
+<div class="uklad">
+<article class="arkusz">
+  <p class="etykieta">Tak strona wygląda w Google</p>
+  <div class="serp" aria-label="Podgląd wyniku wyszukiwania">
+    <small>zielonetarasy.pl › mieszkania</small>
+    <b>Nowe mieszkania z ogródkiem w Krakowie – Zielone Tarasy</b>
+    <span>60 mieszkań 32–83 m² przy parku: ogródki do 88 m², tarasy na 4. piętrze, tramwaj 3 minuty od bramy. Klucze w IV kw. 2027. Sprawdź ceny i rzuty.</span>
+  </div>
+
+  <h1><mark class="glowna">Nowe mieszkania z ogródkiem w Krakowie</mark> – przy parku, 12 minut od centrum</h1>
+
+  <p class="lead">Zielone Tarasy to dwa czteropiętrowe budynki i 60 <mark class="glowna">nowych mieszkań z ogródkiem w Krakowie</mark>, tarasem albo balkonem. Do parku z placem zabaw idzie się 2 minuty, do tramwaju – 3, a do przedszkola i szkoły podstawowej – 5.</p>
+
+  <p>Na tej stronie znajdziesz wszystko, co zwykle trzeba wydzwaniać w biurze sprzedaży: metraże i układy, standard wykończenia części wspólnych, harmonogram budowy i jawne ceny każdego lokalu. Jeśli po lekturze zostanie Ci pytanie – odpowiadamy na nie w FAQ na dole albo osobiście, w dni robocze do 18:00.</p>
+
+  <h2>Mieszkania od 32 do 83 m² – od kawalerki po cztery pokoje</h2>
+  <p>W obu budynkach jest razem 60 lokali. Najmniejsze, 32-metrowe kawalerki z aneksem i balkonem, kupują zwykle osoby, które zaczynają albo szukają <mark>mieszkania na wynajem w Krakowie</mark>. Największe, 83-metrowe mieszkania czteropokojowe, mają osobną sypialnię rodziców z garderobą i drugą łazienkę.</p>
+  <ul>
+    <li><strong>1–2 pokoje (32–48 m²)</strong> – kuchnia otwarta na salon, balkon od 4 m², komórka lokatorska w cenie wybranych lokali.</li>
+    <li><strong>3 pokoje (54–67 m²)</strong> – najczęstszy wybór rodzin: dwie sypialnie od strony podwórza, salon od strony parku.</li>
+    <li><strong>4 pokoje (74–83 m²)</strong> – dwie łazienki, garderoba, w części lokali taras na ostatnim piętrze.</li>
+  </ul>
+  <p>Każde mieszkanie ma rzut z wymiarami pomieszczeń i ekspozycją okien. W wyszukiwarce mieszkań zawęzisz listę po liczbie pokoi, metrażu, piętrze i cenie – a zaznaczony lokal od razu podświetli się na elewacji budynku.</p>
+  <a class="cta" href="../../deweloper.html">Wyszukaj mieszkanie</a>
+
+  <h2>Ogródek na parterze, taras na czwartym piętrze</h2>
+  <p>Każde mieszkanie na parterze ma własny <mark>ogródek od 28 do 88 m²</mark>, oddzielony od sąsiadów żywopłotem i furtką. To przestrzeń na stół dla sześciu osób, piaskownicę albo kilka grządek – bez szukania działki za miastem.</p>
+  <p>Na czwartym piętrze są <mark>mieszkania z tarasem</mark> od 14 do 36 m², z widokiem na korony drzew w parku. Na piętrach od pierwszego do trzeciego projektant przewidział balkony od 4 do 9 m² – wystarczająco głębokie, żeby zmieścił się stolik i dwa krzesła.</p>
+
+  <h2>Lokalizacja: park za płotem, tramwaj za rogiem</h2>
+  <p>Inwestycja stoi przy spokojnej, osiedlowej ulicy, bez przelotowego ruchu. Najważniejsze miejsca na co dzień są w zasięgu krótkiego spaceru:</p>
+  <ul>
+    <li>park z placem zabaw i alejkami do biegania – 2 minuty pieszo,</li>
+    <li>przystanek tramwajowy – 3 minuty pieszo, do centrum dojeżdża się w 12 minut,</li>
+    <li>przedszkole i szkoła podstawowa – 5 minut pieszo,</li>
+    <li>sklepy, apteka i przychodnia – na sąsiedniej ulicy.</li>
+  </ul>
+  <p>Dla wielu kupujących to najważniejszy argument: <mark>mieszkanie blisko parku w Krakowie</mark>, z którego do pracy w centrum dojeżdża się tramwajem, bez stania w korkach i bez drugiego samochodu.</p>
+
+  <h3>Parkowanie i rowery</h3>
+  <p>Pod budynkami jest hala garażowa z miejscami postojowymi do dokupienia, a przy każdej klatce – zadaszona rowerownia. Część miejsc w garażu ma przygotowanie pod ładowarkę samochodu elektrycznego.</p>
+
+  <h2>Standard budynku: ciepło, cicho i bez wysokich opłat</h2>
+  <p>Budynki mają ściany z bloczków silikatowych, które dobrze tłumią dźwięki od sąsiadów, i okna z pakietem trzyszybowym. Ciepło daje pompa ciepła z ogrzewaniem podłogowym we wszystkich pomieszczeniach, a na dachu stoi instalacja fotowoltaiczna zasilająca oświetlenie klatek, windy i garaż – to niższe zaliczki na części wspólne co miesiąc.</p>
+  <p>Mieszkania oddajemy w stanie deweloperskim: z tynkami, wylewkami, parapetami i drzwiami wejściowymi antywłamaniowymi. Na życzenie przygotujemy wykończenie pod klucz w jednym z trzech pakietów – z kosztorysem, zanim podpiszesz umowę.</p>
+
+  <h2>Harmonogram budowy i odbiór kluczy</h2>
+  <p>Budowę zaczęliśmy w I kwartale 2026 roku. Stan surowy planujemy na II kwartał 2027, a <mark>odbiór kluczy na IV kwartał 2027</mark>. Postęp prac aktualizujemy raz w miesiącu, ze zdjęciami z placu budowy – zobaczysz, na jakim etapie jest Twój budynek, zanim przyjedziesz na odbiór.</p>
+
+  <h2>Jawne ceny mieszkań i historia zmian</h2>
+  <p>Ceny wszystkich lokali – także zarezerwowanych i sprzedanych – są publiczne, razem z ceną za metr i datą ostatniej zmiany. Cennik pobierzesz jako plik CSV, a w karcie każdego mieszkania zobaczysz historię jego ceny. Dzięki temu porównasz ofertę z innymi <mark>nowymi mieszkaniami w Krakowie</mark> bez zgadywania i bez pytania o „cenę dnia”.</p>
+  <a class="cta" href="../../deweloper.html">Pobierz cennik</a>
+
+  <h2>Najczęstsze pytania o mieszkania w Zielonych Tarasach</h2>
+  <div class="faq">
+    <details><summary>Czy cena mieszkania na parterze obejmuje ogródek?</summary><p>Tak. Ogródek jest przypisany do lokalu na wyłączność i wliczony w cenę – nie płacisz za niego osobno ani w ratach.</p></details>
+    <details><summary>Kiedy odbiór kluczy?</summary><p>Planujemy go na IV kwartał 2027 roku. Dokładną datę podamy w umowie deweloperskiej.</p></details>
+    <details><summary>Czy mieszkanie można kupić na kredyt?</summary><p>Tak. Współpracujemy z doradcą kredytowym, który sprawdzi Twoją zdolność bez opłat, a w karcie każdego lokalu policzysz przybliżoną ratę.</p></details>
+    <details><summary>Czy w cenie jest komórka lokatorska lub miejsce w garażu?</summary><p>Komórka jest w cenie wybranych lokali – informację znajdziesz w karcie mieszkania. Miejsce w hali garażowej dokupuje się osobno.</p></details>
+    <details><summary>Czy można zmienić układ ścian działowych?</summary><p>Tak, do etapu stanu surowego. Zmiany lokatorskie uzgadnia się z architektem inwestycji na podstawie rzutu.</p></details>
+    <details><summary>Jak zarezerwować mieszkanie?</summary><p>Wybierz lokal w wyszukiwarce i wyślij formularz albo zadzwoń do biura sprzedaży. Rezerwacja jest bezpłatna i trwa 7 dni.</p></details>
+  </div>
+</article>
+
+<aside class="margines" aria-label="Notatki redakcyjne">
+  <button class="przelacz" type="button" aria-pressed="true" id="przelacz"><i aria-hidden="true"></i>Pokaż frazy kluczowe</button>
+
+  <section class="notka">
+    <h2>Frazy</h2>
+    <p><mark class="glowna">nowe mieszkania z ogródkiem Kraków</mark> – główna: meta title, H1, pierwsze zdanie</p>
+    <ul>
+      <li><mark>mieszkania z tarasem</mark></li>
+      <li><mark>mieszkanie blisko parku Kraków</mark></li>
+      <li><mark>nowe mieszkania Kraków</mark></li>
+      <li><mark>mieszkanie na wynajem Kraków</mark></li>
+    </ul>
+  </section>
+
+  <section class="notka">
+    <h2>Liczby</h2>
+    <dl class="liczby">
+      <dt>tekst</dt><dd>5,1 tys. zzs</dd>
+      <dt>meta title</dt><dd>55 zn.</dd>
+      <dt>description</dt><dd>143 zn.</dd>
+      <dt>pytania FAQ</dt><dd>6</dd>
+    </dl>
+  </section>
+
+  <section class="notka">
+    <h2>Jak to jest napisane</h2>
+    <ul>
+      <li>Każdy akapit odpowiada na jedno pytanie kupującego, w kolejności, w jakiej je zadaje.</li>
+      <li>Tylko fakty z karty inwestycji – liczby zamiast „prestiżu” i „komfortu”.</li>
+      <li>Dwa przyciski CTA: wyszukiwarka i cennik.</li>
+      <li>FAQ pod pytania z wyszukiwarki, do oznaczenia FAQPage.</li>
+    </ul>
+  </section>
+</aside>
+</div>
+
+<p class="stopka">Projekt przykładowy tekstu na stronę inwestycji. „Zielone Tarasy” to fikcyjna inwestycja z <a href="../../deweloper.html">przykładowej strony dewelopera</a>. W prawdziwym zleceniu dane biorę z karty inwestycji, a frazy z planera słów kluczowych.</p>
+
+<script>
+const b=document.getElementById('przelacz');
+b.addEventListener('click',()=>{const on=document.body.classList.toggle('frazy');b.setAttribute('aria-pressed',on)});
+</script>
+</body>
+</html>
