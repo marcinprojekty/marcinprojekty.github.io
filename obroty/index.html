@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Obroty – pracownia przeróbek aut sportowych, Poznań</title>
-<meta name="description" content="Projekt przykładowy: strona pracowni przeróbek aut sportowych. Auto wyrenderowane w studiu obraca się przy przewijaniu, silnik rozkłada się na części, konfigurator 3D i formularz zamówienia.">
+<meta name="description" content="Projekt przykładowy: strona pracowni przeróbek aut sportowych. Auto wyrenderowane w studiu obraca się przy przewijaniu, silnik rozkłada się na części, konfigurator 360° i formularz zamówienia.">
 <meta property="og:title" content="Obroty – pracownia przeróbek aut sportowych (projekt przykładowy)">
-<meta property="og:description" content="Auto w studiu obraca się przy przewijaniu, silnik rozkłada się na części, konfigurator 3D i formularz zamówienia.">
+<meta property="og:description" content="Auto w studiu obraca się przy przewijaniu, silnik rozkłada się na części, konfigurator 360° i formularz zamówienia.">
 <meta property="og:image" content="https://marcinprojekty.github.io/img-obroty.jpg">
 <meta name="theme-color" content="#dad7d1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2210%22 fill=%22%23111213%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22none%22 stroke=%22%23ffd400%22 stroke-width=%226%22/%3E%3C/svg%3E">
@@ -47,7 +47,7 @@ button, input, textarea { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.dark :focus-visible { outline-color: var(--dark-ink); }
+.dark :focus-visible, .on-dark :focus-visible { outline-color: var(--dark-ink); }
 
 h1, h2 { font-family: var(--head); font-weight: 700; text-transform: uppercase; letter-spacing: .01em; line-height: .92; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(56px, 7.2vw, 104px); line-height: .88; }
@@ -65,6 +65,7 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 /* Nawigacja: stoi, nie chowa się */
 .nav { position: fixed; inset: 0 0 auto; height: var(--nav); z-index: 20; display: flex; align-items: center; gap: 32px; padding: 0 var(--m); transition: color 200ms ease-out; }
 .nav .logo { font: 800 22px/1 var(--head); letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+.nav .demo { margin-left: -12px; font-size: 13px; line-height: 14px; opacity: .85; }
 .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .nav ul a { text-decoration: none; font-size: 14px; }
 .nav ul a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -73,7 +74,7 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 .nav.solid { -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent); mask-image: linear-gradient(#000 calc(100% - 14px), transparent); background: rgba(218,215,209,.8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: color 200ms ease-out, background-color 200ms ease-out; }
 .nav.solid.on-dark { background: rgba(14,15,16,.8); }
 .nav.on-dark .btn.line:hover { background: var(--dark-ink); color: var(--dark); }
-@media (max-width: 760px) { .nav ul { display: none; } }
+@media (max-width: 760px) { .nav ul { display: none; } .nav .demo { width: min-content; font-size: 12px; } }
 
 /* Sekwencje klatek: sekcja jest wysoka, scena przykleja się do ekranu, scroll przewija klatki */
 .seq { position: relative; height: 400vh; }
@@ -87,29 +88,29 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 .stage > :not(canvas), #konfigurator .view > :not(canvas) { z-index: 2; }
 #cv-car, #cv-conf { filter: contrast(1.1) saturate(1.12); }
 /* góra i dół każdej sceny gasną w kolor strony: styki sekcji bez szwu */
-#cv-eng { -webkit-mask-image: linear-gradient(transparent, #000 120px, #000 calc(100% - 120px), transparent); mask-image: linear-gradient(transparent, #000 120px, #000 calc(100% - 120px), transparent); }
+#cv-eng { -webkit-mask-image: linear-gradient(transparent, #000 120px, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 120px, #000 90%, transparent); }
 #cv-eng { filter: contrast(1.18) brightness(.93); }
 /* dół sceny silnika przechodzi w górę konfiguratora: bez oderwanego cienia i bez szwu */
-#silnik .stage::before { content: ""; position: absolute; inset: auto 0 0; height: 22%; z-index: 1; pointer-events: none; background: linear-gradient(to top, var(--bg) 30%, transparent); }
+#silnik .stage::before { content: ""; position: absolute; inset: auto 0 0; height: 12%; z-index: 1; pointer-events: none; background: linear-gradient(to top, var(--bg) 30%, transparent); }
 
 /* Hero */
 #lakier .stage, #konfigurator .view { background: var(--studio); }
 #lakier .copy, #lakier .paint { color: var(--s-ink); text-shadow: 0 1px 16px rgba(24,19,14,.5); }
 /* przyciemnienie pod napisem w lewym dolnym rogu, auto zostaje jasne */
 #lakier .stage::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 60% 55% at 0% 100%, rgba(24,19,14,.55), transparent 70%); }
-#lakier .copy .lab, #lakier .lead, #lakier .paint .n { color: var(--s-ink-2); }
+#lakier .copy .lab, #lakier .lead { color: var(--s-ink-2); }
 #lakier .copy { position: absolute; left: var(--m); bottom: clamp(28px, 7vh, 72px); max-width: 780px; }
 #lakier .copy .lab { color: var(--s-ink-2); display: block; margin-bottom: 18px; }
 #lakier .paint { position: absolute; right: var(--m); bottom: clamp(28px, 7vh, 72px); display: flex; gap: 14px; align-items: baseline; margin: 0; }
-#lakier .paint .n { color: var(--s-ink-2); }
 @media (max-aspect-ratio: 1/1) { #lakier .stage::before { background: linear-gradient(transparent 50%, rgba(24,19,14,.5)); } }
 #lakier .paint b { font: 500 15px/20px var(--text); text-transform: none; letter-spacing: 0; display: inline-block; min-width: 18ch; }
 .swatches { display: none; gap: 10px; margin-top: 20px; }
 .swatches button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--c); cursor: pointer; }
-.swatches button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 3px; }
+.swatches button:focus-visible { box-shadow: 0 0 0 6px var(--s-ink); }
+.swatches button[aria-pressed="true"] { outline: 2px solid var(--s-ink); outline-offset: 3px; }
 
 /* Zakres */
-#zakres { padding: 120px var(--m) 96px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; max-width: 1440px; margin: 0 auto; }
+#zakres { padding: 120px var(--m) 96px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
 #zakres .head { grid-column: 1 / span 4; }
 #zakres table { grid-column: 6 / span 7; border-collapse: collapse; width: 100%; align-self: start; }
 #zakres th, #zakres td { text-align: left; padding: 20px 0; border-top: 1px solid var(--line); vertical-align: baseline; font-weight: 400; }
@@ -158,25 +159,60 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 #konfigurator .view { grid-column: 1 / span 8; position: relative; overflow: hidden; min-height: 560px; cursor: grab; touch-action: pan-y; }
 #konfigurator .view:active { cursor: grabbing; }
 #konfigurator .view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-#konfigurator .hint { position: absolute; left: var(--m); bottom: 24px; margin: 0; color: var(--s-ink-2); }
+#cv-conf:focus-visible { outline: 2px solid var(--s-ink); outline-offset: -6px; }
+#konfigurator .hint { position: absolute; left: var(--m); bottom: 24px; margin: 0; color: var(--s-ink); text-shadow: 0 1px 12px rgba(24,19,14,.6); }
 #konfigurator .load { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--s-ink-2); pointer-events: none; }
 .panel { grid-column: 9 / span 4; align-self: center; background: var(--panel); border-radius: 6px; padding: 32px; }
-.panel .lead { margin-top: 12px; }
-.grp { margin-top: 28px; }
+/* zakładki: wszystkie strony leżą w jednej komórce, więc panel nie zmienia wysokości */
+.tabs { display: flex; gap: 20px; margin-top: 16px; border-bottom: 1px solid var(--line); }
+.tabs button { position: relative; padding: 12px 0; border: 0; background: none; color: var(--ink-2); font-size: 15px; font-weight: 500; cursor: pointer; }
+.tabs button::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--ink); transform: scaleX(0); transition: transform 200ms var(--out); }
+.tabs button[aria-selected="true"] { color: var(--ink); }
+.tabs button[aria-selected="true"]::after { transform: none; }
+.pages { display: grid; margin-top: 20px; }
+.page { grid-area: 1 / 1; visibility: hidden; }
+.page.on { visibility: visible; }
+.page .grp:first-child { margin-top: 0; }
+.packs { display: grid; }
+.packs button { display: flex; align-items: center; gap: 6px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font-size: 13px; line-height: 18px; color: var(--ink-2); cursor: pointer; }
+.packs button:last-child { border-bottom: 0; }
+.packs span { flex: 1; padding-right: 8px; }
+.packs b { display: block; font: 700 22px/24px var(--head); text-transform: uppercase; letter-spacing: .01em; color: var(--ink); }
+.packs i { width: 16px; height: 16px; border-radius: 50%; background: var(--c); border: 1px solid rgba(17,18,19,.18); }
+.packs button[aria-pressed="true"] b::after { content: "✓"; margin-left: 8px; font: 600 15px/1 var(--text); }
+.packs button:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts button { min-height: 40px; padding: 0 12px; border: 1px solid rgba(17,18,19,.3); border-radius: 6px; background: none; font-size: 14px; cursor: pointer; transition: background-color 120ms ease-out, color 120ms ease-out, transform 100ms ease-out; }
+.opts button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+.opts button:active { transform: scale(.97); }
+.grp { margin-top: 24px; }
 .grp .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
 .grp output { font-size: 14px; color: var(--ink-2); }
-.dots { display: flex; gap: 12px; flex-wrap: wrap; }
+.dots { display: flex; gap: 14px 13px; flex-wrap: wrap; }
+.dots.big { gap: 16px; }
+.dots.big button { width: 44px; height: 44px; }
 .dots button { position: relative; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(17,18,19,.18); background: var(--c); cursor: pointer; transition: transform 100ms ease-out; }
 .dots button::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid var(--ink); opacity: 0; transform: scale(.85); transition: opacity 150ms ease-out, transform 200ms var(--out); }
 .dots button[aria-pressed="true"]::after { opacity: 1; transform: none; }
 .dots button:active { transform: scale(.94); }
-.panel .note { margin: 32px 0 16px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px; }
+.panel .note { margin: 20px 0 16px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px; }
 .panel .btn { width: 100%; }
 .panel h2 { font-size: 48px; }
 @media (min-width: 901px) {
   #konfigurator { display: block; position: relative; height: 100vh; height: 100svh; min-height: 640px; padding: 0; max-width: none; }
   #konfigurator .view { position: absolute; inset: 0; min-height: 0; }
-  .panel { position: absolute; z-index: 3; right: var(--m); top: calc(50% + var(--nav) / 2); transform: translateY(-50%); width: 360px; padding: 28px; background: rgba(240,238,233,.88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .panel { position: absolute; z-index: 3; right: var(--m); top: calc(50% + var(--nav) / 2); transform: translateY(-50%); width: 376px; padding: 28px; background: rgba(240,238,233,.88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  #konfigurator { min-height: 560px; }
+  .panel { padding: 20px 24px; }
+  .panel h2 { font-size: 36px; }
+  .tabs { margin-top: 8px; }
+  .tabs button { padding: 8px 0; }
+  .pages { margin-top: 14px; }
+  .grp { margin-top: 16px; }
+  .packs button { padding: 7px 0; }
+  .panel .note { margin: 20px 0 12px; padding-top: 14px; }
 }
 @media (max-width: 900px) {
   #konfigurator { display: block; padding-top: var(--nav); }
@@ -185,21 +221,35 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
   .panel { padding: 24px; margin-top: 16px; }
 }
 
+@media (max-width: 900px) and (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  #konfigurator { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 40px; min-height: 0; }
+  #konfigurator .view { grid-column: 1; align-self: start; height: calc(100vh - var(--nav)); height: calc(100svh - var(--nav)); min-height: 0; margin: 0 0 0 calc(var(--m) * -1); }
+  .panel { grid-column: 2; align-self: start; padding: 20px; }
+  .tabs { gap: 16px; }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  h1 { font-size: 56px; }
+  #silnik .copy { max-width: 210px; top: calc(var(--nav) + 8px); }
+  #silnik .copy h2 { font-size: 30px; }
+  #silnik .copy .lead { font-size: 14px; line-height: 20px; margin-top: 10px; }
+}
+
 /* Formularz: jedyna ciemna sekcja */
 .dark { background: var(--dark); color: var(--dark-ink); }
 #zamow { padding: 140px var(--m) 120px; }
-#zamow .in { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; max-width: 1440px; margin: 0 auto; }
+#zamow .in { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
 #zamow .head { grid-column: 1 / span 4; }
 #zamow .head .lead { color: var(--dark-ink-2); }
 #zamow .head .cfg { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--dark-line); color: var(--dark-ink-2); font-size: 14px; }
+#zamow .head { min-width: 0; }
 #zamow .head .cfg b { display: block; color: var(--dark-ink); font-weight: 500; margin-top: 4px; }
 form { grid-column: 6 / span 7; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; }
 .f { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .f.full { grid-column: 1 / -1; }
 .f label, .f legend { color: var(--dark-ink-2); font-size: 14px; }
-.f input, .f textarea { background: transparent; border: 0; border-bottom: 1px solid var(--dark-line); border-radius: 0; padding: 10px 0; outline: none; transition: border-color 150ms ease-out; }
-.f input::placeholder { color: #5d5b57; }
-.f input:focus, .f textarea:focus { border-color: var(--dark-ink); }
+.f input, .f textarea { background: transparent; border: 0; border-bottom: 1px solid #77756f; border-radius: 0; padding: 10px 0; transition: border-color 150ms ease-out; }
+.f input::placeholder, .f textarea::placeholder { color: var(--dark-ink-2); opacity: 1; }
+.f input:focus, .f textarea:focus { border-color: var(--dark-ink); outline: 2px solid var(--dark-ink); outline-offset: 4px; }
 .f textarea { resize: vertical; min-height: 96px; }
 .f [aria-invalid="true"] { border-color: #ff8a65; }
 .f .err { color: #ff8a65; font-size: 13px; min-height: 18px; }
@@ -219,13 +269,14 @@ form .send small { color: var(--dark-ink-2); }
 #send.busy .t { display: none; }
 #send.busy .spin { display: block; }
 @keyframes sp { to { transform: rotate(1turn); } }
-.done { grid-column: 6 / span 7; align-self: center; outline: none; }
+.done { min-width: 0; overflow-wrap: anywhere; grid-column: 6 / span 7; align-self: center; outline: none; }
 .done h3 { font: 700 clamp(64px, 8.9vw, 128px)/.88 var(--head); text-transform: uppercase; margin: 0; }
 .done p { color: var(--dark-ink-2); margin: 20px 0 0; max-width: 46ch; }
-.done canvas { width: 100%; max-width: 480px; aspect-ratio: 16 / 10; height: auto; margin-top: 28px; border-radius: 4px; filter: contrast(1.1) saturate(1.12); }
+.done .btn { margin-top: 24px; }
+.done canvas { width: 100%; max-width: 640px; aspect-ratio: 16 / 10; height: auto; margin-top: 40px; border-radius: 4px; filter: contrast(1.1) saturate(1.12); }
 .done .sum { margin-top: 32px; border-top: 1px solid var(--dark-line); }
 .done .sum div { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--dark-line); }
-.done .sum span:first-child { color: var(--dark-ink-2); }
+.done .sum span:first-child { flex: none; color: var(--dark-ink-2); }
 .done .sum span:last-child { text-align: right; }
 @media (max-width: 900px) {
   #zamow { padding: 96px var(--m) 80px; }
@@ -235,7 +286,7 @@ form .send small { color: var(--dark-ink-2); }
 }
 
 footer { padding: 28px var(--m) 32px; border-top: 1px solid var(--dark-line); font-size: 13px; line-height: 20px; color: var(--dark-ink-2); }
-footer .in { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
+footer .in { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
 footer p { margin: 0; max-width: 80ch; }
 footer a { color: var(--dark-ink); }
 
@@ -244,16 +295,19 @@ footer a { color: var(--dark-ink); }
 .rise.shown { opacity: 1; transform: none; }
 
 @media (max-aspect-ratio: 1/1) {
-  .seq { height: 300vh; }
+  .seq { height: 240vh; }
   #silnik.seq { height: 300vh; }
   #lakier .copy { right: var(--m); max-width: none; }
   #lakier .paint { left: var(--m); right: auto; top: calc(var(--nav) + 4px); bottom: auto; }
+  #lakier.moved .paint { right: var(--m); top: auto; bottom: clamp(40px, 11vh, 96px); display: block; animation: label 250ms 250ms var(--out) both; }
+  #lakier.moved .paint b { display: block; min-width: 0; margin-top: 8px; font: 700 56px/.9 var(--head); text-transform: uppercase; }
   #silnik .copy { top: auto; bottom: 28px; right: var(--m); }
   .legend { display: grid; }
   .tag s, .tag em { display: none; }
   .tag span { padding: 2px 6px; }
   .tag span b { margin: 0; color: var(--ink); }
 }
+@keyframes label { from { opacity: 0; } }
 /* Bez ruchu: bez przyklejania, klatka 0 i próbki lakieru do kliknięcia */
 @media (prefers-reduced-motion: reduce) {
   .seq, #silnik.seq { height: auto; }
@@ -266,8 +320,9 @@ footer a { color: var(--dark-ink); }
 </head>
 <body>
 
-<nav class="nav" id="nav" aria-label="Główna">
+<nav class="nav on-dark" id="nav" aria-label="Główna">
   <a class="logo" href="#lakier">Obroty</a>
+  <span class="demo">Projekt przykładowy</span>
   <ul>
     <li><a href="#lakier">Lakier</a></li>
     <li><a href="#silnik">Silnik</a></li>
@@ -280,7 +335,7 @@ footer a { color: var(--dark-ink); }
   <section id="lakier" class="seq" aria-labelledby="h1">
     <div class="stage">
       <canvas id="cv-car" role="img" aria-label="Auto sportowe w studiu, zapala światła, obraca się i zmienia kolor lakieru"></canvas>
-      <div class="copy rise" id="hero-copy">
+      <div class="copy rise shown" id="hero-copy">
         <span class="lab">Pracownia przeróbek · Poznań</span>
         <h1 id="h1">Przerabiamy auta sportowe.</h1>
         <p class="lead">Lakier, felgi, hamulce i&nbsp;silnik w&nbsp;jednej pracowni.</p>
@@ -293,7 +348,7 @@ footer a { color: var(--dark-ink); }
   <section id="zakres" aria-labelledby="zakres-h">
     <div class="head rise">
       <h2 id="zakres-h">Co robimy</h2>
-      <p class="lead">Każde auto przechodzi przez jedną halę i&nbsp;jednego kierownika projektu.</p>
+      <p class="lead">Każde auto robimy w&nbsp;jednej hali, a&nbsp;prowadzi je jeden kierownik projektu.</p>
     </div>
     <table class="rise">
       <caption class="sr-only">Zakres prac i czas realizacji</caption>
@@ -322,15 +377,32 @@ footer a { color: var(--dark-ink); }
   <section id="konfigurator" aria-labelledby="conf-h">
     <div class="view" id="view">
       <canvas id="cv-conf" tabindex="0" role="img" aria-label="Zdjęcie auta w wybranej konfiguracji. Przeciągnij albo użyj strzałek, żeby obrócić."></canvas>
-      <p class="load lab" id="conf-load">Zdjęcia wczytają się, gdy tu dojedziesz</p>
-      <p class="hint lab">Przeciągnij, żeby obrócić</p>
+      <p class="load lab" id="conf-load">Wczytuję auto…</p>
+      <p class="hint lab" aria-live="polite">Przeciągnij, żeby obrócić</p>
     </div>
     <div class="panel">
       <h2 id="conf-h">Ułóż swoje.</h2>
-      <p class="lead">Wybierz lakier, felgi i&nbsp;zaciski. Każda zmiana od razu pojawia się na aucie.</p>
-      <div class="grp"><div class="row"><span class="lab" id="l-paint">Lakier</span><output id="o-paint-l"></output></div><div class="dots" id="o-paint" role="group" aria-labelledby="l-paint"></div></div>
-      <div class="grp"><div class="row"><span class="lab" id="l-rims">Felgi</span><output id="o-rims-l"></output></div><div class="dots" id="o-rims" role="group" aria-labelledby="l-rims"></div></div>
-      <div class="grp"><div class="row"><span class="lab" id="l-cal">Zaciski</span><output id="o-cal-l"></output></div><div class="dots" id="o-cal" role="group" aria-labelledby="l-cal"></div></div>
+      <div class="tabs" role="tablist" aria-label="Części konfiguracji">
+        <button type="button" role="tab" id="t-pack" aria-controls="p-pack" aria-selected="true">Pakiety</button>
+        <button type="button" role="tab" id="t-paint" aria-controls="p-paint" aria-selected="false" tabindex="-1">Lakier</button>
+        <button type="button" role="tab" id="t-kola" aria-controls="p-kola" aria-selected="false" tabindex="-1">Koła</button>
+        <button type="button" role="tab" id="t-dod" aria-controls="p-dod" aria-selected="false" tabindex="-1">Dodatki</button>
+      </div>
+      <div class="pages">
+        <div class="page on" role="tabpanel" id="p-pack" aria-labelledby="t-pack"><div class="packs" id="o-pack"></div></div>
+        <div class="page" role="tabpanel" id="p-paint" aria-labelledby="t-paint">
+          <div class="grp"><div class="row"><span class="lab" id="l-paint">Lakier</span><output id="o-paint-l"></output></div><div class="dots big" id="o-paint" role="group" aria-labelledby="l-paint"></div></div>
+        </div>
+        <div class="page" role="tabpanel" id="p-kola" aria-labelledby="t-kola">
+          <div class="grp"><div class="row"><span class="lab" id="l-design">Wzór felg</span></div><div class="opts" id="o-design" role="group" aria-labelledby="l-design"></div></div>
+          <div class="grp"><div class="row"><span class="lab" id="l-rims">Kolor felg</span><output id="o-rims-l"></output></div><div class="dots" id="o-rims" role="group" aria-labelledby="l-rims"></div></div>
+          <div class="grp"><div class="row"><span class="lab" id="l-cal">Zaciski</span><output id="o-cal-l"></output></div><div class="dots" id="o-cal" role="group" aria-labelledby="l-cal"></div></div>
+        </div>
+        <div class="page" role="tabpanel" id="p-dod" aria-labelledby="t-dod">
+          <div class="grp"><div class="row"><span class="lab" id="l-stripes">Pasy na karoserii</span></div><div class="opts" id="o-stripes" role="group" aria-labelledby="l-stripes"></div></div>
+          <div class="grp"><div class="row"><span class="lab" id="l-glass">Szyby</span></div><div class="opts" id="o-glass" role="group" aria-labelledby="l-glass"></div></div>
+        </div>
+      </div>
       <p class="note">Wycenę wysyłamy w&nbsp;2 dni robocze.</p>
       <button class="btn acc" id="to-form" type="button">Zamów tę konfigurację</button>
     </div>
@@ -341,12 +413,12 @@ footer a { color: var(--dark-ink); }
       <div class="head rise">
         <h2 id="zamow-h">Zamów przeróbkę</h2>
         <p class="lead">Napisz, jakie masz auto i&nbsp;co chcesz zmienić. Odpowiemy z&nbsp;wyceną i&nbsp;terminem.</p>
-        <p class="cfg" id="cfg-line" hidden>Konfiguracja z&nbsp;konfiguratora<b id="cfg-text"></b></p>
+        <p class="cfg" id="cfg-line" hidden>Twoja konfiguracja<b id="cfg-text"></b></p>
       </div>
       <form id="form" novalidate>
-        <div class="f"><label for="f-name">Imię</label><input id="f-name" name="imie" autocomplete="given-name" required><span class="err" id="e-name"></span></div>
-        <div class="f"><label for="f-contact">Telefon lub e-mail</label><input id="f-contact" name="kontakt" autocomplete="email" required><span class="err" id="e-contact"></span></div>
-        <div class="f full"><label for="f-car">Auto: marka, model, rok</label><input id="f-car" name="auto" placeholder="np. Porsche 911 GT3, 2021" required><span class="err" id="e-car"></span></div>
+        <div class="f"><label for="f-name">Imię</label><input id="f-name" name="imie" placeholder="np. Jan" autocomplete="given-name" required aria-describedby="e-name"><span class="err" id="e-name" aria-live="polite"></span></div>
+        <div class="f"><label for="f-contact">Telefon lub e-mail</label><input id="f-contact" name="kontakt" placeholder="600 100 200 albo jan@poczta.pl" autocomplete="email" required aria-describedby="e-contact"><span class="err" id="e-contact" aria-live="polite"></span></div>
+        <div class="f full"><label for="f-car">Auto: marka, model, rok</label><input id="f-car" name="auto" placeholder="np. Porsche 911 GT3, 2021" required aria-describedby="e-car"><span class="err" id="e-car" aria-live="polite"></span></div>
         <fieldset class="f full"><legend>Zakres</legend>
           <div class="chips">
             <label><input type="checkbox" name="zakres" value="Lakier"><span>Lakier</span></label>
@@ -355,12 +427,14 @@ footer a { color: var(--dark-ink); }
             <label><input type="checkbox" name="zakres" value="Wydech"><span>Wydech</span></label>
           </div>
         </fieldset>
-        <div class="f full"><label for="f-msg">Wiadomość</label><textarea id="f-msg" name="wiadomosc" rows="3"></textarea></div>
+        <div class="f full"><label for="f-msg">Wiadomość</label><textarea id="f-msg" name="wiadomosc" rows="3" placeholder="np. satyna na całe auto i nowe zaciski"></textarea></div>
         <div class="send"><button class="btn acc" id="send" type="submit"><span class="t">Wyślij zapytanie</span><span class="spin" aria-hidden="true"></span></button><small>Formularz w&nbsp;demie niczego nie wysyła.</small></div>
       </form>
       <div class="done" id="done" hidden tabindex="-1">
         <h3>Mamy to.</h3>
-        <p id="done-p">Odezwiemy się w&nbsp;2 dni robocze.</p>
+        <p id="done-p"></p>
+        <p>To projekt przykładowy: formularz niczego nie wysłał, a&nbsp;pracownia jest wymyślona. Rozmawiamy na Useme? Napisz w&nbsp;tej samej rozmowie.</p>
+        <a class="btn acc" href="https://marcinprojekty.github.io/">Zobacz inne projekty Marcina</a>
         <canvas id="done-car" width="960" height="600" role="img" aria-label="Twoje auto w wybranej konfiguracji"></canvas>
         <div class="sum" id="done-sum"></div>
       </div>
@@ -371,42 +445,85 @@ footer a { color: var(--dark-ink); }
 <footer class="dark">
   <div class="in">
     <p>Obroty, ul. Warsztatowa 12, Poznań · <a href="../">← Marcin – wszystkie projekty</a></p>
-    <p>Projekt przykładowy: pracownia, adres i&nbsp;terminy są wymyślone. Model auta: „Lamborghini Aventador SVJ SDC (FREE)”, SDC PERFORMANCE (Sketchfab), CC BY 4.0; nazwa i&nbsp;kształt auta należą do właściciela marki. Render studia i&nbsp;silnik: Blender, praca własna. Czcionki: Archivo i&nbsp;Big Shoulders Display (SIL OFL).</p>
+    <p>Projekt przykładowy: pracownia, adres i&nbsp;terminy są wymyślone. Model auta: „Lamborghini Aventador SVJ SDC (FREE)”, SDC PERFORMANCE (Sketchfab), CC BY 4.0; nazwa i&nbsp;kształt auta należą do właściciela marki. Render studia, silnik oraz dodatkowe felgi i&nbsp;pasy: Blender, praca własna. Czcionki: Archivo i&nbsp;Big Shoulders Display (SIL OFL).</p>
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="./gsap.min.js"></script>
+<script src="./ScrollTrigger.min.js"></script>
 <script type="module">
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const NEVER = { endTrigger: document.body, end: 'bottom top' }; // aktywne do samego końca strony ('max' gaśnie na ostatnim pikselu)
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PORTRAIT = matchMedia('(max-aspect-ratio: 1/1)').matches;
+// Klatki i układ są inne dla pionu i poziomu, więc po obróceniu telefonu strona wczytuje się od nowa w tym samym miejscu.
+// Konfiguracja i wpisany tekst wracają. Klawiatura ekranowa też zmienia proporcje okna, ale nie orientację ekranu.
+const back = JSON.parse(sessionStorage.obroty || 'null'); sessionStorage.removeItem('obroty');
+const FIELDS = ['name', 'contact', 'car', 'msg'], turned = screen.orientation?.type;
+const pion = matchMedia('(max-aspect-ratio: 1/1)'); let at = 'lakier'; // sekcja sprzed obrotu: po nim układ jest już inny
+addEventListener('scroll', () => { if (pion.matches === PORTRAIT) at = ['zamow', 'konfigurator', 'silnik', 'zakres', 'lakier'].find(id => $('#' + id).getBoundingClientRect().top < innerHeight / 2); }, { passive: true });
+pion.addEventListener('change', () => {
+  if (pion.matches === PORTRAIT || document.activeElement?.form && screen.orientation?.type === turned) return; // układ już pasuje (klawiatura się schowała) albo właśnie się wysunęła
+  const f = Object.fromEntries(FIELDS.map(id => [id, $('#f-' + id).value])), z = $$('input[name="zakres"]').map(c => c.checked);
+  sessionStorage.obroty = JSON.stringify({ cfg, at, f, z, line: !$('#cfg-line').hidden, done: !$('#done').hidden, focus: document.activeElement?.form ? document.activeElement.id : '' }); history.scrollRestoration = 'manual'; location.reload();
+});
+// Nie czekamy na 'load': wstrzymują go wszystkie klatki sekwencji, na wolnym łączu wiele sekund.
+if (back) { ScrollTrigger.clearScrollMemory('manual'); document.fonts.ready.then(() => { $('#' + back.at).scrollIntoView({ behavior: 'instant' });
+  if (back.focus) { $('#' + back.focus).focus({ preventScroll: true }); $('#' + back.focus).scrollIntoView({ block: 'center', behavior: 'instant' }); }
+  history.scrollRestoration = 'auto'; }); }
 const NB = ' ';
 const nbsp = s => String(s).replace(/(?<=^|[\s(„])([aiouwz]) /gi, '$1' + NB);
 
 /* Lakiery: te same w renderze i w konfiguratorze */
 const PAINTS = [
-  { id: 'grafit', name: 'Grafit satyna', hex: '#474b50', p: { metalness: .45, roughness: .42, clearcoat: .35, clearcoatRoughness: .35 } },
-  { id: 'srebro', name: 'Srebro szampańskie', hex: '#c8c4b8', p: { metalness: .9, roughness: .3, clearcoat: 1, clearcoatRoughness: .04 } },
-  { id: 'zielen', name: 'Zieleń wyścigowa', hex: '#1f4d2b', p: { metalness: .7, roughness: .34, clearcoat: 1, clearcoatRoughness: .03 } },
-  { id: 'pomarancz', name: 'Pomarańcz połysk', hex: '#e8620c', p: { metalness: .25, roughness: .3, clearcoat: 1, clearcoatRoughness: .03 } },
-  { id: 'czern', name: 'Czerń mat', hex: '#0e0e0f', p: { metalness: .2, roughness: .72, clearcoat: 0, clearcoatRoughness: .5 } },
+  { id: 'grafit', name: 'Grafit satyna', hex: '#474b50' },
+  { id: 'srebro', name: 'Srebro szampańskie', hex: '#c8c4b8' },
+  { id: 'zielen', name: 'Zieleń wyścigowa', hex: '#1f4d2b' },
+  { id: 'pomarancz', name: 'Pomarańcz połysk', hex: '#e8620c' },
+  { id: 'czern', name: 'Czerń mat', hex: '#0e0e0f' },
+  // tylko w konfiguratorze
+  { id: 'czerwien', name: 'Czerwień połysk', hex: '#b3060e' },
+  { id: 'blekit', name: 'Błękit połysk', hex: '#1555c4' },
+  { id: 'zolty', name: 'Żółty połysk', hex: '#f2b600' },
+  { id: 'biel', name: 'Biel połysk', hex: '#eeebe4' },
 ];
+const HERO_PAINTS = PAINTS.slice(0, 5); // te są w klatkach pierwszej sceny
+// wzór '' to felgi z modelu, pozostałe mają własną warstwę koła
+const DESIGNS = [{ id: '', name: 'Rozwidlone' }, { id: 'star', name: 'Podwójne ramiona' }, { id: 'turbo', name: 'Turbina' }];
 const RIMS = [
-  { id: 'czarne', name: 'Czarna satyna', hex: '#141414', metal: .6, rough: .45 },
-  { id: 'grafit', name: 'Grafitowe', hex: '#3d4045', metal: 1, rough: .32 },
-  { id: 'srebrne', name: 'Srebrne', hex: '#c9ccd1', metal: 1, rough: .25 },
+  { id: 'czarne', name: 'Czarny połysk', hex: '#141414' },
+  { id: 'grafit', name: 'Grafit', hex: '#6b6f75' },
+  { id: 'srebrne', name: 'Srebro', hex: '#c9ccd1' },
+  { id: 'biale', name: 'Biel', hex: '#efede8' },
+  { id: 'zlote', name: 'Złoto', hex: '#b78f4a' },
+  { id: 'braz', name: 'Brąz', hex: '#7e4b26' },
 ];
 const CALIPERS = [
   { id: 'zolte', name: 'Żółte', hex: '#ffd400' },
   { id: 'czerwone', name: 'Czerwone', hex: '#c8161d' },
-  { id: 'grafit', name: 'Grafitowe', hex: '#3a3c40' },
+  { id: 'pomaranczowe', name: 'Pomarańczowe', hex: '#e8620c' },
+  { id: 'niebieskie', name: 'Niebieskie', hex: '#1257b8' },
   { id: 'zielone', name: 'Zielone', hex: '#2f6b3a' },
+  { id: 'grafit', name: 'Grafitowe', hex: '#3a3c40' },
+];
+const STRIPES = [{ id: '', name: 'Brak' }, { id: 'biale', name: 'Białe' }, { id: 'czarne', name: 'Czarne' }, { id: 'zolte', name: 'Żółte' }];
+const GLASS = [{ id: '', name: 'Fabryczne' }, { id: 'szyby', name: 'Przyciemnione' }];
+const PACKS = [
+  { name: 'Ulica', text: 'Grafit satyna, czarne felgi, żółte zaciski', cfg: { paint: 'grafit', design: '', rims: 'czarne', cal: 'zolte', stripes: '', glass: '' } },
+  { name: 'Tor', text: 'Biel, czarne pasy, brązowa turbina', cfg: { paint: 'biel', design: 'turbo', rims: 'braz', cal: 'czerwone', stripes: 'czarne', glass: '' } },
+  { name: 'Klasyk', text: 'Czerwień, białe pasy, złote felgi', cfg: { paint: 'czerwien', design: 'star', rims: 'zlote', cal: 'zolte', stripes: 'biale', glass: '' } },
+  { name: 'Noc', text: 'Czerń mat, czarna turbina, ciemne szyby', cfg: { paint: 'czern', design: 'turbo', rims: 'czarne', cal: 'grafit', stripes: '', glass: 'szyby' } },
 ];
 const byId = (l, id) => l.find(x => x.id === id);
-const cfg = { paint: 'grafit', rims: 'czarne', cal: 'zolte' };
+const cfg = { ...PACKS[0].cfg, ...back?.cfg };
+
+// zerwane łącze: trzy ponowienia, potem null
+const getImg = (src, n = 3) => {
+  const im = new Image(); im.decoding = 'async'; im.src = src;
+  return im.decode().then(() => im, () => n ? new Promise(r => setTimeout(r, 4000 / n)).then(() => getImg(src, n - 1)) : null);
+};
 
 /* ---------- Sekwencje klatek z Blendera ---------- */
 const SEQ = {
@@ -415,24 +532,45 @@ const SEQ = {
 };
 const CUTS = { d: [24, 48, 72, 96], m: [12, 24, 36, 48] }; // klatki, w których zmienia się lakier
 
-// brzeg klatki miękko przechodzi w przedłużony skrajny wiersz/kolumnę: bez twardej krawędzi światła na ścianie
-function feather(c, im, b, iw, ih, f) {
-  const n = 24, W = c.canvas.width, H = c.canvas.height;
-  for (let k = 0; k < n; k++) {
-    c.globalAlpha = 1 - k / n;
-    if (f.t && b.y > 0) { const F = b.h * f.t; c.drawImage(im, 0, 0, iw, 1, b.x, b.y + F * k / n, b.w, F / n + 1); }
-    if (f.b && b.y + b.h < H) { const F = b.h * f.b; c.drawImage(im, 0, ih - 1, iw, 1, b.x, b.y + b.h - F * (k + 1) / n, b.w, F / n + 1); }
-    if (f.s && b.x > 0) { const F = b.w * f.s; c.drawImage(im, 0, 0, 1, ih, b.x + F * k / n, b.y, F / n + 1, b.h); }
-    if (f.s && b.x + b.w < W) { const F = b.w * f.s; c.drawImage(im, iw - 1, 0, 1, ih, b.x + b.w - F * (k + 1) / n, b.y, F / n + 1, b.h); }
+// tło poza kadrem: mocno rozmyta kopia zdjęcia; brzeg zdjęcia miękko w nią przechodzi, więc nie ma smug ani krawędzi
+const MW = 64, MH = 40, soft = new WeakMap();
+const small = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; return x; };
+const ramp = (d, f) => { const t = Math.max(0, 1 - d / f); return t * t * (3 - 2 * t); }; // 1 na brzegu, 0 w głębi kadru
+function softCopy(im, f, [l, r, t, b]) {
+  const key = [l, r, t, b].join(), old = soft.get(im); if (old && old.key === key) return old;
+  const x = small(MW, MH), tiny = small(16, 10), mask = small(MW, MH), px = mask.createImageData(MW, MH);
+  x.drawImage(im, 0, 0, MW, MH); tiny.drawImage(x.canvas, 0, 0, 16, 10); x.drawImage(tiny.canvas, 0, 0, MW, MH);
+  const top = Math.round(f.t * MH); if (t) x.drawImage(x.canvas, 0, top, MW, 1, 0, 0, MW, top); // ściana ciągnie się w górę bez ciemnego brzegu zdjęcia
+  const full = small(MW, MH); full.drawImage(x.canvas, 0, 0); // bez maski: na pola poza zdjęciem
+  for (let i = 0; i < MW * MH; i++) {
+    const u = i % MW, v = (i - u) / MW;
+    px.data[i * 4 + 3] = 255 * Math.max(l && ramp(u, f.s * MW), r && ramp(MW - 1 - u, f.s * MW), t && ramp(v, f.t * MH), b && ramp(MH - 1 - v, f.b * MH));
   }
-  c.globalAlpha = 1;
+  mask.putImageData(px, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(mask.canvas, 0, 0);
+  const out = { key, cv: x.canvas, full: full.canvas };
+  if (im instanceof Image) soft.set(im, out);
+  return out;
+}
+// drobne ziarno (±2 poziomy jasności): w ciemnych przejściach nie widać stopni
+const grain = small(128, 128);
+{ const px = grain.createImageData(128, 128); for (let i = 0; i < px.data.length; i += 4) { px.data.fill(Math.random() < .5 ? 0 : 255, i, i + 3); px.data[i + 3] = Math.random() * 7; } grain.putImageData(px, 0, 0); }
+function extend(c, im, b, f) {
+  const W = c.canvas.width, H = c.canvas.height, x = Math.round(b.x), y = Math.round(b.y), x2 = Math.round(b.x + b.w), y2 = Math.round(b.y + b.h);
+  const need = [x > 0, x2 < W, y > 0, y2 < H]; if (!need.includes(true)) return;
+  const { cv: edge, full: s } = softCopy(im, f, need);
+  c.drawImage(edge, x, y, x2 - x, y2 - y);
+  // dziewięć pól: rogi i boki z brzegowych punktów rozmytej kopii
+  for (const [sx, sw, dx, dw] of [[0, 1, 0, x], [0, MW, x, x2 - x], [MW - 1, 1, x2, W - x2]])
+    for (const [sy, sh, dy, dh] of [[0, 1, 0, y], [0, MH, y, y2 - y], [MH - 1, 1, y2, H - y2]])
+      if (dw > 0 && dh > 0 && !(sw > 1 && sh > 1)) c.drawImage(s, sx, sy, sw, sh, dx, dy, dw, dh);
+  c.fillStyle = c.createPattern(grain.canvas, 'repeat'); c.fillRect(0, 0, W, H);
 }
 class Seq {
   // pz: przybliżenie na telefonie od pierwszej do ostatniej klatki; pcy/fy: środek auta (fy w klatce) na wysokości pcy ekranu
-  // dz/dcx: przybliżenie i środek kadru na komputerze
-  constructor(canvas, spec, { portraitTop = 0, zoom = 1, pz = null, pcy = null, fy = .5, dz = 1, dcx = .5, ddy = 0, feather = 0 } = {}) {
+  // dz/dcx: przybliżenie i środek kadru na komputerze; maxH: najwyżej tyle wysokości ekranu; ddy: przesunięcie w dół (część wysokości)
+  constructor(canvas, spec, { portraitTop = 0, zoom = 1, pz = null, pcy = null, fy = .5, dz = 1, dcx = .5, maxH = Infinity, ddy = 0, feather = { t: .08, b: .08, s: .05 } } = {}) {
     this.cv = canvas; this.ctx = canvas.getContext('2d'); this.s = spec; this.top = portraitTop; this.zoom = zoom;
-    Object.assign(this, { pz, pcy, fy, dz, dcx, ddy, feather });
+    Object.assign(this, { pz, pcy, fy, dz, dcx, maxH, ddy, feather });
     this.imgs = new Array(spec.n); this.cur = 0; this.drawn = -1; this.loading = null;
     new ResizeObserver(() => this.resize()).observe(canvas);
     this.resize();
@@ -440,9 +578,8 @@ class Seq {
   src(i) { return this.s.dir + String(i).padStart(3, '0') + '.webp'; }
   load(i) {
     if (this.imgs[i]) return this.imgs[i].p;
-    const im = new Image(); im.decoding = 'async'; im.src = this.src(i);
-    const rec = { im, ok: false };
-    rec.p = im.decode().then(() => { rec.ok = true; if (Math.abs(i - this.cur) < 4 || this.drawn < 0) this.draw(this.cur, true); }).catch(() => {});
+    const rec = { im: null, ok: false };
+    rec.p = getImg(this.src(i)).then(im => { if (!im) return; rec.im = im; rec.ok = true; if (Math.abs(i - this.cur) < 4 || this.drawn < 0) this.draw(this.cur, true); }).catch(() => {});
     this.imgs[i] = rec; return rec.p;
   }
   loadAll() {
@@ -467,7 +604,7 @@ class Seq {
     for (let d = 0; d < this.s.n; d++) for (const j of [i - d, i + d]) { const r = this.imgs[j]; if (r && r.ok) return r.im; }
     return null;
   }
-  // kadr: na poziomym ekranie klatka na całą szerokość, na pionowym stoi u góry; resztę dopełniają skrajne wiersze klatki
+  // kadr: na poziomym ekranie klatka na całą szerokość, na pionowym stoi u góry; resztę dopełnia rozmyte tło
   box() {
     const W = this.cv.width, H = this.cv.height, iw = this.s.w, ih = this.s.h;
     if (PORTRAIT) {
@@ -476,8 +613,8 @@ class Seq {
       const cy = Array.isArray(this.pcy) ? this.pcy[0] + (this.pcy[1] - this.pcy[0]) * Math.min(1, this.cur / (this.s.n * .2)) : this.pcy;
       return { x: (W - w) / 2, y: cy == null ? this.top * H : cy * H - this.fy * h, w, h };
     }
-    const sc = W * this.dz / iw, w = iw * sc, h = ih * sc; // pełna szerokość: auto w profilu nie wychodzi za ekran
-    return { x: W * this.dcx - w / 2, y: (H - h) / 2 + this.ddy * W / this.cv.clientWidth, w, h };
+    const sc = Math.min(W * this.dz / iw, H * this.maxH / ih), w = iw * sc, h = ih * sc; // pełna szerokość: auto w profilu nie wychodzi za ekran
+    return { x: W * this.dcx - w / 2, y: (H - h) / 2 + this.ddy * H, w, h };
   }
   draw(i, force) {
     i = Math.max(0, Math.min(this.s.n - 1, Math.round(i))); this.cur = i;
@@ -486,21 +623,14 @@ class Seq {
     const im = (i === 0 && this.mix && this.mix()) || this.nearest(i); if (!im) return;
     const c = this.ctx, b = this.box(), W = this.cv.width, H = this.cv.height;
     c.drawImage(im, b.x, b.y, b.w, b.h);
-    { // nad i pod kadrem przedłużamy skrajne wiersze klatki: ściana i podłoga bez szwu
-      const iw = this.s.w, ih = this.s.h;
-      if (b.y > 0) c.drawImage(im, 0, 0, iw, 1, b.x, 0, b.w, b.y + 1);
-      if (b.x > 0) c.drawImage(im, 0, 0, 1, ih, 0, b.y, b.x + 1, b.h);
-      if (b.x + b.w < W) c.drawImage(im, iw - 1, 0, 1, ih, b.x + b.w - 1, b.y, W - b.x - b.w + 1, b.h);
-      if (b.y + b.h < H) c.drawImage(im, 0, ih - 1, iw, 1, b.x, b.y + b.h - 1, b.w, H - b.y - b.h + 1);
-      if (PORTRAIT && this.feather) feather(c, im, b, iw, ih, this.feather);
-    }
+    extend(c, im, b, this.feather);
     this.drawn = i; this.onDraw && this.onDraw(i, b);
   }
 }
 /* ---------- Hero: auto obraca się i zmienia lakier przy przewijaniu ---------- */
 const carSpec = PORTRAIT ? SEQ.car.m : SEQ.car.d;
 const cuts = PORTRAIT ? CUTS.m : CUTS.d;
-const car = new Seq($('#cv-car'), carSpec, { pz: [1.14, 1.06], pcy: .42, fy: .56, feather: { t: .22, b: .2 } });
+const car = new Seq($('#cv-car'), carSpec, { pz: [1.14, 1.06], pcy: [.42, .5], fy: .56, feather: { t: .22, b: .2, s: .05 } });
 const paintIdx = f => cuts.filter(c => f >= c).length;
 let shownPaint = 0;
 function setPaintLabel(i) {
@@ -525,21 +655,19 @@ car.mix = () => {
   return mixC;
 };
 const lightImg = v => { const im = new Image(); im.src = carSpec.dir + v + '.webp'; return im.decode().then(() => im); };
-const showCopy = () => $('#hero-copy').classList.add('shown');
-if (RM) car.load(0).then(showCopy);
+if (RM) car.load(0);
 else Promise.all([car.load(0), lightImg('off'), lightImg('drl')]).then(([, off, drl]) => {
   Object.assign(LT, { off, drl }); car.hold = false; car.draw(car.cur, true);
   const redraw = () => car.draw(car.cur, true);
   gsap.timeline({ delay: .4, onUpdate: redraw, onComplete: () => { LT.done = true; redraw(); } })
     .to(LT, { d: .7, duration: .06 }).to(LT, { d: .15, duration: .07 }).to(LT, { d: 1, duration: .12 })
-    .to(LT, { o: 1, duration: .5, ease: 'power2.out' }, '+=.35')
-    .add(showCopy, '-=.25');
-}).catch(() => { LT.done = true; car.hold = false; car.draw(car.cur, true); showCopy(); });
+    .to(LT, { o: 1, duration: .5, ease: 'power2.out' }, '+=.35');
+}).catch(() => { LT.done = true; car.hold = false; car.draw(car.cur, true); });
 
 if (RM) {
   // bez ruchu: klatka 0 i pięć próbek lakieru
   const sw = $('#swatches');
-  PAINTS.forEach((p, i) => {
+  HERO_PAINTS.forEach((p, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', p.hex); b.setAttribute('aria-label', p.name);
     b.setAttribute('aria-pressed', i === 0);
     b.addEventListener('click', () => { $$('button', sw).forEach(x => x.setAttribute('aria-pressed', x === b)); const f = i === 0 ? 8 : cuts[i - 1] + 6; car.load(f).then(() => car.draw(f, true)); });
@@ -549,12 +677,12 @@ if (RM) {
   const st = { f: 0 };
   gsap.to(st, { f: carSpec.n - 1, ease: 'none', onUpdate: () => car.draw(st.f), scrollTrigger: { trigger: '#lakier', start: 'top top', end: 'bottom bottom', scrub: .5 } });
   // tekst hero schodzi po pierwszych klatkach, wraca przy powrocie na górę
-  ScrollTrigger.create({ trigger: '#lakier', start: () => 'top+=' + Math.round(innerHeight * .45) + ' top', onEnter: () => $('#hero-copy').classList.remove('shown'), onLeaveBack: () => $('#hero-copy').classList.add('shown') });
+  ScrollTrigger.create({ trigger: '#lakier', start: () => 'top+=' + Math.round(innerHeight * .45) + ' top', onToggle: s => { $('#hero-copy').classList.toggle('shown', !s.isActive); $('#lakier').classList.toggle('moved', s.isActive); }, ...NEVER });
 }
 
 /* ---------- Silnik: rozsuwanie na części z podpisami ---------- */
 const engSpec = PORTRAIT ? SEQ.eng.m : SEQ.eng.d;
-const eng = new Seq($('#cv-eng'), engSpec, { portraitTop: .02, zoom: 1.22, dz: 1.15, dcx: .56, ddy: 40 });
+const eng = new Seq($('#cv-eng'), engSpec, { portraitTop: .02, zoom: 1.22, ...(innerWidth < 1200 && innerHeight > 500 ? { dz: .95, dcx: .5 } : { dz: 1.15, dcx: .56 }), maxH: 1.035, ddy: .045 });
 let TAGS = null;
 fetch('./klatki/podpisy.json').then(r => r.json()).then(j => {
   TAGS = j.map((t, i) => {
@@ -619,18 +747,21 @@ else {
   const st = { f: 0 };
   gsap.to(st, { f: engSpec.n - 1, ease: 'none', onUpdate: () => eng.draw(st.f), scrollTrigger: { trigger: '#silnik', start: 'top top', end: 'bottom bottom', scrub: .5 } });
 }
-// klatki silnika ładujemy po klatkach auta albo wcześniej, gdy ktoś szybko zjedzie niżej
-car.loadAll().then(() => eng.loadAll());
-ScrollTrigger.create({ trigger: '#silnik', start: 'top 300%', once: true, onEnter: () => eng.loadAll() });
+// klatki silnika dopiero dwa ekrany przed sceną
+if (!RM) { // bez ruchu wystarczą pojedyncze klatki
+  car.loadAll();
+  ScrollTrigger.create({ trigger: '#silnik', start: 'top 300%', once: true, onEnter: () => eng.loadAll() });
+}
 
 /* ---------- Wejścia tekstów (raz) i nawigacja nad ciemną sekcją ---------- */
 $$('.rise').forEach(el => { if (el.id !== 'hero-copy') ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => el.classList.add('shown') }); });
-ScrollTrigger.create({ trigger: '#zakres', start: () => 'top ' + $('#nav').offsetHeight, end: 'max', onToggle: s => $('#nav').classList.toggle('solid', s.isActive) });
+ScrollTrigger.create({ trigger: '#zakres', start: () => 'top ' + $('#nav').offsetHeight, ...NEVER, onToggle: s => $('#nav').classList.toggle('solid', s.isActive) });
 // jasny napis w menu nad ciemnymi scenami: studio na górze, konfigurator na komputerze, zamówienie
+ScrollTrigger.addEventListener('refresh', () => $('#nav').classList.toggle('on-dark', darkUnder.size > 0));
 const darkUnder = new Set(), navMid = () => Math.round($('#nav').offsetHeight / 2);
 [['#lakier', 'bottom'], ['#konfigurator', 'bottom'], ['#zamow', null]].forEach(([sel, endAt]) => {
   if (sel === '#konfigurator' && innerWidth <= 900) return;
-  ScrollTrigger.create({ trigger: sel, start: () => 'top ' + navMid(), end: endAt ? () => endAt + ' ' + navMid() : 'max',
+  ScrollTrigger.create({ trigger: sel, start: () => 'top ' + navMid(), ...(endAt ? { end: () => endAt + ' ' + navMid() } : NEVER),
     onToggle: s => { s.isActive ? darkUnder.add(sel) : darkUnder.delete(sel); $('#nav').classList.toggle('on-dark', darkUnder.size > 0); } });
 });
 
@@ -639,14 +770,16 @@ const K = { dir: './klatki/k/', n: 24, w: 1440, h: 900 };
 const kimg = {}; // cache: ścieżka -> { im, ok, p }
 function kload(name) {
   if (kimg[name]) return kimg[name].p;
-  const im = new Image(); im.decoding = 'async'; im.src = K.dir + name + '.webp';
-  const rec = kimg[name] = { im, ok: false };
-  rec.p = im.decode().then(() => { rec.ok = true; return im; }).catch(() => null);
-  return rec.p;
+  const rec = kimg[name] = { im: null, ok: false };
+  // po nieudanych ponowieniach plik wraca do puli i pobierze się przy następnym użyciu
+  return rec.p = getImg(K.dir + name + '.webp').then(im => { if (im) { rec.im = im; rec.ok = true; } else delete kimg[name]; });
 }
 const a2 = i => String(i).padStart(2, '0');
-const layers360 = (s, a) => [`baza-${s.paint}-${a2(a)}`, `zaciski-${s.cal}-${a2(a)}`, `felgi-${s.rims}-${a2(a)}`];
-const layersKolo = s => [`kolo-baza-${s.paint}`, `kolo-zaciski-${s.cal}`, `kolo-felgi-${s.rims}`];
+const layers = (s, pre, suf) => {
+  const d = s.design && s.design + '-';
+  return [`baza-${s.paint}`, d && `kola-${s.design}`, `zaciski-${d}${s.cal}`, `felgi-${d}${s.rims}`, s.stripes && `pasy-${s.stripes}`, s.glass].filter(Boolean).map(n => pre + n + suf);
+};
+const layers360 = (s, a) => layers(s, '', '-' + a2(a)), layersKolo = s => layers(s, 'kolo-', '');
 const view = { rot: 0, vel: 0, drag: false, mode: 'car' };
 const cv = $('#cv-conf'), cx = cv.getContext('2d'), loadEl = $('#conf-load');
 const off = document.createElement('canvas'), ox = off.getContext('2d'); // poprzedni obraz do przenikania
@@ -661,27 +794,22 @@ const angle = () => ((Math.round(view.rot / 15) % K.n) + K.n) % K.n;
 // kadr: cx = środek auta w szerokości, punkt fy zdjęcia (linia kół / środek auta) staje na wy wysokości sceny
 const DESK = () => innerWidth > 900;
 function KF(mode) {
-  if (mode === 'wheel') return DESK() ? { cx: .4, z: 1, wy: .5, fy: .5 } : { cx: .5, z: 1, wy: .5, fy: .5 };
+  // 1520 px: tyle musi mieć zdjęcie, żeby opona zmieściła się obok panelu
+  if (mode === 'wheel') return DESK() ? { cx: .3, z: Math.max(1, 1520 / Math.max(innerWidth, innerHeight * K.w / K.h)), wy: .5, fy: .5, cover: true } : { cx: .5, z: 1, wy: .5, fy: .5 };
   return DESK() ? { cx: .35, z: .76, wy: .56, fy: .56 } : { cx: .5, z: 1.05, wy: .55, fy: .56, byW: true };
 }
-function fit(W, H, { cx, z, wy, fy, byW }) {
+function fit(W, H, { cx, z, wy, fy, byW, cover }) {
   const sc = (byW ? W / K.w : Math.max(W / K.w, H / K.h)) * z, w = K.w * sc, h = K.h * sc;
-  return { w, h, x: W * cx - w / 2, y: H * wy - h * fy };
+  const x = W * cx - w / 2; // cover: zdjęcie zawsze sięga obu brzegów (w zbliżeniu koła karoseria wychodzi z kadru)
+  return { w, h, x: cover ? Math.min(0, Math.max(W - w, x)) : x, y: H * wy - h * fy };
 }
 function compose(ctx, names, o) {
   const recs = names.map(n => kimg[n]);
-  if (!recs[0] || !recs[0].ok) return false;
+  if (!recs.every(r => r?.ok)) return false; // bez kompletu warstw auto miałoby inne felgi niż wybrane
   const W = ctx.canvas.width, H = ctx.canvas.height, b = fit(W, H, o), base = recs[0].im;
   ctx.clearRect(0, 0, W, H);
-  for (const r of recs) if (r && r.ok) ctx.drawImage(r.im, b.x, b.y, b.w, b.h);
-  // brzegi zdjęcia miękko w skrajny wiersz/kolumnę, potem dopełnienie: góra i dół w szerokości zdjęcia, boki z gotowego obrazu
-  feather(ctx, base, b, K.w, K.h, { t: .25, b: .12, s: .035 });
-  if (b.y > 0) ctx.drawImage(base, 0, 0, K.w, 1, b.x, 0, b.w, b.y + 1);
-  if (b.y + b.h < H) ctx.drawImage(base, 0, K.h - 1, K.w, 1, b.x, b.y + b.h - 1, b.w, H - b.y - b.h + 1);
-  // źródłem jest pierwsza/ostatnia pełna kolumna zdjęcia (kolumna na styku jest półprzezroczysta)
-  const xl = Math.ceil(b.x) + 1, xr = Math.floor(b.x + b.w) - 2;
-  if (b.x > 0) ctx.drawImage(ctx.canvas, xl, 0, 1, H, 0, 0, xl + 1, H);
-  if (b.x + b.w < W) ctx.drawImage(ctx.canvas, xr, 0, 1, H, xr, 0, W - xr, H);
+  for (const r of recs) ctx.drawImage(r.im, b.x, b.y, b.w, b.h);
+  extend(ctx, base, b, { t: .25, b: .12, s: .05 });
   return true;
 }
 function names() { return view.mode === 'wheel' ? layersKolo(cfg) : layers360(cfg, angle()); }
@@ -692,19 +820,23 @@ function kdraw() {
   const ns = names(), key = ns.join('|') + '|' + fade.t;
   if (key === lastKey) return;
   if (tmp.width !== cv.width || tmp.height !== cv.height) { tmp.width = cv.width; tmp.height = cv.height; }
-  if (!compose(tx, ns, KF(view.mode))) { ns.forEach(n => kload(n).then(() => { lastKey = ''; })); return; }
+  if (!compose(tx, ns, KF(view.mode))) { lastKey = key; Promise.all(ns.map(kload)).then(() => { if (ns.every(n => kimg[n]?.ok)) lastKey = ''; }); return; }
   cx.clearRect(0, 0, cv.width, cv.height);
   if (fade.t < 1) { cx.drawImage(off, 0, 0); cx.globalAlpha = fade.t; }
   const z = 1 + (fade.z - 1) * (1 - fade.t), W = cv.width, H = cv.height; // nowy kadr (koło / całe auto) lekko dojeżdża
   cx.drawImage(tmp, W * (1 - z) / 2, H * (1 - z) / 2, W * z, H * z); cx.globalAlpha = 1;
   lastKey = key;
 }
+addEventListener('online', () => { lastKey = ''; });
 // zmiana (lakier, felgi, widok): czekamy na zdjęcia, potem krótkie przenikanie ze starego obrazu
+const hint = $('#konfigurator .hint'), hintText = hint.textContent; let turn = 0;
 async function change(mode) {
+  const my = ++turn, slow = setTimeout(() => { hint.textContent = 'Wczytuję auto…'; }, 250);
   fade.z = mode !== view.mode ? 1.04 : 1;
   pending = true; view.mode = mode;
-  await Promise.all(names().map(kload));
-  pending = false;
+  await Promise.all(names().map(kload)); clearTimeout(slow);
+  if (my !== turn) return;
+  hint.textContent = hintText; pending = false;
   ox.clearRect(0, 0, off.width, off.height); ox.drawImage(cv, 0, 0); lastKey = '';
   if (RM) { fade.t = 1; kdraw(); return; }
   gsap.fromTo(fade, { t: 0 }, { t: 1, duration: .25, ease: 'power2.out', overwrite: true, onUpdate: kdraw });
@@ -722,66 +854,103 @@ gsap.ticker.add(() => {
   if (!view.drag && Math.abs(view.vel) > .05) { view.vel *= .9; view.rot += view.vel; }
   kdraw();
 });
-// najpierw bieżący lakier dookoła, potem warstwy wybranych felg i zacisków, potem reszta lakierów
+// od widocznego kąta na boki: to, na co ktoś patrzy, wczytuje się pierwsze
+const order360 = () => { const a = angle(), o = [a]; for (let d = 1; d <= K.n / 2; d++) o.push((a + d) % K.n, (a - d + K.n) % K.n); return o; };
 async function kpreload() {
-  loadEl.textContent = 'Wczytuję zdjęcia… 0%';
-  const first = []; for (let a = 0; a < K.n; a++) first.push(...layers360(cfg, a)); first.push(...layersKolo(cfg));
-  let done = 0; await Promise.all(first.map(n => kload(n).then(() => { loadEl.textContent = 'Wczytuję zdjęcia… ' + Math.round(++done / first.length * 100) + '%'; })));
+  await Promise.all(layers360(cfg, angle()).map(kload));
   loadEl.textContent = ''; ready = true; lastKey = ''; kdraw();
+  kwarm({});
 }
-function kwarm(key, id) { // po najechaniu na próbkę: dociągnij jej zdjęcia zawczasu
-  const s = { ...cfg, [key]: id };
-  for (let a = 0; a < K.n; a++) layers360(s, a).forEach(kload);
-  layersKolo(s).forEach(kload);
+// dociąganie zawczasu: nowy wybór zastępuje starą kolejkę, więc nic nie blokuje zdjęcia, które ma się pokazać
+let queue = [], workers = 0;
+function kwarm(patch) {
+  const s = { ...cfg, ...patch };
+  queue = [...order360().flatMap(a => layers360(s, a)), ...layersKolo(s)].filter(n => !kimg[n]);
+  while (workers < 4 && queue.length) { workers++; (async () => { while (queue.length) await kload(queue.shift()); workers--; })(); }
 }
-function dots(box, list, key) {
-  list.forEach(o => {
-    const b = document.createElement('button'); b.type = 'button'; b.dataset.id = o.id; b.style.setProperty('--c', o.hex);
-    b.setAttribute('aria-label', o.name); b.title = o.name; b.setAttribute('aria-pressed', cfg[key] === o.id);
-    b.addEventListener('pointerenter', () => kwarm(key, o.id));
-    b.addEventListener('click', () => {
-      cfg[key] = o.id;
-      $$('button', box).forEach(x => x.setAttribute('aria-pressed', x === b)); labels();
-      change(key === 'paint' ? 'car' : 'wheel');
-    });
-    box.appendChild(b);
-  });
+const GROUPS = [['paint', PAINTS, 'car'], ['design', DESIGNS, 'wheel'], ['rims', RIMS, 'wheel'], ['cal', CALIPERS, 'wheel'], ['stripes', STRIPES, 'car'], ['glass', GLASS, 'car']];
+function pick(patch, mode) { Object.assign(cfg, patch); sync(); if ($('#done').hidden) $('#cfg-line').hidden = false; change(mode); kwarm({}); }
+function option(box, patch, mode) {
+  const b = document.createElement('button'); b.type = 'button';
+  b.addEventListener('pointerenter', () => ready && kwarm(patch));
+  b.addEventListener('click', () => pick(patch, mode));
+  box.appendChild(b); return b;
 }
-function labels() { $('#o-paint-l').textContent = byId(PAINTS, cfg.paint).name; $('#o-rims-l').textContent = byId(RIMS, cfg.rims).name; $('#o-cal-l').textContent = byId(CALIPERS, cfg.cal).name; }
-dots($('#o-paint'), PAINTS, 'paint'); dots($('#o-rims'), RIMS, 'rims'); dots($('#o-cal'), CALIPERS, 'cal'); labels();
+for (const [key, list, mode] of GROUPS) list.forEach(o => {
+  const b = option($('#o-' + key), { [key]: o.id }, mode); b.dataset.id = o.id;
+  if (o.hex) { b.style.setProperty('--c', o.hex); b.setAttribute('aria-label', o.name); b.title = o.name; } else b.textContent = o.name;
+});
+PACKS.forEach(p => {
+  const b = option($('#o-pack'), p.cfg, 'car'), c = p.cfg; b.dataset.id = p.name;
+  b.innerHTML = `<span><b>${p.name}</b>${nbsp(p.text)}</span><i style="--c:${byId(PAINTS, c.paint).hex}"></i><i style="--c:${byId(RIMS, c.rims).hex}"></i><i style="--c:${byId(CALIPERS, c.cal).hex}"></i>`;
+});
+function sync() { // zaznaczenia i podpisy zawsze z cfg
+  $('#cfg-text').textContent = cfgText();
+  for (const [key, list] of GROUPS) {
+    $$('button', $('#o-' + key)).forEach(b => b.setAttribute('aria-pressed', b.dataset.id === cfg[key]));
+    const out = $('#o-' + key + '-l'); if (out) out.textContent = byId(list, cfg[key]).name;
+  }
+  $$('button', $('#o-pack')).forEach((b, i) => b.setAttribute('aria-pressed', Object.entries(PACKS[i].cfg).every(([k, v]) => cfg[k] === v)));
+}
+sync();
+const tabs = $$('[role="tab"]');
+function openTab(t) {
+  const mode = t.id === 't-kola' ? 'wheel' : 'car'; if (view.mode !== mode) change(mode); // widać to, co się właśnie wybiera
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).classList.toggle('on', on); });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => openTab(t));
+  t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; openTab(n); n.focus(); });
+});
 ScrollTrigger.create({ trigger: '#konfigurator', start: 'top 250%', once: true, onEnter: kpreload });
-const cfgText = () => `${byId(PAINTS, cfg.paint).name}, felgi: ${byId(RIMS, cfg.rims).name.toLowerCase()}, zaciski: ${byId(CALIPERS, cfg.cal).name.toLowerCase()}`;
+function low(l, id) { return byId(l, id).name.toLowerCase(); }
+function cfgText() { return [byId(PAINTS, cfg.paint).name, `felgi: ${low(DESIGNS, cfg.design)}, ${low(RIMS, cfg.rims)}`, `zaciski: ${low(CALIPERS, cfg.cal)}`, cfg.stripes && `pasy: ${low(STRIPES, cfg.stripes)}`, cfg.glass && 'szyby przyciemnione'].filter(Boolean).join(', '); }
 $('#to-form').addEventListener('click', () => {
-  $('#cfg-text').textContent = cfgText(); $('#cfg-line').hidden = false;
+  if (!$('#done').hidden) showDone(false); // nowa konfiguracja po wysłaniu: formularz wraca
+  $('#cfg-line').hidden = false;
   $$('input[name="zakres"]').forEach(c => { if (c.value === 'Lakier' || c.value === 'Felgi i hamulce') c.checked = true; });
-  $('#zamow').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+  const low = innerHeight < 500; (low ? $('#f-name') : $('#zamow')).scrollIntoView({ block: low ? 'center' : 'start', behavior: RM ? 'auto' : 'smooth' });
   setTimeout(() => $('#f-name').focus({ preventScroll: true }), RM ? 0 : 800);
 });
+
+$('#nav .btn').addEventListener('click', () => { if (!$('#done').hidden) showDone(false); }); // po wysłaniu menu znów prowadzi do formularza
 
 /* ---------- Formularz ---------- */
 const err = (id, msg) => { $('#e-' + id).textContent = msg || ''; $('#f-' + id).setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function showDone(on) {
+  $('#done').hidden = !on; $('#form').hidden = on; $('#zamow .head .lead').hidden = on; $('#cfg-line').hidden = on;
+  $('#zamow-h').textContent = on ? 'Potwierdzenie' : 'Zamów przeróbkę';
+  $('#send').classList.remove('busy'); $('#send').removeAttribute('aria-busy');
+  ScrollTrigger.refresh();
+}
 $('#form').addEventListener('submit', e => {
-  e.preventDefault();
+  e.preventDefault(); if ($('#send').classList.contains('busy')) return;
   const name = $('#f-name').value.trim(), contact = $('#f-contact').value.trim(), carv = $('#f-car').value.trim();
-  const okContact = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact) || /^\d{9,12}$/.test(contact.replace(/[\s()+-]/g, ''));
-  const ok = [err('name', name ? '' : 'Wpisz imię.'), err('contact', okContact ? '' : 'Wpisz numer telefonu albo adres e-mail.'), err('car', carv ? '' : 'Napisz, jakie to auto.')];
+  const okContact = /[^\s@]+@[^\s@]+\.[^\s@]{2,}/.test(contact) || /^\d{9,15}$/.test(contact.replace(/[\s()+./-]/g, ''));
+  const ok = [err('name', name ? '' : 'Wpisz imię.'), err('contact', okContact ? '' : 'Wpisz pełny numer telefonu (min. 9 cyfr) albo adres e-mail.'), err('car', carv ? '' : 'Napisz, jakie to auto.')];
   if (ok.includes(false)) { $('[aria-invalid="true"]').focus(); return; }
   const btn = $('#send'); btn.classList.add('busy'); btn.setAttribute('aria-busy', 'true');
   setTimeout(() => {
     const zak = $$('input[name="zakres"]:checked').map(c => c.value);
     const rows = [['Auto', carv], ['Zakres', zak.length ? zak.join(', ') : 'do ustalenia'], ['Kontakt', contact]];
     if (!$('#cfg-line').hidden) rows.splice(2, 0, ['Konfiguracja', cfgText()]);
-    $('#done-p').textContent = nbsp(`Dziękujemy, ${name}. Odezwiemy się w 2 dni robocze z wyceną i terminem.`);
+    const msg = $('#f-msg').value.trim(); if (msg) rows.push(['Wiadomość', msg]);
+    $('#done-p').textContent = nbsp(`Dziękujemy, ${name}. Tak klient pracowni zobaczyłby potwierdzenie.`);
     $('#done-sum').innerHTML = rows.map(([a, b]) => `<div><span>${a}</span><span>${esc(nbsp(b))}</span></div>`).join('');
-    $('#form').hidden = true; $('#zamow .head .lead').hidden = true; $('#cfg-line').hidden = true;
-    const dn = $('#done'); dn.hidden = false; dn.focus({ preventScroll: true });
+    showDone(true);
+    const dn = $('#done'); dn.focus({ preventScroll: true });
     scrollTo({ top: dn.getBoundingClientRect().top + scrollY - $('#nav').offsetHeight - 24, behavior: RM ? 'auto' : 'smooth' });
     const ns = layers360(cfg, view.mode === 'car' ? angle() : 0), dc = $('#done-car');
-    Promise.all(ns.map(kload)).then(() => compose(dc.getContext('2d'), ns, { cx: .5, z: 1.3, wy: .52, fy: .56 }));
+    Promise.all(ns.map(kload)).then(() => compose(dc.getContext('2d'), ns, { cx: .5, z: 1.08, wy: .52, fy: .52 }));
     if (!RM) gsap.from(dn.children, { opacity: 0, y: 16, duration: .4, stagger: .06, ease: 'power3.out' });
   }, 900);
 });
+if (back) {
+  FIELDS.forEach(id => { $('#f-' + id).value = back.f[id]; }); $$('input[name="zakres"]').forEach((c, i) => { c.checked = back.z[i]; });
+  $('#cfg-line').hidden = !back.line;
+  if (back.done) { $('#cfg-line').hidden = false; $('#form').requestSubmit(); }
+}
 ['name', 'contact', 'car'].forEach(id => $('#f-' + id).addEventListener('input', () => { if ($('#f-' + id).getAttribute('aria-invalid') === 'true') err(id, ''); }));
 </script>
 </body>
