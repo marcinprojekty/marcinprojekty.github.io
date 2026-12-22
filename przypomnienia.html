@@ -195,6 +195,8 @@
     .sheet-bar { padding: 11px 14px; }
     .sheet-bar .tab { display: none; }
 
+    @media (max-width: 345px) { table.grid td:nth-child(3) { justify-self: end; } table.grid td:nth-child(3)::before { content: ""; } .st { padding: 3px 7px; } }
+
     /* oś pionowo: klin rośnie w dół razem z zaległością */
     .axis { grid-template-columns: 1fr; gap: 0; padding-left: 34px; }
     .axis::before { display: block; left: 0; top: 8px; width: 3px; height: 210px; }
@@ -268,7 +270,7 @@
       <h2>Cztery przypomnienia, zanim zaczniesz dzwonić</h2>
       <p class="sub">Domyślny harmonogram możesz zmienić w ustawieniach. Do jednej faktury wychodzi najwyżej jeden mail dziennie, a każdy etap tylko raz.</p>
       <ol class="axis">
-        <li><span class="day" aria-hidden="true">−3</span><div class="when">3 dni przed terminem</div><h3>Uprzejme przypomnienie</h3><p>Kwota, termin i numer konta w jednym miejscu, żeby przelew zajął klientowi minutę.</p></li>
+        <li><span class="day" aria-hidden="true">−3</span><div class="when">3 dni przed</div><h3>Uprzejme przypomnienie</h3><p>Kwota, termin i numer konta w jednym miejscu, żeby przelew zajął klientowi minutę.</p></li>
         <li><i class="wedge" aria-hidden="true"></i><i class="ticks" aria-hidden="true"></i><span class="day" aria-hidden="true">0</span><div class="when">W dniu terminu</div><h3>Dziś mija termin</h3><p>Krótka wiadomość z danymi do przelewu.</p></li>
         <li><span class="day" aria-hidden="true">+7</span><div class="when">7 dni po terminie</div><h3>Zaległa płatność</h3><p>Prośba o wpłatę albo informację, kiedy przelew dotrze.</p></li>
         <li><span class="day" aria-hidden="true">+14</span><div class="when">14 dni po terminie</div><h3>Wezwanie do zapłaty</h3><p>Gotowy PDF z odsetkami. Domyślnie trafia najpierw do Ciebie do sprawdzenia.</p></li>
