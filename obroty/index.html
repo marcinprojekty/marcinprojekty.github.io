@@ -100,7 +100,7 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 #lakier .stage::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 60% 55% at 0% 100%, rgba(24,19,14,.55), transparent 70%); }
 #lakier .copy .lab, #lakier .lead { color: var(--s-ink-2); }
 #lakier .copy { position: absolute; left: var(--m); bottom: clamp(28px, 7vh, 72px); max-width: 780px; }
-#lakier .copy .lab { color: var(--s-ink-2); display: block; margin-bottom: 18px; }
+#lakier .copy .lab { color: var(--s-ink); display: block; margin-bottom: 18px; }
 #lakier .paint { position: absolute; right: var(--m); bottom: clamp(28px, 7vh, 72px); display: flex; gap: 14px; align-items: baseline; margin: 0; }
 @media (max-aspect-ratio: 1/1) { #lakier .stage::before { background: linear-gradient(transparent 50%, rgba(24,19,14,.5)); } }
 #lakier .paint b { font: 500 15px/20px var(--text); text-transform: none; letter-spacing: 0; display: inline-block; min-width: 18ch; }
@@ -161,10 +161,11 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 #konfigurator .view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #cv-conf:focus-visible { outline: 2px solid var(--s-ink); outline-offset: -6px; }
 #konfigurator .hint { position: absolute; left: var(--m); bottom: 24px; margin: 0; color: var(--s-ink); text-shadow: 0 1px 12px rgba(24,19,14,.6); }
-#konfigurator .load { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--s-ink-2); pointer-events: none; }
+#konfigurator .load { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 0 24px; text-align: center; color: var(--s-ink-2); pointer-events: none; }
+@media (min-width: 901px) { #konfigurator .load { right: 416px; } }
 .panel { grid-column: 9 / span 4; align-self: center; background: var(--panel); border-radius: 6px; padding: 32px; }
 /* zakładki: wszystkie strony leżą w jednej komórce, więc panel nie zmienia wysokości */
-.tabs { display: flex; gap: 20px; margin-top: 16px; border-bottom: 1px solid var(--line); }
+.tabs { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; border-bottom: 1px solid var(--line); }
 .tabs button { position: relative; padding: 12px 0; border: 0; background: none; color: var(--ink-2); font-size: 15px; font-weight: 500; cursor: pointer; }
 .tabs button::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--ink); transform: scaleX(0); transition: transform 200ms var(--out); }
 .tabs button[aria-selected="true"] { color: var(--ink); }
@@ -173,14 +174,21 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 .page { grid-area: 1 / 1; visibility: hidden; }
 .page.on { visibility: visible; }
 .page .grp:first-child { margin-top: 0; }
-.packs { display: grid; }
-.packs button { display: flex; align-items: center; gap: 6px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font-size: 13px; line-height: 18px; color: var(--ink-2); cursor: pointer; }
-.packs button:last-child { border-bottom: 0; }
-.packs span { flex: 1; padding-right: 8px; }
-.packs b { display: block; font: 700 22px/24px var(--head); text-transform: uppercase; letter-spacing: .01em; color: var(--ink); }
-.packs i { width: 16px; height: 16px; border-radius: 50%; background: var(--c); border: 1px solid rgba(17,18,19,.18); }
+.packs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.packs button { display: grid; grid-template-columns: repeat(3, 14px) 1fr; gap: 6px 5px; align-content: start; padding: 10px 0 12px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; font-size: 13px; line-height: 17px; color: var(--ink-2); cursor: pointer; }
+.packs button:nth-child(-n+2) { border-top: 0; }
+.packs span, .packs b { grid-column: 1 / -1; }
+.packs span { min-height: 34px; }
+.packs b { font: 700 22px/24px var(--head); text-transform: uppercase; letter-spacing: .01em; color: var(--ink); }
+.packs i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 1px solid rgba(17,18,19,.18); }
 .packs button[aria-pressed="true"] b::after { content: "✓"; margin-left: 8px; font: 600 15px/1 var(--text); }
 .packs button:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.parts { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.parts button { position: relative; min-height: 32px; padding: 0 9px; border: 0; border-radius: 6px; background: rgba(17,18,19,.06); font-size: 14px; cursor: pointer; }
+.parts button[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 500; }
+.parts .changed::after { content: ""; position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
+.edit { display: grid; gap: 14px; padding-top: 14px; }
+.edit output { color: var(--ink-2); }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; }
 .opts button { min-height: 40px; padding: 0 12px; border: 1px solid rgba(17,18,19,.3); border-radius: 6px; background: none; font-size: 14px; cursor: pointer; transition: background-color 120ms ease-out, color 120ms ease-out, transform 100ms ease-out; }
 .opts button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
@@ -188,11 +196,17 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 .grp { margin-top: 24px; }
 .grp .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
 .grp output { font-size: 14px; color: var(--ink-2); }
-.dots { display: flex; gap: 14px 13px; flex-wrap: wrap; }
-.dots.big { gap: 16px; }
-.dots.big button { width: 44px; height: 44px; }
-.dots button { position: relative; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(17,18,19,.18); background: var(--c); cursor: pointer; transition: transform 100ms ease-out; }
-.dots button::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid var(--ink); opacity: 0; transform: scale(.85); transition: opacity 150ms ease-out, transform 200ms var(--out); }
+.dots { display: flex; gap: 11px 12px; flex-wrap: wrap; }
+.dots button, .own { position: relative; width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 1px solid rgba(17,18,19,.2); background: var(--c); cursor: pointer; transition: transform 100ms ease-out; }
+.dots .weave { background: repeating-conic-gradient(#17181a 0 25%, #55585e 0 50%) 0 0 / 8px 8px; }
+.dots .same { background: linear-gradient(135deg, var(--c) 50%, var(--panel) 50% 56%, var(--c) 56%); }
+.own { display: block; background: conic-gradient(#d33, #db3, #3a4, #39c, #63b, #d33); overflow: visible; }
+.own.on { background: var(--c); }
+.own input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.dots button:focus-visible, .own:focus-within { outline: 2px dashed var(--ink); outline-offset: 7px; }
+@media (pointer: coarse) { .dots { gap: 14px; } .dots button, .own { width: 34px; height: 34px; } }
+.dots button::after, .own::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid var(--ink); opacity: 0; transform: scale(.85); transition: opacity 150ms ease-out, transform 200ms var(--out); pointer-events: none; }
+.own.on::after { opacity: 1; transform: none; }
 .dots button[aria-pressed="true"]::after { opacity: 1; transform: none; }
 .dots button:active { transform: scale(.94); }
 .panel .note { margin: 20px 0 16px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px; }
@@ -211,7 +225,9 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
   .tabs button { padding: 8px 0; }
   .pages { margin-top: 14px; }
   .grp { margin-top: 16px; }
-  .packs button { padding: 7px 0; }
+  .packs button { padding: 7px 0 8px; }
+  .packs i { display: none; }
+  .opts button { min-height: 36px; }
   .panel .note { margin: 20px 0 12px; padding-top: 14px; }
 }
 @media (max-width: 900px) {
@@ -225,7 +241,6 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
   #konfigurator { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 40px; min-height: 0; }
   #konfigurator .view { grid-column: 1; align-self: start; height: calc(100vh - var(--nav)); height: calc(100svh - var(--nav)); min-height: 0; margin: 0 0 0 calc(var(--m) * -1); }
   .panel { grid-column: 2; align-self: start; padding: 20px; }
-  .tabs { gap: 16px; }
 }
 @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
   h1 { font-size: 56px; }
@@ -242,7 +257,11 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 #zamow .head .lead { color: var(--dark-ink-2); }
 #zamow .head .cfg { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--dark-line); color: var(--dark-ink-2); font-size: 14px; }
 #zamow .head { min-width: 0; }
-#zamow .head .cfg b { display: block; color: var(--dark-ink); font-weight: 500; margin-top: 4px; }
+#cfg-text { margin-top: 8px; color: var(--dark-ink); }
+#cfg-text span { display: grid; grid-template-columns: 112px 1fr; padding: 3px 0; }
+#cfg-text i, .done .sum i { font-style: normal; color: var(--dark-ink-2); }
+.done .sum span span { display: block; }
+@media (max-width: 900px) { #cfg-text span { display: inline; } #cfg-text span:not(:last-child)::after { content: " · "; color: var(--dark-ink-2); } }
 form { grid-column: 6 / span 7; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; }
 .f { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .f.full { grid-column: 1 / -1; }
@@ -276,8 +295,8 @@ form .send small { color: var(--dark-ink-2); }
 .done canvas { width: 100%; max-width: 640px; aspect-ratio: 16 / 10; height: auto; margin-top: 40px; border-radius: 4px; filter: contrast(1.1) saturate(1.12); }
 .done .sum { margin-top: 32px; border-top: 1px solid var(--dark-line); }
 .done .sum div { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--dark-line); }
-.done .sum span:first-child { flex: none; color: var(--dark-ink-2); }
-.done .sum span:last-child { text-align: right; }
+.done .sum div > span:first-child { flex: none; color: var(--dark-ink-2); }
+.done .sum div > span:last-child { text-align: right; }
 @media (max-width: 900px) {
   #zamow { padding: 96px var(--m) 80px; }
   #zamow .in { display: block; }
@@ -353,7 +372,8 @@ footer a { color: var(--dark-ink); }
     <table class="rise">
       <caption class="sr-only">Zakres prac i czas realizacji</caption>
       <tbody>
-        <tr><th scope="row">Lakier</th><td class="c">Pełna zmiana koloru, satyna, mat albo perła</td><td class="t lab">3 tygodnie</td></tr>
+        <tr><th scope="row">Lakier</th><td class="c">Pełna zmiana koloru: połysk, metalik albo satyna</td><td class="t lab">3 tygodnie</td></tr>
+        <tr><th scope="row">Karoseria</th><td class="c">Spojlery, poszerzenia, progi i&nbsp;elementy z&nbsp;karbonu</td><td class="t lab">4 tygodnie</td></tr>
         <tr><th scope="row">Felgi i&nbsp;hamulce</th><td class="c">Kute felgi, zaciski, tarcze karbonowo-ceramiczne</td><td class="t lab">1 tydzień</td></tr>
         <tr><th scope="row">Silnik</th><td class="c">Rozbiórka, pomiar, strojenie na hamowni</td><td class="t lab">6 tygodni</td></tr>
         <tr><th scope="row">Wydech</th><td class="c">Tytan spawany na wymiar auta</td><td class="t lab">2 tygodnie</td></tr>
@@ -386,22 +406,22 @@ footer a { color: var(--dark-ink); }
         <button type="button" role="tab" id="t-pack" aria-controls="p-pack" aria-selected="true">Pakiety</button>
         <button type="button" role="tab" id="t-paint" aria-controls="p-paint" aria-selected="false" tabindex="-1">Lakier</button>
         <button type="button" role="tab" id="t-kola" aria-controls="p-kola" aria-selected="false" tabindex="-1">Koła</button>
-        <button type="button" role="tab" id="t-dod" aria-controls="p-dod" aria-selected="false" tabindex="-1">Dodatki</button>
+        <button type="button" role="tab" id="t-tun" aria-controls="p-tun" aria-selected="false" tabindex="-1">Tuning</button>
+        <button type="button" role="tab" id="t-det" aria-controls="p-det" aria-selected="false" tabindex="-1">Detale</button>
       </div>
       <div class="pages">
         <div class="page on" role="tabpanel" id="p-pack" aria-labelledby="t-pack"><div class="packs" id="o-pack"></div></div>
         <div class="page" role="tabpanel" id="p-paint" aria-labelledby="t-paint">
-          <div class="grp"><div class="row"><span class="lab" id="l-paint">Lakier</span><output id="o-paint-l"></output></div><div class="dots big" id="o-paint" role="group" aria-labelledby="l-paint"></div></div>
+          <div class="opts" id="o-fin" role="group" aria-label="Wykończenie"></div>
+          <div class="grp"><div class="row"><span class="lab" id="l-paint">Kolor</span><output id="o-paint-l"></output></div><div class="dots" id="o-paint" role="group" aria-labelledby="l-paint"></div></div>
         </div>
         <div class="page" role="tabpanel" id="p-kola" aria-labelledby="t-kola">
-          <div class="grp"><div class="row"><span class="lab" id="l-design">Wzór felg</span></div><div class="opts" id="o-design" role="group" aria-labelledby="l-design"></div></div>
-          <div class="grp"><div class="row"><span class="lab" id="l-rims">Kolor felg</span><output id="o-rims-l"></output></div><div class="dots" id="o-rims" role="group" aria-labelledby="l-rims"></div></div>
+          <div class="opts" id="o-design" role="group" aria-label="Wzór felg"></div>
+          <div class="grp"><div class="row"><span class="lab" id="l-rims">Felgi</span><output id="o-rims-l"></output></div><div class="dots" id="o-rims" role="group" aria-labelledby="l-rims"></div></div>
           <div class="grp"><div class="row"><span class="lab" id="l-cal">Zaciski</span><output id="o-cal-l"></output></div><div class="dots" id="o-cal" role="group" aria-labelledby="l-cal"></div></div>
         </div>
-        <div class="page" role="tabpanel" id="p-dod" aria-labelledby="t-dod">
-          <div class="grp"><div class="row"><span class="lab" id="l-stripes">Pasy na karoserii</span></div><div class="opts" id="o-stripes" role="group" aria-labelledby="l-stripes"></div></div>
-          <div class="grp"><div class="row"><span class="lab" id="l-glass">Szyby</span></div><div class="opts" id="o-glass" role="group" aria-labelledby="l-glass"></div></div>
-        </div>
+        <div class="page" role="tabpanel" id="p-tun" aria-labelledby="t-tun"><div class="parts" id="c-tun" role="group" aria-label="Część"></div><div class="edit" id="e-tun"></div></div>
+        <div class="page" role="tabpanel" id="p-det" aria-labelledby="t-det"><div class="parts" id="c-det" role="group" aria-label="Część"></div><div class="edit" id="e-det"></div></div>
       </div>
       <p class="note">Wycenę wysyłamy w&nbsp;2 dni robocze.</p>
       <button class="btn acc" id="to-form" type="button">Zamów tę konfigurację</button>
@@ -413,7 +433,7 @@ footer a { color: var(--dark-ink); }
       <div class="head rise">
         <h2 id="zamow-h">Zamów przeróbkę</h2>
         <p class="lead">Napisz, jakie masz auto i&nbsp;co chcesz zmienić. Odpowiemy z&nbsp;wyceną i&nbsp;terminem.</p>
-        <p class="cfg" id="cfg-line" hidden>Twoja konfiguracja<b id="cfg-text"></b></p>
+        <div class="cfg" id="cfg-line" hidden>Twoja konfiguracja<div id="cfg-text"></div></div>
       </div>
       <form id="form" novalidate>
         <div class="f"><label for="f-name">Imię</label><input id="f-name" name="imie" placeholder="np. Jan" autocomplete="given-name" required aria-describedby="e-name"><span class="err" id="e-name" aria-live="polite"></span></div>
@@ -422,6 +442,7 @@ footer a { color: var(--dark-ink); }
         <fieldset class="f full"><legend>Zakres</legend>
           <div class="chips">
             <label><input type="checkbox" name="zakres" value="Lakier"><span>Lakier</span></label>
+            <label><input type="checkbox" name="zakres" value="Karoseria"><span>Karoseria</span></label>
             <label><input type="checkbox" name="zakres" value="Felgi i hamulce"><span>Felgi i&nbsp;hamulce</span></label>
             <label><input type="checkbox" name="zakres" value="Silnik"><span>Silnik</span></label>
             <label><input type="checkbox" name="zakres" value="Wydech"><span>Wydech</span></label>
@@ -445,7 +466,7 @@ footer a { color: var(--dark-ink); }
 <footer class="dark">
   <div class="in">
     <p>Obroty, ul. Warsztatowa 12, Poznań · <a href="../">← Marcin – wszystkie projekty</a></p>
-    <p>Projekt przykładowy: pracownia, adres i&nbsp;terminy są wymyślone. Model auta: „Lamborghini Aventador SVJ SDC (FREE)”, SDC PERFORMANCE (Sketchfab), CC BY 4.0; nazwa i&nbsp;kształt auta należą do właściciela marki. Render studia, silnik oraz dodatkowe felgi i&nbsp;pasy: Blender, praca własna. Czcionki: Archivo i&nbsp;Big Shoulders Display (SIL OFL).</p>
+    <p>Projekt przykładowy: pracownia, adres i&nbsp;terminy są wymyślone. Model auta: „Lamborghini Aventador SVJ SDC (FREE)”, SDC PERFORMANCE (Sketchfab), <a href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC BY 4.0</a>, zmieniony (lakier, felgi, części); nazwa i&nbsp;kształt auta należą do właściciela marki. Render studia, silnik oraz dodatkowe felgi i&nbsp;części tuningowe: Blender, praca własna. Czcionki: Archivo i&nbsp;Big Shoulders Display (SIL OFL).</p>
   </div>
 </footer>
 
@@ -467,7 +488,7 @@ addEventListener('scroll', () => { if (pion.matches === PORTRAIT) at = ['zamow',
 pion.addEventListener('change', () => {
   if (pion.matches === PORTRAIT || document.activeElement?.form && screen.orientation?.type === turned) return; // układ już pasuje (klawiatura się schowała) albo właśnie się wysunęła
   const f = Object.fromEntries(FIELDS.map(id => [id, $('#f-' + id).value])), z = $$('input[name="zakres"]').map(c => c.checked);
-  sessionStorage.obroty = JSON.stringify({ cfg, at, f, z, line: !$('#cfg-line').hidden, done: !$('#done').hidden, focus: document.activeElement?.form ? document.activeElement.id : '' }); history.scrollRestoration = 'manual'; location.reload();
+  sessionStorage.obroty = JSON.stringify({ cfg, at, f, z, line: chose, done: !$('#done').hidden, focus: document.activeElement?.form ? document.activeElement.id : '' }); history.scrollRestoration = 'manual'; location.reload();
 });
 // Nie czekamy na 'load': wstrzymują go wszystkie klatki sekwencji, na wolnym łączu wiele sekund.
 if (back) { ScrollTrigger.clearScrollMemory('manual'); document.fonts.ready.then(() => { $('#' + back.at).scrollIntoView({ behavior: 'instant' });
@@ -476,6 +497,8 @@ if (back) { ScrollTrigger.clearScrollMemory('manual'); document.fonts.ready.then
 const NB = ' ';
 const nbsp = s => String(s).replace(/(?<=^|[\s(„])([aiouwz]) /gi, '$1' + NB);
 
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 /* Lakiery: te same w renderze i w konfiguratorze */
 const PAINTS = [
   { id: 'grafit', name: 'Grafit satyna', hex: '#474b50' },
@@ -483,41 +506,50 @@ const PAINTS = [
   { id: 'zielen', name: 'Zieleń wyścigowa', hex: '#1f4d2b' },
   { id: 'pomarancz', name: 'Pomarańcz połysk', hex: '#e8620c' },
   { id: 'czern', name: 'Czerń mat', hex: '#0e0e0f' },
-  // tylko w konfiguratorze
-  { id: 'czerwien', name: 'Czerwień połysk', hex: '#b3060e' },
-  { id: 'blekit', name: 'Błękit połysk', hex: '#1555c4' },
-  { id: 'zolty', name: 'Żółty połysk', hex: '#f2b600' },
-  { id: 'biel', name: 'Biel połysk', hex: '#eeebe4' },
 ];
-const HERO_PAINTS = PAINTS.slice(0, 5); // te są w klatkach pierwszej sceny
-// wzór '' to felgi z modelu, pozostałe mają własną warstwę koła
-const DESIGNS = [{ id: '', name: 'Rozwidlone' }, { id: 'star', name: 'Podwójne ramiona' }, { id: 'turbo', name: 'Turbina' }];
-const RIMS = [
-  { id: 'czarne', name: 'Czarny połysk', hex: '#141414' },
-  { id: 'grafit', name: 'Grafit', hex: '#6b6f75' },
-  { id: 'srebrne', name: 'Srebro', hex: '#c9ccd1' },
-  { id: 'biale', name: 'Biel', hex: '#efede8' },
-  { id: 'zlote', name: 'Złoto', hex: '#b78f4a' },
-  { id: 'braz', name: 'Brąz', hex: '#7e4b26' },
+const HERO_PAINTS = PAINTS; // te są w klatkach pierwszej sceny
+// Konfigurator: każda część ma własny kolor. 'body' = jak auto, 'karbon' = splot, reszta to #hex.
+const FINS = [['polysk', 'Połysk'], ['metalik', 'Metalik'], ['satyna', 'Satyna']];
+const LAK = [['#666b73', 'Grafit'], ['#c8c4b8', 'Srebro'], ['#eeebe4', 'Biel'], ['#d9cbb0', 'Krem'], ['#7f8486', 'Szary cement'], ['#0e0e0f', 'Czerń'], ['#b3060e', 'Czerwień'], ['#5e0f1c', 'Bordo'], ['#e0520a', 'Pomarańcz'], ['#9a4a24', 'Miedź'], ['#f2b600', 'Żółty'], ['#a5c81e', 'Limonka'], ['#1f4d2b', 'Zieleń wyścigowa'], ['#8fb09a', 'Szałwia'], ['#0b4fb3', 'Błękit'], ['#12264d', 'Granat'], ['#7fc4d8', 'Lodowy'], ['#4b2a7a', 'Fiolet'], ['#d98fa6', 'Róż']];
+const DESIGNS = [['org', 'Rozwidlone'], ['star', 'Podwójne ramiona'], ['turbo', 'Turbina']];
+const RIMS = [['#0b0b0c', 'Czarny połysk', 'polysk'], ['#6f747b', 'Grafit', 'metal'], ['#c9ccd1', 'Srebro', 'metal'], ['#c4a26a', 'Złoto', 'metal'], ['#8a5533', 'Brąz', 'metal'], ['#c07a5a', 'Miedź', 'metal'], ['#e9e6df', 'Biel', 'polysk'], ['#a8101a', 'Czerwień', 'polysk'], ['#e0520a', 'Pomarańcz', 'polysk'], ['#a5c81e', 'Limonka', 'polysk'], ['#1450b0', 'Błękit', 'metal'], ['#5a3a8c', 'Fiolet', 'metal']];
+const CALIPERS = [['#ffd400', 'Żółte'], ['#c8161d', 'Czerwone'], ['#e8620c', 'Pomarańczowe'], ['#1257b8', 'Niebieskie'], ['#2f6b3a', 'Zielone'], ['#a5c81e', 'Limonkowe'], ['#e9e6df', 'Białe'], ['#b08d4f', 'Złote'], ['#3a3c40', 'Grafitowe'], ['#0b0b0c', 'Czarne']];
+const KOL = [['#0b0b0c', 'czarny'], ['#474b50', 'grafitowy'], ['#c8c4b8', 'srebrny'], ['#eeebe4', 'biały'], ['#b3060e', 'czerwony'], ['#e0520a', 'pomarańczowy'], ['#f2b600', 'żółty'], ['#a5c81e', 'limonkowy'], ['#1f6b3a', 'zielony'], ['#0b4fb3', 'niebieski'], ['#4b2a7a', 'fioletowy'], ['#b08d4f', 'złoty']];
+const PAL = [['body', 'jak auto'], ['karbon', 'karbon'], ...KOL];
+const WYD = [['#d5d3cf', 'stal'], ['karbon', 'tytan przypalany'], ['#1a1a1b', 'czarny'], ['#c4a26a', 'złoty'], ['#c07a5a', 'miedziany']];
+// v: warianty (wartość = nazwa warstwy), pal: kolory, sec: miejsce na masce auta, see: kąt, z którego część dobrze widać
+const PARTS = [
+  { id: 'spoiler', tab: 'tun', name: 'Spojler', v: [['seryjne', 'Seryjny'], ['ducktail', 'Kaczy ogon'], ['skrzydlo', 'GT'], ['', 'Zdjęty']], pal: PAL, def: 'karbon', see: 105 },
+  { id: 'wide', tab: 'tun', name: 'Poszerzenia', v: [['', 'Bez'], ['szerokie', 'Nadkola na śruby']], pal: PAL, def: '#0b0b0c', see: 45 },
+  { id: 'lip', tab: 'tun', name: 'Splitter', v: [['', 'Seryjny'], ['splitter', 'Z dokładką']], pal: PAL, def: '#0b0b0c', sec: [1, 2], see: 360 },
+  { id: 'can', tab: 'tun', name: 'Lotki', v: [['', 'Bez'], ['lotki', 'Na zderzaku']], pal: PAL, def: 'karbon', see: 15 },
+  { id: 'sills', tab: 'tun', name: 'Progi', v: [['', 'Seryjne'], ['progi', 'Poszerzone']], pal: PAL, def: '#0b0b0c', sec: [2, 0], see: 60 },
+  { id: 'diff', tab: 'tun', name: 'Dyfuzor', v: [['', 'Seryjny'], ['dyfuzor', 'Z płetwami']], pal: PAL, def: '#0b0b0c', sec: [2, 1], see: 120 },
+  { id: 'exh', tab: 'tun', name: 'Wydech', v: [['wydech', 'Seryjny'], ['poczworny', 'Poczwórny'], ['tytan', 'Duży, podwójny']], pal: WYD, def: '#d5d3cf', see: 120 },
+  { id: 'scoop', tab: 'tun', name: 'Wlot na dachu', v: [['', 'Bez'], ['wlot', 'Z wlotem']], pal: PAL, def: 'karbon', see: 30 },
+  { id: 'hood', tab: 'det', name: 'Maska', pal: PAL, def: 'body', sec: [0, 0], see: 345 },
+  { id: 'roof', tab: 'det', name: 'Dach', pal: PAL, def: 'body', sec: [0, 1], see: 45 },
+  { id: 'engine', tab: 'det', name: 'Klapa', long: 'Klapa silnika', pal: PAL, def: 'body', sec: [0, 2], see: 135 },
+  { id: 'mir', tab: 'det', name: 'Lusterka', pal: PAL, def: '#0b0b0c', sec: [1, 0], see: 30 },
+  { id: 'stripes', tab: 'det', name: 'Pasy', v: [['', 'Bez'], ['1', 'Dwa pasy']], pal: PAL.slice(1), def: '#eeebe4', sec: [2, 2], see: 345 },
+  { id: 'intake', tab: 'det', name: 'Wloty boczne', pal: PAL, def: '#0b0b0c', sec: [1, 1], see: 75 },
+  { id: 'side', tab: 'det', name: 'Pas boczny', v: [['', 'Bez'], ['1', 'Nad progiem']], pal: PAL.slice(1), def: '#eeebe4', sec: [3, 0], see: 60 },
+  { id: 'num', tab: 'det', name: 'Numer', v: [['', 'Bez'], ['1', '07']], pal: KOL, def: '#eeebe4', sec: [3, 1], see: 60 },
+  { id: 'glass', tab: 'det', name: 'Szyby', v: [['', 'Fabryczne'], ['.55', 'Przyciemnione'], ['.85', 'Czarne']], see: 45 },
 ];
-const CALIPERS = [
-  { id: 'zolte', name: 'Żółte', hex: '#ffd400' },
-  { id: 'czerwone', name: 'Czerwone', hex: '#c8161d' },
-  { id: 'pomaranczowe', name: 'Pomarańczowe', hex: '#e8620c' },
-  { id: 'niebieskie', name: 'Niebieskie', hex: '#1257b8' },
-  { id: 'zielone', name: 'Zielone', hex: '#2f6b3a' },
-  { id: 'grafit', name: 'Grafitowe', hex: '#3a3c40' },
-];
-const STRIPES = [{ id: '', name: 'Brak' }, { id: 'biale', name: 'Białe' }, { id: 'czarne', name: 'Czarne' }, { id: 'zolte', name: 'Żółte' }];
-const GLASS = [{ id: '', name: 'Fabryczne' }, { id: 'szyby', name: 'Przyciemnione' }];
+const STOCK = { fin: 'metalik', design: 'org' };
+PARTS.forEach(p => { if (p.pal) STOCK[p.id] = p.def; if (p.v) STOCK[p.id + 'V'] = p.v[0][0]; });
+const pack = (name, text, c) => ({ name, text, cfg: { ...STOCK, ...c } });
 const PACKS = [
-  { name: 'Ulica', text: 'Grafit satyna, czarne felgi, żółte zaciski', cfg: { paint: 'grafit', design: '', rims: 'czarne', cal: 'zolte', stripes: '', glass: '' } },
-  { name: 'Tor', text: 'Biel, czarne pasy, brązowa turbina', cfg: { paint: 'biel', design: 'turbo', rims: 'braz', cal: 'czerwone', stripes: 'czarne', glass: '' } },
-  { name: 'Klasyk', text: 'Czerwień, białe pasy, złote felgi', cfg: { paint: 'czerwien', design: 'star', rims: 'zlote', cal: 'zolte', stripes: 'biale', glass: '' } },
-  { name: 'Noc', text: 'Czerń mat, czarna turbina, ciemne szyby', cfg: { paint: 'czern', design: 'turbo', rims: 'czarne', cal: 'grafit', stripes: '', glass: 'szyby' } },
+  pack('Ulica', 'Seryjna karoseria, czarne felgi', { paint: '#666b73', rims: '#0b0b0c', rfin: 'polysk', cal: '#ffd400' }),
+  pack('Tor', 'Skrzydło GT, pełne aero, numer', { paint: '#eeebe4', fin: 'polysk', design: 'turbo', rims: '#8a5533', rfin: 'metal', cal: '#c8161d', spoilerV: 'skrzydlo', lipV: 'splitter', lip: 'karbon', canV: 'lotki', sillsV: 'progi', sills: 'karbon', diffV: 'dyfuzor', diff: 'karbon', scoopV: 'wlot', stripesV: '1', stripes: '#0b0b0c', roof: '#0b0b0c', mir: '#b3060e', sideV: '1', side: '#b3060e', numV: '1', num: '#0b0b0c' }),
+  pack('Szeroki', 'Nadkola na śruby, kaczy ogon', { paint: '#7f8486', fin: 'polysk', design: 'star', rims: '#c4a26a', rfin: 'metal', cal: '#0b0b0c', wideV: 'szerokie', spoilerV: 'ducktail', lipV: 'splitter', sillsV: 'progi', diffV: 'dyfuzor', exhV: 'tytan', exh: 'karbon' }),
+  pack('Karbon', 'Maska, dach i całe aero w karbonie', { paint: '#5e0f1c', design: 'star', rims: '#6f747b', rfin: 'metal', cal: '#b08d4f', hood: 'karbon', roof: 'karbon', engine: 'karbon', mir: 'karbon', intake: 'karbon', lipV: 'splitter', lip: 'karbon', canV: 'lotki', sillsV: 'progi', sills: 'karbon', diffV: 'dyfuzor', diff: 'karbon', spoilerV: 'ducktail', exhV: 'poczworny', exh: '#d5d3cf' }),
+  pack('Klasyk', 'Białe pasy i złote felgi', { paint: '#1f4d2b', design: 'star', rims: '#c4a26a', rfin: 'metal', cal: '#0b0b0c', stripesV: '1', sideV: '1', exh: '#c4a26a' }),
+  pack('Noc', 'Wszystko czarne, limonkowe detale', { paint: '#0e0e0f', fin: 'satyna', design: 'turbo', rims: '#0b0b0c', rfin: 'polysk', cal: '#a5c81e', wideV: 'szerokie', spoilerV: 'skrzydlo', lipV: 'splitter', lip: '#a5c81e', mir: '#a5c81e', sillsV: 'progi', diffV: 'dyfuzor', glassV: '.85', exhV: 'poczworny' }),
 ];
-const byId = (l, id) => l.find(x => x.id === id);
 const cfg = { ...PACKS[0].cfg, ...back?.cfg };
+const nameIn = (list, v) => list.find(c => c[0] === v)?.[1] || `własny ${v}`;
 
 // zerwane łącze: trzy ponowienia, potem null
 const getImg = (src, n = 3) => {
@@ -548,7 +580,7 @@ function softCopy(im, f, [l, r, t, b]) {
   }
   mask.putImageData(px, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(mask.canvas, 0, 0);
   const out = { key, cv: x.canvas, full: full.canvas };
-  if (im instanceof Image) soft.set(im, out);
+  soft.set(im, out);
   return out;
 }
 // drobne ziarno (±2 poziomy jasności): w ciemnych przejściach nie widać stopni
@@ -765,132 +797,280 @@ const darkUnder = new Set(), navMid = () => Math.round($('#nav').offsetHeight / 
     onToggle: s => { s.isActive ? darkUnder.add(sel) : darkUnder.delete(sel); $('#nav').classList.toggle('on-dark', darkUnder.size > 0); } });
 });
 
-/* ---------- Konfigurator ze zdjęć: baza (lakier) + zaciski + felgi, warstwy z tego samego studia ---------- */
-const K = { dir: './klatki/k/', n: 24, w: 1440, h: 900 };
-const kimg = {}; // cache: ścieżka -> { im, ok, p }
-function kload(name) {
-  if (kimg[name]) return kimg[name].p;
-  const rec = kimg[name] = { im: null, ok: false };
-  // po nieudanych ponowieniach plik wraca do puli i pobierze się przy następnym użyciu
-  return rec.p = getImg(K.dir + name + '.webp').then(im => { if (im) { rec.im = im; rec.ok = true; } else delete kimg[name]; });
+/* ---------- Konfigurator: obrazy z Blendera w liniowym świetle, kolory liczy WebGL ----------
+   Na każdy kąt: auto czarne (B), dodatek od białego lakieru (W/M/SW), karbon (K), maski części (maska), koła i części dokładane.
+   Obraz = czarne + kolor części × dodatek. Na końcu ta sama krzywa tonów co w Blenderze (lut.bin). */
+const K = { dir: './klatki/kol/', n: 72, w: 1440, h: 900 };
+let ST = 3; // co które ujęcie: telefon, tablet i słabszy komputer trzymają w pamięci połowę zdjęć
+const kimg = {}; // nazwa -> obietnica pliku
+const getBlob = (url, n = 3) => fetch(url).then(r => { if (!r.ok) throw 0; return r.blob(); }).catch(() => n ? new Promise(r => setTimeout(r, 4000 / n)).then(() => getBlob(url, n - 1)) : null);
+// po nieudanych ponowieniach plik wraca do puli i pobierze się przy następnym użyciu
+const kload = name => kimg[name] ||= getBlob(K.dir + name + '.webp').then(b => { if (!b) delete kimg[name]; return b; });
+let META = null, LUT = null, metaP = null;
+const kmeta = () => metaP ||= Promise.all([getBlob(K.dir + 'auto.json'), getBlob('./klatki/lut.bin')]).then(async ([j, l]) => {
+  if (!j || !l) { metaP = null; return false; }
+  META = JSON.parse(await j.text()); if (META['B-01']) ST = innerWidth <= 900 || matchMedia('(pointer: coarse)').matches || navigator.deviceMemory < 8 ? 2 : 1; LUT = new Uint8Array(await l.arrayBuffer()); return true;
+});
+const id2 = a => a === 'k' ? 'k' : String(a).padStart(2, '0');
+const rgb = h => [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return (c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4) / .8; });
+const col = (v, s) => v === 'karbon' ? [0, 0, 0, .55] : [...rgb(v === 'body' ? s.paint : v), 0];
+const ORDER = ['sills', 'lip', 'can', 'diff', 'wide', 'scoop', 'exh', 'spoiler'];
+// pliki potrzebne na jedno ujęcie; miejsce na liście = numer tekstury
+function files(s, a) {
+  const i = '-' + id2(a), sat = s.fin === 'satyna', carbon = PARTS.some(p => p.sec && s[p.id] === 'karbon' && (!['stripes', 'side', 'num'].includes(p.id) || s[p.id + 'V']));
+  return [sat ? 'SB' : 'B', { polysk: 'W', metalik: 'MT', satyna: 'SW' }[s.fin], carbon && 'K', 'maska', s.design, ...ORDER.map(p => s[p + 'V'])].map(n => n && META[n + i] ? n + i : null);
 }
-const a2 = i => String(i).padStart(2, '0');
-const layers = (s, pre, suf) => {
-  const d = s.design && s.design + '-';
-  return [`baza-${s.paint}`, d && `kola-${s.design}`, `zaciski-${d}${s.cal}`, `felgi-${d}${s.rims}`, s.stripes && `pasy-${s.stripes}`, s.glass].filter(Boolean).map(n => pre + n + suf);
-};
-const layers360 = (s, a) => layers(s, '', '-' + a2(a)), layersKolo = s => layers(s, 'kolo-', '');
-const view = { rot: 0, vel: 0, drag: false, mode: 'car' };
+const glc = document.createElement('canvas'); let G = null;
+function glInit() {
+  const gl = glc.getContext('webgl2', { alpha: false, antialias: false, depth: false }); if (!gl || gl.isContextLost()) return null;
+  const P = ORDER.map((_, i) => i), NT = 5 + P.length;
+  const fs = `#version 300 es
+precision highp float; precision highp int; precision highp sampler2D; precision highp sampler3D;
+${Array.from({ length: NT }, (_, i) => `uniform sampler2D t${i};`).join('')}
+uniform sampler3D lut; uniform ivec4 b[${NT}]; uniform vec4 c[13]; uniform vec4 p[${P.length}]; uniform vec3 rim, cal; uniform float metal, glass; uniform vec2 size; out vec4 o_;
+const float EA = .01, EX = 12., EL = log2(12. / .01 + 1.);
+ivec2 px;
+vec3 at(sampler2D s, ivec4 q, int k) { ivec2 r = px - q.xy; if (r.x < 0 || r.y < 0 || r.x >= q.z || r.y >= q.w) return vec3(0); return texelFetch(s, r + ivec2(0, k * q.w), 0).rgb; }
+vec3 dec(vec3 e) { return (exp2(e * EL) - 1.) * EA; }
+void part(sampler2D s, ivec4 q, vec4 k, inout vec3 o) { float a = at(s, q, 3).r; if (a < .004) return; o = o * (1. - a) + dec(at(s, q, 0)) + dec(at(s, q, 1)) * k.rgb + dec(at(s, q, 2)) * k.a; }
+void main() {
+  px = ivec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
+  vec3 o = dec(at(t0, b[0], 0)), m1 = at(t3, b[3], 0), m2 = at(t3, b[3], 1), m3 = at(t3, b[3], 2), m4 = at(t3, b[3], 3);
+  vec4 k = c[0];
+  k = mix(k, c[1], m1.r); k = mix(k, c[2], m1.g); k = mix(k, c[3], m1.b);
+  k = mix(k, c[9], m3.b * step(-.5, c[9].r)); k = mix(k, c[10], m4.r * step(-.5, c[10].r));
+  k = mix(k, c[11], m4.g * step(-.5, c[11].r)); k = mix(k, c[12], m4.b * step(-.5, c[12].r));
+  k = mix(k, c[4], m2.r); k = mix(k, c[5], m2.g); k = mix(k, c[6], m2.b); k = mix(k, c[7], m3.r); k = mix(k, c[8], m3.g);
+  o += dec(at(t1, b[1], 0)) * k.rgb + dec(at(t2, b[2], 0)) * k.a;
+  o *= 1. - glass * at(t3, b[3], 4).r;
+  float a = at(t4, b[4], 4).r;
+  if (a > .004) o = o * (1. - a) + dec(at(t4, b[4], 0)) + dec(at(t4, b[4], metal > .5 ? 1 : 2)) * rim + dec(at(t4, b[4], 3)) * cal;
+  ${P.map(i => `part(t${5 + i}, b[${5 + i}], p[${i}], o);`).join('\n  ')}
+  vec3 e = clamp(log2(min(o, EX) / EA + 1.) / EL, 0., 1.);
+  vec3 g = texture(lut, e * (32. / 33.) + .5 / 33.).rgb;
+  vec2 u = gl_FragCoord.xy / size * 2. - 1.; float t = clamp((length(u) / sqrt(2.) - .6) / .4, 0., 1.);
+  float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5;
+  o_ = vec4(${(10 / 255).toFixed(5)} + g * (1. - .3 * t * t * (3. - 2. * t)) * ${(245 / 255).toFixed(5)} + n / 255., 1);
+}`;
+  const pr = gl.createProgram();
+  for (const [t, src] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0,1);}'], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); }
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  gl.useProgram(pr); const U = n => gl.getUniformLocation(pr, n), tex = [];
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+  for (let i = 0; i <= NT; i++) {
+    const kind = i === NT ? gl.TEXTURE_3D : gl.TEXTURE_2D, f = i === NT ? gl.LINEAR : gl.NEAREST; tex[i] = { t: gl.createTexture(), n: '' };
+    gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(kind, tex[i].t);
+    for (const q of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(kind, q, f);
+    for (const q of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) gl.texParameteri(kind, q, gl.CLAMP_TO_EDGE);
+    if (i === NT) gl.texImage3D(kind, 0, gl.RGB8, 33, 33, 33, 0, gl.RGB, gl.UNSIGNED_BYTE, LUT); else gl.texImage2D(kind, 0, gl.RGB8, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, null);
+    gl.uniform1i(U(i === NT ? 'lut' : 't' + i), i);
+  }
+  return { gl, U, tex, NT };
+}
+glc.addEventListener('webglcontextlost', e => { e.preventDefault(); G = null; });
+glc.addEventListener('webglcontextrestored', () => { G = null; again(); });
+function paintGL(s, names, bmps, W, H) {
+  const { gl, U, tex, NT } = G, box = new Int32Array(NT * 4);
+  if (glc.width !== W || glc.height !== H) { glc.width = W; glc.height = H; } gl.viewport(0, 0, W, H);
+  names.forEach((n, i) => {
+    if (!n) return; box.set(META[n], i * 4); if (tex[i].n === n) return;
+    gl.activeTexture(gl.TEXTURE0 + i); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, bmps[i]); tex[i].n = n;
+  });
+  const off = [-1, 0, 0, 0], v = id => s[id + 'V'] ? col(s[id], s) : off, lum = h => { const [r, g, b] = rgb(h); return .2 * r + .7 * g + .1 * b; };
+  gl.uniform4iv(U('b'), box); gl.uniform2f(U('size'), W, H);
+  gl.uniform4fv(U('c'), [col('body', s), ...['hood', 'roof', 'engine', 'mir', 'intake', 'lip', 'sills', 'diff'].map(i => col(s[i], s)), v('stripes'), v('side'), v('num'), s.numV ? col(lum(s.num) > .3 ? '#111112' : '#f0eee8', s) : off].flat());
+  gl.uniform4fv(U('p'), ORDER.flatMap(i => col(s[i], s)));
+  gl.uniform3fv(U('rim'), rgb(s.rims)); gl.uniform3fv(U('cal'), rgb(s.cal)); gl.uniform1f(U('metal'), s.rfin === 'metal' ? 1 : 0); gl.uniform1f(U('glass'), +s.glassV || .22); // fabryczna szyba lekko ciemniejsza, inaczej ginie w tle
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+const view = { rot: 30, vel: 0, drag: false, mode: 'car' };
 const cv = $('#cv-conf'), cx = cv.getContext('2d'), loadEl = $('#conf-load');
 const off = document.createElement('canvas'), ox = off.getContext('2d'); // poprzedni obraz do przenikania
-const fade = { t: 1, z: 1 }; let ready = false, lastKey = '';
+const fade = { t: 1, z: 1 }; let ready = false, lastIm = null, lastT = 1;
 function kresize() {
   const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
-  if (!w || !h) return; cv.width = off.width = w; cv.height = off.height = h; lastKey = ''; kdraw();
+  if (!w || !h) return; cv.width = off.width = w; cv.height = off.height = h; lastIm = null; kdraw(); if (ready) kwarm({});
 }
 new ResizeObserver(kresize).observe(cv);
-const angle = () => ((Math.round(view.rot / 15) % K.n) + K.n) % K.n;
+const angle = () => ((Math.round(view.rot * K.n / 360 / ST) * ST % K.n) + K.n) % K.n;
 // zdjęcie „cover” w ramie widoku (kadr ma zapas tła)
 // kadr: cx = środek auta w szerokości, punkt fy zdjęcia (linia kół / środek auta) staje na wy wysokości sceny
 const DESK = () => innerWidth > 900;
+// auto ze skrzydłem nie stoi w środku zdjęcia: przesunięcie środka (px zdjęcia) zależnie od kąta, dopasowane do wyrenderowanych ujęć
+const mid = i => { const t = (30 + i * 360 / K.n) * Math.PI / 180; return -21 * Math.sin(t) + 113 * Math.sin(2 * t) - 9 * Math.sin(3 * t) + 45 * Math.sin(4 * t); };
 function KF(mode) {
   // 1520 px: tyle musi mieć zdjęcie, żeby opona zmieściła się obok panelu
   if (mode === 'wheel') return DESK() ? { cx: .3, z: Math.max(1, 1520 / Math.max(innerWidth, innerHeight * K.w / K.h)), wy: .5, fy: .5, cover: true } : { cx: .5, z: 1, wy: .5, fy: .5 };
-  return DESK() ? { cx: .35, z: .76, wy: .56, fy: .56 } : { cx: .5, z: 1.05, wy: .55, fy: .56, byW: true };
+  const free = innerWidth - 416; // miejsce obok panelu
+  return DESK() ? { cx: Math.min(.35, free / 2 / innerWidth), z: Math.min(.76, free * 1.07 / Math.max(innerWidth, innerHeight * K.w / K.h)), wy: .56, fy: .56 } : { cx: .5, z: 1.05, wy: .55, fy: .56, byW: true };
 }
 function fit(W, H, { cx, z, wy, fy, byW, cover }) {
   const sc = (byW ? W / K.w : Math.max(W / K.w, H / K.h)) * z, w = K.w * sc, h = K.h * sc;
   const x = W * cx - w / 2; // cover: zdjęcie zawsze sięga obu brzegów (w zbliżeniu koła karoseria wychodzi z kadru)
   return { w, h, x: cover ? Math.min(0, Math.max(W - w, x)) : x, y: H * wy - h * fy };
 }
-function compose(ctx, names, o) {
-  const recs = names.map(n => kimg[n]);
-  if (!recs.every(r => r?.ok)) return false; // bez kompletu warstw auto miałoby inne felgi niż wybrane
-  const W = ctx.canvas.width, H = ctx.canvas.height, b = fit(W, H, o), base = recs[0].im;
-  ctx.clearRect(0, 0, W, H);
-  for (const r of recs) ctx.drawImage(r.im, b.x, b.y, b.w, b.h);
-  extend(ctx, base, b, { t: .25, b: .12, s: .05 });
-  return true;
+// Gotowe ujęcia: złożone raz, w wielkości, w jakiej auto stoi na ekranie. Przy obracaniu zostaje jeden obrazek na klatkę.
+const frames = new Map(); let sk = '';
+const fkey = (a, s) => (s ? JSON.stringify(s) : sk) + a;
+const frame = (s, a, w) => compute(s, a, w).catch(() => null); // błąd jednego ujęcia nie może zatrzymać podglądu
+async function compute(s, a, w) {
+  s = { ...s }; const key = fkey(a, s), old = frames.get(key); if (old && old.width >= w) return old;
+  if (!await kmeta()) return null;
+  const ns = files(s, a); if (!ns[0]) return null;
+  const blobs = await Promise.all(ns.map(n => n && kload(n))); if (ns.some((n, i) => n && !blobs[i])) return null;
+  if (!G && !(G = glInit())) return null;
+  const bmps = await Promise.all(blobs.map((b, i) => b && createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }))); // dekodowanie poza głównym wątkiem
+  if (!G) return null;
+  const big = a === 'k', W = big ? 2160 : K.w, H = big ? 1350 : K.h; paintGL(s, ns, bmps, W, H); bmps.forEach(b => b?.close());
+  const x = small(w, Math.round(w * K.h / K.w)); x.drawImage(glc, 0, 0, x.canvas.width, x.canvas.height);
+  x.canvas.dx = big ? 0 : mid(a); frames.set(key, x.canvas); return x.canvas;
 }
-function names() { return view.mode === 'wheel' ? layersKolo(cfg) : layers360(cfg, angle()); }
+const width = () => Math.min(view.mode === 'wheel' ? 2160 : K.w, Math.ceil(fit(cv.width, cv.height, KF(view.mode)).w));
+function compose(ctx, im, o) {
+  const W = ctx.canvas.width, H = ctx.canvas.height, b = fit(W, H, o); b.x -= im.dx * b.w / K.w;
+  ctx.clearRect(0, 0, W, H); ctx.drawImage(im, b.x, b.y, b.w, b.h);
+  extend(ctx, im, b, { t: .15, b: .12, s: .015 }); // góra: tylko pas nad skrzydłem GT
+}
+const now = () => view.mode === 'wheel' ? 'k' : angle();
+// ujęcie dla kąta, a zanim się wczyta: najbliższe gotowe z tej samej konfiguracji
+function ready360() {
+  if (view.mode === 'wheel') return frames.get(fkey('k'));
+  const a = angle();
+  for (let d = 0; d <= K.n / 2; d += ST) for (const j of [a + d, a - d]) { const f = frames.get(fkey((j + K.n) % K.n)); if (f) return f; }
+}
 const tmp = document.createElement('canvas'), tx = tmp.getContext('2d');
 let pending = false;
 function kdraw() {
   if (!ready || pending) return;
-  const ns = names(), key = ns.join('|') + '|' + fade.t;
-  if (key === lastKey) return;
+  const im = ready360(); if (!im) return;
+  if (im === lastIm && fade.t === lastT) return;
   if (tmp.width !== cv.width || tmp.height !== cv.height) { tmp.width = cv.width; tmp.height = cv.height; }
-  if (!compose(tx, ns, KF(view.mode))) { lastKey = key; Promise.all(ns.map(kload)).then(() => { if (ns.every(n => kimg[n]?.ok)) lastKey = ''; }); return; }
+  compose(tx, im, KF(view.mode));
   cx.clearRect(0, 0, cv.width, cv.height);
   if (fade.t < 1) { cx.drawImage(off, 0, 0); cx.globalAlpha = fade.t; }
   const z = 1 + (fade.z - 1) * (1 - fade.t), W = cv.width, H = cv.height; // nowy kadr (koło / całe auto) lekko dojeżdża
   cx.drawImage(tmp, W * (1 - z) / 2, H * (1 - z) / 2, W * z, H * z); cx.globalAlpha = 1;
-  lastKey = key;
+  lastIm = im; lastT = fade.t;
 }
-addEventListener('online', () => { lastKey = ''; });
+const again = () => { if (ready) { change(view.mode); kwarm({}); } else if (asked) kpreload(); }; // po powrocie sieci albo grafiki
+addEventListener('online', again);
 // zmiana (lakier, felgi, widok): czekamy na zdjęcia, potem krótkie przenikanie ze starego obrazu
 const hint = $('#konfigurator .hint'), hintText = hint.textContent; let turn = 0;
 async function change(mode) {
   const my = ++turn, slow = setTimeout(() => { hint.textContent = 'Wczytuję auto…'; }, 250);
   fade.z = mode !== view.mode ? 1.04 : 1;
   pending = true; view.mode = mode;
-  await Promise.all(names().map(kload)); clearTimeout(slow);
+  const im = await frame(cfg, now(), width()); clearTimeout(slow);
   if (my !== turn) return;
-  hint.textContent = hintText; pending = false;
-  ox.clearRect(0, 0, off.width, off.height); ox.drawImage(cv, 0, 0); lastKey = '';
+  if (!im) { pending = false; hint.textContent = META && !G ? 'Podgląd niedostępny w tej przeglądarce' : 'Nie udało się wczytać. Sprawdź internet.'; return; }
+  sk = JSON.stringify(cfg); hint.textContent = hintText; pending = false;
+  ox.clearRect(0, 0, off.width, off.height); ox.drawImage(cv, 0, 0); lastIm = null;
   if (RM) { fade.t = 1; kdraw(); return; }
   gsap.fromTo(fade, { t: 0 }, { t: 1, duration: .25, ease: 'power2.out', overwrite: true, onUpdate: kdraw });
 }
-// obracanie przeciąganiem: zdjęcia co 15°, z bezwładnością; można przerwać w każdej chwili
-let lx = 0;
+// obracanie przeciąganiem: 72 ujęcia na obrót, z bezwładnością; można przerwać w każdej chwili
+let lx = 0, goal = 0, mt = 0;
 cv.addEventListener('pointerdown', e => {
   view.drag = true; lx = e.clientX; gsap.killTweensOf(view); cv.setPointerCapture(e.pointerId);
   if (view.mode === 'wheel') change('car');
 });
-cv.addEventListener('pointermove', e => { if (!view.drag) return; const dx = e.clientX - lx; lx = e.clientX; view.vel = -dx * .45; view.rot += view.vel; });
-const up = () => { view.drag = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-cv.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); if (view.mode !== 'car') change('car'); view.rot += e.key === 'ArrowLeft' ? 15 : -15; } });
+cv.addEventListener('pointermove', e => { if (!view.drag) return; const dx = e.clientX - lx; lx = e.clientX; mt = performance.now(); view.vel = -dx * .45; view.rot += view.vel; });
+const up = () => { view.drag = false; if (RM || performance.now() - mt > 60) view.vel = 0; }; // bezwładność tylko po machnięciu
+ cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); if (view.mode !== 'car') change('car'); view.vel = 0; goal = Math.round(((gsap.isTweening(view) ? goal : view.rot) + (e.key === 'ArrowLeft' ? 15 : -15)) / 15) * 15; if (RM) view.rot = goal; else gsap.to(view, { rot: goal, duration: .28, ease: 'power2.out', overwrite: true }); } });
 gsap.ticker.add(() => {
   if (!view.drag && Math.abs(view.vel) > .05) { view.vel *= .9; view.rot += view.vel; }
   kdraw();
 });
-// od widocznego kąta na boki: to, na co ktoś patrzy, wczytuje się pierwsze
-const order360 = () => { const a = angle(), o = [a]; for (let d = 1; d <= K.n / 2; d++) o.push((a + d) % K.n, (a - d + K.n) % K.n); return o; };
+// od widocznego kąta na boki, najpierw co szóste ujęcie: obracać da się od razu, płynność dochodzi po chwili
+const order360 = () => {
+  const a = angle(), o = [];
+  for (const st of ST === 1 ? [6, 3, 1] : [6, ST]) for (let d = 0; d <= K.n / 2; d += st) for (const j of [a + d, a - d]) { const i = (j + K.n) % K.n; if (!o.includes(i)) o.push(i); }
+  return o;
+};
+let asked = false;
 async function kpreload() {
-  await Promise.all(layers360(cfg, angle()).map(kload));
-  loadEl.textContent = ''; ready = true; lastKey = ''; kdraw();
+  asked = true;
+  const im = await frame(cfg, now(), width());
+  if (!im) { loadEl.textContent = META && !G ? 'Podgląd wymaga nowszej przeglądarki (WebGL 2). Wybrane opcje i tak trafią do zamówienia.' : 'Nie udało się wczytać auta. Odśwież stronę.'; return; }
+  loadEl.textContent = ''; sk = JSON.stringify(cfg); ready = true; lastIm = null; kdraw();
   kwarm({});
 }
 // dociąganie zawczasu: nowy wybór zastępuje starą kolejkę, więc nic nie blokuje zdjęcia, które ma się pokazać
 let queue = [], workers = 0;
 function kwarm(patch) {
-  const s = { ...cfg, ...patch };
-  queue = [...order360().flatMap(a => layers360(s, a)), ...layersKolo(s)].filter(n => !kimg[n]);
-  while (workers < 4 && queue.length) { workers++; (async () => { while (queue.length) await kload(queue.shift()); workers--; })(); }
+  const s = { ...cfg, ...patch }, own = Object.keys(patch).every(k => cfg[k] === patch[k]);
+  const near = order360();
+  // najechany, jeszcze niewybrany wariant: tylko pliki, które byłoby widać od razu
+  if (!own) { if (META) files(s, now()).forEach(n => n && kload(n)); return; }
+  const keep = new Set(['k', ...near].map(a => fkey(a, s)));
+  for (const k of frames.keys()) if (!keep.has(k)) frames.delete(k); // pamięć: ujęcia tylko dla bieżącej konfiguracji
+  queue = [now(), ...near, 'k'];
+  while (workers < 4 && queue.length) { workers++; (async () => { while (queue.length) { await frame(cfg, queue.shift(), width()); await new Promise(requestAnimationFrame); } workers--; })(); }
 }
-const GROUPS = [['paint', PAINTS, 'car'], ['design', DESIGNS, 'wheel'], ['rims', RIMS, 'wheel'], ['cal', CALIPERS, 'wheel'], ['stripes', STRIPES, 'car'], ['glass', GLASS, 'car']];
-function pick(patch, mode) { Object.assign(cfg, patch); sync(); if ($('#done').hidden) $('#cfg-line').hidden = false; change(mode); kwarm({}); }
-function option(box, patch, mode) {
+let warm = 0, chose = !!back?.line; // czy ktoś w ogóle coś wybrał
+function pick(patch, mode) {
+  chose = true;
+  Object.assign(cfg, patch); sync(); $('#cfg-line').hidden = !$('#done').hidden;
+  change(mode); clearTimeout(warm); warm = setTimeout(kwarm, 150, {});
+}
+// auto samo podjeżdża kątem, z którego widać wybraną część
+function turnTo(to, min = 25) {
+  view.vel = 0; const d = ((to - view.rot) % 360 + 540) % 360 - 180; if (Math.abs(d) < min) return;
+  if (RM) view.rot += d; else gsap.to(view, { rot: view.rot + d, duration: .7, ease: 'power2.inOut', overwrite: true });
+}
+function button(box, label, patch, mode, hex) {
   const b = document.createElement('button'); b.type = 'button';
-  b.addEventListener('pointerenter', () => ready && kwarm(patch));
-  b.addEventListener('click', () => pick(patch, mode));
+  if (hex) { b.style.setProperty('--c', hex === 'body' ? 'var(--body)' : hex); b.classList.toggle('weave', hex === 'karbon'); b.classList.toggle('same', hex === 'body'); b.setAttribute('aria-label', label); b.title = label; } else b.textContent = label;
+  b.addEventListener('pointerenter', () => ready && kwarm(patch()));
+  b.addEventListener('click', () => pick(patch(), mode));
   box.appendChild(b); return b;
 }
-for (const [key, list, mode] of GROUPS) list.forEach(o => {
-  const b = option($('#o-' + key), { [key]: o.id }, mode); b.dataset.id = o.id;
-  if (o.hex) { b.style.setProperty('--c', o.hex); b.setAttribute('aria-label', o.name); b.title = o.name; } else b.textContent = o.name;
-});
+// rząd kolorów + własny z próbnika; get mówi, co zaznaczyć
+function dots(box, list, get, patch, mode) {
+  const bs = list.map(([v, name]) => [v, button(box, name, () => patch(v), mode, v)]);
+  const l = document.createElement('label'); l.className = 'own'; l.title = 'Własny kolor'; l.innerHTML = '<input type="color" aria-label="Własny kolor">'; box.appendChild(l);
+  l.firstChild.addEventListener('input', e => pick(patch(e.target.value), mode));
+  return () => {
+    const v = get(); let hit = false; bs.forEach(([k, b]) => { const on = k === v; hit ||= on; b.setAttribute('aria-pressed', on); });
+    l.classList.toggle('on', !hit && v[0] === '#'); if (v[0] === '#') l.firstChild.value = v; l.style.setProperty('--c', v);
+  };
+}
+const syncs = [];
+const opts = (box, list, key, mode) => { const bs = list.map(([v, n]) => [v, button(box, n, () => ({ [key]: v }), mode)]); return () => bs.forEach(([v, b]) => b.setAttribute('aria-pressed', v === cfg[key])); };
+syncs.push(opts($('#o-fin'), FINS, 'fin', 'car'), dots($('#o-paint'), LAK, () => cfg.paint, v => ({ paint: v, ...(cfg.fin === 'metalik' && ['#eeebe4', '#d9cbb0', '#f2b600'].includes(v) ? { fin: 'polysk' } : {}) }), 'car'), opts($('#o-design'), DESIGNS, 'design', 'wheel'),
+  dots($('#o-rims'), RIMS, () => cfg.rims, v => ({ rims: v, rfin: RIMS.find(r => r[0] === v)?.[2] || 'metal' }), 'wheel'), dots($('#o-cal'), CALIPERS, () => cfg.cal, v => ({ cal: v }), 'wheel'));
 PACKS.forEach(p => {
-  const b = option($('#o-pack'), p.cfg, 'car'), c = p.cfg; b.dataset.id = p.name;
-  b.innerHTML = `<span><b>${p.name}</b>${nbsp(p.text)}</span><i style="--c:${byId(PAINTS, c.paint).hex}"></i><i style="--c:${byId(RIMS, c.rims).hex}"></i><i style="--c:${byId(CALIPERS, c.cal).hex}"></i>`;
+  const b = button($('#o-pack'), '', () => p.cfg, 'car'), c = p.cfg;
+  b.innerHTML = `<b>${p.name}</b><span>${nbsp(p.text)}</span><i style="--c:${c.paint}"></i><i style="--c:${c.rims}"></i><i style="--c:${c.cal}"></i>`;
+  syncs.push(() => b.setAttribute('aria-pressed', Object.entries(c).every(([k, v]) => cfg[k] === v)));
 });
-function sync() { // zaznaczenia i podpisy zawsze z cfg
-  $('#cfg-text').textContent = cfgText();
-  for (const [key, list] of GROUPS) {
-    $$('button', $('#o-' + key)).forEach(b => b.setAttribute('aria-pressed', b.dataset.id === cfg[key]));
-    const out = $('#o-' + key + '-l'); if (out) out.textContent = byId(list, cfg[key]).name;
+// Tuning i Detale: najpierw część, pod nią jej wersja i kolor
+const chosen = { tun: 'spoiler', det: 'hood' };
+for (const tab of ['tun', 'det']) {
+  const list = PARTS.filter(p => p.tab === tab), chips = $('#c-' + tab), box = $('#e-' + tab); let inner = [];
+  const bs = list.map(p => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = p.name; if (p.long) b.title = p.long; chips.appendChild(b);
+    b.addEventListener('click', () => { chosen[tab] = p.id; draw(); turnTo(p.see); }); return [p, b];
+  });
+  function draw() {
+    const p = list.find(q => q.id === chosen[tab]); box.innerHTML = ''; inner = [];
+    if (p.v) { const o = document.createElement('div'); o.className = 'opts'; o.setAttribute('role', 'group'); o.setAttribute('aria-label', (p.long || p.name) + ': wersja'); box.appendChild(o); inner.push(opts(o, p.v, p.id + 'V', 'car')); o.addEventListener('click', e => e.target.tabIndex > -1 && e.target !== o && turnTo(p.see, 50)); }
+    if (p.pal) {
+      const o = document.createElement('div'); o.className = 'dots'; o.setAttribute('role', 'group'); o.setAttribute('aria-label', (p.long || p.name) + ': kolor'); box.appendChild(o);
+      // kolor części, której jeszcze nie ma, od razu ją dokłada
+      inner.push(dots(o, p.pal, () => cfg[p.id], v => ({ [p.id]: v, ...(p.v && !p.sec?.[0] && !cfg[p.id + 'V'] || ['stripes', 'side', 'num'].includes(p.id) && !cfg[p.id + 'V'] ? { [p.id + 'V']: p.v.find(q => q[0])[0] } : {}) }), 'car'));
+      const out = document.createElement('output'); out.className = 'lab'; box.appendChild(out); inner.push(() => { out.textContent = p.v && !cfg[p.id + 'V'] && (!p.sec || ['stripes', 'side', 'num'].includes(p.id)) ? '' : 'Kolor: ' + nameIn(p.pal, cfg[p.id]); });
+    }
+    refresh();
   }
-  $$('button', $('#o-pack')).forEach((b, i) => b.setAttribute('aria-pressed', Object.entries(PACKS[i].cfg).every(([k, v]) => cfg[k] === v)));
+  const refresh = () => { inner.forEach(f => f()); bs.forEach(([p, b]) => { b.setAttribute('aria-pressed', p.id === chosen[tab]); b.classList.toggle('changed', !!isSet(p)); }); };
+  syncs.push(refresh); draw();
+}
+function isSet(p) { return p.v && cfg[p.id + 'V'] !== p.v[0][0] || p.pal && !(p.v && !cfg[p.id + 'V'] && !p.sec) && !['stripes', 'side', 'num'].includes(p.id) && cfg[p.id] !== p.def; }
+function sync() { // zaznaczenia i podpisy zawsze z cfg
+  $('.panel').style.setProperty('--body', cfg.paint); $('#cfg-text').innerHTML = cfgHtml(); syncs.forEach(f => f());
+  $('#o-paint-l').textContent = nameIn(LAK, cfg.paint); $('#o-rims-l').textContent = nameIn(RIMS, cfg.rims); $('#o-cal-l').textContent = nameIn(CALIPERS, cfg.cal);
 }
 sync();
 const tabs = $$('[role="tab"]');
@@ -903,23 +1083,33 @@ tabs.forEach((t, i) => {
   t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; openTab(n); n.focus(); });
 });
 ScrollTrigger.create({ trigger: '#konfigurator', start: 'top 250%', once: true, onEnter: kpreload });
-function low(l, id) { return byId(l, id).name.toLowerCase(); }
-function cfgText() { return [byId(PAINTS, cfg.paint).name, `felgi: ${low(DESIGNS, cfg.design)}, ${low(RIMS, cfg.rims)}`, `zaciski: ${low(CALIPERS, cfg.cal)}`, cfg.stripes && `pasy: ${low(STRIPES, cfg.stripes)}`, cfg.glass && 'szyby przyciemnione'].filter(Boolean).join(', '); }
+function low1(t) { return t.replace(/^[A-ZŻŹĆŁŚ](?![A-Z])/, c => c.toLowerCase()); }
+function kolor(n) { return /^(karbon|stal|tytan)/.test(n) ? n : n === 'jak auto' ? 'kolor auta' : 'kolor ' + n; }
+function cfgRows() {
+  const ex = PARTS.filter(isSet).map(p => {
+    const v = p.v?.find(q => q[0] === cfg[p.id + 'V']), named = p.pal && (cfg[p.id] !== p.def || p.v && v !== p.v[0] && v[0]);
+    return [p.long || p.name, [v && low1(v[1]), named && kolor(nameIn(p.pal, cfg[p.id]))].filter(Boolean).join(', ')];
+  });
+  return [['Lakier', `${low1(nameIn(LAK, cfg.paint))}, ${low1(nameIn(FINS, cfg.fin))}`], ['Felgi', `${low1(nameIn(DESIGNS, cfg.design))}, ${low1(nameIn(RIMS, cfg.rims))}`], ['Zaciski', low1(nameIn(CALIPERS, cfg.cal))], ...ex];
+}
+function cfgHtml() { return cfgRows().map(([a, b]) => `<span><i>${a}</i> ${esc(nbsp(b))}</span>`).join(' '); }
 $('#to-form').addEventListener('click', () => {
-  if (!$('#done').hidden) showDone(false); // nowa konfiguracja po wysłaniu: formularz wraca
-  $('#cfg-line').hidden = false;
-  $$('input[name="zakres"]').forEach(c => { if (c.value === 'Lakier' || c.value === 'Felgi i hamulce') c.checked = true; });
+  chose = true; showDone(false); // po wysłaniu formularz wraca z nową konfiguracją
+  const own = ['Lakier', 'Felgi i hamulce', isSet(PARTS.find(p => p.id === 'exh')) && 'Wydech', PARTS.some(p => p.id !== 'exh' && isSet(p)) && 'Karoseria'];
+  $$('input[name="zakres"]').forEach(c => {
+    if (own.includes(c.value)) { if (!c.checked) c.checked = c.auto = true; } else if (c.auto) c.checked = c.auto = false; // odznacza tylko to, co samo zaznaczyło
+  });
   const low = innerHeight < 500; (low ? $('#f-name') : $('#zamow')).scrollIntoView({ block: low ? 'center' : 'start', behavior: RM ? 'auto' : 'smooth' });
   setTimeout(() => $('#f-name').focus({ preventScroll: true }), RM ? 0 : 800);
 });
 
+$$('input[name="zakres"]').forEach(c => c.addEventListener('change', () => { c.auto = false; }));
 $('#nav .btn').addEventListener('click', () => { if (!$('#done').hidden) showDone(false); }); // po wysłaniu menu znów prowadzi do formularza
 
 /* ---------- Formularz ---------- */
 const err = (id, msg) => { $('#e-' + id).textContent = msg || ''; $('#f-' + id).setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; };
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function showDone(on) {
-  $('#done').hidden = !on; $('#form').hidden = on; $('#zamow .head .lead').hidden = on; $('#cfg-line').hidden = on;
+  $('#done').hidden = !on; $('#form').hidden = on; $('#zamow .head .lead').hidden = on; $('#cfg-line').hidden = on || !chose; $('#done-car').hidden = !chose;
   $('#zamow-h').textContent = on ? 'Potwierdzenie' : 'Zamów przeróbkę';
   $('#send').classList.remove('busy'); $('#send').removeAttribute('aria-busy');
   ScrollTrigger.refresh();
@@ -927,29 +1117,30 @@ function showDone(on) {
 $('#form').addEventListener('submit', e => {
   e.preventDefault(); if ($('#send').classList.contains('busy')) return;
   const name = $('#f-name').value.trim(), contact = $('#f-contact').value.trim(), carv = $('#f-car').value.trim();
-  const okContact = /[^\s@]+@[^\s@]+\.[^\s@]{2,}/.test(contact) || /^\d{9,15}$/.test(contact.replace(/[\s()+./-]/g, ''));
+  const tel = contact.replace(/^tel\w*/i, '').replace(/[\s():+./-]/g, '');
+  const okContact = /[^\s@]+@[^\s@]+\.[a-z]{2,}(?=$|[\s,;])/i.test(contact) || /^\d{9,15}$/.test(tel) && !/^(\d)\1+$/.test(tel);
   const ok = [err('name', name ? '' : 'Wpisz imię.'), err('contact', okContact ? '' : 'Wpisz pełny numer telefonu (min. 9 cyfr) albo adres e-mail.'), err('car', carv ? '' : 'Napisz, jakie to auto.')];
   if (ok.includes(false)) { $('[aria-invalid="true"]').focus(); return; }
   const btn = $('#send'); btn.classList.add('busy'); btn.setAttribute('aria-busy', 'true');
   setTimeout(() => {
     const zak = $$('input[name="zakres"]:checked').map(c => c.value);
     const rows = [['Auto', carv], ['Zakres', zak.length ? zak.join(', ') : 'do ustalenia'], ['Kontakt', contact]];
-    if (!$('#cfg-line').hidden) rows.splice(2, 0, ['Konfiguracja', cfgText()]);
+    if (chose) rows.splice(2, 0, ['Konfiguracja', '']);
     const msg = $('#f-msg').value.trim(); if (msg) rows.push(['Wiadomość', msg]);
     $('#done-p').textContent = nbsp(`Dziękujemy, ${name}. Tak klient pracowni zobaczyłby potwierdzenie.`);
-    $('#done-sum').innerHTML = rows.map(([a, b]) => `<div><span>${a}</span><span>${esc(nbsp(b))}</span></div>`).join('');
+    $('#done-sum').innerHTML = rows.map(([a, b]) => `<div><span>${a}</span><span>${a === 'Konfiguracja' ? cfgHtml() : esc(nbsp(b))}</span></div>`).join('');
     showDone(true);
     const dn = $('#done'); dn.focus({ preventScroll: true });
     scrollTo({ top: dn.getBoundingClientRect().top + scrollY - $('#nav').offsetHeight - 24, behavior: RM ? 'auto' : 'smooth' });
-    const ns = layers360(cfg, view.mode === 'car' ? angle() : 0), dc = $('#done-car');
-    Promise.all(ns.map(kload)).then(() => compose(dc.getContext('2d'), ns, { cx: .5, z: 1.08, wy: .52, fy: .52 }));
+    const dc = $('#done-car');
+    if (chose) frame(cfg, angle(), dc.width).then(im => { if (!im) { dc.hidden = true; return; } compose(dc.getContext('2d'), im, { cx: .5, z: 1.08, wy: .52, fy: .52 }); });
     if (!RM) gsap.from(dn.children, { opacity: 0, y: 16, duration: .4, stagger: .06, ease: 'power3.out' });
   }, 900);
 });
 if (back) {
   FIELDS.forEach(id => { $('#f-' + id).value = back.f[id]; }); $$('input[name="zakres"]').forEach((c, i) => { c.checked = back.z[i]; });
-  $('#cfg-line').hidden = !back.line;
-  if (back.done) { $('#cfg-line').hidden = false; $('#form').requestSubmit(); }
+  $('#cfg-line').hidden = !chose;
+  if (back.done) $('#form').requestSubmit();
 }
 ['name', 'contact', 'car'].forEach(id => $('#f-' + id).addEventListener('input', () => { if ($('#f-' + id).getAttribute('aria-invalid') === 'true') err(id, ''); }));
 </script>
