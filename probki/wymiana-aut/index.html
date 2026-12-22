@@ -101,12 +101,18 @@ h2{font:700 26px/1.1 var(--kond)}
 @keyframes awans{from{transform:translateY(calc((var(--i) + 1)*11px)) scale(calc(1 - (var(--i) + 1)*.04))}}
 .scena{position:relative;flex:1;min-height:120px;background:linear-gradient(#F0F3F5 0 66%,#D8DEE3 66%);display:flex;align-items:flex-end;justify-content:center;padding:0 5% 6%}
 .scena>.auto{width:100%;max-width:420px;max-height:calc(100% - 46px)}
-.m-k .scena>.auto,.gal .scena>.auto{max-height:92%}
+.m-k .scena>.auto{max-height:92%}
 .scena>.gdzie{position:absolute;left:14px;top:14px}
 .typ{position:absolute;right:14px;top:14px;padding:3px 10px;border-radius:8px;background:rgba(21,35,45,.08);font-size:13px;font-weight:600}
 .typ.zloty{background:var(--sygnal)}
 .auto{display:block;height:auto}
 .lustro{transform:scaleX(-1)}
+.kk .foto{pointer-events:none}
+.scena>.foto{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.m-k .scena>.foto{max-height:none}
+.scena>.gdzie,.scena>.typ,.scena>.znak{z-index:1}
+.scena:has(>.foto)>.gdzie,.scena:has(>.foto)>.typ:not(.zloty){padding:3px 10px;border-radius:8px;background:rgba(255,255,255,.92)}
+.mini .foto,.prop-a .foto{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
 .znak{position:absolute;top:52px;padding:6px 14px;border-radius:10px;font:700 24px/1.1 var(--kond);pointer-events:none;opacity:0}
 .znak.tak{left:16px;background:var(--sygnal);transform:rotate(-7deg);opacity:var(--tak,0)}
 .znak.nie{right:16px;background:var(--tusz);color:#fff;transform:rotate(7deg);opacity:var(--nie,0)}
@@ -125,6 +131,7 @@ h2{font:700 26px/1.1 var(--kond)}
 .pasek i{display:block;height:100%;border-radius:3px;background:var(--petrol)}
 .powody{display:flex;flex-wrap:wrap;gap:6px}
 .powody li{padding:4px 9px;border-radius:8px;background:#EEF1F3;font-size:13.5px;line-height:1.25}
+@media (max-height:760px){.kk .cyt,.kk .powody{display:none}}
 .akcje{flex:none;display:flex;gap:10px;align-items:center;padding:0 16px}
 .akcje .btn{min-width:0;padding:0 12px}.akcje .btn.dr{flex:1}.akcje .btn.gl{flex:1.6}
 .akcje .okr{background:var(--karta);box-shadow:inset 0 0 0 1.5px var(--linia);width:50px;height:50px}
@@ -136,12 +143,8 @@ h2{font:700 26px/1.1 var(--kond)}
 .pas{display:flex;align-items:center;gap:6px;margin:0 0 8px -8px;min-height:44px}
 .pas h1{margin:0;font-size:26px}
 .gal{position:relative;margin:0 -16px 14px}
-.gal-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.gal-t::-webkit-scrollbar{display:none}
-.gal-t figure{flex:0 0 100%;scroll-snap-align:center;height:230px;margin:0}
-.gal-t figcaption{position:absolute;left:16px;top:14px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:8px;background:rgba(21,35,45,.08)}
-.gal .okr{position:absolute;top:50%;margin-top:-22px;background:rgba(255,255,255,.85)}
-.gal .okr.l{left:8px}.gal .okr.p{right:8px}
+.gal figure{height:clamp(230px,30vw,340px);margin:0}
+.gal figcaption{position:absolute;right:12px;bottom:10px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.88)}
 .spec{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linia);border-radius:14px;overflow:hidden;margin-top:14px}
 .spec div{background:var(--karta);padding:10px 14px}
 .spec dt{font-size:13px;color:var(--tusz2)}
@@ -162,7 +165,7 @@ h2{font:700 26px/1.1 var(--kond)}
 .m-pod{font-size:18px;margin:10px 0 26px;animation:wej .3s .25s var(--ease) both}
 .m-para{position:relative;display:flex;justify-content:center;width:100%;max-width:400px}
 .m-k{flex:1;min-width:0;background:var(--karta);color:var(--tusz);border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 18px 30px -14px rgba(0,0,0,.6)}
-.m-k .scena{min-height:0;height:92px;padding:0 6% 7%}
+.m-k .scena{min-height:0;height:120px;padding:0 6% 7%}
 .m-k div:last-child{padding:9px 11px 11px;font-size:13px;line-height:1.25;color:var(--tusz2)}
 .m-k b{display:block;font:700 19px/1.1 var(--kond);color:var(--tusz)}
 .m-k strong{display:block;font:700 19px/1.2 var(--kond);color:var(--tusz);font-variant-numeric:tabular-nums}
@@ -211,7 +214,7 @@ h2{font:700 26px/1.1 var(--kond)}
 .prop h3{font:600 14px/1.2 Barlow,sans-serif;display:flex;justify-content:space-between;gap:8px}
 .prop h3 span{font-weight:500;color:var(--tusz2)}
 .prop.ok h3 span{color:var(--ok);font-weight:600}
-.prop-a{display:flex;align-items:center;gap:6px;margin:10px 0 6px;color:var(--tusz2)}
+.prop-a{display:flex;align-items:flex-end;gap:6px;margin:10px 0 6px;color:var(--tusz2)}
 .prop-a div{flex:1;min-width:0;text-align:center;font-size:13px;line-height:1.2;color:var(--tusz)}
 .prop-a .auto{width:100%;max-width:150px;margin:0 auto 2px}
 .prop-k{font:700 24px/1.1 var(--kond);text-align:center;margin-bottom:12px}
@@ -226,7 +229,7 @@ h2{font:700 26px/1.1 var(--kond)}
 
 /* mój pojazd */
 .moja{background:var(--karta);border-radius:20px;overflow:hidden}
-.moja .scena{height:184px;flex:none}
+.moja .scena{height:236px;flex:none}
 .moja .btn{margin-top:14px}
 details.marki{margin-top:10px;background:var(--karta);border-radius:14px}
 details.marki summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;cursor:pointer;font-weight:500;list-style:none}
@@ -355,7 +358,7 @@ details.marki .chip[aria-pressed=true]{background:var(--tusz)}
     <ul><li><kbd>←</kbd> Pomiń</li><li><kbd>→</kbd> Chcę wymienić</li><li><kbd>Backspace</kbd> Cofnij decyzję</li><li><kbd>Enter</kbd> Szczegóły auta</li></ul>
     <h2>Ekrany</h2>
     <ul><li><a href="#karty">Karty ofert</a></li><li><a href="#match">Match</a></li><li><a href="#moj">Mój pojazd i preferencje</a></li><li><a href="#start-konto">Rejestracja</a></li><li><a href="#premium">Pakiety i płatność</a></li><li><a href="#admin">Panel administratora</a></li></ul>
-    <p class="nota">Projekt przykładowy – wersja pokazowa, dane są przykładowe.<br>Projekt: Marcin</p>
+    <p class="nota">Projekt przykładowy – dane i zdjęcia są przykładowe.<br>Projekt: Marcin</p>
   </aside>
 
   <div class="app" id="app">
@@ -419,7 +422,7 @@ const START=()=>({konto:0,
   adm:{st:{of:14,ma:37,pr:412},
     of:[{n:'Seat Leon 2016',m:'Opole',w:38000,u:'Iwona P.',f:''},{n:'Škoda Fabia 2019',m:'Kielce',w:9000,u:'Darek N.',f:'Cena dużo niższa od rynkowej, konto założone dzisiaj'},{n:'Nissan Qashqai 2018',m:'Lublin',w:71000,u:'Beata S.',f:''}],
     uz:[{n:'Karolina W.',m:'Gliwice',e:1,t:1,b:0},{n:'Tomasz K.',m:'Kraków',e:1,t:1,b:0},{n:'Darek N.',m:'Kielce',e:0,t:0,b:0},{n:'Filip Z.',m:'Warszawa',e:1,t:0,b:0},{n:'Beata S.',m:'Lublin',e:1,t:1,b:0},{n:'Roman C.',m:'Łódź',e:1,t:1,b:1}],
-    zg:[{t:'Oferta BMW Seria 3: rysunek nie zgadza się z opisem lakieru',k:'zgłasza Marta'},{t:'Filip Z. nie odpowiada od tygodnia po Matchu',k:'zgłasza Wojciech'},{t:'Oferta Fiat 500: błędny rocznik',k:'zgłasza Halina'}]}});
+    zg:[{t:'Oferta BMW Seria 3: zdjęcie nie zgadza się z opisem lakieru',k:'zgłasza Marta'},{t:'Filip Z. nie odpowiada od tygodnia po Matchu',k:'zgłasza Wojciech'},{t:'Oferta Fiat 500: błędny rocznik',k:'zgłasza Halina'}]}});
 let S;try{S=JSON.parse(localStorage.getItem(KLUCZ))}catch(e){}
 S=S||START();
 const zapisz=()=>{try{localStorage.setItem(KLUCZ,JSON.stringify(S))}catch(e){}};
@@ -445,7 +448,10 @@ suv:{b:'M32,120 L28,96 Q28,78 36,70 L50,38 Q56,28 74,26 L222,25 Q246,28 272,58 L
 van:{b:'M30,126 L26,100 L28,40 Q30,26 46,24 L250,24 Q268,26 286,44 L318,78 L352,86 Q372,90 374,104 L376,118 Q376,126 368,126 L340,126 A34,34 0 0 0 272,126 L130,126 A34,34 0 0 0 62,126 Z',g:'M44,72 L44,41 Q44,34 52,34 L248,34 Q262,36 274,48 L298,72 Z',s:[114,184,246],k:[96,306],r:25,p:126,gy:34,by:72,l:[361,94],t:[28,82]},
 coupe:{b:'M28,126 L24,106 Q24,92 36,88 L70,82 Q110,54 150,50 L206,49 Q232,52 262,76 L268,78 L340,86 Q372,90 376,104 L378,118 Q378,126 370,126 L334,126 A34,34 0 0 0 266,126 L132,126 A34,34 0 0 0 64,126 Z',g:'M112,78 Q136,60 156,57 L204,56 Q224,58 250,78 Z',s:[192],k:[98,300],r:25,p:126,gy:57,by:78,l:[362,94],t:[26,94]}};
 const jasny=h=>parseInt(h.slice(1,3),16)+parseInt(h.slice(3,5),16)+parseInt(h.slice(5,7),16)>600;
-function auto(c,kl=''){const K=KSZ[c.typ],ya=146-K.r,R=K.r+9,ost=jasny(c.kolor)?.4:.2,gx=+K.g.match(/(\d+),\d+ Z$/)[1];
+// zdjęcie poglądowe: auta z talii i startowa Octavia; rysunek zostaje dla aut wpisanych w formularzu i w wyborze nadwozia
+const foto=c=>c.id||(c.model=='Octavia'&&c.typ=='kombi'&&c.kolor=='#4A5259'&&c.rok>2016&&c.rok<2021?'0':'');
+function auto(c,kl=''){if(foto(c))return `<img class="auto foto ${kl}" src="auta/${foto(c)}.webp" width="800" height="800" alt="${c.marka} ${c.model}, ${TYPY[c.typ].n}, lakier ${c.kn}">`;
+  const K=KSZ[c.typ],ya=146-K.r,R=K.r+9,ost=jasny(c.kolor)?.4:.2,gx=+K.g.match(/(\d+),\d+ Z$/)[1];
   const kolo=x=>`<circle cx="${x}" cy="${ya}" r="${K.r}" fill="#1A2228"/><circle cx="${x}" cy="${ya}" r="${K.r*.64}" fill="#C9D0D5"/>${[0,72,144,216,288].map(a=>`<path d="M${x},${ya} v-${K.r*.6}" stroke="#7F8A92" stroke-width="3.2" transform="rotate(${a} ${x} ${ya})"/>`).join('')}<circle cx="${x}" cy="${ya}" r="${K.r*.2}" fill="#5F6A72"/>`;
   return `<svg class="auto ${kl}" viewBox="0 0 400 160" role="img" aria-label="${c.marka} ${c.model}, ${TYPY[c.typ].n}, lakier ${c.kn}">
 <ellipse cx="200" cy="148" rx="182" ry="6" fill="#15232D" opacity=".14"/>
@@ -461,20 +467,6 @@ ${K.k.map(x=>`<path d="M${x-R},${K.p} A${R},${R} 0 0 1 ${x+R},${K.p}" fill="#1A2
 <rect x="${K.t[0]-2}" y="${K.t[1]}" width="8" height="13" rx="2.5" fill="#C93A2B"/>
 ${K.rel?`<path d="M${K.rel[0]},${K.rel[2]} H${K.rel[1]}" stroke="#263139" stroke-width="3.5" stroke-linecap="round"/>`:''}
 ${K.k.map(kolo).join('')}</svg>`}
-// widok z przodu / z tyłu do galerii w szczegółach
-function odCzola(c,tyl){const w=/suv|van/.test(c.typ)?14:c.typ=='coupe'?-8:0,y=40-w,ost=jasny(c.kolor)?.4:.2,kod=MIASTA[c.miasto][0];
-  return `<svg class="auto" viewBox="0 0 400 160" role="img" aria-label="${c.marka} ${c.model}, widok ${tyl?'z tyłu':'z przodu'}">
-<ellipse cx="200" cy="149" rx="120" ry="6" fill="#15232D" opacity=".14"/>
-<rect x="112" y="118" width="28" height="30" rx="7" fill="#1A2228"/><rect x="260" y="118" width="28" height="30" rx="7" fill="#1A2228"/>
-<ellipse cx="110" cy="80" rx="10" ry="5.500" fill="${c.kolor}" stroke="#15232D" stroke-opacity=".45"/><ellipse cx="290" cy="80" rx="10" ry="5.500" fill="${c.kolor}" stroke="#15232D" stroke-opacity=".45"/>
-<path id="n${c.id}${tyl?1:0}" d="M108,134 V100 Q108,86 122,84 L138,${y+9} Q142,${y} 154,${y} L246,${y} Q258,${y} 262,${y+9} L278,84 Q292,86 292,100 V134 Z" fill="${c.kolor}"/>
-<path d="M132,84 L146,${y+12} Q148,${y+7} 155,${y+7} L245,${y+7} Q252,${y+7} 254,${y+12} L268,84 Z" fill="url(#gSzyba)"/>
-<use href="#n${c.id}${tyl?1:0}" fill="url(#gCien)"/><use href="#n${c.id}${tyl?1:0}" fill="none" stroke="#15232D" stroke-opacity="${ost}" stroke-width="1.5"/>
-${tyl?`<rect x="114" y="92" width="44" height="12" rx="5" fill="#C93A2B"/><rect x="242" y="92" width="44" height="12" rx="5" fill="#C93A2B"/><path d="M160,98 H240" stroke="#15232D" stroke-opacity=".3" stroke-width="1.5"/>`
-:`<rect x="115" y="92" width="40" height="13" rx="6" fill="#FFF1BF" stroke="#15232D" stroke-opacity=".4"/><rect x="245" y="92" width="40" height="13" rx="6" fill="#FFF1BF" stroke="#15232D" stroke-opacity=".4"/><rect x="164" y="91" width="72" height="15" rx="5" fill="#1A2228"/><path d="M170,96 H230 M170,101 H230" stroke="#56636C" stroke-width="1.500"/>`}
-<rect x="130" y="124" width="140" height="7" rx="3.500" fill="#15232D" opacity=".35"/>
-<rect x="170" y="109" width="60" height="13" rx="2" fill="#fff" stroke="#15232D"/><rect x="170" y="109" width="8" height="13" fill="#1B4FA0"/><text x="204" y="119.500" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="11" fill="#15232D">${kod} ••••</text>
-</svg>`}
 const tablica=m=>`<span class="gdzie"><span class="tabl" aria-hidden="true"><i></i><b>${MIASTA[m][0]}</b></span>${m}</span>`;
 const dane=c=>`<ul class="dane"><li>${c.rok}</li><li>${Math.round(c.km/1000)} tys. km</li><li>${c.paliwo}</li><li>${c.skrzynia}</li></ul>`;
 
@@ -501,7 +493,7 @@ function zdecyduj(c,k){const prawe=S.dec.filter(d=>d.k>0).length,m=k>0&&!!(c.lub
   zapisz();liczniki();return m}
 
 /* ---------- widoki ---------- */
-const NOTA='<p class="nota">Projekt przykładowy – wersja pokazowa, dane są przykładowe.</p>';
+const NOTA='<p class="nota">Projekt przykładowy – dane i zdjęcia są przykładowe.</p>';
 function karta(c,i){const d=c.d||dop(c);return `<article class="kk${i?'':' wierzch'}" style="--i:${i}" data-id="${c.id}" ${i?'aria-hidden="true"':`tabindex="0" role="button" aria-label="${c.marka} ${c.model}, dopasowanie ${d.p}%. Enter otwiera szczegóły"`}>
 <div class="scena">${tablica(c.miasto)}<span class="typ">${TYPY[c.typ].n}</span>${auto(c)}<span class="znak tak">Chcę wymienić</span><span class="znak nie">Pomiń</span></div>
 <div class="kt"><div class="kt1"><h2>${c.marka} ${c.model}</h2><b class="cena">${zl(c.wart)}</b></div>${dane(c)}<p class="cyt">${c.wl}: „${c.opis}”</p>
@@ -513,8 +505,7 @@ karty:()=>`<section class="v-karty"><h1 class="vh">Oferty do wymiany</h1><div cl
 
 auto:id=>{const c=A[id];if(!c)return W.karty();const d=dop(c),m=S.moje,jest=S.czaty[c.id],p=sug(c);
 return `<section class="v"><div class="pas"><a class="okr" href="#karty" aria-label="Wróć do kart">${ik('wstecz')}</a><h1>${c.marka} ${c.model}</h1></div>
-<div class="gal"><div class="gal-t" id="gal" tabindex="0" aria-label="Galeria: trzy ujęcia">${[['Bok',auto(c)],['Przód',odCzola(c)],['Tył',odCzola(c,1)]].map((u,i)=>`<figure class="scena"><figcaption>${u[0]} ${i+1}/3</figcaption>${u[1]}</figure>`).join('')}</div>
-<button class="okr l" data-a="gal" data-k="-1" aria-label="Poprzednie ujęcie">${ik('wstecz')}</button><button class="okr p" data-a="gal" data-k="1" aria-label="Następne ujęcie">${ik('dalej')}</button></div>
+<div class="gal"><figure class="scena">${auto(c)}<figcaption>Zdjęcie poglądowe</figcaption></figure></div>
 <div class="kt1"><div>${tablica(c.miasto)}<div style="font-size:14px;color:var(--tusz2);margin-top:4px">${d.d?d.d+' km od Ciebie':'w Twoim mieście'}, wystawia ${c.wl}</div></div><b class="cena" style="font-size:32px">${zl(c.wart)}</b></div>
 <dl class="spec">${[['Rocznik',c.rok],['Przebieg',zl(c.km).replace('zł','km')],['Paliwo',c.paliwo],['Skrzynia',c.skrzynia],['Nadwozie',TYPY[c.typ].n],['Lakier',c.kn],['VIN','potwierdzony'],['Dopasowanie',d.p+'%']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
 <h2 class="nag">Wyposażenie</h2><ul class="znaczki">${c.wyp.map(i=>`<li>${WYP[i]}</li>`).join('')}</ul>
@@ -544,7 +535,7 @@ ${wiersz('#powiadomienia','dzwonek','Powiadomienia','Matche i wiadomości')}
 ${wiersz('#admin','tarcza','Panel administratora','Podgląd dla właściciela serwisu')}
 <button class="wiersz" data-a="instaluj" id="bInst" ${instal?'':'hidden'}>${ik('pobierz')}<span class="tx"><b>Zainstaluj aplikację</b><small>Skrót na ekranie telefonu, działa jak aplikacja</small></span></button>
 <button class="wiersz" data-a="reset">${ik('odnowa')}<span class="tx"><b>Zacznij demo od nowa</b><small>Przywraca karty, rozmowy i ustawienia</small></span></button>
-<p class="nota" style="margin-top:18px">Projekt przykładowy – wersja pokazowa, dane są przykładowe.<br>Projekt: Marcin</p></section>`,
+<p class="nota" style="margin-top:18px">Projekt przykładowy – dane i zdjęcia są przykładowe.<br>Projekt: Marcin</p></section>`,
 
 powiadomienia:()=>{const h=`<section class="v"><h1>Powiadomienia</h1><div class="lista">${S.pow.length?S.pow.map(p=>`<a href="#czat/${p.id}"><span class="mini">${auto(A[p.id])}</span><span class="tx"><b>${p.t}</b><small>${p.k=='match'?'Wzajemne zainteresowanie, możecie pisać':'Otwórz rozmowę'}</small></span>${p.n?'<i class="kropka" aria-label="nowe"></i>':''}</a>`).join(''):'<p class="puste">Nie ma jeszcze powiadomień. Pojawią się po pierwszym Matchu.</p>'}</div></section>`;
 S.pow.forEach(p=>p.n=0);zapisz();return h},
@@ -634,7 +625,7 @@ const pola=k==1?`<h1>Jakie masz auto?</h1><form data-f="krok" data-k="1" novalid
 :`<h1>Wygląd i wartość</h1><div class="moja" id="podglad" style="margin-bottom:16px">${mojaHTML(z)}</div><form data-f="krok" data-k="3" novalidate>
 <p class="pole" id="lTyp">Typ nadwozia</p><div class="kafle" role="group" aria-labelledby="lTyp">${Object.keys(TYPY).map(t=>`<button type="button" data-a="styp" data-v="${t}" aria-pressed="${t==z.typ}">${auto({...z,typ:t,marka:'',model:''})}${TYPY[t].n}</button>`).join('')}</div>
 <p class="pole" id="lKol">Lakier</p><div class="farby" role="group" aria-labelledby="lKol">${KOLORY.map(x=>`<button type="button" data-a="skolor" data-v="${x[0]}" aria-label="${x[1]}" aria-pressed="${x[0]==z.kolor}" style="background:${x[0]}"></button>`).join('')}</div>
-<label class="pole">Wartość auta w zł<input name="wart" data-w="wart" type="number" inputmode="numeric" min="1000" step="500" value="${z.wart}"><small>W pełnej wersji dodasz tu zdjęcia z telefonu. W wersji pokazowej auto rysuje się z typu nadwozia i lakieru.</small></label>`;
+<label class="pole">Wartość auta w zł<input name="wart" data-w="wart" type="number" inputmode="numeric" min="1000" step="500" value="${z.wart}"><small>W pełnej wersji dodasz tu zdjęcia z telefonu. W wersji pokazowej po zmianie auta zobaczysz rysunek z wybranym nadwoziem i lakierem.</small></label>`;
 return `<section class="v"><div class="pas"><a class="okr" href="${k>1?'#moj/dodaj/'+(k-1):'#moj'}" aria-label="Wstecz">${ik('wstecz')}</a><div class="postep" role="img" aria-label="Krok ${k} z 3">${[1,2,3].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div><span class="krokn">Krok ${k} z 3</span></div>
 ${pola}<p class="blad" role="alert"></p><button class="btn gl cal">${k<3?'Dalej':'Opublikuj ofertę'}</button></form></section>`}
 const VIN=/^[A-HJ-NPR-Z0-9]{17}$/; // VIN nie zawiera liter I, O, Q
@@ -670,7 +661,6 @@ function cofnij(){const d=S.dec.pop();if(!d)return;if(d.m){delete S.czaty[d.id];
 const AKC={
   chce:b=>b.dataset.id?zId(b.dataset.id,1):ruch(1),pomin:b=>b.dataset.id?zId(b.dataset.id,-1):ruch(-1),cofnij,
   odnowa(){S.dec=S.dec.filter(d=>d.k>0);zapisz();rysujTalie()},
-  gal:b=>{const g=$('#gal');g.scrollBy({left:b.dataset.k*g.clientWidth,behavior:RM?'auto':'smooth'})},
   ptyp:b=>przel(b,S.pref.typy),pmarka:b=>{przel(b,S.pref.marki);$('#markiTxt').textContent=S.pref.marki.join(', ')||'dowolne'},
   ptryb(b){S.pref.tryb=b.dataset.v;jeden(b);$('#kwotaL').hidden=S.pref.tryb!='doplace';prefZmiana()},
   styp(b){szkic.typ=b.dataset.v;jeden(b);podglad()},skolor(b){szkic.kolor=b.dataset.v;szkic.kn=b.getAttribute('aria-label');jeden(b);podglad();$$('.kafle button').forEach(k=>k.querySelector('svg').outerHTML=auto({...szkic,typ:k.dataset.v,marka:'',model:''}))},

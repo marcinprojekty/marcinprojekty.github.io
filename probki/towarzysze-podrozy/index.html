@@ -121,6 +121,9 @@ a.card:hover{transform:translateY(-3px);border-color:#B5BFAE;box-shadow:0 5px 0 
 a.card:active{transform:translateY(0);box-shadow:0 1px 0 var(--line)}
 .card-c{position:absolute;right:-30px;top:-26px;width:170px;color:var(--sc);opacity:.2;pointer-events:none}
 .card-c svg{width:100%;display:block}
+.card-i,.d-foto{object-position:50% 0}
+.card-i{display:block;width:calc(100% + 32px);max-width:none;height:auto;aspect-ratio:2/1;object-fit:cover;margin:-14px -16px 6px}
+.d-foto{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:16px;margin-bottom:18px}
 .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;position:relative}
 .tag{display:inline-flex;align-items:center;gap:7px;font-weight:600}
 .when{font-weight:600;background:var(--paper);padding:3px 9px;border-radius:8px;white-space:nowrap}
@@ -314,6 +317,7 @@ li:last-child>.th{border:0}.th:hover{background:#FAFBF7}.th[aria-current]{backgr
  .bar{margin-top:0}
  .detail{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:start}
  .d-side{position:sticky;top:88px;display:grid;gap:14px;margin-top:58px}
+ .detail:has(.d-foto) .d-side{margin-top:0}
  .d-side .buy{display:block}.d-side .buy .price b{font:700 30px var(--fd)}.d-side .buy .jb{margin-top:14px;display:grid;gap:8px}.d-side .buy .jb .btn{width:100%}
  .cta-bar{display:none}
  .d-side .sec{padding:0}.d-side .sec>h2{font-size:18px}
@@ -345,7 +349,7 @@ li:last-child>.th{border:0}.th:hover{background:#FAFBF7}.th[aria-current]{backgr
 <header class="top"><div class="wrap top-in" id="top"></div></header>
 <main id="tresc" tabindex="-1"></main>
 <footer class="foot">
-  <p>Projekt przykładowy – wersja pokazowa, dane są przykładowe.</p>
+  <p>Projekt przykładowy – wersja pokazowa, dane i zdjęcia są przykładowe.</p>
   <nav aria-label="Stopka"><a class="lnk" href="#admin">Panel administratora</a><button class="lnk" data-a="reset">Przywróć dane początkowe</button></nav>
   <p>Projekt: Marcin</p>
 </footer>
@@ -471,10 +475,14 @@ const TINT=['#F9DC8C','#BFDDC9','#BCD6EE','#F3C5BB','#D9D2EE','#D2E3A6','#F6CDA0
 function av(u,s=36){const i=Math.max(0,S.users.indexOf(u)),ini=u.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
   return`<span class="av" style="width:${s}px;height:${s}px;background:${TINT[i%TINT.length]};font-size:${Math.round(s*.36)}px" aria-hidden="true">${u.photo?`<img src="${u.photo}" alt="">`:esc(ini)}</span>`}
 
+/* ---------- zdjęcia miejsc (poglądowe); nowe ogłoszenia zostają z rysunkiem ---------- */
+const FOTO={Swanetia:1,Lizbona:2,Lofoty:3,Bieszczady:4,Himara:5,'Marrakesz i Atlas':6,'Hanoi – Sajgon':7,Istria:8,'Południe Islandii':9,Mazury:10,'Dolina Pięciu Stawów':11,'Wiedeń':12,Rzym:13,'Półwysep Helski':14,Dolomity:15,'Tokio i Kioto':16,'Białowieża':17};
+const foto=(t,kl)=>FOTO[t.dest]&&FOTO[t.dest]===t.id?`<img class="${kl}" src="foto/${FOTO[t.dest]}.webp" alt="" width="800" height="450" loading="lazy">`:'';
+
 /* ---------- wspólne kawałki ---------- */
 function card(t,div){const s=ST[t.style]||{n:'Styl podróży',c:'#9AA9A0'},u=user(t.org),f=free(t),sum=total(t),tag=div?'div':'a';
   return`<${tag} class="card"${div?'':` href="#podroz/${t.id}"`} style="--sc:${s.c}">
-  <span class="card-c">${contours((t.id||3)+2,170,130,6)}</span>
+  ${foto(t,'card-i')||`<span class="card-c">${contours((t.id||3)+2,170,130,6)}</span>`}
   <span class="card-top"><span class="tag">${blaze(s.c)}${s.n}</span><span class="when">${fmtRange(t.start,t.end)}</span></span>
   <h3>${esc(t.dest||'Dokąd?')}</h3><span class="ctry">${esc(t.country||'Kraj')}</span>
   <span class="card-t">${esc(t.title||'Krótki tytuł wyjazdu')}</span>
@@ -580,7 +588,7 @@ function vPodroz(r){const t=trip(r.arg);if(!t)return`<div class="wrap pg"><h1>Ni
   return`<div class="wrap" style="--sc:${s.c};padding-bottom:86px"><a class="back" href="#start">${ic('back')}Wszystkie podróże</a>
   ${t.hidden?'<p class="banner">To ogłoszenie jest ukryte przez moderację i nie widać go na liście.</p>':''}
   <div class="detail"><div class="d-main">
-   <header class="d-head"><span class="tag">${blaze(s.c)}${s.n}</span><h1>${esc(t.dest)}</h1><p class="ctry">${esc(t.country)}</p><p class="sub">${esc(t.title)}</p>
+   ${foto(t,'d-foto')}<header class="d-head"><span class="tag">${blaze(s.c)}${s.n}</span><h1>${esc(t.dest)}</h1><p class="ctry">${esc(t.country)}</p><p class="sub">${esc(t.title)}</p>
     <dl class="facts"><div><dt>Termin</dt><dd>${fmtRange(t.start,t.end).replace(/ 20\d\d$/,'')}<small>${p3(t.start)[0]}, ${nDays(t.start,t.end)} dni</small></dd></div><div><dt>Budżet</dt><dd>${zl(sum)}<small>na osobę</small></dd></div><div><dt>Ekipa</dt><dd>${t.members.length} z ${t.seats}<small>${f>0?`${f} ${pl(f,'wolne','wolne','wolnych')}`:'komplet'}</small></dd></div></dl></header>
    <section class="sec"><h2>O wyjeździe</h2><p class="txt">${esc(t.desc)}</p></section>
    ${t.plan.length?`<section class="sec"><h2>Plan</h2><ol class="plan">${t.plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></section>`:''}
@@ -787,7 +795,7 @@ document.addEventListener('input',e=>{const el=e.target;if(el.dataset.i)return I
   if(el.dataset.d&&D){const k=el.dataset.d;if(k[0]==='c'&&k.length===2)D.costs[+k[1]]=el.value;else D[k]=el.value;
     if(k==='dest'){const g=PLACES.find(p=>norm(p[0])===norm(el.value));if(g&&!D.country){D.country=g[1];$('#d-country').value=g[1]}}
     if(k==='start'){const en=$('#d-end');en.min=el.value;if(!D.end||D.end<el.value){D.end=el.value;en.value=el.value}}
-    if(el.hasAttribute('aria-invalid'))clean(el.closest('.fld'));if(k[0]==='c')clean($('#sumf'));prev()}});
+    if(el.hasAttribute('aria-invalid'))clean(el.closest('.fld'));if(/^c\d$/.test(k))clean($('#sumf'));prev()}});
 document.addEventListener('change',e=>{if(e.target.dataset.i==='sort'||e.target.dataset.i==='photo')INP[e.target.dataset.i](e.target)});
 document.addEventListener('focusin',e=>{if(e.target.id==='q')sug()});
 document.addEventListener('focusout',e=>{if(e.target.closest?.('.search'))setTimeout(()=>{const s=$('#sug');if(s&&!$('.search').contains(document.activeElement))s.hidden=true},120)});
