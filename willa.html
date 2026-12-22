@@ -22,7 +22,7 @@
     --accent-strong: #4a5743;
     --accent-ink: #ffffff;
     --sky-ink: #1e2a33;
-    --stone-1: #b9ab97; --stone-2: #a4917a; --stone-3: #8f8573; --stone-4: #9c8f84; --stone-5: #b1a28c; --stone-6: #877d70;
+    --stone-1: #b9ab97; --stone-2: #b8a38a; --stone-3: #bdb39d; --stone-4: #b1a499; --stone-5: #b1a28c; --stone-6: #c0b6a3;
     --display: "Big Shoulders", "Arial Narrow", sans-serif;
     --text: "Public Sans", "Segoe UI", system-ui, sans-serif;
     /* Skala: małe 15, tekst 18, podtytuł 22, zdanie 30, karta 40, sekcja 58, duży 92, tytuł 124 */
@@ -43,6 +43,8 @@
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--step-body)/1.55 var(--text); overflow-x: clip; }
   img { display: block; max-width: 100%; }
+  /* Drugi kadr tego samego zdjęcia: --p punkt zbliżenia, --z powiększenie */
+  .crop { object-position: var(--p); transform-origin: var(--p); scale: var(--z, 1); }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   ::selection { background: var(--field); }
@@ -201,7 +203,7 @@
   /* ---------- Stopka: zdjęcie i menu ---------- */
   .foot { display: grid; grid-template-columns: repeat(12, 1fr); min-height: 100svh; background: var(--surface); }
   .foot figure { grid-column: 1 / span 6; margin: 0; overflow: clip; }
-  .foot figure img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 70%; }
+  .foot figure img { width: 100%; height: 100%; object-fit: cover; }
   .foot__side { grid-column: 8 / span 5; padding: 72px var(--m) 32px 0; display: flex; flex-direction: column; }
   .foot__mark { font: 800 30px/1 var(--display); text-transform: uppercase; }
   .foot__menu { list-style: none; margin: 56px 0 0; padding: 0; display: grid; gap: 22px; }
@@ -338,20 +340,20 @@
     <div class="intro__photos">
       <figure class="p1"><img src="willa-schody.jpg" alt="Kamienne schody wśród czerwonych kwiatów" width="1600" height="2133" loading="lazy" data-drift="-6"></figure>
       <figure class="p2"><img src="willa-luk.jpg" alt="Łukowe okno w białym murze z widokiem na morze" width="1600" height="1496" loading="lazy" data-drift="8"></figure>
-      <figure class="p3"><img src="willa-salon-bialy.jpg" alt="Bielony salon z kolorowymi kafelkami" width="1600" height="2400" loading="lazy" data-drift="-5"></figure>
-      <figure class="p4"><img src="willa-drzwi.jpg" alt="Zielone okiennice otwarte na basen" width="1600" height="2400" loading="lazy" data-drift="7"></figure>
+      <figure class="p3"><img class="crop" src="willa-salon-bialy.jpg" alt="Żelazna latarnia pod belkami bielonego salonu" width="1600" height="2400" loading="lazy" data-drift="-5" style="--p:40% 26%;--z:1.5"></figure>
+      <figure class="p4"><img class="crop" src="willa-noc.jpg" alt="Oświetlone schody w skale, na dole morze" width="1600" height="2000" loading="lazy" data-drift="7" style="--p:68% 88%;--z:2.2"></figure>
     </div>
   </section>
 
   <section class="gather" id="dom" aria-labelledby="dom-t">
-    <figure class="g1" data-drift="-10"><img src="willa-basen-plaza.jpg" alt="Leżaki i parasole przy basenie nad morzem" width="1600" height="1056" loading="lazy"></figure>
-    <figure class="g2" data-drift="7"><img src="willa-pomost.jpg" alt="Pomost nad turkusową wodą" width="1600" height="1067" loading="lazy"></figure>
-    <figure class="g3" data-drift="-6"><img src="willa-okno-arkady.jpg" alt="Pokój z arkadami i widokiem na zachód" width="1600" height="2133" loading="lazy"></figure>
-    <figure class="g4" data-drift="9"><img src="willa-drzwi.jpg" alt="Zielone okiennice otwarte na basen i wzgórza" width="1600" height="2400" loading="lazy"></figure>
-    <figure class="g5" data-drift="-8"><img src="willa-taras-kolacja.jpg" alt="Stoły na tarasie nad morzem o zmierzchu" width="1600" height="2400" loading="lazy"></figure>
-    <figure class="g6" data-drift="6"><img src="willa-fale.jpg" alt="Fale o zachodzie słońca" width="1600" height="2400" loading="lazy"></figure>
-    <figure class="g7" data-drift="-12"><img src="willa-noc.jpg" alt="Oświetlony dom na skale nocą" width="1600" height="2000" loading="lazy"></figure>
-    <figure class="g8" data-drift="10"><img src="willa-basen-zmierzch.jpg" alt="Kąpiel w basenie o zmierzchu" width="1600" height="1038" loading="lazy"></figure>
+    <figure class="g1" data-drift="-10"><img class="crop" src="willa-drzwi.jpg" alt="Woda w basenie tuż pod oknem" width="1600" height="2400" loading="lazy" style="--p:52% 100%;--z:2.3"></figure>
+    <figure class="g2" data-drift="7"><img class="crop" src="willa-luk.jpg" alt="Palmy przy tarasie" width="1600" height="1496" loading="lazy" style="--p:88% 76%;--z:3.1"></figure>
+    <figure class="g3" data-drift="-6"><img class="crop" src="willa-okno-arkady.jpg" alt="Kanapa w wieczornym słońcu" width="1600" height="2133" loading="lazy" style="--p:18% 97%;--z:2.3"></figure>
+    <figure class="g4" data-drift="9"><img class="crop" src="willa-schody.jpg" alt="Czerwone pelargonie w glinianych donicach" width="1600" height="2133" loading="lazy" style="--p:22% 86%;--z:2.6"></figure>
+    <figure class="g5" data-drift="-8"><img class="crop" src="willa-taras-kolacja.jpg" alt="Lampy i girlandy nad tarasem" width="1600" height="2400" loading="lazy" style="--p:92% 32%;--z:1.9"></figure>
+    <figure class="g6" data-drift="6"><img class="crop" src="willa-zachod.jpg" alt="Dwie osoby na brzegu po zachodzie słońca" width="1600" height="1067" loading="lazy" style="--p:58% 96%;--z:2.2"></figure>
+    <figure class="g7" data-drift="-12"><img class="crop" src="willa-basen-plaza.jpg" alt="Białe parasole nad leżakami" width="1600" height="1056" loading="lazy" style="--p:74% 60%;--z:1.5"></figure>
+    <figure class="g8" data-drift="10"><img class="crop" src="willa-morze.jpg" alt="Leżak zanurzony w płytkiej wodzie basenu" width="1600" height="1199" loading="lazy" style="--p:96% 96%;--z:1.7"></figure>
     <div class="gather__copy">
       <h2 id="dom-t" data-reveal>Dom, basen<br>i zatoczka</h2>
       <p data-reveal style="--i:1">Grube kamienne mury trzymają chłód w sierpniu. Basen ze słoną wodą wisi nad zatoczką, do której z lądu prowadzą tylko nasze schody.</p>
@@ -402,11 +404,11 @@
       <h2 class="day__head" id="dzien-t">Jeden dzień w domu</h2>
       <div class="day__clip"><ul class="day__track">
         <li class="day__card" style="--c:var(--stone-1)" data-reveal><figure><img src="willa-pomost.jpg" alt="Pomost nad turkusową wodą" width="1600" height="1067" loading="lazy"></figure><div><h3>Kąpiel z pomostu</h3><p><b class="num">7:00</b>Woda w zatoczce jest najspokojniejsza, zanim przypłyną pierwsze łodzie.</p></div></li>
-        <li class="day__card" style="--c:var(--stone-2)" data-reveal><figure><img src="willa-okno-arkady.jpg" alt="Jadalnia z arkadami" width="1600" height="2133" loading="lazy"></figure><div><h3>Śniadanie w arkadach</h3><p><b class="num">9:30</b>Chleb z pieca, figi z drzewa przy oknie, kawa z widokiem na Biševo.</p></div></li>
-        <li class="day__card" style="--c:var(--stone-3)" data-reveal><figure><img src="willa-salon-bialy.jpg" alt="Bielony salon" width="1600" height="2400" loading="lazy"></figure><div><h3>Sjesta za murem</h3><p><b class="num">14:00</b>Kiedy na zewnątrz jest 34 stopnie, w kamiennym salonie wciąż jest chłodno.</p></div></li>
+        <li class="day__card" style="--c:var(--stone-2)" data-reveal><figure><img class="crop" src="willa-okno-arkady.jpg" alt="Stolik na tarasie za przeszklonymi drzwiami" width="1600" height="2133" loading="lazy" style="--p:30% 48%;--z:1.35"></figure><div><h3>Śniadanie w arkadach</h3><p><b class="num">9:30</b>Chleb z pieca, figi z drzewa przy oknie, kawa z widokiem na Biševo.</p></div></li>
+        <li class="day__card" style="--c:var(--stone-3)" data-reveal><figure><img class="crop" src="willa-salon-bialy.jpg" alt="Sofa i kolorowe kafelki w bielonym salonie" width="1600" height="2400" loading="lazy" style="--p:50% 84%"></figure><div><h3>Sjesta za murem</h3><p><b class="num">14:00</b>Kiedy na zewnątrz jest 34 stopnie, w kamiennym salonie wciąż jest chłodno.</p></div></li>
         <li class="day__card" style="--c:var(--stone-4)" data-reveal><figure><img src="willa-basen-plaza.jpg" alt="Leżaki przy basenie" width="1600" height="1056" loading="lazy"></figure><div><h3>Basen nad zatoką</h3><p><b class="num">17:00</b>Słona woda, cień parasoli i krawędź, za którą od razu zaczyna się morze.</p></div></li>
         <li class="day__card" style="--c:var(--stone-5)" data-reveal><figure><img src="willa-basen-zmierzch.jpg" alt="Kąpiel o zmierzchu" width="1600" height="1038" loading="lazy"></figure><div><h3>Zachód nad Biševem</h3><p><b class="num" id="sunset-today">20:00</b>Słońce chowa się za sąsiednią wyspą. Godzinę dla Twojego tygodnia policzysz niżej.</p></div></li>
-        <li class="day__card" style="--c:var(--stone-6)" data-reveal><figure><img src="willa-taras-kolacja.jpg" alt="Kolacja na tarasie" width="1600" height="2400" loading="lazy"></figure><div><h3>Kolacja na tarasie</h3><p><b class="num">21:30</b>Ryba z porannego połowu, wino z winnic na wyspie, długi stół pod pergolą.</p></div></li>
+        <li class="day__card" style="--c:var(--stone-6)" data-reveal><figure><img class="crop" src="willa-taras-kolacja.jpg" alt="Stoły na tarasie nad morzem" width="1600" height="2400" loading="lazy" style="--p:50% 76%"></figure><div><h3>Kolacja na tarasie</h3><p><b class="num">21:30</b>Ryba z porannego połowu, wino z winnic na wyspie, długi stół pod pergolą.</p></div></li>
       </ul></div>
     </div>
   </section>
@@ -414,7 +416,7 @@
   <section class="prices" id="ceny" aria-labelledby="ceny-t">
     <div class="prices__side">
       <h2 id="ceny-t" data-reveal>Ceny za<br>tydzień</h2>
-      <figure data-reveal style="--i:1"><img src="willa-drzwi.jpg" alt="Zielone okiennice otwarte na basen" width="1600" height="2400" loading="lazy"></figure>
+      <figure data-reveal style="--i:1"><img class="crop" src="willa-drzwi.jpg" alt="Zielone okiennice otwarte na wzgórza i morze" width="1600" height="2400" loading="lazy" style="--p:60% 38%;--z:1.25"></figure>
     </div>
     <div class="prices__list">
       <div class="pgroup" data-reveal>
@@ -484,7 +486,7 @@
       <div class="how__actions"><a class="button" href="#termin">Sprawdź termin</a><a class="link" href="#ceny">Zobacz ceny</a></div>
     </div>
     <div class="how__pics">
-      <figure class="how__tall"><img src="willa-taras-kolacja.jpg" alt="Taras z widokiem na morze o zachodzie słońca" width="1600" height="2400" decoding="async"></figure>
+      <figure class="how__tall"><img src="willa-morze.jpg" alt="Basen, który kończy się tam, gdzie zaczyna się morze" width="1600" height="1199" decoding="async"></figure>
       <figure class="how__square"><img src="willa-noc.jpg" alt="Dom na skale oświetlony nocą nad wodą" width="1600" height="2000" loading="lazy"></figure>
     </div>
   </section>
@@ -506,7 +508,7 @@
 </main>
 
 <footer class="foot" id="menu">
-  <figure><img src="willa-basen-wieczor.jpg" alt="Krawędź basenu nad zatoką" width="1600" height="1200" decoding="async"></figure>
+  <figure><img class="crop" src="willa-basen-wieczor.jpg" alt="Głaz na krawędzi basenu nad zatoką" width="1600" height="1200" decoding="async" style="--p:76% 100%;--z:2"></figure>
   <div class="foot__side">
     <p class="foot__mark">Kuća Skale</p>
     <ul class="foot__menu">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rześkie Lato – loteria promocyjna</title>
+<title>Rześka Wygrana – loteria promocyjna</title>
 <meta name="description" content="Próbka frontendu loterii promocyjnej w Vue 3: hero, formularz zgłoszeniowy z uploadem, stany kampanii i tabela laureatów.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,7 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
 body{margin:0;background:var(--white);color:var(--ink);font:400 var(--s-body)/1.5 var(--text);overflow-x:hidden}
 [v-cloak]{display:none}
 img{display:block;max-width:100%}
-h1,h2,h3{font-family:var(--display);font-weight:700;line-height:.92;margin:0;letter-spacing:-.01em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1;margin:0;letter-spacing:-.01em;text-transform:uppercase}
 a{color:inherit}
 button,input{font:inherit}
 .wrap{width:min(1360px,100% - 2*var(--m));margin-inline:auto}
@@ -64,7 +64,7 @@ button,input{font:inherit}
 .hero{position:relative;background:var(--lemon);color:var(--green);min-height:100vh;min-height:100svh;padding-top:calc(var(--header-h) + 3vh);display:flex;flex-direction:column;overflow:hidden}
 .hero-grid{flex:1;display:grid;grid-template-columns:minmax(0,64fr) minmax(0,36fr);gap:2vw;align-items:stretch}
 .hero-main{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:3vh 0 6vh}
-.hero h1{font-size:var(--s-display);line-height:.86;letter-spacing:-.015em}
+.hero h1{font-size:var(--s-display);line-height:1;letter-spacing:-.015em}
 .hero h1 em{display:block;font-style:normal}
 .lead{font-size:var(--s-lead);line-height:1.4;max-width:34ch;margin:0 0 26px;color:var(--ink)}
 .lead b{font-weight:600;color:var(--green)}
@@ -107,7 +107,7 @@ button,input{font:inherit}
 .pool{margin:20px 0 0;font-size:var(--s-small);color:var(--muted)}
 
 /* kupon z formularzem */
-.form-sec{background:var(--green);padding:clamp(96px,10vw,160px) 0}
+.form-sec{overflow-x:clip;background:var(--green);padding:clamp(96px,10vw,160px) 0}
 .coupon{position:relative;display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr)}
 .stub{position:relative;background:var(--lemon);color:var(--green);padding:clamp(28px,3vw,48px);display:flex;flex-direction:column}
 .stub h2{font-size:var(--s-head)}
@@ -191,6 +191,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 /* laureaci */
 .winners{background:var(--mint);color:var(--green);padding:clamp(96px,10vw,160px) 0}
 .win-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:32px 4vw;align-items:start}
+.win-grid > *{min-width:0}
 .winners h2{font-size:var(--s-display);line-height:.8;letter-spacing:-.02em}
 .win-intro{margin:20px 0 0;max-width:36ch;color:var(--ink)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;margin:0 -4px 14px;scrollbar-width:none}
@@ -251,6 +252,23 @@ td.num{font-variant-numeric:tabular-nums}
 .panel p{margin:0;color:var(--muted);font-size:var(--s-small)}
 .panel :focus-visible{outline-color:var(--green)}
 
+/* regulamin i polityka prywatności */
+.doc{width:min(760px,100vw - 32px);max-height:min(860px,100dvh - 32px);padding:0;border:0;background:var(--white);color:var(--ink)}
+.doc[open]{display:flex;flex-direction:column;animation:doc .22s var(--ease-out)}
+.doc::backdrop{background:rgba(6,32,25,.72)}
+@keyframes doc{from{opacity:0;transform:translateY(16px)}}
+.doc-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px 18px clamp(20px,4vw,40px);background:var(--lemon);color:var(--green)}
+.doc-head h2{font-size:var(--s-sub)}
+.doc-x{flex:none;width:48px;height:48px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+.doc-x:hover{background:var(--green);color:var(--lemon)}
+.doc-body{overflow-y:auto;overscroll-behavior:contain;padding:clamp(20px,4vw,40px)}
+.doc-body > p{margin:0 0 24px;padding:14px 16px;background:var(--surface);font-size:var(--s-text)}
+.doc-body ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:20px}
+.doc-body li{counter-increment:p;display:grid;grid-template-columns:32px minmax(0,1fr)}
+.doc-body li::before{content:counter(p) ".";font:700 var(--s-lead)/1.2 var(--display);color:var(--green)}
+.doc-body h3{font-size:var(--s-lead);line-height:1.2;color:var(--green)}
+.doc-body li p{grid-column:2;margin:4px 0 0;max-width:62ch;overflow-wrap:anywhere}
+
 /* przejścia stanów */
 .swap-enter-active,.swap-leave-active{transition:opacity .2s ease,transform .2s var(--ease-out)}
 .swap-enter-from{opacity:0;transform:translateY(8px)}
@@ -273,7 +291,7 @@ td.num{font-variant-numeric:tabular-nums}
   .panels{grid-template-columns:1fr 1fr}
   .panel-a{grid-column:1/-1;min-height:360px}
   .panel-b,.panel-c{min-height:440px}
-  .sec-head,.win-grid{grid-template-columns:1fr}
+  .sec-head,.win-grid{grid-template-columns:minmax(0,1fr)}
   .coupon{grid-template-columns:1fr}
   .perf{top:auto;bottom:auto;left:0;right:0;width:auto;height:8px;margin:0;position:relative;background-repeat:repeat-x;background-size:16px 8px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Ccircle cx='8' cy='4' r='3.2' fill='%230b3b2e'/%3E%3C/svg%3E");background-color:var(--white)}
   .perf::before,.perf::after{top:50%;bottom:auto;margin-top:-17px;margin-left:0}
@@ -330,7 +348,7 @@ td.num{font-variant-numeric:tabular-nums}
       <nav class="nav" aria-label="Menu loterii">
         <a href="#zgloszenie">{{ state === 'live' ? 'Zgłoś paragon' : 'Zasady' }}</a>
         <a href="#laureaci" class="hide-sm">Laureaci</a>
-        <a href="#" @click.prevent="openRules">Regulamin</a>
+        <a href="#" @click.prevent="openDoc('rules')">Regulamin</a>
       </nav>
     </div>
   </header>
@@ -373,8 +391,8 @@ td.num{font-variant-numeric:tabular-nums}
                 <ellipse cx="70" cy="16" rx="66" ry="12" fill="#c9d3ce"/>
                 <ellipse cx="70" cy="16" rx="52" ry="8" fill="#a9b5af"/>
                 <text x="70" y="150" text-anchor="middle" fill="#f7dc1e" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="46" transform="rotate(-90 70 150)">RZEŚKA</text>
-                <text x="100" y="248" fill="#cdebd9" font-family="Barlow,sans-serif" font-weight="600" font-size="13">MIĘTA</text>
-                <text x="100" y="264" fill="#cdebd9" font-family="Barlow,sans-serif" font-size="11">i limonka</text>
+                <text x="70" y="248" text-anchor="middle" fill="#cdebd9" font-family="Barlow,sans-serif" font-weight="600" font-size="13">MIĘTA</text>
+                <text x="70" y="264" text-anchor="middle" fill="#cdebd9" font-family="Barlow,sans-serif" font-size="11">i limonka</text>
               </g></g>
               <g transform="translate(40 100)"><g class="can-a">
                 <rect x="0" y="14" width="150" height="320" rx="22" fill="#ffffff"/>
@@ -397,7 +415,7 @@ td.num{font-variant-numeric:tabular-nums}
 
       <div class="legal">
         <div class="wrap">
-          <p>Loteria promocyjna „Rześkie Lato” – organizator: Przykładowa Agencja Promocyjna sp. z o.o. (dane fikcyjne). Loteria urządzana na podstawie zezwolenia Dyrektora Izby Administracji Skarbowej. {{ legalDates }} Udział mogą wziąć osoby pełnoletnie. Wartość puli nagród: 185 000 zł brutto. Szczegóły w <a href="#" @click.prevent="openRules">regulaminie</a>.</p>
+          <p>Loteria promocyjna „Rześka Wygrana” – organizator: Przykładowa Agencja Promocyjna sp. z o.o. (dane fikcyjne). Loteria urządzana na podstawie zezwolenia Dyrektora Izby Administracji Skarbowej. {{ legalDates }} Udział mogą wziąć osoby pełnoletnie. Wartość puli nagród: 185 000 zł brutto. Szczegóły w <a href="#" @click.prevent="openDoc('rules')">regulaminie</a>.</p>
         </div>
       </div>
     </section>
@@ -412,7 +430,7 @@ td.num{font-variant-numeric:tabular-nums}
         <div class="panels" data-in>
           <div class="panel-a">
             <p class="big">50 000 zł</p>
-            <div><h3>Nagroda główna</h3><p>Losowana raz, po końcu loterii, spośród wszystkich zgłoszeń z całego lata.</p></div>
+            <div><h3>Nagroda główna</h3><p>Losowana raz, po końcu loterii, spośród wszystkich zgłoszeń.</p></div>
           </div>
           <div class="panel-b">
             <img src="media/rower.webp" width="720" height="540" alt="Niebieski rower miejski oparty o drzewo w parku" loading="lazy">
@@ -439,7 +457,7 @@ td.num{font-variant-numeric:tabular-nums}
           </ol>
           <figure>
             <img src="media/lemoniada.webp" width="508" height="636" alt="Szklanka zimnej lemoniady z plastrem cytryny i miętą" loading="lazy">
-            <figcaption>Zimno, cytryna, mięta. Tak smakuje Rześkie Lato.</figcaption>
+            <figcaption>Zimno, cytryna, mięta. Tak smakuje Rześka.</figcaption>
           </figure>
         </div>
         <div class="perf" aria-hidden="true"></div>
@@ -450,7 +468,7 @@ td.num{font-variant-numeric:tabular-nums}
             <div v-if="state === 'before'" key="before" class="closed">
               <h3>Formularz ruszy {{ startLabel }}</h3>
               <p>Zgłoszenia przyjmujemy od pierwszego dnia loterii. Zachowaj paragony z zakupów od tego dnia – wcześniejsze nie biorą udziału.</p>
-              <a class="btn btn-dark" href="#" @click.prevent="openRules">Przeczytaj regulamin</a>
+              <a class="btn btn-dark" href="#" @click.prevent="openDoc('rules')">Przeczytaj regulamin</a>
             </div>
 
             <!-- po zakończeniu -->
@@ -536,7 +554,7 @@ td.num{font-variant-numeric:tabular-nums}
 
                 <fieldset class="field full">
                   <legend class="legend" style="margin-bottom:8px">Zgody</legend>
-                  <div class="consents">
+                  <div class="consents" @click="consentLink">
                     <label class="check all"><input type="checkbox" :checked="allChecked" @change="checkAll($event.target.checked)"><span>Zaznacz wszystkie</span></label>
                     <div v-for="c in consentList" :key="c.key">
                       <label class="check" :for="'f-' + c.key">
@@ -628,8 +646,8 @@ td.num{font-variant-numeric:tabular-nums}
       <ul class="fmenu">
         <li><a href="#zgloszenie">Zgłoś paragon</a></li>
         <li><a href="#laureaci">Laureaci</a></li>
-        <li><a href="#" @click.prevent="openRules">Regulamin</a></li>
-        <li><a href="#" @click.prevent>Polityka prywatności</a></li>
+        <li><a href="#" @click.prevent="openDoc('rules')">Regulamin</a></li>
+        <li><a href="#" @click.prevent="openDoc('privacy')">Polityka prywatności</a></li>
       </ul>
       <div class="fmeta">
         <p>© 2026 Rześka – marka fikcyjna, projekt przykładowy.</p>
@@ -638,6 +656,43 @@ td.num{font-variant-numeric:tabular-nums}
       </div>
     </div>
   </footer>
+
+  <!-- Dokumenty loterii: natywne okno, zamyka je Esc, krzyżyk i kliknięcie w tło -->
+  <dialog ref="doc" class="doc" aria-labelledby="doc-title" @click="$event.target === $refs.doc && $refs.doc.close()">
+    <div class="doc-head">
+      <h2 id="doc-title">{{ doc === 'rules' ? 'Regulamin loterii' : 'Polityka prywatności' }}</h2>
+      <button class="doc-x" type="button" aria-label="Zamknij" @click="$refs.doc.close()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/></svg></button>
+    </div>
+    <div v-if="doc === 'rules'" class="doc-body" tabindex="0" key="rules">
+      <p>Projekt przykładowy: marka, organizator, sklepy i loteria są fikcyjne, a nagród nie ma.</p>
+      <ol>
+        <li><h3>Organizator</h3><p>Loterię promocyjną „Rześka Wygrana” urządza Przykładowa Agencja Promocyjna sp. z o.o. na zlecenie marki Rześka, na podstawie zezwolenia Dyrektora Izby Administracji Skarbowej.</p></li>
+        <li><h3>Czas trwania</h3><p>Zgłoszenia przyjmujemy przez 8 tygodni, od {{ startLabel }} do {{ endLabel }} włącznie. Liczą się tylko zakupy zrobione w tym czasie.</p></li>
+        <li><h3>Kto może wziąć udział</h3><p>Każda osoba, która ukończyła 18 lat i mieszka w Polsce. Udziału nie biorą pracownicy organizatora ani ich najbliższa rodzina.</p></li>
+        <li><h3>Jak się zgłosić</h3><p>Kup co najmniej dwa napoje Rześka na jednym paragonie lub jednej fakturze. W formularzu podaj e-mail, telefon i numer dowodu zakupu, dodaj jego zdjęcie lub skan (JPG, PNG albo PDF, maks. 10 MB) i zaznacz dwie wymagane zgody. Zgody na informacje o promocjach są dobrowolne i nie wpływają na losowanie.</p></li>
+        <li><h3>Ile razy można się zgłosić</h3><p>Każdy dowód zakupu można zgłosić raz, ale dowodów może być dowolnie dużo. Każdy to osobna szansa.</p></li>
+        <li><h3>Nagrody</h3><p>Nagroda główna: 50 000 zł. Nagrody II stopnia: 2 rowery miejskie w każdym tygodniu, razem 16. Nagrody III stopnia: 5 bonów po 200 zł w każdym tygodniu, razem 40. Wartość puli to 185 000 zł brutto, razem z pieniędzmi na podatek od nagród, który odprowadza organizator.</p></li>
+        <li><h3>Losowania</h3><p>Nagrody II i III stopnia losujemy co tydzień spośród zgłoszeń z poprzedniego tygodnia, pierwszy raz {{ firstDrawLabel }}. Nagrodę główną losujemy {{ mainDrawLabel }} spośród wszystkich zgłoszeń.</p></li>
+        <li><h3>Odbiór nagrody</h3><p>O wygranej piszemy na e-mail z formularza. Laureat w ciągu 7 dni podaje imię, nazwisko i adres, a przy odbiorze pokazuje oryginał dowodu zakupu, dlatego trzeba go zachować do końca loterii.</p></li>
+        <li><h3>Sklepy</h3><p>Delikatesy Pod Cytryną, Markety Łąka, Spiżarnia za Rogiem i stacje paliw Trasa w całej Polsce.</p></li>
+        <li><h3>Reklamacje</h3><p>Napisz na loteria@rzeska.example najpóźniej 14 dni po losowaniu nagrody głównej. Odpowiadamy w ciągu 14 dni.</p></li>
+      </ol>
+    </div>
+    <div v-else class="doc-body" tabindex="0" key="privacy">
+      <p>Projekt przykładowy: formularz w tej próbce niczego nie wysyła, wpisane dane zostają w przeglądarce. Poniżej polityka, jaką miałaby prawdziwa loteria.</p>
+      <ol>
+        <li><h3>Administrator danych</h3><p>Przykładowa Agencja Promocyjna sp. z o.o., organizator loterii „Rześka Wygrana”. Kontakt: dane@rzeska.example.</p></li>
+        <li><h3>Jakie dane zbieramy</h3><p>E-mail, telefon, numer dowodu zakupu i jego zdjęcie lub skan. O imię, nazwisko i adres prosimy dopiero laureatów.</p></li>
+        <li><h3>Po co i na jakiej podstawie</h3><p>Żeby przeprowadzić loterię, wydać nagrody i rozpatrzyć reklamacje. Podstawą jest zgoda z formularza, a przy rozliczeniu nagród także przepisy podatkowe.</p></li>
+        <li><h3>Informacje o promocjach</h3><p>E-maile, telefony i SMS-y o promocjach dostają tylko osoby, które zaznaczyły te dobrowolne zgody. Można je wycofać w każdej chwili.</p></li>
+        <li><h3>Kto jeszcze widzi dane</h3><p>Firma, która utrzymuje stronę, i kurier dostarczający nagrody. Formularz chroni przed robotami Google reCAPTCHA.</p></li>
+        <li><h3>Lista laureatów</h3><p>Publikujemy imię, pierwszą literę nazwiska i trzy ostatnie cyfry telefonu.</p></li>
+        <li><h3>Jak długo przechowujemy dane</h3><p>Zgłoszenia usuwamy 3 miesiące po losowaniu nagrody głównej. Dane laureatów trzymamy 5 lat, bo tego wymagają przepisy podatkowe.</p></li>
+        <li><h3>Twoje prawa</h3><p>Możesz zobaczyć swoje dane, poprawić je, usunąć albo przenieść, ograniczyć ich przetwarzanie i wycofać zgodę. Wycofanie zgody przed losowaniem oznacza rezygnację z udziału. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.</p></li>
+        <li><h3>Pliki cookies</h3><p>Używamy tylko tych, które są potrzebne do działania i ochrony formularza.</p></li>
+      </ol>
+    </div>
+  </dialog>
 
   <!-- Panel próbki: przełącznik stanów kampanii i symulacja API -->
   <aside class="panel" :class="{open: panelOpen}" aria-label="Panel próbki">
@@ -696,7 +751,7 @@ const mockApi = {
       data.push({ id: 'w' + (w + 1), label: 'Tydzień ' + (w + 1), caption: `Tydzień ${w + 1}: zgłoszenia z dni ${fmt(from)} – ${fmt(to)}`, rows });
     }
     if (state === 'after') {
-      const d = new Date(start.getTime() + 8 * 7 * DAY + 3 * DAY);
+      const d = new Date(start.getTime() + 59 * DAY); // 3 dni po zamknięciu zgłoszeń, ta sama data jest w regulaminie
       data.unshift({ id: 'main', main: true, label: 'Nagroda główna', caption: 'Losowanie nagrody głównej spośród wszystkich zgłoszeń', rows: [row('m', d, 1)] });
     }
     return { status: 200, body: data };
@@ -710,14 +765,14 @@ const EXT = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', pdf: 'app
 Vue.createApp({
   data() {
     return {
-      state: 'live', panelOpen: false, scrolled: false, now: Date.now(),
+      state: 'live', doc: 'rules', panelOpen: false, scrolled: false, now: Date.now(),
       mock: { fail500: false },
       form: { email: '', phone: '', receipt: '', c_rules: false, c_data: false, c_mail: false, c_phone: false },
       file: null, dragOver: false, touched: {}, errors: {}, summary: [], apiError: '', sending: false, sent: null,
       winners: { loading: true, error: false, weeks: [] }, activeWeek: 0,
       consentList: [
-        { key: 'c_rules', required: true, text: 'Zapoznałem(-am) się z <a href="#" onclick="return false">regulaminem loterii</a> i akceptuję jego treść. Oświadczam, że mam ukończone 18 lat.' },
-        { key: 'c_data', required: true, text: 'Wyrażam zgodę na przetwarzanie moich danych osobowych w celu udziału w loterii, wydania nagród i rozpatrzenia reklamacji.' },
+        { key: 'c_rules', required: true, text: 'Zapoznałem(-am) się z <a href="#" data-doc="rules">regulaminem loterii</a> i akceptuję jego treść. Oświadczam, że mam ukończone 18 lat.' },
+        { key: 'c_data', required: true, text: 'Wyrażam zgodę na przetwarzanie moich danych osobowych w celu udziału w loterii, wydania nagród i rozpatrzenia reklamacji. Szczegóły są w <a href="#" data-doc="privacy">polityce prywatności</a>.' },
         { key: 'c_mail', required: false, text: 'Chcę otrzymywać informacje o nowych promocjach marki Rześka na podany e-mail.' },
         { key: 'c_phone', required: false, text: 'Zgadzam się na kontakt telefoniczny i SMS w celach marketingowych.' }
       ]
@@ -737,6 +792,7 @@ Vue.createApp({
       return new Date(this.start.getTime() + n * 7 * DAY).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' });
     },
     firstDrawLabel() { return new Date(this.start.getTime() + 7 * DAY).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }); },
+    mainDrawLabel() { return new Date(this.start.getTime() + 59 * DAY).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }); },
     legalDates() {
       const f = d => d.toLocaleDateString('pl-PL');
       return `Okres przyjmowania zgłoszeń: ${f(this.start)} – ${f(this.end)}.`;
@@ -747,9 +803,9 @@ Vue.createApp({
     },
     hero() {
       return {
-        before: { badge: 'Startujemy ' + this.startLabel, title: 'Rześkie Lato <em>już wkrótce</em>', lead: 'Loteria z nagrodą główną 50 000 zł i nagrodami co tydzień. Zachowaj paragony od pierwszego dnia akcji.', cta: 'Jak wziąć udział', ctaHref: '#zgloszenie' },
+        before: { badge: 'Startujemy ' + this.startLabel, title: 'Rześka Wygrana <em>już wkrótce</em>', lead: 'Loteria z nagrodą główną 50 000 zł i nagrodami co tydzień. Zachowaj paragony od pierwszego dnia akcji.', cta: 'Jak wziąć udział', ctaHref: '#zgloszenie' },
         live: { badge: 'Loteria trwa do ' + this.endLabel, title: 'Kup dwie Rześkie, <em>wygraj 50 000 zł</em>', lead: 'Co tydzień 7 nagród, a na finał nagroda główna. Zgłoś paragon w minutę.', cta: 'Zgłoś paragon', ctaHref: '#zgloszenie' },
-        after: { badge: 'Loteria zakończona', title: 'Dziękujemy, <em>że byliście z nami!</em>', lead: 'Przyjmowanie zgłoszeń zakończyło się ' + this.endLabel + '. Sprawdź, kto wygrał.', cta: 'Zobacz laureatów', ctaHref: '#laureaci' }
+        after: { badge: 'Loteria zakończona', title: 'Dziękujemy, <em>że byliście z&nbsp;nami!</em>', lead: 'Przyjmowanie zgłoszeń zakończyło się ' + this.endLabel + '. Sprawdź, kto wygrał.', cta: 'Zobacz laureatów', ctaHref: '#laureaci' }
       }[this.state];
     },
     allChecked() { return this.consentList.every(c => this.form[c.key]); },
@@ -771,7 +827,11 @@ Vue.createApp({
   },
   methods: {
     track(event, params) { (window.dataLayer = window.dataLayer || []).push({ event, ...params }); },
-    openRules() { alert('Tu otworzy się PDF regulaminu (w próbce brak pliku).'); },
+    openDoc(name) {
+      this.doc = name; this.track('document_open', { document: name });
+      this.$nextTick(() => { const d = this.$refs.doc; if (!d.open) d.showModal(); d.querySelector('.doc-body').scrollTop = 0; });
+    },
+    consentLink(e) { const a = e.target.closest('a[data-doc]'); if (a) { e.preventDefault(); this.openDoc(a.dataset.doc); } },
 
     // ---------- walidacja ----------
     rules(field) {

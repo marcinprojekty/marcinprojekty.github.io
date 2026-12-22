@@ -498,14 +498,15 @@ function sample() {
   s.people = [{ id: 'm', name: 'Marta', adult: 1, inc: 5480 }, { id: 't', name: 'Tomek', adult: 1, inc: 6650 }, { id: 'z', name: 'Zosia', adult: 0 }];
   s.income = 12930; s.who = 'm';
   s.limits = { mieszkanie: 3300, rachunki: 700, jedzenie: 2800, transport: 700, dziecko: 1300, zdrowie: 300, rozrywka: 500, ubrania: 400, subskrypcje: 250, inne: 300 };
-  s.bills = [['Karnet na siłownię', 139, 1, 'subskrypcje', 1], ['Serwis filmowy', 49, 2, 'subskrypcje', 1], ['Internet', 65, 4, 'rachunki'], ['Rata kredytu', 2480, 5, 'mieszkanie'], ['Przedszkole', 890, 5, 'dziecko'], ['Muzyka – plan rodzinny', 37.99, 8, 'subskrypcje', 1], ['Czynsz do wspólnoty', 780, 10, 'mieszkanie'], ['Prąd', 286.4, 12, 'rachunki'], ['Gaz', 164, 14, 'rachunki'], ['Telefony', 110, 18, 'rachunki'], ['Chmura na zdjęcia', 12.99, 20, 'subskrypcje', 1]]
+  s.bills = [['Karnet na siłownię', 139, 1, 'subskrypcje', 1], ['Serwis filmowy', 49, 2, 'subskrypcje', 1], ['Internet', 65, 25, 'rachunki'], ['Rata kredytu', 2480, 5, 'mieszkanie'], ['Przedszkole', 890, 5, 'dziecko'], ['Muzyka – plan rodzinny', 37.99, 8, 'subskrypcje', 1], ['Czynsz do wspólnoty', 780, 10, 'mieszkanie'], ['Prąd', 286.4, 15, 'rachunki'], ['Gaz', 164, 18, 'rachunki'], ['Telefony', 110, 22, 'rachunki'], ['Chmura na zdjęcia', 12.99, 28, 'subskrypcje', 1]]
     .map(([name, amount, day, c, sub], i) => ({ id: 'b' + i, name, amount, day, c, sub: !!sub, paid: {}, rem: true }));
   s.goals = [{ id: 'g1', name: 'Poduszka bezpieczeństwa', icon: 'shield', target: 30000, saved: 18400, due: ymAdd(YM, 12) }, { id: 'g2', name: 'Wakacje w Chorwacji', icon: 'sun', target: 9000, saved: 8650, due: ymAdd(YM, 6) }];
   for (let k = 5; k >= 0; k--) {
     const ym = ymAdd(YM, -k), last = k ? dim(ym) : TD;
     const T = (d, t, c, a, n, who, x) => { if (d <= last) addTx({ d: ym + '-' + pad(d), t, c, a: Math.round(a * 100) / 100, n, who, ...x }, s); };
     T(1, 'p', 'wynagrodzenie', 5480, 'Wynagrodzenie – Marta', 'm'); T(1, 'p', 'wynagrodzenie', 6650, 'Wynagrodzenie – Tomek', 't'); T(2, 'p', 'swiadczenia', 800, 'Świadczenie 800+', 'm');
-    s.bills.forEach((b, i) => { if (k || b.day < TD) { T(b.day, 'w', b.c, b.amount, b.name, i % 2 ? 't' : 'm', { bill: b.id }); b.paid[ym] = true; } });
+    // ostatnia opłata zostaje do odhaczenia, żeby lista nie była pusta także 29.–31.
+    s.bills.forEach((b, i) => { if (k || (b.day < TD && b.day < 28)) { T(b.day, 'w', b.c, b.amount, b.name, i % 2 ? 't' : 'm', { bill: b.id }); b.paid[ym] = true; } });
     if (k) { T(3, 'o', 'cel', 1400, 'Poduszka bezpieczeństwa', 'm', { goal: 'g1' }); T(3, 'o', 'cel', 600, 'Wakacje w Chorwacji', 't', { goal: 'g2' }); }
     T(1, 'w', 'transport', 119, 'Bilet miesięczny', 'm'); T(7, 'w', 'dziecko', 180, 'Zajęcia na basenie', 't'); T(8, 'w', 'transport', Math.round(R(235, 290)), 'Paliwo', 't'); T(22, 'w', 'transport', Math.round(R(235, 290)), 'Paliwo', 't');
     for (let d = 1; d <= last; d++) {
@@ -533,7 +534,8 @@ function build(o) {
   const P = { mieszkanie: .27, rachunki: .06, jedzenie: o.kind === 'ja' ? .16 : .2, transport: .07, ...(o.kind === 'rodzina' ? { dziecko: .09 } : {}), zdrowie: .03, rozrywka: .06, ubrania: .03, subskrypcje: .015, inne: .03 };
   for (const c in P) s.limits[c] = Math.max(50, r50(inc * P[c]));
   s.bills = [['Czynsz', r50(inc * .2), 10, 'mieszkanie'], ['Prąd', Math.round(inc * .018), 15, 'rachunki'], ['Internet', 65, 12, 'rachunki'], ['Telefon', o.kind === 'ja' ? 45 : 90, 18, 'rachunki'], ['Serwis filmowy', 49, 2, 'subskrypcje', 1]]
-    .map(([name, amount, day, c, sub], i) => ({ id: 'b' + i, name, amount, day, c, sub: !!sub, paid: day < TD ? { [YM]: true } : {}, rem: true }));
+    .map(([name, amount, day, c, sub], i) => ({ id: 'b' + i, name, amount, day, c, sub: !!sub, paid: {}, rem: true }));
+  s.bills.forEach(b => { if (b.day < TD) { addTx({ d: YM + '-' + pad(b.day), t: 'w', c: b.c, a: b.amount, n: b.name, who: 'a', bill: b.id }, s); b.paid[YM] = true; } });
   const G = { poduszka: ['Poduszka bezpieczeństwa', 'shield', Math.round(inc * 3 / 1000) * 1000, 24], wakacje: ['Wakacje', 'sun', 6000, 8], wklad: ['Wkład własny na mieszkanie', 'home', 80000, 48] }[o.goal];
   if (G) s.goals = [{ id: 'g1', name: G[0], icon: G[1], target: Math.max(1000, G[2]), saved: 0, due: ymAdd(YM, G[3]) }];
   return s;
@@ -543,10 +545,11 @@ function build(o) {
 const txM = (ym, s = S) => s.tx.filter(t => t.d.startsWith(ym));
 const stats = (ym, s = S) => { const a = txM(ym, s); return { a, inc: sum(a.filter(t => t.t === 'p')), exp: sum(a.filter(t => t.t === 'w')), sav: sum(a.filter(t => t.t === 'o')) }; };
 const byCat = a => a.reduce((o, t) => (t.t === 'w' && (o[t.c] = (o[t.c] || 0) + t.a), o), {});
-const goalRate = g => { const m = (g.due.slice(0, 4) - YM.slice(0, 4)) * 12 + (g.due.slice(5) - YM.slice(5)); return Math.max(0, g.target - g.saved) / Math.max(1, m); };
+const inGoal = (g, s = S) => sum(txM(YM, s).filter(t => t.goal === g.id)); // wpłacone na cel w tym miesiącu
+const goalRate = (g, now = 0) => { const m = (g.due.slice(0, 4) - YM.slice(0, 4)) * 12 + (g.due.slice(5) - YM.slice(5)); return Math.max(0, g.target - g.saved + now) / Math.max(1, m); };
 function leftNow(s = S) {
   const st = stats(YM, s), inc = Math.max(st.inc, s.income), unpaid = sum(s.bills.filter(b => !b.paid[YM]), b => b.amount);
-  const plan = Math.max(0, sum(s.goals, goalRate) - st.sav), left = inc - st.exp - st.sav - unpaid - plan, days = dim(YM) - TD + 1;
+  const plan = sum(s.goals, g => Math.max(0, goalRate(g, inGoal(g, s)) - inGoal(g, s))), left = inc - st.exp - st.sav - unpaid - plan, days = dim(YM) - TD + 1;
   return { inc, exp: st.exp, sav: st.sav, unpaid, plan, left, days, daily: left / days };
 }
 const adults = () => S.people.filter(p => p.adult);
@@ -631,7 +634,7 @@ const PAGES = {
   budzet() {
     const cur = ui.m === YM, st = stats(ui.m), by = byCat(st.a), tl = sum(Object.values(S.limits), x => x), tick = cur ? TD / dim(YM) * 100 : null;
     const pm = ymAdd(YM, -1), ps = stats(pm), sur = tl - ps.exp, showS = ps.a.length && sur > 0 && !S.moved[pm] && S.goals.some(g => g.saved < g.target);
-    const free = S.income - tl - sum(S.goals, goalRate);
+    const free = S.income - tl - sum(S.goals, g => goalRate(g, inGoal(g)));
     return hdr('Budżet') + `<div class="mrow">${mSwitch()}</div><div class="stack">
     ${showS ? `<section class="panel surplus"><p>Z limitów za ${MN[mi(pm)]} zostało <b>${zl(sur)}</b>. Możesz dołożyć tę nadwyżkę do celu.</p><button class="btn" data-act="surplus">Przenieś nadwyżkę na cel</button></section>` : ''}
     <section class="panel"><div class="ph"><h2>Wydano ${zl0(st.exp)} z ${zl0(tl)}</h2><small>${Math.round(st.exp / (tl || 1) * 100)}%</small></div>${bar(st.exp / (tl || 1) * 100, 0, st.exp > tl ? 'bad' : '', tick)}

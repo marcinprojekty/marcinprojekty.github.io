@@ -168,7 +168,7 @@ div.item { cursor: default; }
 .order { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); gap: clamp(40px, 6vw, 96px); align-items: start; margin-top: 56px; }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 32px; }
 .full { grid-column: 1 / -1; }
-.field { display: grid; gap: 8px; font-size: var(--s-text); font-weight: 500; color: var(--paper); }
+.field { display: grid; align-content: start; gap: 8px; font-size: var(--s-text); font-weight: 500; color: var(--paper); }
 .field input, .field select, .field textarea { width: 100%; font: 400 var(--s-body)/1.5 var(--font); color: var(--paper); background: var(--ink-2); border: 0; border-bottom: 2px solid #8d8c85; border-radius: 0; padding: 12px 14px; transition: border-color .16s, background .16s; }
 .field select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e8e8e3' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
 .field select option { background: var(--ink); color: var(--paper); }
@@ -207,14 +207,14 @@ fieldset.field legend { padding: 0; margin-bottom: 12px; }
 .price .d i.down { animation: rollDown .34s var(--ease); }
 @keyframes rollUp { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes rollDown { from { transform: translateY(-100%); } to { transform: none; } }
-.price .cur { font-size: var(--s-sub); }
+.price .cur { font-size: var(--s-sub); margin-left: .28em; }
 .tag .btn { width: 100%; min-height: 58px; }
 .tag .btn.busy { cursor: progress; }
 .tag .btn .mini-rec { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); position: relative; animation: spin .9s linear infinite; }
 .tag .btn .mini-rec::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--brass); }
 .tag :focus-visible { outline-color: var(--ink); }
-.err { display: block; margin: 0 0 12px; color: #a3200a; font-size: var(--s-text); font-weight: 600; }
-.err:empty { margin: 0; }
+.err { color: #ffab94; font-size: var(--s-text); font-weight: 600; }
+.err:empty { display: none; }
 
 /* ===== Ekran po zamówieniu ===== */
 .modal { position: fixed; inset: 0; z-index: 60; display: flex; padding: 20px; background: rgba(15, 14, 12, .82); overflow-y: auto; }
@@ -666,17 +666,27 @@ function updateTag() {
 $('speed').addEventListener('change', price);
 $('occasion').addEventListener('change', updateTag);
 $('forWho').addEventListener('input', updateTag);
-['forWho','story','email'].forEach(id => $(id).addEventListener('input', () => $(id).removeAttribute('aria-invalid')));
-function fail(id, msg) { $('err').textContent = msg; $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); }
+// komunikat staje pod polem, którego dotyczy, i znika, gdy tylko pole jest poprawne
+const CHECK = {
+  forWho: [v => v, 'Podaj imię osoby, dla której jest piosenka.'],
+  story: [v => v.length >= 30, 'Opisz historię trochę dokładniej (min. 30 znaków).'],
+  email: [v => /^\S+@\S+\.\S+$/.test(v), 'Podaj poprawny adres e-mail.']
+};
+const valid = id => CHECK[id][0]($(id).value.trim());
+Object.keys(CHECK).forEach(id => $(id).addEventListener('input', () => {
+  if ($(id).hasAttribute('aria-invalid') && valid(id)) { $(id).removeAttribute('aria-invalid'); $('err').textContent = ''; }
+}));
+function fail(id) {
+  Object.keys(CHECK).forEach(x => $(x).removeAttribute('aria-invalid'));
+  $(id).after($('err')); $('err').textContent = CHECK[id][1]; $(id).setAttribute('aria-invalid', 'true'); $(id).focus();
+}
 let sending = false;
 $('order').addEventListener('submit', e => {
   e.preventDefault();
   if (sending) return;
-  const err = $('err'), story = $('story').value.trim(), email = $('email').value.trim(), who = $('forWho').value.trim();
-  if (!who) return fail('forWho', 'Podaj imię osoby, dla której jest piosenka.');
-  if (story.length < 30) return fail('story', 'Opisz historię trochę dokładniej (min. 30 znaków).');
-  if (!/^\S+@\S+\.\S+$/.test(email)) return fail('email', 'Podaj poprawny adres e-mail.');
-  err.textContent = '';
+  const bad = Object.keys(CHECK).find(id => !valid(id));
+  if (bad) return fail(bad);
+  const email = $('email').value.trim(), who = $('forWho').value.trim();
   const s = byId(style), btn = $('submitBtn'), label = btn.textContent, total = price(), express = $('speed').value !== '0';
   // przycisk zamienia się we wskaźnik zapisu
   sending = true; btn.classList.add('busy'); btn.setAttribute('aria-busy', 'true'); btn.innerHTML = '<span class="mini-rec" aria-hidden="true"></span>Zapisujemy zamówienie…';

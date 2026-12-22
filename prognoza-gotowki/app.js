@@ -12,6 +12,7 @@ const DNI = ['nd', 'pn', 'wt', 'śr', 'cz', 'pt', 'sb'];
 const dPL = d => `${d.slice(8)}.${d.slice(5, 7)}.${d.slice(0, 4)}`;
 const dKr = d => `${d.slice(8)}.${d.slice(5, 7)}`;
 const dzienTyg = d => DNI[new Date(L.t(d)).getUTCDay()];
+const odm = (n, jedna, kilka, wiele) => `${n} ${n === 1 ? jedna : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? kilka : wiele}`;
 const TYPY = { leasing: 'Leasing', kredyt: 'Kredyt', pozyczka: 'Pożyczka', inne: 'Inne' };
 const WIDOKI = [
   ['panel', 'Panel', '<path d="M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/>'],
@@ -67,7 +68,7 @@ function wykres(el) {
   const pr = L.prognoza(s), bez = porownaj && el.dataset.porownaj ? L.prognoza(s, { bezPowiazan: true }) : null;
   let dni = pr.dni;
   if (tydzienDni && el.dataset.porownaj) dni = dni.filter(d => d.data >= tydzienDni && d.data <= L.plusDni(tydzienDni, 6));
-  const W = Math.max(280, el.clientWidth), H = W < 520 ? 190 : 230, pl = 52, pr_ = 10, pt = 12, pb = 24;
+  const W = Math.max(280, el.clientWidth), H = W < 520 ? 190 : 230, pl = 52, pr_ = dni.length <= 7 ? 24 : 10, pt = 12, pb = 24;
   const wart = [...dni.map(d => d.saldo), s.prog, ...(bez ? bez.dni.map(d => d.saldo) : [])];
   const mn = Math.min(...wart), mx = Math.max(...wart);
   const krok = [1e6, 2e6, 2.5e6, 5e6, 1e7, 2e7, 2.5e7, 5e7, 1e8, 2e8].find(k => Math.ceil(mx / k) - Math.floor(mn / k) <= 4) || 5e8;
@@ -82,7 +83,7 @@ function wykres(el) {
   const bezSerie = bez ? bez.dni.filter(d => dni.some(z => z.data === d.data)) : null;
   el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Saldo łączne dzień po dniu i próg ${zl(s.prog)}">
     ${ticks.map(v => `<line x1="${pl}" x2="${W - pr_}" y1="${y(v)}" y2="${y(v)}" class="g"/><text x="${pl - 8}" y="${y(v) + 4}" text-anchor="end" class="ax">${tys(v)}</text>`).join('')}
-    ${etykiety.map(([d, i]) => `<text x="${x(i)}" y="${H - 6}" class="ax" text-anchor="${i === 0 ? 'start' : i === dni.length - 1 ? 'end' : 'middle'}">${dni.length <= 7 ? (W < 520 ? '' : dzienTyg(d.data) + ' ') + dKr(d.data) : ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'][+d.data.slice(5, 7) - 1]}</text>`).join('')}
+    ${etykiety.map(([d, i]) => `<text x="${x(i)}" y="${H - 6}" class="ax" text-anchor="${dni.length <= 7 ? 'middle' : i === 0 ? 'start' : i === dni.length - 1 ? 'end' : 'middle'}">${dni.length <= 7 ? (W < 520 ? '' : dzienTyg(d.data) + ' ') + dKr(d.data) : ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'][+d.data.slice(5, 7) - 1]}</text>`).join('')}
     <line x1="${pl}" x2="${W - pr_}" y1="${y(s.prog)}" y2="${y(s.prog)}" class="prog"/>
     <text x="${W - pr_}" y="${y(s.prog) - 6}" text-anchor="end" class="ax prog-t">próg ${tys(s.prog)}</text>
     ${iDzis >= 0 ? `<line x1="${x(iDzis)}" x2="${x(iDzis)}" y1="${pt}" y2="${H - pb}" class="dzis"/>` : ''}
@@ -118,9 +119,9 @@ function scenariusz(pr) {
         e ? '' : `<button class="btn sm" data-akcja="import-przyklad" data-i="0">Importuj przykład</button><a class="btn sm ghost" href="${PLIKI[0].plik}" download>Pobierz plik</a>`)}
       ${krok(p, 2, 'Wyciąg Pekao (MT940)', p ? `do ${dPL(p.data)} · saldo ${p.zgodne ? 'zgodne z wyciągiem' : 'NIEZGODNE'}` : 'Standardowy format wyciągu bankowego',
         p ? '' : `<button class="btn sm" data-akcja="import-przyklad" data-i="1">Importuj przykład</button><a class="btn sm ghost" href="${PLIKI[1].plik}" download>Pobierz plik</a>`)}
-      ${krok(raty, 3, 'Harmonogram rat', raty ? `${raty} umowy w rejestrze · ${powRaty} rat powiązanych z przelewami` : 'Leasingi, kredyty i pożyczki',
+      ${krok(raty, 3, 'Harmonogram rat', raty ? `${odm(raty, 'umowa', 'umowy', 'umów')} w rejestrze · ${odm(powRaty, 'rata powiązana', 'raty powiązane', 'rat powiązanych')} z przelewami` : 'Leasingi, kredyty i pożyczki',
         raty ? '' : `<button class="btn sm" data-akcja="raty-przyklad">Dodaj 4 przykładowe umowy</button>`)}
-      ${krok(koniec, 4, 'Saldo i prognoza się zgadzają', koniec ? `Saldo łączne ${zl(pr.saldoDzis)} = suma wyciągów. ${npow} pozycji planu rozliczonych przelewami liczy się raz – bez powiązania prognoza różniłaby się o ${zl(Math.abs(podw))}.` : 'Po krokach 1–3')}
+      ${krok(koniec, 4, 'Saldo i prognoza się zgadzają', koniec ? `Saldo łączne ${zl(pr.saldoDzis)} = suma wyciągów. ${odm(npow, 'pozycja planu rozliczona przelewem liczy', 'pozycje planu rozliczone przelewami liczą', 'pozycji planu rozliczonych przelewami liczy')} się raz – bez powiązania prognoza różniłaby się o ${zl(Math.abs(podw))}.` : 'Po krokach 1–3')}
     </ol>
     <div class="akcje"><button class="btn sm ghost" data-akcja="od-zera">Zacznij od czystego stanu</button><button class="btn sm ghost" data-akcja="pelne">Przywróć dane przykładowe</button></div>
   </section>`;
@@ -130,7 +131,7 @@ function vPanel() {
   const pr = L.prognoza(s);
   const nad = pr.otwarte.filter(p => p.kwota < 0 && p.efekt <= L.plusDni(pr.dzis, 14)).sort((a, b) => a.efekt.localeCompare(b.efekt));
   const alert = pr.ponizej
-    ? `<section class="alert zly" role="alert">${ikona('<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}<div><b>Prognoza spada poniżej progu ${zl(s.prog)} – ${dzienTyg(pr.ponizej.data)} ${dPL(pr.ponizej.data)}</b><small>Najniższe saldo ${zl(pr.min.saldo)} w dniu ${dPL(pr.min.data)}. Brakuje ${zl(s.prog - pr.min.saldo)}.</small></div><button class="btn sm" data-idz="prognoza">Zobacz tydzień</button></section>`
+    ? `<section class="alert zly" role="alert">${ikona('<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}<div><b>Prognoza spada poniżej progu ${zl(s.prog)} – ${dzienTyg(pr.ponizej.data)} ${dPL(pr.ponizej.data)}</b><small>Najniższe saldo ${zl(pr.min.saldo)} w dniu ${dPL(pr.min.data)}. Brakuje ${zl(s.prog - pr.min.saldo)}.</small></div><button class="btn sm" data-tydzien="${L.poniedzialek(pr.ponizej.data)}">Zobacz tydzień</button></section>`
     : `<section class="alert ok">${ikona('<path d="m5 12 4 4 10-10"/>')}<div><b>Przez 13 tygodni saldo nie spada poniżej progu ${zl(s.prog)}</b><small>Najniższe: ${zl(pr.min.saldo)} (${dPL(pr.min.data)}).</small></div></section>`;
   const kartaKonta = k => {
     const w = k.wyciag;
@@ -230,7 +231,7 @@ function vZobowiazania() {
     const okno = r.filter(x => x.data <= pr.koniec);
     return `<section class="card zob"><div class="zob-h"><span class="tag t-${z.typ}">${TYPY[z.typ]}</span><div><h2>${esc(z.nazwa)}</h2><small>${esc(z.wierzyciel)} · umowa ${esc(z.umowa)} · ${esc(konto(z.konto).nazwa)}</small></div>
       ${wlasciciel() ? `<button class="x" data-usun-zob="${z.id}" aria-label="Usuń umowę ${esc(z.nazwa)}">×</button>` : ''}</div>
-      <dl class="zob-d"><div><dt>Rata</dt><dd>${zl(z.rata)}</dd></div><div><dt>Dzień płatności</dt><dd>${z.dzien}.</dd></div><div><dt>Do spłaty</dt><dd>${zost.length} rat · ${zl(zost.length * z.rata)}</dd></div><div><dt>Ostatnia rata</dt><dd>${dPL(L.plusMiesiace(z.pierwsza, z.liczbaRat - 1, z.dzien))}</dd></div></dl>
+      <dl class="zob-d"><div><dt>Rata</dt><dd>${zl(z.rata)}</dd></div><div><dt>Dzień płatności</dt><dd>${z.dzien}.</dd></div><div><dt>Do spłaty</dt><dd>${odm(zost.length, 'rata', 'raty', 'rat')} · ${zl(zost.length * z.rata)}</dd></div><div><dt>Ostatnia rata</dt><dd>${dPL(L.plusMiesiace(z.pierwsza, z.liczbaRat - 1, z.dzien))}</dd></div></dl>
       <details><summary>Harmonogram w oknie prognozy (${okno.length})</summary><ul class="harm">${okno.map(x => {
         const o = pow.get(x.id);
         return `<li><span>${x.nr}/${z.liczbaRat}</span><span>${dPL(x.data)}</span><span>${zl(z.rata)}</span>${o ? `<span class="st ok">${ikona('<path d="m5 12 4 4 10-10"/>')}zapłacona ${dKr(o.data)} – powiązana z wyciągiem ${esc(konto(o.konto).nazwa)}</span>` : x.data < pr.dzis ? '<span class="st zal">zaległa – w prognozie na dziś</span>' : '<span class="st">w prognozie</span>'}</li>`;
@@ -282,7 +283,7 @@ function oknoPlan() {
     if (powt) for (let i = 1; ; i++) { const d = powt === 'tydz' ? L.plusDni(d0, 7 * i) : L.plusMiesiace(d0, i, +d0.slice(8)); if (d > koniec) break; daty.push(d); }
     for (const d of daty) s.operacje.push({ id: L.noweId('P'), status: 'planowana', zrodlo: 'reczna', konto: f.get('konto'), data: d,
       kwota: g * +f.get('kier'), opis: f.get('opis').trim(), kontrahent: f.get('kontr').trim() });
-    L.dopasuj(s); zapisz(); render(); toast(`Dodano ${daty.length > 1 ? daty.length + ' pozycje' : 'pozycję'} do prognozy`);
+    L.dopasuj(s); zapisz(); render(); toast(`Dodano ${daty.length > 1 ? odm(daty.length, 'pozycję', 'pozycje', 'pozycji') : 'pozycję'} do prognozy`);
   });
 }
 
@@ -300,7 +301,7 @@ function oknoZob() {
     const z = { id: L.noweId('Z'), typ: f.get('typ'), nazwa: f.get('nazwa').trim(), wierzyciel: f.get('wierz').trim(), umowa: f.get('umowa').trim(),
       konto: f.get('konto'), rata, dzien: +f.get('dzien'), pierwsza: f.get('pierwsza'), liczbaRat: +f.get('n') };
     s.zobowiazania.push(z); const n = L.dopasuj(s).length; zapisz(); render();
-    toast(`Dodano umowę${n ? ` · ${n} rat dopasowano do przelewów` : ''}`);
+    toast(`Dodano umowę${n ? ` · ${odm(n, 'ratę', 'raty', 'rat')} dopasowano do przelewów` : ''}`);
   });
 }
 
@@ -329,7 +330,7 @@ const AKCJE = {
   'raty-przyklad': () => {
     const nowe = ZOBOWIAZANIA.filter(z => !s.zobowiazania.some(x => x.umowa === z.umowa));
     s.zobowiazania.push(...structuredClone(nowe)); const n = L.dopasuj(s); zapisz(); render();
-    toast(`Dodano ${nowe.length} umowy · ${n.length} rat powiązanych z przelewami z wyciągów`);
+    toast(`Dodano ${odm(nowe.length, 'umowę', 'umowy', 'umów')} · ${odm(n.length, 'rata powiązana', 'raty powiązane', 'rat powiązanych')} z przelewami z wyciągów`);
   },
   'od-zera': () => { s = { ...stanPoczatkowy(), rola: s.rola }; zapisz(); render(); toast('Czysty stan: salda z 30.11 i plan płatności. Zaimportuj wyciągi.'); },
   'pelne': async () => { const r = s.rola; s = await stanPelny(); s.rola = r; zapisz(); render(); toast('Przywrócono dane przykładowe'); },
@@ -359,7 +360,7 @@ document.addEventListener('click', async e => {
     if (b.dataset.akcja) await AKCJE[b.dataset.akcja](b);
     else if (b.dataset.idz) idz(b.dataset.idz);
     else if (b.dataset.tryb) { trybProg = b.dataset.tryb; if (trybProg === 'tyg') tydzienDni = null; render(); }
-    else if (b.dataset.tydzien) { tydzienDni = b.dataset.tydzien; trybProg = 'dni'; render(); $('.wykres').scrollIntoView({ block: 'nearest' }); }
+    else if (b.dataset.tydzien) { tydzienDni = b.dataset.tydzien; trybProg = 'dni'; if (widok !== 'prognoza') return idz('prognoza'); render(); $('.wykres').scrollIntoView({ block: 'nearest' }); }
     else if (b.dataset.filtr) { filtr = b.dataset.filtr; render(); }
     else if (b.dataset.usun) { s.operacje = s.operacje.filter(o => o.id !== b.dataset.usun); L.dopasuj(s); zapisz(); render(); toast('Usunięto pozycję'); }
     else if (b.dataset.usunZob) { const z = s.zobowiazania.find(x => x.id === b.dataset.usunZob); if (confirm(`Usunąć umowę „${z.nazwa}” razem z harmonogramem?`)) { s.zobowiazania = s.zobowiazania.filter(x => x !== z); L.dopasuj(s); zapisz(); render(); } }

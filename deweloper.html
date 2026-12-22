@@ -544,8 +544,9 @@ function heartBtn(u){const on=favs.includes(u.id);return `<button type="button" 
 function render(){
   const list=U.filter(match).sort((x,y)=>{const a=x[sortK],b=y[sortK];return (a<b?-1:a>b?1:0)*(sortAsc?1:-1)});
   const n=list.length;$('found').textContent='Znaleziono: '+n+' '+(n===1?'mieszkanie':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'mieszkania':'mieszkań');
-  $('list').querySelector('tbody').innerHTML=n?list.map(u=>`<tr class="row" tabindex="0" data-id="${u.id}" onclick="openU('${u.id}')"><td><b>${u.id}</b><span class="mob">${pok(u.rooms)} · ${m2(u.area)} · ${u.floor===0?'parter':'piętro '+u.floor}</span><span class="ex">${u.extra}</span></td><td>${u.rooms}</td><td class="num">${m2(u.area)}</td><td>${u.floor===0?'parter':u.floor}</td><td class="num"><b>${u.status==='sold'?'—':zl(u.price)}</b><span class="mob st ${u.status}">${ST[u.status]}</span></td><td class="num">${u.status==='sold'?'—':zl(u.ppm)}</td><td><span class="st ${u.status}">${ST[u.status]}</span></td><td>${heartBtn(u)}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">Brak mieszkań dla tych filtrów – spróbuj poluzować kryteria.</td></tr>';
-  $('cards').innerHTML=n?list.map(u=>`<div class="ucard" tabindex="0" role="button" data-id="${u.id}" onclick="openU('${u.id}')"><b>${u.id}, ${u.rooms} pok., ${m2(u.area)}</b><span class="p num"><b>${u.status==='sold'?'sprzedane':zl(u.price)}</b></span><span class="m">${u.floor===0?'parter':'piętro '+u.floor}, ${u.extra}</span><span class="st ${u.status}">${ST[u.status]}</span>${heartBtn(u)}</div>`).join(''):'<div class="empty">Brak mieszkań dla tych filtrów.</div>';
+  const pusto=$('fFav').checked&&$('favCnt').textContent==='0'?'Nie masz jeszcze ulubionych. Kliknij serduszko przy mieszkaniu, a znajdziesz je tutaj.':'Brak mieszkań dla tych filtrów – spróbuj poluzować kryteria.';
+  $('list').querySelector('tbody').innerHTML=n?list.map(u=>`<tr class="row" tabindex="0" data-id="${u.id}" onclick="openU('${u.id}')"><td><b>${u.id}</b><span class="mob">${pok(u.rooms)} · ${m2(u.area)} · ${u.floor===0?'parter':'piętro '+u.floor}</span><span class="ex">${u.extra}</span></td><td>${u.rooms}</td><td class="num">${m2(u.area)}</td><td>${u.floor===0?'parter':u.floor}</td><td class="num"><b>${u.status==='sold'?'—':zl(u.price)}</b><span class="mob st ${u.status}">${ST[u.status]}</span></td><td class="num">${u.status==='sold'?'—':zl(u.ppm)}</td><td><span class="st ${u.status}">${ST[u.status]}</span></td><td>${heartBtn(u)}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">'+pusto+'</td></tr>';
+  $('cards').innerHTML=n?list.map(u=>`<div class="ucard" tabindex="0" role="button" data-id="${u.id}" onclick="openU('${u.id}')"><b>${u.id}, ${u.rooms} pok., ${m2(u.area)}</b><span class="p num"><b>${u.status==='sold'?'sprzedane':zl(u.price)}</b></span><span class="m">${u.floor===0?'parter':'piętro '+u.floor}, ${u.extra}</span><span class="st ${u.status}">${ST[u.status]}</span>${heartBtn(u)}</div>`).join(''):'<div class="empty">'+pusto+'</div>';
   facade(new Set(list.map(u=>u.id)));
 }
 document.querySelectorAll('#fRooms button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#fRooms button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');f.rooms=+b.dataset.v;render()});
@@ -555,8 +556,9 @@ document.querySelectorAll('#list th[data-k]').forEach(th=>{th.onclick=()=>{const
   document.querySelectorAll('#list th').forEach(x=>x.classList.remove('sorted','asc'));th.classList.add('sorted');if(sortAsc)th.classList.add('asc');render()};
   th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();th.click()}}});
 const goList=()=>$('mieszkania').scrollIntoView({behavior:RM.matches?'auto':'smooth'});
-$('favBtn').onclick=()=>{$('fFav').checked=true;$('fFree').checked=false;render();goList()};
-document.querySelectorAll('[data-floor]').forEach(b=>b.onclick=()=>{$('fFloor').value=b.dataset.floor;render();goList()});
+function resetF(){['fArea','fPrice','fFloor','fBld'].forEach(id=>$(id).value='');$('fFree').checked=true;$('fFav').checked=false;document.querySelector('#fRooms [data-v="0"]').click()}
+$('favBtn').onclick=()=>{resetF();$('fFav').checked=true;$('fFree').checked=false;render();goList()};
+document.querySelectorAll('[data-floor]').forEach(b=>b.onclick=()=>{resetF();$('fFloor').value=b.dataset.floor;render();goList()});
 // klawiatura: Enter/spacja na wierszu, karcie lub lokalu na elewacji otwiera kartę
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest&&e.target.closest('tr.row,.ucard,.unit');if(!t||e.target.closest('.heart'))return;e.preventDefault();openU(t.dataset.id)});
 // wiersz listy podświetla mieszkanie na elewacji obok
@@ -614,7 +616,8 @@ function roomsOf(u){
   const k=u.area;const R=[['Pokój dzienny z aneksem',k*0.38]];
   for(let i=1;i<u.rooms;i++)R.push([i===1?'Sypialnia':'Pokój',k*(0.32/(u.rooms-1))]);
   R.push(['Łazienka',k*0.09],['Przedpokój',k*0.11]);if(u.rooms>=3)R.push(['WC',k*0.03]);
-  const sum=R.reduce((a,r)=>a+r[1],0);return R.map(r=>[r[0],Math.round(r[1]/sum*k*10)/10]);
+  const sum=R.reduce((a,r)=>a+r[1],0);const o=R.map(r=>[r[0],Math.round(r[1]/sum*k*10)/10]);
+  o[0][1]=Math.round((k-o.slice(1).reduce((a,r)=>a+r[1],0))*10)/10;return o; // zaokrąglenia zbiera pokój dzienny, żeby suma równała się metrażowi
 }
 function planSvg(u){
   const R=roomsOf(u);const W=420,H=280,ink='#1f2622';let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rzut mieszkania ${u.id}"><rect x="6" y="6" width="${W-12}" height="${H-12}" fill="#fff" stroke="${ink}" stroke-width="7"/>`;

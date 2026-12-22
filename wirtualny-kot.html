@@ -135,7 +135,8 @@ const SAVE_KEY = 'wirtualny-kot-demo';
 const fresh = () => ({ food:80, energy:80, fun:70, health:100, mode:'idle', born:Date.now(), last:Date.now() });
 let S = load() || fresh();
 
-function load() { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); return s && typeof s.food === 'number' ? s : null; } catch (e) { return null; } }
+// miska i kłębek nie są zapisywane, więc po odświeżeniu kot nie wraca do jedzenia ani zabawy
+function load() { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (!s || typeof s.food !== 'number') return null; if (s.mode !== 'sleep') s.mode = 'idle'; return s; } catch (e) { return null; } }
 function save() { try { S.last = Date.now(); localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} }
 const clamp = v => Math.max(0, Math.min(100, v));
 
@@ -279,7 +280,7 @@ function drawBall(dt) {
 
 function effects(dt) {
   hearts = hearts.filter(h => (h.t += dt) < 1.5);
-  hearts.forEach(h => { ctx.globalAlpha = 1 - h.t / 1.5; ctx.fillStyle = '#ff5c9d'; const y = h.y - h.t * 60; ctx.beginPath(); ctx.arc(h.x - 6, y, 7, 0, Math.PI*2); ctx.arc(h.x + 6, y, 7, 0, Math.PI*2); ctx.moveTo(h.x - 13, y + 2); ctx.lineTo(h.x, y + 16); ctx.lineTo(h.x + 13, y + 2); ctx.fill(); ctx.globalAlpha = 1; });
+  hearts.forEach(h => { ctx.globalAlpha = 1 - h.t / 1.5; ctx.fillStyle = '#ff5c9d'; const y = h.y - h.t * 60; ctx.beginPath(); ctx.arc(h.x - 6, y, 7, 0, Math.PI*2); ctx.arc(h.x + 6, y, 7, 0, Math.PI*2); ctx.moveTo(h.x + 13, y + 2); ctx.lineTo(h.x, y + 16); ctx.lineTo(h.x - 13, y + 2); ctx.fill(); ctx.globalAlpha = 1; });
   if (S.mode === 'sleep') { zzz += dt; ctx.fillStyle = '#2b2f6b'; ctx.font = '800 28px "Bricolage Grotesque", Segoe UI, Arial'; for (let i = 0; i < 3; i++) { const p = (zzz * 0.5 + i / 3) % 1; ctx.globalAlpha = 1 - p; ctx.fillText('z', 110 + p * 40 + i * 6, 430 - p * 80); } ctx.globalAlpha = 1; }
 }
 
@@ -303,10 +304,11 @@ function frame(now) {
   if ((saveAcc += dt) > 5) { saveAcc = 0; save(); }
   requestAnimationFrame(frame);
 }
-// Postęp, gdy aplikacja była zamknięta (maks. 12 h, wolniej niż w trakcie gry)
+// Postęp, gdy aplikacja była zamknięta (maks. 6 h, wolniej niż w trakcie gry), minuta po minucie: zdrowie spada dopiero, gdy kot zgłodnieje
 (function offline() {
-  const mins = Math.min(720, (Date.now() - (S.last || Date.now())) / 60000);
-  if (mins > 1) { tick(mins * 60 * 0.15, true); if (mins > 5) say(`Nie było Cię ${Math.round(mins)} min. Mruczek tęsknił!`); }
+  const mins = (Date.now() - (S.last || Date.now())) / 60000;
+  for (let i = 1; i <= Math.min(360, mins); i++) tick(60 * 0.15, true);
+  if (mins > 5) say(`Nie było Cię ${mins < 90 ? Math.round(mins) + ' min.' : Math.round(mins / 60) + ' godz.'} Mruczek tęsknił!`);
 })();
 updateUI(); requestAnimationFrame(frame);
 window.addEventListener('beforeunload', save);

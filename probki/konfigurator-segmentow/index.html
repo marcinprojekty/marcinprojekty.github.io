@@ -3,144 +3,197 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Konfigurator segmentów</title>
+<title>Skarpa – ławka miejska z donicami na wymiar (projekt przykładowy)</title>
+<meta name="description" content="Konfigurator ławki miejskiej z donicami: segmenty o różnej wysokości, skosy, głębokość, rysunek w bryle z wymiarami i cena na bieżąco. Projekt przykładowy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23123f7c'/%3E%3Cpath d='M4 22v-6h7l5-7h7v13z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
+@font-face{font-family:"Big Shoulders";font-weight:100 900;font-display:swap;src:url(fonty/bigshoulders-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Big Shoulders";font-weight:100 900;font-display:swap;src:url(fonty/bigshoulders-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(fonty/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(fonty/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
 :root{
-  --bg:#f6f4f0; --card:#fff; --ink:#1d1d1b; --muted:#6b6860; --line:#e3dfd7;
-  --accent:#2f4a3a; --accent-ink:#fff; --wood:#d9c7a7; --wood-edge:#a88b5e;
-  --skos:#e9dcc4; --err:#b3261e; --err-bg:#fbeceb; --warn:#8a5a00; --warn-bg:#fdf4e1;
-  --radius:10px;
+  --bg:#eceeee; --card:#fff; --ink:#1c2023; --muted:#5a6268; --line:#d3d8da; --ramka:#8a9298;
+  --accent:#123f7c; --accent-ciemny:#0d2f5e; --err:#b3261e; --err-bg:#fbeceb; --warn:#7d5000; --warn-bg:#fdf4e1; --ok:#1f5d3c; --ok-bg:#e6f1ea;
+  --radius:6px; --big:"Big Shoulders","Arial Narrow",sans-serif;
 }
 *{box-sizing:border-box}
+html{scroll-padding:330px 0 110px}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-header.top{padding:20px 16px 8px;max-width:1180px;margin:0 auto}
-header.top h1{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
-header.top p{margin:0;color:var(--muted);font-size:14px}
-main{max-width:1180px;margin:0 auto;padding:8px 16px 24px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media(max-width:899px){.side{display:contents}#prev-card{order:-1;margin-top:0!important}#sum-card{order:1;margin-top:0!important}}
-@media(min-width:900px){main{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}.side{position:sticky;top:16px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-.card h2{font-size:15px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Onest,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,.tablica,.kasa b{font-family:var(--big)}
+.tablica{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:19px;letter-spacing:.05em;text-transform:uppercase;line-height:1;padding:7px 11px 8px;border-radius:5px;box-shadow:inset 0 0 0 1.5px var(--accent),inset 0 0 0 3px #fff}
+header.top{padding:18px 16px 16px;background:var(--card)}
+header.top h1{font-weight:800;font-size:clamp(34px,9.6vw,46px);line-height:.98;margin:12px 0 8px;text-wrap:balance}
+header.top p{margin:0;color:var(--muted);max-width:66ch}
+#stage{position:relative;background:#c9cbc7}
+#svgwrap{position:relative;height:300px;overflow:hidden}
+#svgwrap canvas,#svgwrap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#svgwrap .hint{position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:16px;text-align:center;font-size:15px;color:var(--ink)}
+@media(max-width:899px) and (min-height:700px){#stage{position:sticky;top:0;z-index:3;box-shadow:0 10px 18px -14px rgba(20,26,30,.7)}}
+main{max-width:1272px;margin:0 auto;padding:22px 16px 0}
+h2{font-weight:800;font-size:27px;line-height:1.05;margin:0}
+.glebokosc{display:grid;gap:12px;margin-bottom:26px}
+.depth-row{display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:4px 14px;align-items:center}
+.depth-row .ferr{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);cursor:grab}
+.lista-glowa{margin-bottom:12px;display:grid;gap:4px}
 label.f{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
-.inp{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
-.inp:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,74,58,.15)}
-.inp input{border:0;outline:0;font:inherit;padding:9px 10px;width:100%;min-width:0;background:transparent}
-.inp span{padding:0 10px;color:var(--muted);font-size:13px}
+.inp{display:flex;align-items:center;border:1px solid var(--ramka);border-radius:var(--radius);background:#fff;overflow:hidden}
+.inp:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(18,63,124,.2)}
+.inp input{border:0;outline:0;font:inherit;padding:10px 0 10px 10px;width:100%;min-width:0;background:transparent;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.inp input::-webkit-inner-spin-button{display:none}
+.inp span{padding:0 9px 0 4px;color:var(--muted);font-size:13px}
 .inp.bad{border-color:var(--err);background:var(--err-bg)}
-.ferr{color:var(--err);font-size:12.5px;margin-top:4px;min-height:0}
+.ferr{color:var(--err);font-size:12.5px;margin-top:4px}
 .ferr:empty{display:none}
-.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
-.depth-row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;max-width:260px}
+.hint{font-size:13.5px;color:var(--muted);margin:0}
 
 .seglist{list-style:none;margin:0;padding:0}
-.seg{border:1px solid var(--line);border-radius:var(--radius);padding:12px;background:#fcfbf9;transition:background .2s}
-.seg.flash{background:#eef3ef}
-.seg-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.num{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
-.seg-head strong{flex:1;font-size:15px}
-.icon{border:1px solid var(--line);background:#fff;border-radius:8px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;color:var(--ink);font-size:16px;padding:0}
-.icon:hover:not(:disabled){border-color:var(--ink)}
-.icon:disabled{opacity:.35;cursor:not-allowed}
-.icon.del:hover:not(:disabled){border-color:var(--err);color:var(--err)}
+.seg{border-radius:var(--radius);padding:12px;background:var(--card);box-shadow:0 1px 2px rgba(20,26,30,.12);transition:background .25s}
+.seg.flash{background:#dfe8f4}
+.seg-head{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.num{min-width:28px;height:28px;border-radius:4px;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 17px/1 var(--big);box-shadow:inset 0 0 0 1px var(--accent),inset 0 0 0 2px #fff;flex:none}
+.seg-head strong{flex:1;white-space:nowrap;font-size:15px;line-height:1.15;font-weight:600}
+.rodzaj{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.icon{border:0;background:transparent;border-radius:var(--radius);width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:var(--ink);font:inherit;font-size:17px;padding:0}
+.icon:hover:not(:disabled){background:var(--bg)}
+.icon:disabled{opacity:.3;cursor:not-allowed}
+.icon.del:hover:not(:disabled){color:var(--err)}
 .seg-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-.joint{margin:6px 0 6px 12px;padding:8px 12px;border-left:2px dashed var(--line);font-size:13.5px}
+.joint{margin:0 0 0 25px;padding:10px 0 10px 18px;border-left:2px solid var(--accent);font-size:13.5px}
 .joint .jrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .joint .info{color:var(--muted)}
-.joint label.chk{display:flex;align-items:center;gap:6px;cursor:pointer}
-.joint input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
-.joint .inp{width:130px}
-.joint .inp input{padding:6px 8px}
+.joint label.chk{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:32px}
+.joint input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.joint .skos-len{display:flex;align-items:center;gap:7px}
+.joint .skos-len label{color:var(--muted)}
+.joint .inp{width:104px}
+.joint .inp input{padding:7px 0 7px 9px}
+.joint.off{border-left-style:dotted}
 .joint.off .skos-len{display:none}
 
-.btn{font:inherit;border-radius:8px;padding:11px 16px;cursor:pointer;border:1px solid var(--ink);background:#fff;color:var(--ink);font-weight:500}
-.btn:hover{background:#f2f0ec}
-.btn:active{transform:scale(.98)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);width:100%;padding:14px 16px;font-size:16px}
-.btn.primary:hover{background:#243b2e}
-.btn.primary[aria-disabled=true]{background:#9aa69f;border-color:#9aa69f;cursor:not-allowed}
-.btn.add{width:100%;margin-top:12px;border-style:dashed}
+.btn{font:inherit;border-radius:var(--radius);padding:11px 16px;cursor:pointer;border:1px solid var(--ramka);background:#fff;color:var(--ink);font-weight:600;transition:transform .12s ease-out,background-color .15s}
+.btn:hover:not(:disabled){background:#f3f5f5}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;padding:13px 20px;white-space:nowrap}
+.btn.primary:hover{background:var(--accent-ciemny)}
+.btn.primary[aria-disabled=true]{background:#7f8b99;border-color:#7f8b99;cursor:not-allowed}
+.btn.add{width:100%;margin-top:12px;border-style:dashed;background:transparent}
+:is(button,input,a):focus-visible{outline:3px solid #e29a00;outline-offset:2px}
+.inp input:focus-visible{outline:0}
 
-.preview-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px}
-.badge{font-size:12.5px;background:#f0ede7;border-radius:999px;padding:3px 10px;color:var(--ink)}
-#svgwrap{width:100%;overflow:hidden}
-#svgwrap svg{display:block;width:100%;height:auto}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:8px}
-.legend i{display:inline-block;width:14px;height:10px;border:1px solid var(--wood-edge);vertical-align:-1px;margin-right:5px}
+.kasa{position:fixed;inset:auto 0 0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 20px -16px rgba(20,26,30,.7)}
+.kasa p{margin:0;line-height:1.2;font-size:13px;color:var(--muted)}
+.kasa b{display:block;font-weight:800;font-size:30px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kasa.zle b{font:600 15px/1.2 Onest,sans-serif;color:var(--err);white-space:normal}
 
-.msgs{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
-.msgs li{border-radius:8px;padding:8px 10px;font-size:13.5px}
+#sum-card{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+#sum-card h2{margin-bottom:14px}
+.msgs{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.msgs li{border-radius:var(--radius);padding:9px 12px;font-size:14px}
 .msgs li.e{background:var(--err-bg);color:var(--err)}
 .msgs li.w{background:var(--warn-bg);color:var(--warn)}
-.msgs li.ok{background:#edf4ef;color:var(--accent)}
-
-table.sum{width:100%;border-collapse:collapse;font-size:14px}
-table.sum td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.msgs li.ok{background:var(--ok-bg);color:var(--ok)}
+table.sum{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+table.sum td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 table.sum td:last-child{text-align:right;white-space:nowrap;padding-left:8px}
 table.sum tr.tot td{border-bottom:0;font-weight:700;font-size:18px;padding-top:12px}
-.sample{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:2px 6px;margin-bottom:8px}
-.meta{font-size:13px;color:var(--muted);margin:8px 0 14px}
+.sample{font-size:13px;font-weight:600;color:var(--warn);margin:0 0 6px}
+.meta{font-size:13px;color:var(--muted)}
 
-dialog{border:0;border-radius:12px;padding:0;width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
-dialog::backdrop{background:rgba(20,20,18,.45)}
-.dlg{padding:18px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 32px)}
-.dlg h3{margin:0;font-size:17px}
-.dlg p{margin:0;font-size:13.5px;color:var(--muted)}
-.dlg pre{margin:0;background:#1f2421;color:#e6efe8;border-radius:8px;padding:12px;font-size:12px;line-height:1.45;overflow:auto;flex:1;min-height:120px}
+dialog{border:0;border-radius:10px;padding:0;width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 32px);color:inherit}
+dialog::backdrop{background:rgba(16,20,24,.5)}
+dialog[open]{animation:wejscie .2s ease-out}
+@keyframes wejscie{from{opacity:0;transform:translateY(10px)}}
+.dlg{padding:20px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 32px)}
+.dlg h3{margin:0;font-size:25px;font-weight:800;line-height:1.05}
+.dlg p{margin:0;font-size:14px;color:var(--muted)}
+.dlg pre{margin:0;background:#1c2329;color:#e3ebf2;border-radius:var(--radius);padding:12px;font-size:12px;line-height:1.45;overflow:auto;flex:1;min-height:120px}
 .dlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-footer{max-width:1180px;margin:0 auto;padding:8px 16px 28px;font-size:12px;color:var(--muted)}
-@media(max-width:420px){.seg-fields{gap:8px}.joint{margin-left:4px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+footer{max-width:1272px;margin:0 auto;padding:26px 16px 110px;font-size:13px;color:var(--muted)}
+footer a{color:var(--accent)}
+
+@media(min-width:900px){
+  html{scroll-padding:calc(50vh + 16px) 0 24px}
+  header.top{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,46ch);gap:4px 22px;align-items:center;padding:16px max(16px,calc((100vw - 1240px)/2))}
+  header.top h1{font-size:clamp(30px,2.9vw,40px);margin:0}
+  header.top p{font-size:14px}
+  #svgwrap{height:clamp(340px,48vh,520px)}
+  .kasa{position:absolute;inset:18px max(16px,calc((100vw - 1240px)/2)) auto auto;flex-direction:column;align-items:stretch;border:0;border-radius:var(--radius);padding:14px 16px;box-shadow:0 10px 30px -14px rgba(20,26,30,.55)}
+  .kasa b{font-size:38px}
+  .kasa.zle{max-width:230px}
+  .glebokosc{grid-template-columns:minmax(0,1fr) 420px;align-items:end}
+  .segmenty{display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 0}
+  .segmenty .seglist{display:contents}
+  .li-seg{flex:0 0 248px}.li-laczenie{flex:0 0 150px;display:grid;align-items:center}
+  .seg{height:100%}
+  .joint{margin:0;padding:0 10px;border:0}
+  .joint .jrow{display:grid;gap:6px;justify-items:start}
+  .joint .inp{width:74px}
+  .icon{width:30px;height:36px}.icon.strz{width:36px;height:30px;margin:0 -3px;transform:rotate(-90deg)}
+  .btn.add{width:164px;margin:0 0 0 20px}
+  .podsuma{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 56px;align-items:start}
+  footer{padding-bottom:32px}
+}
+@media(min-width:900px) and (min-height:760px){#stage{position:sticky;top:0;z-index:3}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Zaprojektuj konstrukcję na wymiar</h1>
-  <p>Ustaw wspólną głębokość, dodaj segmenty i ich wymiary. Skosy między segmentami o różnej wysokości dopasowują się automatycznie.</p>
+  <span class="tablica">Ławnik</span>
+  <h1>Skarpa – ławka miejska z donicami na wymiar</h1>
+  <p>Na rynek, do parku albo przed szkołę. Segment do 550 mm to siedzisko, wyższy to donica. Skosy między nimi dopasowują się same.</p>
 </header>
 
-<main>
-  <div class="col">
-    <section class="card" aria-labelledby="h-par">
-      <h2 id="h-par">Głębokość konstrukcji</h2>
-      <div class="depth-row">
-        <label class="f" for="depth">Wspólna dla wszystkich segmentów</label>
-        <div class="inp" id="depth-box"><input id="depth" type="number" inputmode="numeric" step="10"><span>mm</span></div>
-        <div class="ferr" id="depth-err"></div>
-      </div>
-    </section>
+<section id="stage" aria-label="Rysunek i cena">
+  <div id="svgwrap" role="img" aria-label="Rysunek ławki"><canvas id="bryla"></canvas><div id="wymiary"></div></div>
+  <div class="kasa" id="kasa">
+    <p><b id="suma"></b><span id="suma-opis"></span></p>
+    <button class="btn primary" id="cart" type="button">Dodaj do koszyka</button>
+  </div>
+</section>
 
-    <section class="card" aria-labelledby="h-seg" style="margin-top:16px">
-      <h2 id="h-seg">Segmenty</h2>
+<main>
+  <section class="glebokosc" aria-labelledby="h-par">
+    <div>
+      <h2 id="h-par">Głębokość ławki</h2>
+      <p class="hint" id="depth-badge"></p>
+    </div>
+    <div class="depth-row">
+      <input type="range" id="depth-suwak" step="10" aria-label="Głębokość – suwak">
+      <div class="inp" id="depth-box"><input id="depth" type="number" inputmode="numeric" step="10" aria-label="Głębokość wspólna dla wszystkich segmentów"><span>mm</span></div>
+      <div class="ferr" id="depth-err"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-seg">
+    <div class="lista-glowa">
+      <h2 id="h-seg">Segmenty od lewej do prawej</h2>
+      <p class="hint" id="add-hint"></p>
+    </div>
+    <div class="segmenty">
       <ul class="seglist" id="list"></ul>
       <button class="btn add" id="add" type="button">+ Dodaj segment</button>
-      <div class="hint" id="add-hint"></div>
-    </section>
-  </div>
+    </div>
+  </section>
 
-  <div class="side">
-    <section class="card" id="prev-card" aria-labelledby="h-prev">
-      <div class="preview-head">
-        <h2 id="h-prev" style="margin:0">Podgląd z przodu</h2>
-        <span class="badge" id="depth-badge"></span>
-      </div>
-      <div id="svgwrap" role="img" aria-label="Podgląd 2D konstrukcji"></div>
-      <div class="legend"><span><i style="background:var(--wood)"></i>segment</span><span><i style="background:var(--skos)"></i>skos</span><span>wymiary w mm</span></div>
-    </section>
-
-    <section class="card" id="sum-card" aria-labelledby="h-sum" style="margin-top:16px">
-      <h2 id="h-sum">Podsumowanie</h2>
-      <ul class="msgs" id="msgs" aria-live="polite"></ul>
-      <span class="sample">Przykładowy cennik – tylko do prezentacji</span>
+  <section id="sum-card" aria-labelledby="h-sum">
+    <h2 id="h-sum">Podsumowanie</h2>
+    <div class="podsuma">
       <table class="sum" id="sum"></table>
-      <div class="meta" id="meta"></div>
-      <button class="btn primary" id="cart" type="button">Dodaj do koszyka</button>
-    </section>
-  </div>
+      <div>
+        <ul class="msgs" id="msgs" aria-live="polite"></ul>
+        <p class="sample">Przykładowy cennik – tylko do prezentacji</p>
+        <div class="meta" id="meta"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>Projekt przykładowy – Marcin</footer>
+<footer>Projekt przykładowy: Marcin · <a href="https://marcinprojekty.github.io/">marcinprojekty.github.io</a>. Marka Ławnik i ceny są wymyślone.</footer>
 
 <dialog id="dlg" aria-labelledby="dlg-t">
   <div class="dlg">
@@ -154,6 +207,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 28px;font-size:12px;color
   </div>
 </dialog>
 
+<script src="lawka.js"></script>
 <script>
 "use strict";
 /* ---------- Zasady (do ustalenia z klientem) ---------- */
@@ -265,14 +319,14 @@ function renderList() {
   const n = state.segments.length;
   list.innerHTML = "";
   state.segments.forEach((s, i) => {
-    const li = document.createElement("li");
+    const li = document.createElement("li"); li.className = "li-seg";
     li.innerHTML = `
       <div class="seg" data-id="${s.id}">
         <div class="seg-head">
           <span class="num">${i + 1}</span>
-          <strong>Segment ${i + 1}</strong>
-          <button class="icon" type="button" data-act="up" data-i="${i}" ${i === 0 ? "disabled" : ""} aria-label="Przesuń segment ${i + 1} w lewo" title="Przesuń w lewo">&#8593;</button>
-          <button class="icon" type="button" data-act="down" data-i="${i}" ${i === n - 1 ? "disabled" : ""} aria-label="Przesuń segment ${i + 1} w prawo" title="Przesuń w prawo">&#8595;</button>
+          <strong>Segment ${i + 1}<span class="rodzaj" id="rodzaj-${s.id}"></span></strong>
+          <button class="icon strz" type="button" data-act="up" data-i="${i}" ${i === 0 ? "disabled" : ""} aria-label="Przesuń segment ${i + 1} w lewo" title="Przesuń w lewo">&#8593;</button>
+          <button class="icon strz" type="button" data-act="down" data-i="${i}" ${i === n - 1 ? "disabled" : ""} aria-label="Przesuń segment ${i + 1} w prawo" title="Przesuń w prawo">&#8595;</button>
           <button class="icon del" type="button" data-act="del" data-i="${i}" ${n === 1 ? "disabled" : ""} aria-label="Usuń segment ${i + 1}" title="Usuń">&#10005;</button>
         </div>
         <div class="seg-fields">
@@ -291,14 +345,14 @@ function renderList() {
     list.appendChild(li);
     if (i < n - 1) {
       const j = state.joints[i];
-      const jl = document.createElement("li");
+      const jl = document.createElement("li"); jl.className = "li-laczenie";
       jl.innerHTML = `
         <div class="joint" id="joint-${i}">
           <div class="jrow">
             <span class="info" id="joint-${i}-info"></span>
             <label class="chk"><input type="checkbox" data-jk="skos" data-i="${i}" ${j.skos ? "checked" : ""}> skos</label>
-            <span class="skos-len" style="display:flex;align-items:center;gap:6px">
-              <label for="joint-${i}-len" style="color:var(--muted)">długość</label>
+            <span class="skos-len">
+              <label for="joint-${i}-len">długość</label>
               <span class="inp" id="joint-${i}-box"><input id="joint-${i}-len" data-jk="len" data-i="${i}" type="number" inputmode="numeric" step="10" value="${isNaN(j.len) ? "" : j.len}"><span>mm</span></span>
             </span>
           </div>
@@ -329,64 +383,105 @@ function updateJoints() {
   });
 }
 
-/* ---------- Widok: podgląd SVG ---------- */
-function renderSVG(v) {
-  const wrap = $("#svgwrap");
-  const W = Math.max(280, Math.round(wrap.clientWidth || 600));
-  const els = elements().filter(e => !isNaN(e.len) && e.len > 0);
-  const hs = els.flatMap(e => [e.hl, e.hr]).filter(h => !isNaN(h) && h > 0);
-  const total = els.reduce((a, e) => a + e.len, 0);
-  const maxH = hs.length ? Math.max(...hs) : 0;
-  if (!total || !maxH) { wrap.innerHTML = `<p class="hint">Uzupełnij wymiary, aby zobaczyć podgląd.</p>`; return; }
-
-  const padL = 12, padR = 12, padT = 26;
-  const drawMaxH = W < 500 ? 150 : 230;
-  const s = Math.min((W - padL - padR) / total, drawMaxH / maxH);
-  const usedW = total * s;
-  const x0 = padL + (W - padL - padR - usedW) / 2;
-  const base = padT + maxH * s;
-  const dimY1 = base + 18, dimY2 = base + 62;
-  const H = dimY2 + 16;
-  const fs = W < 500 ? 11 : 12;
-  const badSeg = id => v.field[`len-${id}`] || v.field[`h-${id}`];
-
-  let g = "", dims = "", x = x0;
-  els.forEach(e => {
-    const w = e.len * s, hl = (isNaN(e.hl) ? 0 : e.hl) * s, hr = (isNaN(e.hr) ? 0 : e.hr) * s;
-    const xm = x + w / 2;
-    if (e.type === "seg") {
-      const bad = badSeg(state.segments[e.i].id);
-      g += `<rect x="${x}" y="${base - hl}" width="${w}" height="${hl}" fill="var(--wood)" stroke="${bad ? "var(--err)" : "var(--wood-edge)"}" stroke-width="${bad ? 2 : 1}"/>`;
-      if (w > 22 && hl > 22) g += `<circle cx="${xm}" cy="${base - hl / 2}" r="10" fill="var(--accent)"/><text x="${xm}" y="${base - hl / 2 + 4}" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">${e.i + 1}</text>`;
-      g += `<text x="${xm}" y="${base - hl - 6}" text-anchor="middle" font-size="${fs}" fill="var(--ink)">${w > 26 ? "h " : ""}${fmt(e.hl)}</text>`;
-    } else {
-      const bad = v.field[`joint-${e.i}`];
-      g += `<polygon points="${x},${base} ${x},${base - hl} ${x + w},${base - hr} ${x + w},${base}" fill="url(#hatch)" stroke="${bad ? "var(--err)" : "var(--wood-edge)"}" stroke-width="${bad ? 2 : 1}"/>`;
+/* ---------- Widok: ławka w bryle (lawka.js) i wymiary w SVG ---------- */
+/* Rozsuwa opisy w jednym rzędzie tak, żeby na siebie nie nachodziły, możliwie blisko swoich miejsc (c – środek, w – szerokość). */
+function rozsun(opisy, lewy, prawy) {
+  const grupy = [];
+  let przed = 0;
+  opisy.forEach(o => {
+    grupy.push({suma: o.c - przed - o.w / 2, n: 1}); przed += o.w;
+    while (grupy.length > 1) {
+      const b = grupy.at(-1), a = grupy.at(-2);
+      if (a.suma / a.n <= b.suma / b.n) break;
+      a.suma += b.suma; a.n += b.n; grupy.pop();
     }
-    // wymiar długości elementu
-    const label = fmt(e.len), tw = label.length * fs * 0.6 + 6;
-    const col = e.type === "skos" ? "var(--warn)" : "var(--ink)";
-    dims += `<line x1="${x}" y1="${base + 4}" x2="${x}" y2="${dimY1 + 6}" stroke="var(--muted)" stroke-width=".7"/>`;
-    dims += `<line x1="${x}" y1="${dimY1}" x2="${x + w}" y2="${dimY1}" stroke="var(--muted)" stroke-width=".7"/>`;
-    if (w >= tw) dims += `<text x="${xm}" y="${dimY1 - 4}" text-anchor="middle" font-size="${fs}" fill="${col}">${label}</text>`;
-    else dims += `<text x="${xm + 3}" y="${dimY1 + 6}" text-anchor="end" font-size="${fs - 1}" fill="${col}" transform="rotate(-90 ${xm + 3} ${dimY1 + 6})" dy="0">${label}</text>`;
-    x += w;
   });
-  dims += `<line x1="${x}" y1="${base + 4}" x2="${x}" y2="${dimY2 + 6}" stroke="var(--muted)" stroke-width=".7"/>`;
-  dims += `<line x1="${x0}" y1="${dimY1 + 6}" x2="${x0}" y2="${dimY2 + 6}" stroke="var(--muted)" stroke-width=".7"/>`;
-  dims += `<line x1="${x0}" y1="${dimY2}" x2="${x}" y2="${dimY2}" stroke="var(--ink)" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
-  dims += `<text x="${x0 + usedW / 2}" y="${dimY2 - 5}" text-anchor="middle" font-size="${fs + 1}" font-weight="600" fill="var(--ink)">razem ${fmt(total)} mm</text>`;
+  const start = grupy.flatMap(g => Array(g.n).fill(Math.max(lewy, Math.min(prawy - przed, g.suma / g.n))));
+  let x = 0;
+  return opisy.map((o, i) => { const srodek = start[i] + x + o.w / 2; x += o.w; return srodek; });
+}
 
-  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
-    <defs>
-      <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <rect width="6" height="6" fill="var(--skos)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--wood-edge)" stroke-width="1" opacity=".5"/>
-      </pattern>
-      <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker>
-    </defs>
-    <line x1="${x0 - 8}" y1="${base}" x2="${x0 + usedW + 8}" y2="${base}" stroke="var(--ink)" stroke-width="1.2"/>
-    ${g}${dims}
-  </svg>`;
+let widok = null, ruch = 0;
+const bezRuchu = matchMedia("(prefers-reduced-motion: reduce)");
+function renderSVG(v) {
+  cancelAnimationFrame(ruch);
+  const wrap = $("#svgwrap"), W = wrap.clientWidth, H = wrap.clientHeight, waski = getComputedStyle($("#kasa")).position === "fixed";
+  const gleb = inRange(state.depth, LIM.depth) ? state.depth : Math.min(LIM.depth[1], Math.max(LIM.depth[0], state.depth || 450));
+  const els = elements().filter(e => e.len > 0 && e.hl > 0 && e.hr > 0).map(e => e.type === "seg" ? {...e, id: state.segments[e.i].id} : e);
+  const total = els.reduce((a, e) => a + e.len, 0);
+  $("#bryla").hidden = !total;
+  if (!total) { widok = null; $("#wymiary").innerHTML = `<p class="hint">Uzupełnij wymiary, aby zobaczyć ławkę.</p>`; return; }
+
+  const g = Lawka.gabaryt(els, total, gleb), pad = waski ? {l: 14, r: 46, t: 42, b: total > 6000 ? 80 : 68} : {l: 60, r: W - $("#kasa").offsetLeft + 56, t: 46, b: 70};   // z prawej miejsce na cenę i opis głębokości
+  const skala = Math.min((W - pad.l - pad.r) / g.szer, (H - pad.t - pad.b) / (g.nad + g.spad), .34);
+  const cel = {s: skala, x0: pad.l + (W - pad.l - pad.r - g.szer * skala) / 2, y0: pad.t + g.nad * skala + (H - pad.t - pad.b - (g.nad + g.spad) * skala) * .6};
+  const klatka = w => { widok = w; Lawka.rysuj($("#bryla"), els, gleb, w); $("#wymiary").innerHTML = wymiary(els, total, gleb, g, w, W, H, waski, v); };
+  const od = widok, t0 = performance.now();
+  if (!od || bezRuchu.matches || document.hidden || Math.abs(od.s - cel.s) + Math.abs(od.x0 - cel.x0) + Math.abs(od.y0 - cel.y0) < .5) return klatka(cel);
+  const krok = t => { const p = Math.max(0, Math.min(1, (t - t0) / 240)), e = 1 - (1 - p) ** 3; klatka({s: od.s + (cel.s - od.s) * e, x0: od.x0 + (cel.x0 - od.x0) * e, y0: od.y0 + (cel.y0 - od.y0) * e}); if (p < 1) ruch = requestAnimationFrame(krok); };
+  krok(t0);
+}
+
+function wymiary(els, total, gleb, g, w, W, H, waski, v) {
+  const P = Lawka.rzut(w), m = Lawka.NACHYL, kat = Math.atan(m) * 180 / Math.PI, fs = waski ? 11 : 13;
+  const dol = x => w.y0 + (x - w.x0) * m;                      // przednia dolna krawędź ławki na ekranie
+  const szer = (t, f = fs) => t.length * f * .62;
+  const linia = (a, b, kl = "") => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${kl}/>`;
+  let out = "", x = 0;
+  const seg = [], dlug = [];
+  els.forEach(e => {
+    const srodek = P(x + e.len / 2, 0, 0)[0];
+    if (e.type === "seg") seg.push({c: srodek, h: e.hl, n: e.i + 1, gora: P(x + e.len / 2, e.hl, 0)[1], nad: (gleb * .43 + (Lawka.donica(e) ? 620 : 60)) * w.s + 8});
+    dlug.push({c: srodek, t: fmt(e.len), skos: e.type === "skos", a: P(x, 0, 0)[0], b: P(x + e.len, 0, 0)[0]});
+    const zle = e.type === "seg" ? v.field[`len-${e.id}`] || v.field[`h-${e.id}`] : v.field[`joint-${e.i}`];
+    if (zle) out += `<polygon points="${[[x, 0], [x + e.len, 0], [x + e.len, e.hr], [x, e.hl]].map(([a, b]) => P(a, b, 0).join()).join(" ")}" fill="rgba(179,38,30,.28)" stroke="var(--err)" stroke-width="2.5"/>`;
+    x += e.len;
+  });
+
+  // wysokości: tabliczka z numerem i opis nad ławką, kreska prowadzi do krawędzi segmentu
+  const pelne = seg.map(s => `h ${fmt(s.h)}`), zapas = 8;
+  const miesci = seg.reduce((a, s, i) => a + Math.max(22, szer(pelne[i])) + zapas, 0) < W - 12;
+  const op = seg.map((s, i) => { const t = miesci ? pelne[i] : fmt(s.h); return {...s, t, w: Math.max(22, szer(t)) + zapas}; });
+  const miejsca = rozsun(op, 4, W - 4), wprost = miejsca.every((c, i) => Math.abs(c - op[i].c) < 1), H1 = g.nad * w.s + (wprost ? 8 : 26);   // jest miejsce: opis tuż nad swoim segmentem
+  miejsca.forEach((c, i) => {
+    const s = op[i], y = wprost ? s.gora - s.nad : dol(c) - H1;
+    out += `<path d="M${c} ${y + 3}${wprost ? "" : `L${s.c} ${dol(s.c) - H1 + 24}`}V${s.gora}" fill="none" stroke="var(--ink)" stroke-width="1" stroke-opacity=".7"/><circle cx="${s.c}" cy="${s.gora}" r="2.6" fill="#fff" stroke="var(--ink)"/>`;
+    out += `<g class="wys"><rect x="${c - 9}" y="${y - 33}" width="18" height="18" rx="3" fill="var(--accent)"/><text x="${c}" y="${y - 19.5}" text-anchor="middle" class="nr">${s.n}</text><text x="${c}" y="${y - 2}" text-anchor="middle" class="opis">${s.t}</text></g>`;
+  });
+
+  // długości pod ławką
+  const d1 = waski ? 15 : 18, lezace = rozsun(dlug.map(d => ({c: d.c, w: szer(d.t) + 6})), 4, W - 4);
+  const poziomo = lezace.at(-1) < W - 4 && lezace.every((c, i) => Math.abs(c - dlug[i].c) < 14);   // ciasno: opisy długości stają pionowo
+  const nizej = d1 + (poziomo ? fs + 28 : fs * .62 * 4 + 25);
+  const pd = (sx, d) => [sx, dol(sx) + d];
+  out += linia(pd(dlug[0].a, d1), pd(dlug.at(-1).b, d1), 'class="kr"');
+  dlug.forEach(d => out += linia(pd(d.a, d1 - 5), pd(d.a, d1 + 5), 'class="kr"'));
+  out += linia(pd(dlug.at(-1).b, d1 - 5), pd(dlug.at(-1).b, d1 + 5), 'class="kr"');
+  const od = dlug.map(d => ({...d, w: poziomo ? szer(d.t) + 6 : fs + 2}));
+  rozsun(od, 4, W - 4).forEach((c, i) => {
+    const d = od[i], [px, py] = pd(c, d1 + 5);
+    if (Math.abs(c - d.c) > 3) out += linia(pd(d.c, d1), [px, py + 1], 'class="kr"');
+    out += poziomo ? `<text class="opis dl${d.skos ? " sk" : ""}" x="${px}" y="${py + fs}" text-anchor="middle" transform="rotate(${kat} ${px} ${py + fs})">${d.t}</text>`
+      : `<text class="opis dl${d.skos ? " sk" : ""}" x="${px}" y="${py + 3}" text-anchor="end" dominant-baseline="central" transform="rotate(-90 ${px} ${py + 3})">${d.t}</text>`;
+  });
+  const [a, b] = [pd(dlug[0].a, nizej), pd(dlug.at(-1).b, nizej)], s0 = (a[0] + b[0]) / 2, razem = `razem ${fmt(total)} mm`, pol = szer(razem, fs + 1) / 2 + 8;
+  out += linia(a, pd(s0 - pol, nizej), 'class="kr gr"') + linia(pd(s0 + pol, nizej), b, 'class="kr gr"') + linia(pd(a[0], nizej - 5), pd(a[0], nizej + 5), 'class="kr gr"') + linia(pd(b[0], nizej - 5), pd(b[0], nizej + 5), 'class="kr gr"');
+  out += `<text class="opis razem" x="${s0}" y="${dol(s0) + nizej + 4}" text-anchor="middle" transform="rotate(${kat} ${s0} ${dol(s0) + nizej + 4})">${razem}</text>`;
+
+  // głębokość przy prawym boku
+  const o = 12 / w.s, q0 = P(total + o, 0, 0), q1 = P(total + o, 0, gleb), t0 = P(total + o * .5, 0, 0), t1 = P(total + o * 1.5, 0, 0), dx = t1[0] - t0[0], dy = t1[1] - t0[1];
+  out += linia(q0, q1, 'class="kr gr"') + linia([q0[0] - dx / 2, q0[1] - dy / 2], [q0[0] + dx / 2, q0[1] + dy / 2], 'class="kr gr"') + linia([q1[0] - dx / 2, q1[1] - dy / 2], [q1[0] + dx / 2, q1[1] + dy / 2], 'class="kr gr"');
+  out += `<text class="opis gl" x="${(q0[0] + q1[0]) / 2 + 7}" y="${(q0[1] + q1[1]) / 2 + 6}">${waski ? "" : "głęb. "}${fmt(gleb)}</text>`;
+
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><style>.opis{font:600 ${fs}px Onest,sans-serif;fill:var(--ink);paint-order:stroke;stroke:rgba(240,241,238,.92);stroke-width:3px;stroke-linejoin:round}.sk{fill:var(--warn)}.razem{font-size:${fs + 1}px}.nr{font:800 14px var(--big);fill:#fff}.kr{stroke:var(--ink);stroke-width:1;stroke-opacity:.75}.gr{stroke-width:1.4;stroke-opacity:1}</style>${out}</svg>`;
+}
+
+/* Cena przewija się do nowej wartości; kolejna zmiana rusza z liczby, którą widać. */
+let widac = 0, licznik = 0;
+function przewin(cel) {
+  const od = widac, t0 = performance.now(); cancelAnimationFrame(licznik);
+  const krok = t => { const p = bezRuchu.matches || document.hidden ? 1 : Math.max(0, Math.min(1, (t - t0) / 260)); widac = p < 1 ? od + (cel - od) * (1 - (1 - p) ** 3) : cel; $("#suma").textContent = zl(widac); if (p < 1) licznik = requestAnimationFrame(krok); };
+  krok(t0);
 }
 
 /* ---------- Widok: podsumowanie ---------- */
@@ -395,7 +490,7 @@ function update() {
   const v = validate();
 
   // błędy przy polach
-  document.querySelectorAll(".ferr").forEach(el => { if (el.id !== "add-hint") el.textContent = ""; });
+  document.querySelectorAll(".ferr").forEach(el => el.textContent = "");
   document.querySelectorAll(".inp.bad").forEach(el => el.classList.remove("bad"));
   Object.entries(v.field).forEach(([k, msg]) => {
     const err = document.getElementById(`${k}-err`), box = document.getElementById(`${k}-box`);
@@ -403,7 +498,9 @@ function update() {
     if (box) box.classList.add("bad");
   });
 
-  $("#depth-badge").textContent = `głębokość ${isNaN(state.depth) ? "–" : fmt(state.depth)} mm (wspólna)`;
+  $("#depth-badge").textContent = `Wspólna dla wszystkich segmentów, od ${LIM.depth[0]} do ${LIM.depth[1]} mm.`;
+  state.segments.forEach(s => document.getElementById(`rodzaj-${s.id}`).textContent = isNaN(s.h) ? "" : s.h > Lawka.DONICA_OD ? "donica" : "siedzisko");
+  $("#svgwrap").setAttribute("aria-label", `Rysunek ławki: segmenty ${state.segments.map(s => `${s.len} × ${s.h}`).join(", ")} mm, głębokość ${state.depth} mm, razem ${v.total} mm`);
   renderSVG(v);
 
   const msgs = $("#msgs");
@@ -428,6 +525,9 @@ function update() {
   const cart = $("#cart");
   cart.setAttribute("aria-disabled", v.errs.length ? "true" : "false");
   cart.dataset.price = sum.toFixed(2);
+  $("#kasa").classList.toggle("zle", !!v.errs.length);
+  if (v.errs.length) { cancelAnimationFrame(licznik); $("#suma").textContent = "Popraw zaznaczone wymiary"; } else przewin(sum);
+  $("#suma-opis").textContent = v.errs.length ? "" : "brutto, cennik przykładowy";
   return v;
 }
 
@@ -466,8 +566,11 @@ function cartPayload() {
 }
 
 /* ---------- Zdarzenia ---------- */
-$("#depth").value = state.depth;
-$("#depth").addEventListener("input", e => { state.depth = num(e.target.value); update(); });
+const suwak = $("#depth-suwak");
+[suwak.min, suwak.max] = LIM.depth;
+$("#depth").value = suwak.value = state.depth;
+$("#depth").addEventListener("input", e => { state.depth = num(e.target.value); if (!isNaN(state.depth)) suwak.value = state.depth; update(); });
+suwak.addEventListener("input", () => { $("#depth").value = suwak.value; state.depth = +suwak.value; update(); });
 
 $("#list").addEventListener("input", e => {
   const t = e.target, i = +t.dataset.i;
@@ -518,7 +621,7 @@ $("#add").addEventListener("click", () => {
 const dlg = $("#dlg");
 $("#cart").addEventListener("click", () => {
   const v = update();
-  if (v.errs.length) { $("#msgs").scrollIntoView({behavior: "smooth", block: "center"}); return; }
+  if (v.errs.length) { (document.querySelector(".inp.bad input") || $("#msgs")).scrollIntoView({behavior: bezRuchu.matches ? "auto" : "smooth", block: "center"}); return; }
   $("#json").textContent = JSON.stringify(cartPayload(), null, 2);
   dlg.showModal();
 });
@@ -534,6 +637,7 @@ let rt;
 window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(update, 80); });
 
 renderList();
+document.fonts?.ready.then(update);
 </script>
 </body>
 </html>

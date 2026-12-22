@@ -288,7 +288,7 @@ legend{font:700 1.02rem/1.2 var(--fd);margin-bottom:10px;padding:0}
 .przyklad b{font-variant-numeric:tabular-nums}
 #panel h2{font-size:1.5rem;margin-top:40px}
 #panel fieldset{margin-top:20px;max-width:640px}
-#panel .chipy{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+#panel .chipy{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 .panel-akcje{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
 
 /* oferta */
@@ -381,6 +381,8 @@ legend{font:700 1.02rem/1.2 var(--fd);margin-bottom:10px;padding:0}
   .kartka{box-shadow:none;max-width:none;margin:0;padding:0;font-size:10.5pt}
   .k-uklad{grid-template-columns:1.1fr 1fr}
   .k-uklad img{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kartka h1{margin-top:16px}.k-uklad{margin-top:14px}.k-tab,.k-war{margin-top:16px}.k-stopka{margin-top:16px;padding-top:10px}
+  .k-spec div,.k-tab th,.k-tab td{padding-block:6px}
 }
 </style>
 </head>
@@ -1023,6 +1025,7 @@ napraw(); rysujOpcje(); odswiez(); ekran();
   function odrysuj(v) { if (v) v.brudny = true; else widoki.forEach(x => x.brudny = true); if (!raf) raf = requestAnimationFrame(klatka); }
   function klatka(czas) {                        // rysujemy tylko wtedy, gdy coś się zmieniło
     raf = 0;
+    if (tw.size) for (const v of widoki) v.brudny = true;   // każda klatka ruchu zmienia wspólny model
     for (const [k, a] of tw) { const t = Math.min(1, Math.max(0, (czas - a.t0) / a.czas)); a.ustaw(a.od + (a.na - a.od) * wolno(t)); if (t >= 1) tw.delete(k); }
     for (const v of widoki) if (v.brudny && v.widac) rysuj(v);
     if (tw.size && !raf) raf = requestAnimationFrame(klatka);

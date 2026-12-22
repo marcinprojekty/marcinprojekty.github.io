@@ -3,76 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#0b1026">
+<meta name="theme-color" content="#10232A">
 <title>Orbita – prototyp gry 2D</title>
+<link rel="preload" href="fonty/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* Kierunek: plakat o kosmosie drukowany kilkoma farbami. Noc w kolorze atramentu, papierowa etykieta,
+     jeden mocny kolor (ogień) dla przycisku i meteorów, miód dla iskier. Płaskie plamy, ostry cień, światło z lewej góry. */
+  @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonty/barlow-condensed-500-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2212; }
+  @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonty/barlow-condensed-500-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F; }
+  @font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("fonty/barlow-condensed-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2212; }
+  @font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("fonty/barlow-condensed-700-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F; }
   :root {
-    --bg: #0b1026;
-    --panel: rgba(14, 20, 48, 0.86);
-    --line: rgba(255, 255, 255, 0.12);
-    --text: #eef1ff;
-    --muted: #9aa3c7;
-    --accent: #ffc857;
-    --danger: #ff6b6b;
+    --noc: #10232A;
+    --papier: #EDE7D6;
+    --tusz: #14292F;
+    --tusz2: #4C5E60;
+    --ogien: #D9471F;
+    --ogien-cien: #8E2A10;
+    --miod: #F0B432;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html, body {
-    margin: 0; height: 100%; background: var(--bg); color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0; height: 100%; background: var(--noc); color: var(--papier);
+    font: 500 18px/1.35 "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
     overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
-  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #wrap { position: fixed; inset: 0; }
   canvas { display: block; }
   #hud {
-    position: absolute; top: max(12px, env(safe-area-inset-top)); left: 0; right: 0;
-    display: flex; justify-content: space-between; padding: 0 16px; pointer-events: none;
+    position: absolute; top: max(12px, env(safe-area-inset-top)); left: 50%; width: 100%; max-width: 560px; transform: translateX(-50%);
+    display: flex; justify-content: space-between; padding: 0 18px; pointer-events: none;
     font-variant-numeric: tabular-nums;
   }
-  #hud .big { font-size: 28px; font-weight: 700; }
-  #hud .small { font-size: 12px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  #hud .big { font-size: 44px; font-weight: 700; line-height: .95; }
+  #hud .small { font-size: 16px; color: #B9C4BF; }
+  #hud .rek .big { font-size: 28px; line-height: 1.1; color: #B9C4BF; }
   #pauseBtn {
-    pointer-events: auto; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line);
-    background: rgba(255,255,255,.06); color: var(--text); font-size: 16px; cursor: pointer;
+    pointer-events: auto; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--papier);
+    background: var(--noc); color: var(--papier); cursor: pointer; padding: 0; display: grid; place-items: center;
   }
-  #fps { position: absolute; bottom: max(8px, env(safe-area-inset-bottom)); right: 10px; font-size: 11px; color: var(--muted); pointer-events: none; font-variant-numeric: tabular-nums; }
+  #pauseBtn:active { background: var(--papier); color: var(--noc); }
+  #fps { position: absolute; bottom: max(8px, env(safe-area-inset-bottom)); right: 12px; font-size: 13px; color: #8FA09E; pointer-events: none; font-variant-numeric: tabular-nums; }
+
   .overlay {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    padding: 16px; background: rgba(6, 9, 24, 0.55); backdrop-filter: blur(3px);
+    padding: 16px; background: rgba(8, 20, 25, .66);
     opacity: 0; pointer-events: none; transition: opacity .2s ease-out;
   }
   .overlay.on { opacity: 1; pointer-events: auto; }
+  /* papierowa etykieta z ramką z tuszu, jak na pudełku zapałek */
   .card {
-    width: 100%; max-width: 380px; max-height: 100%; overflow-y: auto; touch-action: pan-y;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 24px 20px 18px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.45); transform: translateY(8px) scale(.98); transition: transform .22s ease-out;
+    position: relative; width: 100%; max-width: 380px; max-height: 100%; overflow-y: auto; touch-action: pan-y;
+    background: var(--papier); color: var(--tusz); border-radius: 4px; padding: 24px 24px 18px;
+    outline: 2px solid var(--tusz); outline-offset: -9px;
+    transform: translateY(14px); transition: transform .24s cubic-bezier(.2, .8, .3, 1);
   }
   .overlay.on .card { transform: none; }
-  h1 { margin: 0 0 4px; font-size: 34px; letter-spacing: .02em; }
-  h1 span { color: var(--accent); }
-  h2 { margin: 0 0 6px; font-size: 26px; }
-  p { margin: 0 0 14px; color: var(--muted); line-height: 1.45; font-size: 15px; }
+  h1 { margin: 0; }
+  h1 svg { display: block; width: 100%; height: auto; overflow: visible; }
+  h2 { margin: 0 0 2px; font-size: 40px; line-height: 1; font-weight: 700; }
+  p { margin: 0 0 14px; }
   .btn {
-    display: block; width: 100%; min-height: 52px; border: 0; border-radius: 14px; cursor: pointer;
-    background: var(--accent); color: #241a00; font-size: 18px; font-weight: 700; margin: 6px 0 10px;
-    box-shadow: 0 6px 0 #c7962c; transition: transform .08s ease-out, box-shadow .08s ease-out;
+    display: block; width: 100%; min-height: 58px; border: 0; border-radius: 4px; cursor: pointer;
+    background: var(--ogien); color: #FFF9EC; font: 700 26px/1 "Barlow Condensed", "Arial Narrow", sans-serif; margin: 4px 0 13px;
+    box-shadow: 0 6px 0 var(--ogien-cien); transition: transform .08s ease-out, box-shadow .08s ease-out;
   }
-  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c7962c; }
-  .ghost { background: transparent; color: var(--text); border: 1px solid var(--line); box-shadow: none; font-size: 15px; min-height: 44px; font-weight: 600; }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ogien-cien); }
+  @media (hover: hover) { .btn:hover { background: #E4522A; } .ghost:hover { background: rgba(20, 41, 47, .08); } }
+  .btn:focus-visible, #pauseBtn:focus-visible, summary:focus-visible { outline: 3px solid var(--miod); outline-offset: 3px; }
+  .ghost, .ghost:hover { background: transparent; color: var(--tusz); box-shadow: none; font-size: 20px; min-height: 44px; margin: 0; }
   .ghost:active { transform: translateY(1px); box-shadow: none; }
-  .how { font-size: 14px; color: var(--text); margin: 0 0 14px; padding-left: 18px; line-height: 1.5; }
-  .stats { display: flex; gap: 10px; margin: 4px 0 14px; }
-  .stat { flex: 1; border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-align: center; }
-  .stat b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
-  .stat small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
-  .new { color: var(--accent); font-weight: 700; font-size: 14px; min-height: 20px; margin-bottom: 6px; text-align: center; }
-  details { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
-  summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 6px 0; }
-  details ul { margin: 8px 0 4px; padding-left: 18px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
-  details li { margin-bottom: 6px; }
-  details li b { color: var(--text); font-weight: 600; }
-  .foot { margin-top: 12px; font-size: 11.5px; color: var(--muted); text-align: center; }
+  .how { margin: 0 0 14px; color: var(--tusz2); }
+  @media (pointer: coarse) { .mysz { display: none; } }
+  @media (pointer: fine) { .palec { display: none; } }
+  .art { display: block; width: calc(100% + 30px); height: 150px; margin: -15px -15px 16px; border-radius: 2px; }
+  .wynik { font-size: 104px; line-height: .82; font-weight: 700; margin: 8px 0 8px -3px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .new { min-height: 25px; margin-bottom: 14px; }
+  .new.tak { font-weight: 700; font-size: 24px; line-height: 25px; color: var(--ogien); }
+  details { margin-top: 2px; }
+  summary { cursor: pointer; font-weight: 700; padding: 9px 0; }
+  details ul { margin: 2px 0 6px; padding-left: 18px; font-size: 17px; color: var(--tusz2); }
+  details li { margin-bottom: 7px; }
+  details li b { color: var(--tusz); font-weight: 700; }
+  .foot { font-size: 15px; color: var(--tusz2); }
+
+  /* Ekran startu: tytuł na niebie, planeta pośrodku, etykieta na dole (na szerokim ekranie z lewej) */
+  #startScreen { background: none; padding: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); overflow: hidden; }
+  #scena { align-self: stretch; }
+  #startScreen h1 { padding: max(30px, env(safe-area-inset-top)) 28px 0; width: 100%; max-width: 480px; margin: 0 auto; }
+  #startScreen .card { max-width: none; border-radius: 0; padding: 22px 26px max(16px, env(safe-area-inset-bottom)); max-height: 72vh; }
+  #startScreen .new { min-height: 0; margin: 0 0 2px; }
+  @media (min-aspect-ratio: 1/1) {
+    #startScreen { grid-template: max-content max-content / min(38vw, 500px); align-content: safe center; justify-content: start; gap: 44px; padding: 28px 0 28px clamp(28px, 7vw, 110px); overflow-y: auto; touch-action: pan-y; }
+    #startScreen h1 { padding: 0; margin: 0; max-width: none; }
+    #startScreen .card { max-width: 400px; border-radius: 4px; padding: 26px 28px 18px; max-height: none; }
+    #scena { position: absolute; inset: 28px 0 28px 45%; }
+  }
+  @media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+    #startScreen { gap: 14px; padding-block: 16px; }
+    #startScreen h1 { max-width: 205px; }
+    #startScreen .card { padding-top: 18px; }
+    #startScreen .how { margin-bottom: 4px; }
+    .art { display: none; }
+    .wynik { font-size: 72px; }
+  }
+  @media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+    #startScreen h1 { padding-top: 20px; max-width: 330px; }
+    #startScreen .card { padding-top: 18px; }
+  }
   @media (prefers-reduced-motion: reduce) { .overlay, .card { transition: none; } }
 </style>
 </head>
@@ -81,23 +121,38 @@
   <canvas id="c" aria-label="Plansza gry Orbita"></canvas>
 
   <div id="hud" hidden>
-    <div><div class="small">Wynik</div><div class="big" id="score">0</div></div>
-    <button id="pauseBtn" aria-label="Pauza">❚❚</button>
-    <div style="text-align:right"><div class="small">Rekord</div><div class="big" id="best">0</div></div>
+    <div><div class="big" id="score">0</div><div class="small">wynik</div></div>
+    <button id="pauseBtn" aria-label="Pauza"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M3 1h4v16H3zM11 1h4v16h-4z"/></svg></button>
+    <div class="rek" style="text-align:right"><div class="big" id="best">0</div><div class="small">rekord</div></div>
   </div>
   <div id="fps"></div>
 
   <!-- Ekran startu -->
   <div class="overlay on" id="startScreen">
+    <h1 aria-label="Orbita">
+      <svg viewBox="-8 -10 596 128" aria-hidden="true">
+        <g fill="#EDE7D6">
+          <path fill-rule="evenodd" d="M132 0h52a34 34 0 0 1 14 65l24 43h-30l-21-39h-13v39h-26zM158 22v26h24a13 13 0 0 0 0-26z"/>
+          <path fill-rule="evenodd" d="M236 0h54a30 30 0 0 1 17 53 31 31 0 0 1-14 55h-57zM262 21v22h25a11 11 0 0 0 0-22zM262 63v24h28a12 12 0 0 0 0-24z"/>
+          <path d="M344 0h26v108h-26zM386 0h88v23h-31v85h-26V23h-31z"/>
+          <path d="M456 108 497 0h29l41 108h-28L511.5 33 484 108z"/>
+        </g>
+        <path fill="#F0B432" d="M511.5 74q3 14 17 17-14 3-17 17-3-14-17-17 14-3 17-17z"/>
+        <!-- O jest planetą -->
+        <clipPath id="o"><circle cx="54" cy="54" r="54"/></clipPath>
+        <g clip-path="url(#o)">
+          <path fill="#D9471F" d="M0 0h108v108H0z"/>
+          <path fill="#F0B432" d="M-4 22c26-9 34 7 58 1s34-12 60-4v13c-28-6-36 4-60 8S20 32-4 38zM-4 62c20-5 34 9 62 4s30-9 56-4v10c-24-4-34 6-58 9s-42-9-60-6z"/>
+          <path fill="#10232A" opacity=".38" fill-rule="evenodd" d="M-5-5h118v118H-5zM40-20a58 58 0 1 0 .1 0z"/>
+        </g>
+        <path fill="none" stroke="#EDE7D6" stroke-width="5" stroke-linecap="round" d="M9 84C-8 101-10 112 2 112c21 0 63-27 92-58 24-26 33-47 22-52-6-3-16 0-28 7"/>
+      </svg>
+    </h1>
+    <div id="scena"></div>
     <div class="card">
-      <h1>Orbi<span>ta</span></h1>
-      <p>Jesteś małym księżycem. Skacz między orbitami, zbieraj iskry i nie daj się trafić meteorom.</p>
-      <ul class="how">
-        <li><b>Telefon:</b> dotknij orbity, na którą chcesz przeskoczyć.</li>
-        <li><b>Komputer:</b> kliknij orbitę albo strzałki ↑ ↓ (W / S).</li>
-        <li>Iskry zebrane szybko po sobie dają mnożnik.</li>
-      </ul>
+      <p>Prowadzisz mały statek. Skacz między orbitami, zbieraj iskry i nie daj się trafić meteorom.</p>
       <button class="btn" id="startBtn">Graj</button>
+      <p class="how"><span class="palec">Dotknij orbity, na którą chcesz przeskoczyć.</span><span class="mysz">Kliknij orbitę albo użyj strzałek ↑ ↓ (W / S).</span> Iskry zebrane szybko po sobie dają mnożnik.</p>
       <div class="new" id="startBest"></div>
       <details>
         <summary>Co pokazuje ten prototyp</summary>
@@ -126,11 +181,9 @@
   <!-- Koniec gry -->
   <div class="overlay" id="overScreen">
     <div class="card">
+      <canvas class="art" id="art" aria-hidden="true"></canvas>
       <h2>Koniec gry</h2>
-      <div class="stats">
-        <div class="stat"><b id="finalScore">0</b><small>Wynik</small></div>
-        <div class="stat"><b id="finalBest">0</b><small>Rekord</small></div>
-      </div>
+      <div class="wynik" id="finalScore">0</div>
       <div class="new" id="newRecord"></div>
       <button class="btn" id="againBtn">Jeszcze raz</button>
       <button class="btn ghost" id="menuBtn">Menu</button>
@@ -148,15 +201,16 @@
   const CX = W / 2, CY = H / 2 + 20;
   const RINGS = [70, 115, 160];
   const PLANET_R = 34, PLAYER_R = 10, STEP = 1 / 60;
-  const COLORS = { ring: 'rgba(160,175,255,0.18)', ringActive: 'rgba(255,200,87,0.55)',
-    planetA: '#5b6cff', planetB: '#2a2f7a', player: '#ffffff', spark: '#ffc857', meteor: '#ff6b6b' };
+  const COLORS = { ring: 'rgba(237,231,214,0.38)', ringActive: '#F0B432', noc: '#10232A', papier: '#EDE7D6', tusz: '#14292F',
+    morze: '#2F8A80', lad: '#DCC98C', spark: '#F0B432', meteor: '#E4522A', meteorCien: '#8E2A10' };
+  const TAU = Math.PI * 2, SPOKOJ = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const $ = id => document.getElementById(id);
   const canvas = $('c'), ctx = canvas.getContext('2d');
   const ui = {
     hud: $('hud'), score: $('score'), best: $('best'), fps: $('fps'),
     start: $('startScreen'), pause: $('pauseScreen'), over: $('overScreen'),
-    finalScore: $('finalScore'), finalBest: $('finalBest'), newRecord: $('newRecord'), startBest: $('startBest')
+    finalScore: $('finalScore'), newRecord: $('newRecord'), startBest: $('startBest')
   };
 
   // ---------- Zapis rekordu (localStorage bywa zablokowany: try/catch) ----------
@@ -168,7 +222,7 @@
   let best = store.get();
 
   // ---------- Skalowanie: dopasowanie do ekranu + ostrość na ekranach HiDPI ----------
-  let scale = 1, offX = 0, offY = 0, dpr = 1;
+  let scale = 1, offX = 0, offY = 0, dpr = 1, menuCam = { x: 0, y: 0, s: 1 };
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     const vw = window.innerWidth, vh = window.innerHeight;
@@ -179,27 +233,67 @@
     scale = Math.min(vw / W, vh / H);
     offX = (vw - W * scale) / 2;
     offY = (vh - H * scale) / 2;
+    // Ekran startu pokazuje tę samą planetę z bliska: środek i powiększenie z pustego miejsca w układzie strony
+    const b = $('scena').getBoundingClientRect();
+    if (b.height) menuCam = { x: b.left + b.width / 2, y: b.top + b.height / 2, s: Math.max(0.6, Math.min(b.width, b.height) / 2 / 88) };
     buildBackground(vw, vh);
   }
 
-  // Tło rysowane raz do osobnego canvasa (gwiazdy) – oszczędza czas klatki
+  // Tło rysowane raz do osobnego canvasa (słońce, daleka planeta, pył) – oszczędza czas klatki
   const bg = document.createElement('canvas');
   function buildBackground(vw, vh) {
     bg.width = canvas.width; bg.height = canvas.height;
-    const b = bg.getContext('2d');
-    const g = b.createRadialGradient(bg.width / 2, bg.height * 0.53, 0, bg.width / 2, bg.height * 0.53, Math.max(bg.width, bg.height) * 0.7);
-    g.addColorStop(0, '#1a2156'); g.addColorStop(1, '#070a1c');
-    b.fillStyle = g; b.fillRect(0, 0, bg.width, bg.height);
+    const b = bg.getContext('2d'), m = Math.min(vw, vh), kolo = (x, y, r) => { b.beginPath(); b.arc(x, y, r, 0, TAU); };
     let seed = 7;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const n = Math.round(vw * vh / 2500);
+    b.scale(dpr, dpr);
+    b.fillStyle = COLORS.noc; b.fillRect(0, 0, vw, vh);
+
+    // Trzy płaskie pasy nocy, jak wycinanka
+    [['#142B33', 0.50, 0.16], ['#0D1D23', 0.80, 0.10]].forEach(([kolor, y, fala]) => {
+      b.fillStyle = kolor; b.beginPath(); b.moveTo(0, vh * (y + fala));
+      b.bezierCurveTo(vw * 0.3, vh * (y - fala), vw * 0.55, vh * (y + fala * 1.6), vw, vh * (y - fala));
+      b.lineTo(vw, vh); b.lineTo(0, vh); b.fill();
+    });
+
+    // Pył: kropki gęste wzdłuż skosu nieba, rzadkie poza nim
+    const n = Math.min(1500, Math.round(vw * vh / 420));
     for (let i = 0; i < n; i++) {
-      b.globalAlpha = 0.2 + rnd() * 0.6;
-      b.fillStyle = '#fff';
-      b.beginPath(); b.arc(rnd() * bg.width, rnd() * bg.height, (0.4 + rnd() * 1.1) * dpr, 0, 6.283); b.fill();
+      const t = rnd(), skos = (rnd() + rnd() + rnd() - 1.5) * 0.3, wolna = i % 4 === 0;
+      const x = wolna ? rnd() * vw : t * vw, y = wolna ? rnd() * vh : (0.78 - t * 0.62 + skos) * vh;
+      b.globalAlpha = 0.12 + rnd() * 0.3; b.fillStyle = COLORS.papier; kolo(x, y, 0.4 + rnd() * 0.8); b.fill();
     }
     b.globalAlpha = 1;
+
+    // Słońce u góry z lewej (poza tytułem i licznikami): stąd pada światło na wszystko
+    const szeroki = vw > vh, sr = m * 0.10, sx = !szeroki ? vw * 0.02 : sr < 50 ? vw / 2 - 115 : Math.max(vw * 0.04, vw / 2 - 280 - sr * 2.2), sy = vh * (szeroki ? -0.02 : 0.235);
+    b.strokeStyle = COLORS.spark; b.lineWidth = 1.5;
+    for (let i = 0; i < 36; i++) {
+      const a = i / 36 * TAU, d = i % 2 ? 1.75 : 2.15;
+      b.globalAlpha = 0.55; b.beginPath(); b.moveTo(sx + Math.cos(a) * sr * 1.3, sy + Math.sin(a) * sr * 1.3); b.lineTo(sx + Math.cos(a) * sr * d, sy + Math.sin(a) * sr * d); b.stroke();
+    }
+    b.globalAlpha = 1; b.fillStyle = COLORS.spark; kolo(sx, sy, sr); b.fill();
+
+    // Daleka planeta z pierścieniem, ucięta przez róg
+    const px = vw * 0.96, py = vh * 0.93, pr = m * 0.36;
+    const pierscien = (od, ile) => {
+      b.save(); b.translate(px, py); b.rotate(0.5); b.strokeStyle = '#3A616A';
+      for (const [k, w] of [[1.42, 6], [1.58, 2]]) { b.lineWidth = w; b.beginPath(); b.ellipse(0, 0, pr * k, pr * k * 0.2, 0, od, od + ile); b.stroke(); }
+      b.restore();
+    };
+    pierscien(Math.PI, Math.PI); // tylna połowa chowa się za planetą
+    b.save(); kolo(px, py, pr); b.clip();
+    b.fillStyle = '#21424A'; b.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+    b.translate(px, py); b.rotate(0.5);
+    [[-0.72, 0.13], [-0.38, 0.22], [0.08, 0.10], [0.36, 0.26]].forEach(([y, h], i) => { b.fillStyle = i % 2 ? '#2B515A' : '#1B383F'; b.fillRect(-pr, y * pr, pr * 2, h * pr); });
+    b.rotate(-0.5); b.fillStyle = 'rgba(8,20,25,.5)'; b.beginPath(); b.rect(-pr, -pr, pr * 2, pr * 2); b.arc(-pr * 0.34, -pr * 0.34, pr * 1.02, 0, TAU, true); b.fill('evenodd');
+    b.restore();
+    pierscien(0, Math.PI);
+
+    // Bliższe gwiazdy: osobna lista, bo lekko przesuwają się razem ze statkiem
+    gwiazdy = Array.from({ length: Math.round(Math.sqrt(vw * vh) / 22) }, () => [rnd() * vw, rnd() * vh, 2 + rnd() * rnd() * 6, rnd() * TAU]);
   }
+  let gwiazdy = [];
 
   // ---------- Stan gry ----------
   let state = 'menu'; // menu | play | pause | over
@@ -317,114 +411,206 @@
     return dx * dx + dy * dy < rr * rr;
   }
 
-  // ---------- Rysowanie ----------
+  // ---------- Rysunki (kształty liczone raz, w jednostkach świata gry) ----------
+  // Ląd o poszarpanym brzegu: elipsa zaburzona kilkoma falami, faza f daje za każdym razem inny kształt
+  function lad(x, y, rx, ry, f) {
+    const p = new Path2D(), n = 40;
+    for (let i = 0; i < n; i++) {
+      const a = i / n * TAU, k = 1 + Math.sin(a * 2 + f) * 0.2 + Math.sin(a * 3 + f * 2.3) * 0.2 + Math.sin(a * 5 + f * 4.1) * 0.11 + Math.sin(a * 9 + f) * 0.05;
+      p.lineTo(x + Math.cos(a) * rx * k, y + Math.sin(a) * ry * k);
+    }
+    p.closePath(); return p;
+  }
+  const OBWOD = 132; // szerokość „mapy” planety; powtarza się w kółko, gdy planeta się kręci
+  const LADY = [[20, -13, 16, 10, 1], [31, 11, 8, 13, 4], [72, -7, 19, 10, 2.2], [64, 17, 9, 7, 5.5], [108, 5, 11, 14, 3.1], [99, -21, 8, 4, 0.4], [48, 2, 3, 2.2, 2]].map(l => lad(...l));
+  const CHMURY = [[8, -20, 15], [16, -16, 9], [54, 12, 17], [47, 16, 9], [92, -9, 14], [101, -5, 8], [118, 20, 12]];
+  const okrag = (c, x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, TAU); };
+
+  function rysujPlanete(now) {
+    const R = PLANET_R, obrot = SPOKOJ ? 0 : now / 1000;
+    ctx.save(); ctx.translate(CX, CY);
+    ctx.save(); okrag(ctx, 0, 0, R); ctx.fillStyle = COLORS.morze; ctx.fill(); ctx.clip();
+    const pas = (v, rysuj) => { ctx.save(); ctx.translate(-R - (obrot * v) % OBWOD, 0); rysuj(); ctx.translate(OBWOD, 0); rysuj(); ctx.restore(); };
+    pas(2.2, () => {
+      ctx.fillStyle = '#1F6660'; ctx.save(); ctx.translate(1.4, 1.6); LADY.forEach(l => ctx.fill(l)); ctx.restore();
+      ctx.fillStyle = COLORS.lad; LADY.forEach(l => ctx.fill(l));
+    });
+    ctx.fillStyle = COLORS.papier; ctx.beginPath(); ctx.ellipse(-3, -R + 1, 17, 5.5, 0.08, 0, TAU); ctx.ellipse(4, R, 13, 4, -0.06, 0, TAU); ctx.fill();
+    ctx.lineCap = 'round'; ctx.lineWidth = 2.6; ctx.strokeStyle = COLORS.papier;
+    pas(3.6, () => { ctx.beginPath(); for (const [x, y, d] of CHMURY) { ctx.moveTo(x, y); ctx.lineTo(x + d, y); } ctx.stroke(); });
+    // Cień w dwóch ostrych stopniach; światło z lewej góry
+    ctx.fillStyle = 'rgba(9,28,36,.42)';
+    for (const [d, r] of [[7, 36], [15, 40]]) { ctx.beginPath(); ctx.rect(-R - 1, -R - 1, R * 2 + 2, R * 2 + 2); ctx.arc(-d, -d, r, 0, TAU, true); ctx.fill('evenodd'); }
+    ctx.restore();
+    // Atmosfera: dwie cienkie linie, tylko po jasnej stronie
+    ctx.strokeStyle = '#A9D3C6'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, R + 2.6, Math.PI * 0.72, Math.PI * 1.78); ctx.stroke();
+    ctx.globalAlpha = 0.45; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 0, R + 5.8, Math.PI * 0.88, Math.PI * 1.62); ctx.stroke();
+    ctx.restore();
+  }
+
+  // Statek: brzuchata rakieta, w oknie widać pilota. Dziób w prawo, środek kolizji w (0,0)
+  const KADLUB = new Path2D('M-11 -5.4C-5 -8.6 3 -8.2 12 0C3 8.2 -5 8.6 -11 5.4Z'), BRZUCH = new Path2D('M-11 1.6C-3 4.2 5 3.8 12 0C3 8.2 -5 8.6 -11 5.4Z');
+  const DZIOB = new Path2D('M4.6 -5.7C8 -3.9 10 -2 12 0C10 2 8 3.9 4.6 5.7Q6.4 0 4.6 -5.7Z');
+  const STERY = new Path2D('M-3.5 -6.8L-13.5 -11.5Q-14 -6.5 -10.5 -4ZM-3.5 6.8L-13.5 11.5Q-14 6.5 -10.5 4Z');
+  function rysujStatek(c, now, plomien, mina) {
+    if (plomien) {
+      const l = plomien * (1 + Math.sin(now / 28) * 0.18);
+      for (const [k, h, kolor] of [[1, 4.2, COLORS.meteor], [0.55, 2.3, COLORS.spark]]) {
+        c.fillStyle = kolor; c.beginPath(); c.moveTo(-12, -h); c.quadraticCurveTo(-13 - l * k * 0.5, -h, -13 - l * k, Math.sin(now / 40)); c.quadraticCurveTo(-13 - l * k * 0.5, h, -12, h); c.fill();
+      }
+    }
+    c.fillStyle = COLORS.meteor; c.fill(STERY);
+    c.fillStyle = '#6E8583'; c.fillRect(-13.5, -3.6, 3.5, 7.2);
+    c.fillStyle = COLORS.papier; c.fill(KADLUB);
+    c.fillStyle = '#C9BFA4'; c.fill(BRZUCH);
+    c.fillStyle = COLORS.meteor; c.fill(DZIOB);
+    c.fillStyle = COLORS.tusz; okrag(c, -1, 0, 5); c.fill();
+    c.fillStyle = '#8CC7BC'; okrag(c, -1, 0, 3.8); c.fill();
+    // Pilot
+    c.fillStyle = COLORS.spark; okrag(c, -1.2, 0, 2.7); c.fill();
+    c.fillStyle = c.strokeStyle = COLORS.tusz; c.lineWidth = 0.45; c.lineCap = 'round';
+    for (const y of [-1.1, 1.1]) {
+      if (mina === 'x') { c.beginPath(); c.moveTo(-0.9, y - 0.5); c.lineTo(0.1, y + 0.5); c.moveTo(0.1, y - 0.5); c.lineTo(-0.9, y + 0.5); c.stroke(); }
+      else if (now % 3400 > 130) { okrag(c, -0.3, y, 0.56); c.fill(); }
+    }
+  }
+
+  // Meteory: kilka nierównych brył z kraterami; która bryła – z toru lotu, więc bez wpływu na losowość gry
+  const BRYLY = [
+    [1.08, .86, 1, .78, 1.1, .92, .8, 1.06, .88], [.92, 1.12, .8, .98, .86, 1.1, .78, 1],
+    [1.12, .94, .78, 1, 1.08, .82, .96, 1.04, .8, .98], [1, .8, 1.1, .98, .76, 1.05, 1.1, .84]
+  ].map(b => { const p = new Path2D(); b.forEach((k, i) => p.lineTo(Math.cos(i / b.length * TAU) * k, Math.sin(i / b.length * TAU) * k)); p.closePath(); return p; });
+  function rysujBryle(c, x, y, r, rot, ktora) {
+    const p = BRYLY[ktora % BRYLY.length];
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(r, r); c.fillStyle = COLORS.meteorCien; c.fill(p); c.restore();
+    c.save(); c.translate(x - r * 0.14, y - r * 0.14); c.rotate(rot); c.scale(r * 0.83, r * 0.83); c.fillStyle = COLORS.meteor; c.fill(p);
+    c.fillStyle = COLORS.meteorCien; okrag(c, 0.32, 0.22, 0.26); c.fill(); okrag(c, -0.38, -0.18, 0.17); c.fill(); okrag(c, -0.1, 0.56, 0.12); c.fill();
+    c.restore();
+  }
+
+  function rysujIskre(c, x, y, k, obrot) {
+    c.save(); c.translate(x, y); c.rotate(obrot); c.scale(k, k);
+    for (const [R, r, kolor] of [[11, 3.6, COLORS.spark], [5, 1.9, '#FFF3CF']]) {
+      c.fillStyle = kolor; c.beginPath();
+      for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2, b = a + Math.PI / 4; c.lineTo(Math.cos(a) * R, Math.sin(a) * R); c.lineTo(Math.cos(b) * r, Math.sin(b) * r); }
+      c.closePath(); c.fill();
+    }
+    c.restore();
+  }
+
+  // ---------- Rysowanie klatki ----------
+  let kam = 0, kameraMenu = null; // kam: 0 = zbliżenie z ekranu startu, 1 = plansza gry
   function render(now) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(bg, 0, 0);
 
-    let sx = 0, sy = 0;
-    if (G.shake > 0) { sx = rand(-1, 1) * G.shake * 8; sy = rand(-1, 1) * G.shake * 8; }
-    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, (offX + sx) * dpr, (offY + sy) * dpr);
+    const k = kam * kam * (3 - 2 * kam), mix = (a, b) => a + (b - a) * k;
+    const S = mix(menuCam.s, scale), X = mix(menuCam.x, offX + CX * scale), Y = mix(menuCam.y, offY + CY * scale);
+    // Pozycja statku; zaraz po starcie dolatuje z miejsca, w którym krążył na ekranie startu
+    let kat = G.angle, prom = G.r;
+    if (k < 1 && kameraMenu && state !== 'menu') { prom = mix(kameraMenu.r, G.r); kat = mix(kameraMenu.a, G.angle); }
+    const p = { x: CX + Math.cos(kat) * prom, y: CY + Math.sin(kat) * prom };
 
-    // Orbity
+    // Bliższe gwiazdy: czteroramienne, przesuwają się odrobinę przeciwnie do statku
+    ctx.setTransform(dpr, 0, 0, dpr, SPOKOJ ? 0 : (CX - p.x) * 0.07 * S * dpr, SPOKOJ ? 0 : (CY - p.y) * 0.07 * S * dpr);
+    ctx.fillStyle = COLORS.papier; ctx.beginPath();
+    for (const [x, y, r, f] of gwiazdy) {
+      const d = r * (SPOKOJ ? 1 : 0.8 + Math.sin(now / 900 + f) * 0.2), w = d * 0.16;
+      ctx.moveTo(x, y - d); ctx.lineTo(x + w, y - w); ctx.lineTo(x + d, y); ctx.lineTo(x + w, y + w); ctx.lineTo(x, y + d); ctx.lineTo(x - w, y + w); ctx.lineTo(x - d, y); ctx.lineTo(x - w, y - w); ctx.closePath();
+    }
+    ctx.fill();
+
+    let sx = 0, sy = 0;
+    if (G.shake > 0 && !SPOKOJ) { sx = rand(-1, 1) * G.shake * 8; sy = rand(-1, 1) * G.shake * 8; }
+    ctx.setTransform(S * dpr, 0, 0, S * dpr, (X - CX * S + sx) * dpr, (Y - CY * S + sy) * dpr);
+
+    // Orbity: aktywna ciągła, pozostałe z kropek
+    ctx.lineCap = 'round';
     for (let i = 0; i < RINGS.length; i++) {
-      ctx.beginPath(); ctx.arc(CX, CY, RINGS[i], 0, Math.PI * 2);
-      ctx.strokeStyle = i === G.ring && state === 'play' ? COLORS.ringActive : COLORS.ring;
-      ctx.lineWidth = i === G.ring ? 2 : 1.5;
-      ctx.setLineDash(i === G.ring ? [] : [4, 8]);
-      ctx.stroke();
+      const aktywna = i === G.ring && state !== 'menu';
+      ctx.strokeStyle = aktywna ? COLORS.ringActive : COLORS.ring;
+      ctx.lineWidth = (aktywna ? 1.8 : 2) * Math.min(1, 2.6 / S); ctx.setLineDash(aktywna ? [] : [0.01, 7]);
+      ctx.beginPath(); ctx.arc(CX, CY, RINGS[i], 0, TAU); ctx.stroke();
     }
     ctx.setLineDash([]);
 
-    // Planeta z poświatą
-    const glow = ctx.createRadialGradient(CX, CY, PLANET_R * 0.6, CX, CY, PLANET_R * 2.2);
-    glow.addColorStop(0, 'rgba(91,108,255,0.35)'); glow.addColorStop(1, 'rgba(91,108,255,0)');
-    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(CX, CY, PLANET_R * 2.2, 0, Math.PI * 2); ctx.fill();
-    const pg = ctx.createLinearGradient(CX - PLANET_R, CY - PLANET_R, CX + PLANET_R, CY + PLANET_R);
-    pg.addColorStop(0, COLORS.planetA); pg.addColorStop(1, COLORS.planetB);
-    ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(CX, CY, PLANET_R, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.12)';
-    ctx.beginPath(); ctx.arc(CX - 10, CY - 12, 7, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(CX + 12, CY + 8, 4, 0, Math.PI * 2); ctx.fill();
+    rysujPlanete(now);
 
     // Iskry (pulsują, zanikają pod koniec życia)
     for (const s of G.sparks) {
       const x = CX + Math.cos(s.angle) * RINGS[s.ring], y = CY + Math.sin(s.angle) * RINGS[s.ring];
       const appear = Math.min(1, s.age * 5), fade = Math.min(1, s.life / 1.2);
-      const k = appear * (0.85 + Math.sin(now / 150 + s.angle) * 0.15);
       ctx.globalAlpha = fade;
-      ctx.save(); ctx.translate(x, y); ctx.rotate(now / 600); ctx.scale(k, k);
-      ctx.fillStyle = 'rgba(255,200,87,0.25)'; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = COLORS.spark; drawStar(7, 3.2);
-      ctx.restore();
+      rysujIskre(ctx, x, y, appear * (0.92 + Math.sin(now / 150 + s.angle) * 0.12), now / 900);
     }
     ctx.globalAlpha = 1;
 
-    // Meteory
+    // Meteory: bryła i płaski, dwukolorowy ogon
     for (const m of G.meteors) {
-      const sp = Math.hypot(m.vx, m.vy), tx = -m.vx / sp, ty = -m.vy / sp;
-      const tail = ctx.createLinearGradient(m.x, m.y, m.x + tx * m.r * 4, m.y + ty * m.r * 4);
-      tail.addColorStop(0, 'rgba(255,107,107,0.5)'); tail.addColorStop(1, 'rgba(255,107,107,0)');
-      ctx.strokeStyle = tail; ctx.lineWidth = m.r * 1.4; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x + tx * m.r * 4, m.y + ty * m.r * 4); ctx.stroke();
-      ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.rot);
-      ctx.fillStyle = COLORS.meteor; ctx.beginPath();
-      for (let i = 0; i < 7; i++) {
-        const a = i / 7 * Math.PI * 2, rr = m.r * (i % 2 ? 0.82 : 1);
-        i ? ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : ctx.moveTo(rr, 0);
+      const ktora = Math.abs(m.vx * 97 | 0);
+      ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(Math.atan2(m.vy, m.vx));
+      const drga = 1 + Math.sin(now / 45 + ktora) * 0.08;
+      for (const [d, h, kolor] of [[4.6, 0.78, COLORS.meteorCien], [2.9, 0.5, COLORS.spark]]) {
+        ctx.fillStyle = kolor; ctx.beginPath(); ctx.moveTo(0, -m.r * h); ctx.lineTo(-m.r * d * 0.55, -m.r * h * 0.42); ctx.lineTo(-m.r * d * drga, 0); ctx.lineTo(-m.r * d * 0.55, m.r * h * 0.5); ctx.lineTo(0, m.r * h); ctx.fill();
       }
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.beginPath(); ctx.arc(m.r * 0.25, m.r * 0.2, m.r * 0.3, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
+      rysujBryle(ctx, m.x, m.y, m.r, m.rot, ktora);
     }
 
-    // Cząsteczki
+    // Cząsteczki: odłamki, które maleją
     for (const q of G.particles) {
-      ctx.globalAlpha = Math.max(0, q.life / q.max);
-      ctx.fillStyle = q.color; ctx.fillRect(q.x - 2, q.y - 2, 4, 4);
+      const d = Math.max(0, q.life / q.max) * 5;
+      ctx.fillStyle = q.color; ctx.beginPath(); ctx.moveTo(q.x - d, q.y + d * 0.6); ctx.lineTo(q.x + d * 0.2, q.y - d * 0.8); ctx.lineTo(q.x + d, q.y + d * 0.5); ctx.fill();
     }
-    ctx.globalAlpha = 1;
 
-    // Gracz: ślad + spłaszczenie przy skoku (squash & stretch)
+    // Gracz: kreskowany ślad, przechył w stronę nowej orbity i rozciągnięcie przy skoku (squash & stretch)
     if (state !== 'over') {
-      const p = playerPos();
-      for (let i = 1; i <= 6; i++) {
-        const a = G.angle - G.dir * i * 0.06;
-        ctx.globalAlpha = 0.25 * (1 - i / 7);
-        ctx.fillStyle = '#c9d2ff';
-        ctx.beginPath(); ctx.arc(CX + Math.cos(a) * G.r, CY + Math.sin(a) * G.r, PLAYER_R * (1 - i / 9), 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = COLORS.papier;
+      for (let i = 0; i < 5; i++) {
+        const a = kat - G.dir * (22 + i * 9) / prom;
+        ctx.globalAlpha = 0.75 - i * 0.14; ctx.lineWidth = 2.6 - i * 0.4;
+        ctx.beginPath(); ctx.arc(CX, CY, prom, a - 4 / prom, a); ctx.stroke();
       }
       ctx.globalAlpha = 1;
-      const st = 1 + Math.sin(G.squash * Math.PI) * 0.25;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(G.angle); ctx.scale(st, 1 / st);
-      ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.beginPath(); ctx.arc(0, 0, PLAYER_R + 6, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = COLORS.player; ctx.beginPath(); ctx.arc(0, 0, PLAYER_R, 0, Math.PI * 2); ctx.fill();
+      const st = 1 + Math.sin(G.squash * Math.PI) * 0.18, przechyl = state === 'menu' ? 0 : Math.max(-0.6, Math.min(0.6, (RINGS[G.ring] - G.r) / 40));
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(kat + Math.PI / 2 - przechyl); ctx.scale(st, 1 / st);
+      rysujStatek(ctx, now, 8 + G.squash * 10, '');
       ctx.restore();
     }
 
     // Mnożnik combo
     if (state === 'play' && G.combo > 1) {
-      ctx.fillStyle = COLORS.spark; ctx.font = '700 18px system-ui, sans-serif'; ctx.textAlign = 'center';
       ctx.globalAlpha = Math.min(1, G.comboTimer);
-      ctx.fillText('x' + G.combo, CX, CY + 6);
+      ctx.font = '700 34px "Barlow Condensed", "Arial Narrow", sans-serif'; ctx.textAlign = 'center';
+      ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = COLORS.tusz; ctx.strokeText('× ' + G.combo, CX, CY + 11);
+      ctx.fillStyle = COLORS.spark; ctx.fillText('× ' + G.combo, CX, CY + 11);
       ctx.globalAlpha = 1;
     }
 
-    // Czerwony błysk przy zderzeniu
+    // Błysk przy zderzeniu
     if (G.hitFlash > 0) {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.fillStyle = 'rgba(255,107,107,' + (G.hitFlash * 0.35) + ')';
+      ctx.fillStyle = 'rgba(228,82,42,' + (G.hitFlash * 0.35) + ')';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
   }
 
-  function drawStar(R, r) {
-    ctx.beginPath();
-    for (let i = 0; i < 10; i++) {
-      const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r : R;
-      ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+  // Obrazek na ekranie końca: statek po zderzeniu albo z iskrami za nowy rekord
+  function rysujKoniec(rekord) {
+    const art = $('art'), c = art.getContext('2d'), w = art.offsetWidth, h = art.offsetHeight;
+    art.width = w * dpr; art.height = h * dpr; c.scale(dpr, dpr);
+    c.fillStyle = COLORS.noc; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#1B383F'; okrag(c, w * 0.9, h * 1.25, h * 0.85); c.fill();
+    c.fillStyle = COLORS.papier;
+    for (let i = 0, z = 11; i < 45; i++) { z = z * 16807 % 2147483647; okrag(c, z % 997 / 997 * w, z % 787 / 787 * h, i % 5 ? 0.8 : 1.5); c.fill(); }
+    if (rekord) for (const [x, y, k] of [[.16, .34, 1.7], [.3, .74, 1], [.76, .24, 1.2], [.88, .62, 1.9]]) rysujIskre(c, w * x, h * y, k, 0.2);
+    else {
+      rysujBryle(c, w * 0.79, h * 0.36, 34, 0.5, 0); rysujBryle(c, w * 0.92, h * 0.76, 12, 1.7, 1); rysujBryle(c, w * 0.66, h * 0.8, 7, 0, 2);
+      c.strokeStyle = COLORS.spark; c.lineWidth = 3; c.lineCap = 'round';
+      for (const a of [-2.5, -2.1, -1.7, 2.6, 2.2]) { c.beginPath(); c.moveTo(w * 0.69 + Math.cos(a) * 12, h * 0.42 + Math.sin(a) * 12); c.lineTo(w * 0.69 + Math.cos(a) * 24, h * 0.42 + Math.sin(a) * 24); c.stroke(); }
     }
-    ctx.closePath(); ctx.fill();
+    c.translate(w * (rekord ? 0.52 : 0.42), h * (rekord ? 0.5 : 0.56)); c.rotate(rekord ? -0.35 : 0.28); c.scale(5, 5);
+    rysujStatek(c, 1000, rekord ? 9 : 0, rekord ? '' : 'x');
   }
 
   // ---------- Pętla: requestAnimationFrame + akumulator + limit delta ----------
@@ -445,6 +631,7 @@
       G.shake = Math.max(0, G.shake - delta * 2);
     }
     G.hitFlash = Math.max(0, G.hitFlash - delta * 2);
+    kam = SPOKOJ ? +(state !== 'menu') : Math.max(0, Math.min(1, kam + (state === 'menu' ? -1 : 1) * delta / 0.55));
 
     render(now);
 
@@ -460,26 +647,38 @@
   function show(el) { for (const o of [ui.start, ui.pause, ui.over]) o.classList.toggle('on', o === el); }
 
   function startGame() {
+    kameraMenu = state === 'menu' ? { r: G.r, a: -Math.PI / 2 + ((G.angle + Math.PI / 2 + Math.PI) % TAU + TAU) % TAU - Math.PI } : null;
     newGame(); acc = 0; shownScore = -1; state = 'play';
     ui.best.textContent = best; ui.hud.hidden = false; show(null);
   }
   function pauseGame() { if (state !== 'play') return; state = 'pause'; show(ui.pause); }
   function resumeGame() { if (state !== 'pause') return; state = 'play'; last = performance.now(); acc = 0; show(null); }
   function toMenu() {
-    state = 'menu'; newGame(); ui.hud.hidden = true;
+    state = 'menu'; newGame(); G.r = RINGS[0]; ui.hud.hidden = true;
     ui.startBest.textContent = best ? 'Twój rekord: ' + best : ''; show(ui.start);
   }
   function gameOver() {
     state = 'over';
     const p = playerPos();
-    burst(p.x, p.y, '#ffffff', 26, 220); burst(p.x, p.y, COLORS.meteor, 14, 160);
+    burst(p.x, p.y, COLORS.papier, 26, 220); burst(p.x, p.y, COLORS.meteor, 14, 160);
     G.shake = 1; G.hitFlash = 1; vibrate([40, 40, 80]);
     const s = Math.floor(G.score), isNew = s > best;
     if (isNew) { best = s; store.set(best); }
-    ui.finalScore.textContent = s; ui.finalBest.textContent = best;
-    ui.newRecord.textContent = isNew ? 'Nowy rekord!' : '';
+    ui.newRecord.textContent = isNew ? 'Nowy rekord!' : s === best ? 'Rekord wyrównany.' : 'Rekord: ' + best;
+    ui.newRecord.classList.toggle('tak', isNew);
+    ui.finalScore.textContent = SPOKOJ ? s : 0;
     ui.hud.hidden = true;
-    setTimeout(() => { if (state === 'over') show(ui.over); }, 650);
+    setTimeout(() => { if (state === 'over') { show(ui.over); rysujKoniec(isNew); if (!SPOKOJ) dolicz(s); } }, 650);
+  }
+
+  // Wynik na ekranie końca dobija do właściwej liczby zamiast wyskakiwać
+  function dolicz(s) {
+    const t0 = performance.now();
+    (function krok(t) {
+      const k = Math.min(1, Math.max(0, t - t0) / 450);
+      ui.finalScore.textContent = Math.round(s * (1 - (1 - k) ** 3));
+      if (k < 1 && state === 'over') requestAnimationFrame(krok);
+    })(t0);
   }
 
   // Automatyczna pauza po przełączeniu karty / aplikacji
@@ -522,8 +721,9 @@
   document.addEventListener('contextmenu', e => e.preventDefault());
 
   window.addEventListener('resize', resize);
-  resize();
   toMenu();
+  resize();
+  document.fonts.ready.then(resize); // po wczytaniu kroju pisma układ ekranu startu bywa o kilka pikseli inny
   requestAnimationFrame(t => { last = t; frame(t); });
 })();
 </script>

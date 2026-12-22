@@ -4,10 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marcin – projekty: strony, aplikacje webowe, Excel</title>
-<meta name="description" content="Działające projekty przykładowe: salon Lamborghini w 3D, konfiguratory 3D, aplikacje na telefon, sklep z kasą, strony z rezerwacją, generator ofert PDF, Arkusze Google z automatami i projekty UI w Figmie.">
+<meta name="description" content="Działające projekty przykładowe: strona pracowni aut z animacją 3D, konfiguratory 3D, panel gotówki firmy, zamawianie części online, strony z rezerwacją, generator ofert PDF, Arkusze Google i projekty UI w Figmie.">
 <meta property="og:title" content="Marcin – projekty">
-<meta property="og:description" content="Działające dema: konfigurator 3D, generator ofert PDF, strony firmowe, raporty w Excelu.">
-<meta property="og:image" content="img-konfigurator-3d.jpg">
+<meta property="og:description" content="Działające dema: strony firmowe, aplikacje, konfiguratory 3D, generator ofert PDF i raporty w Excelu.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marcinprojekty.github.io/">
+<meta property="og:image" content="https://marcinprojekty.github.io/img-obroty.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="600">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --bg: #f5f6f8; --surface: #ffffff; --ink: #18212b; --muted: #5d6875;
@@ -36,6 +41,18 @@
   .btn.ghost { border-color: var(--line); background: var(--surface); }
 
   .hero { padding: 36px 0 28px; }
+  .show { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0 0; }
+  .show a { color: inherit; text-decoration: none; font-weight: 600; font-size: 15px; line-height: 1.3; }
+  .show a:first-child { grid-column: 1 / -1; font-size: 17px; }
+  .show img { display: block; width: 100%; height: auto; border-radius: 12px; margin-bottom: 7px; box-shadow: 0 10px 28px -12px rgb(16 28 44 / .45); transition: transform .2s ease; }
+  .show a:hover { color: var(--accent); }
+  .show a:hover img { transform: translateY(-3px); }
+  .show a:active img { transform: scale(.99); }
+  @media (min-width: 900px) {
+    .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 48px; align-items: start; }
+    .show { margin: 0; }
+    .hero .hero-top h1 { font-size: 42px; max-width: none; }
+  }
   .hero h1 { font-size: clamp(30px, 5.2vw, 50px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -0.01em; max-width: 19ch; text-wrap: balance; }
   .hero p { font-size: 18px; color: var(--muted); margin: 0 0 22px; max-width: 60ch; }
   .hero .actions { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -79,7 +96,7 @@
     .grid.top .card.big { grid-column: span 3; }
     .grid.top .card.big h3 { font-size: 23px; }
   }
-  @media (prefers-reduced-motion: reduce) { .card .shot img { transition: none; } .card:hover .shot img { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .card .shot img { transition: none; } .card:hover .shot img { transform: none; } .show img { transition: none; } .show a:hover img, .show a:active img { transform: none; } }
 
   .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
   .how div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
@@ -104,11 +121,20 @@
 
 <main class="wrap">
   <section class="hero">
+    <div class="hero-top">
+    <div>
     <h1>Strony, aplikacje webowe i&nbsp;arkusze, które oszczędzają czas</h1>
-    <p>Tworzę narzędzia dla małych firm: konfiguratory produktów, generatory ofert, strony firmowe, raporty w Excelu i automatyzacje. Poniżej są działające projekty przykładowe – można je klikać, zmieniać dane i sprawdzić, jak działają na telefonie.</p>
+    <p>Tworzę narzędzia dla małych firm: konfiguratory, generatory ofert, strony, raporty w&nbsp;Excelu i&nbsp;automatyzacje. Projekty poniżej działają – można je klikać i&nbsp;zmieniać dane, także na telefonie.</p>
     <div class="actions">
       <a class="btn primary" href="#najlepsze">Zobacz projekty</a>
       <a class="btn ghost" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów przez Useme</a>
+    </div>
+    </div>
+    <div class="show">
+      <a href="obroty/"><img src="img-obroty.jpg" alt="" width="960" height="600" fetchpriority="high">Strona pracowni przeróbek aut</a>
+      <a href="prognoza-gotowki/"><img src="img-prognoza-gotowki.jpg" alt="" width="960" height="600">Panel gotówki firmy</a>
+      <a href="probki/grzadki-3d/"><img src="img-grzadki-3d.jpg" alt="" width="960" height="600">Konfigurator grządek w&nbsp;3D</a>
+    </div>
     </div>
     <ul class="skills" aria-label="Technologie">
       <li>JavaScript</li><li>HTML / CSS</li><li>three.js (3D)</li><li>WordPress</li><li>WooCommerce</li><li>Excel i Arkusze Google</li><li>Power BI</li><li>Apps Script</li><li>PDF</li><li>SEO</li><li>Figma</li><li>Grafika i logo</li><li>UI / UX</li>
@@ -161,7 +187,7 @@
       </article>
 
       <article class="card">
-        <a class="shot" href="forma/"><img src="img-forma.jpg" alt="Pulpit aplikacji treningowej Forma: waga z trendem, spalanie i cel kalorii, ostatni trening, siła na ławce i serie w tygodniu" loading="lazy" width="960" height="600"></a>
+        <a class="shot" href="forma/"><img src="img-forma.jpg" alt="Pulpit aplikacji treningowej Forma: bilans kalorii i makroskładniki na dziś, waga z trendem i ostatni trening" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Forma – aplikacja treningowa (demo)</h3>
           <p>Trening, dieta i suplementy w jednej aplikacji, która działa też na telefonie. Plan treningowy z 14 metod, rekordy i siła względem masy ciała, mapa mięśni z atlasem ćwiczeń. Dieta z adaptacyjnym TDEE liczonym z wagi i kalorii, zapasy suplementów i koszyk z tym, co się kończy.</p>
@@ -299,7 +325,7 @@
       </article>
 
       <article class="card">
-        <a class="shot" href="probki/loteria-vue/"><img src="img-loteria-vue.jpg" alt="Strona loterii promocyjnej Rześkie Lato z odliczaniem i formularzem paragonu" loading="lazy" width="960" height="600"></a>
+        <a class="shot" href="probki/loteria-vue/"><img src="img-loteria-vue.jpg" alt="Strona loterii promocyjnej Rześka Wygrana z odliczaniem i formularzem paragonu" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Strona loterii promocyjnej (Vue)</h3>
           <p>Strona akcji z paragonem: odliczanie do startu, nagrody, formularz zgłoszenia z walidacją, lista laureatów i regulamin. Strona ma trzy stany: przed startem, w trakcie i po zakończeniu akcji.</p>
@@ -377,7 +403,7 @@
       </article>
 
       <article class="card">
-        <a class="shot" href="probki/gra-2d-prototyp/"><img src="img-gra-2d-prototyp.jpg" alt="Gra 2D Orbita: mały księżyc przeskakuje między orbitami i zbiera iskry" loading="lazy" width="960" height="600"></a>
+        <a class="shot" href="probki/gra-2d-prototyp/"><img src="img-gra-2d-prototyp.jpg" alt="Gra 2D Orbita: ekran startowy z planetą i rakietą, która przeskakuje między orbitami i omija meteory" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Gra 2D „Orbita”</h3>
           <p>Prototyp gry zręcznościowej na telefon i komputer: przeskakiwanie między orbitami, iskry z mnożnikiem, meteory i rekord. Stała pętla gry niezależna od szybkości urządzenia, sterowanie dotykiem, myszą i klawiaturą.</p>
@@ -425,20 +451,20 @@
       </article>
 
       <article class="card">
-        <a class="shot" href="demo-ogrodzenia/"><img src="img-ogrodzenia.jpg" alt="Kalkulator ogrodzenia betonowego: długość, wysokość, podgląd przęseł i cena" loading="lazy" width="960" height="600"></a>
+        <a class="shot" href="probki/kalkulator-ogrodzenia/"><img src="img-ogrodzenia.jpg" alt="Kalkulator ogrodzenia betonowego: brama i płyty w perspektywie, wybór długości, wysokości, wzoru i koloru oraz cena" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Kalkulator ogrodzenia z zapytaniem</h3>
-          <p>Klient podaje długość i wysokość ogrodzenia, a strona od razu pokazuje liczbę przęseł i słupków, rysunek i orientacyjną cenę netto lub brutto, z montażem albo bez. Zapytanie wysyła jednym kliknięciem, a firma dostaje maila z kompletem danych.</p>
+          <p>Klient podaje długość i wysokość, wybiera wzór i kolor płyt, dodaje bramę lub furtkę i od razu widzi swoje ogrodzenie z orientacyjną ceną netto lub brutto. Zapytanie wysyła jednym kliknięciem, a firma dostaje maila z kompletem danych.</p>
           <ul class="tags"><li>kalkulator</li><li>wycena na żywo</li><li>formularz</li></ul>
-          <div class="links"><a class="btn primary" href="demo-ogrodzenia/">Otwórz demo</a></div>
+          <div class="links"><a class="btn primary" href="probki/kalkulator-ogrodzenia/">Otwórz demo</a></div>
         </div>
       </article>
 
       <article class="card">
-        <a class="shot" href="probki/konfigurator-segmentow/"><img src="img-konfigurator-segmentow.jpg" alt="Konfigurator konstrukcji z segmentów z podglądem z przodu i podsumowaniem ceny" loading="lazy" width="960" height="600"></a>
+        <a class="shot" href="probki/konfigurator-segmentow/"><img src="img-konfigurator-segmentow.jpg" alt="Konfigurator ławki miejskiej z donicami: ławka w bryle z wymiarami, segmenty i cena" loading="lazy" width="960" height="600"></a>
         <div class="body">
-          <h3>Konfigurator konstrukcji na wymiar</h3>
-          <p>Klient ustawia wspólną głębokość, dodaje segmenty i ich wymiary, a skosy między segmentami o różnej wysokości dopasowują się same. Podgląd z przodu z wymiarami, cena liczona na bieżąco i komplet danych przekazywany do koszyka sklepu.</p>
+          <h3>Konfigurator ławki na wymiar</h3>
+          <p>Klient składa ławkę miejską z siedzisk i donic: ustawia głębokość i wymiary segmentów, a skosy między nimi dopasowują się same. Ławka w bryle z wymiarami, cena liczona na bieżąco i komplet danych przekazywany do koszyka sklepu.</p>
           <ul class="tags"><li>konfigurator</li><li>rysunek z wymiarami</li><li>koszyk</li></ul>
           <div class="links"><a class="btn primary" href="probki/konfigurator-segmentow/">Otwórz demo</a></div>
         </div>

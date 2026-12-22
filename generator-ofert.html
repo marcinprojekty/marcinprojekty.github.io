@@ -38,7 +38,7 @@ body { margin: 0; background: var(--desk); color: var(--ink); font: 15px/1.45 va
 .appbar .demo { margin: 0; font-size: 13px; color: #c7d2cc; }
 .appbar .demo b { color: #fff; font-weight: 600; background: rgba(255,255,255,.12); padding: 2px 7px; border-radius: 2px; margin-right: 6px; }
 
-.layout { max-width: 1480px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 22px; align-items: start; }
+.layout { max-width: 1480px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(480px, 36vw, 540px); gap: 22px; align-items: start; }
 
 /* Formularz */
 .form { background: var(--sheet); border: 1px solid var(--rule); padding: 22px 22px 26px; display: grid; gap: 22px; min-width: 0; }
@@ -65,11 +65,12 @@ body { margin: 0; background: var(--desk); color: var(--ink); font: 15px/1.45 va
 .ledger td { border: 1px solid var(--rule); padding: 0; vertical-align: middle; background: #fff; }
 .ledger td:focus-within { box-shadow: inset 0 0 0 2px var(--accent); background: var(--hl); }
 .ledger input, .ledger select { width: 100%; border: 0; border-radius: 0; background: transparent; color: var(--ink); font: 500 14px/1.3 var(--ui); padding: 9px 7px; outline: none; font-variant-numeric: tabular-nums; }
-.ledger input[type="number"] { text-align: right; }
+.ledger input[type="number"] { text-align: right; appearance: textfield; }
+.ledger input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; } /* strzałki ucinały „12.5” w wąskich polach */
 .ledger .num { text-align: right; white-space: nowrap; }
 .ledger td.net, .ledger td.gross { padding: 9px 7px; font-size: 13.5px; background: #f7f9f8; }
 .ledger td.gross { font-weight: 600; }
-.ledger .c-lp { width: 30px; } .ledger .c-qty { width: 58px; } .ledger .c-unit { width: 54px; } .ledger .c-price { width: 92px; } .ledger .c-vat { width: 66px; } .ledger .c-net { width: 102px; } .ledger .c-gross { width: 108px; } .ledger .c-del { width: 34px; }
+.ledger .c-lp { width: 28px; } .ledger .c-qty { width: 56px; } .ledger .c-unit { width: 50px; } .ledger .c-price { width: 92px; } .ledger .c-disc { width: 58px; } .ledger .c-vat { width: 64px; } .ledger .c-net { width: 102px; } .ledger .c-gross { width: 108px; } .ledger .c-del { width: 34px; }
 .ledger td.lp { text-align: center; color: var(--muted); font-size: 13px; background: var(--bar-2); }
 .ledger tbody { counter-reset: lp; }
 .ledger tbody tr { counter-increment: lp; }
@@ -132,7 +133,7 @@ body { margin: 0; background: var(--desk); color: var(--ink); font: 15px/1.45 va
   .layout { grid-template-columns: minmax(0, 1fr); }
   .preview { position: static; max-width: 640px; width: 100%; margin: 0 auto; }
 }
-@media (max-width: 760px) {
+@media (max-width: 880px) {
   .layout { padding: 12px; gap: 16px; }
   .form { padding: 14px 12px 18px; }
   .cells, .c-company { grid-template-columns: minmax(0, 1fr); }
@@ -152,9 +153,10 @@ body { margin: 0; background: var(--desk); color: var(--ink); font: 15px/1.45 va
   .ledger td.qty-c { grid-area: 2 / 1 / 3 / 3; }
   .ledger td.unit-c { grid-area: 2 / 3 / 3 / 5; }
   .ledger td.vat-c { grid-area: 2 / 5 / 3 / 7; border-right: 0; }
-  .ledger td.price-c { grid-area: 3 / 1 / 4 / 3; border-bottom: 0; }
-  .ledger td.net { grid-area: 3 / 3 / 4 / 5; border-bottom: 0; }
-  .ledger td.gross { grid-area: 3 / 5 / 4 / 7; border-bottom: 0; border-right: 0; }
+  .ledger td.price-c { grid-area: 3 / 1 / 4 / 4; }
+  .ledger td.disc-c { grid-area: 3 / 4 / 4 / 7; border-right: 0; }
+  .ledger td.net { grid-area: 4 / 1 / 5 / 4; border-bottom: 0; }
+  .ledger td.gross { grid-area: 4 / 4 / 5 / 7; border-bottom: 0; border-right: 0; }
   .del { height: 100%; min-height: 40px; }
   .totals { min-width: 0; width: 100%; }
   .words { text-align: left; }
@@ -198,8 +200,8 @@ body { margin: 0; background: var(--desk); color: var(--ink); font: 15px/1.45 va
     <section class="sec" aria-labelledby="sC">
       <h2 id="sC"><span class="ltr">C.</span>Pozycje<small>Kwoty przeliczają się na bieżąco</small></h2>
       <table class="ledger">
-        <colgroup><col class="c-lp"><col><col class="c-qty"><col class="c-unit"><col class="c-price"><col class="c-vat"><col class="c-net"><col class="c-gross"><col class="c-del"></colgroup>
-        <thead><tr><th>Lp.</th><th>Produkt / usługa</th><th class="num">Ilość</th><th>J.m.</th><th class="num">Cena netto</th><th>VAT</th><th class="num">Wartość netto</th><th class="num">Wartość brutto</th><th><span class="vh">Usuń</span></th></tr></thead>
+        <colgroup><col class="c-lp"><col><col class="c-qty"><col class="c-unit"><col class="c-price"><col class="c-disc"><col class="c-vat"><col class="c-net"><col class="c-gross"><col class="c-del"></colgroup>
+        <thead><tr><th>Lp.</th><th>Produkt / usługa</th><th class="num">Ilość</th><th>J.m.</th><th class="num">Cena netto</th><th class="num">Rabat %</th><th>VAT</th><th class="num">Wartość netto</th><th class="num">Wartość brutto</th><th><span class="vh">Usuń</span></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
       <div class="ledger-tools">
@@ -246,11 +248,12 @@ const COMPANIES = [
     address:'ul. Pokazowa 4, 80-001 Gdańsk', nip:'444-444-44-44', krs:'0000000004', regon:'000000004',
     phone:'+48 58 000 00 04', email:'kontakt@delta-demo.pl', bank:'ING 00 1050 0000 0000 0000 0000 0004' },
 ];
-const VAT_RATES = [ {v:0.23,l:'23%'}, {v:0.08,l:'8%'}, {v:0.05,l:'5%'}, {v:0,l:'0%'}, {v:'zw',l:'zw.'} ];
+const VAT_RATES = [ {v:23,l:'23%'}, {v:8,l:'8%'}, {v:5,l:'5%'}, {v:0,l:'0%'}, {v:'zw',l:'zw.'} ];
 
 const $ = id => document.getElementById(id);
-const money = n => (Math.round(n*100)/100).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' zł';
-const r2 = n => Math.round(n*100)/100;
+// wszystkie kwoty są w groszach (liczby całkowite), żeby zaokrąglenia nie gubiły grosza
+const money = g => (g/100).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' zł';
+const pct = v => v === 'zw' ? 'zw.' : String(v).replace('.',',') + '%';
 const fmtDate = s => s ? s.split('-').reverse().join('.') : '';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -286,32 +289,34 @@ function addRow(d = {}) {
     <td class="num qty-c" data-l="Ilość"><input class="qty" aria-label="Ilość" type="number" min="0" step="any" value="${d.qty ?? 1}"></td>
     <td class="unit-c" data-l="J.m."><input class="unit" aria-label="Jednostka miary" value="${esc(d.unit||'szt.')}"></td>
     <td class="num price-c" data-l="Cena netto"><input class="price" aria-label="Cena netto" type="number" min="0" step="0.01" value="${d.price ?? ''}"></td>
-    <td class="vat-c" data-l="VAT"><select class="vat" aria-label="Stawka VAT">${VAT_RATES.map(r => `<option value="${r.v}" ${String(r.v)===String(d.vat??0.23)?'selected':''}>${r.l}</option>`).join('')}</select></td>
+    <td class="num disc-c" data-l="Rabat %"><input class="disc" aria-label="Rabat w procentach" type="number" min="0" max="100" step="any" placeholder="0" value="${d.disc ?? ''}"></td>
+    <td class="vat-c" data-l="VAT"><select class="vat" aria-label="Stawka VAT">${VAT_RATES.map(r => `<option value="${r.v}" ${String(r.v)===String(d.vat??23)?'selected':''}>${r.l}</option>`).join('')}</select></td>
     <td class="num net" data-l="Wartość netto"></td><td class="num gross" data-l="Wartość brutto"></td>
     <td class="del-c"><button class="del" type="button" aria-label="Usuń pozycję">×</button></td>`;
   rows.appendChild(tr); calc();
 }
-rows.addEventListener('input', calc);
+rows.addEventListener('beforeinput', e => { if (e.target.type === 'number' && /[-−]/.test(e.data || '')) e.preventDefault(); }); // bez kwot ujemnych – obniżkę wpisuje się w rabacie
+rows.addEventListener('input', e => { if (e.target.classList.contains('disc') && e.target.value > 100) e.target.value = 100; calc(); });
 rows.addEventListener('change', calc);
 rows.addEventListener('click', e => { if (e.target.classList.contains('del')) { e.target.closest('tr').remove(); calc(); } });
 $('addRow').addEventListener('click', () => { addRow(); rows.lastElementChild.querySelector('.name').focus(); });
 
 function items() {
   return [...rows.querySelectorAll('tr')].map(tr => {
-    const qty = parseFloat(tr.querySelector('.qty').value) || 0;
-    const price = parseFloat(tr.querySelector('.price').value) || 0;
+    const num = c => Math.max(0, parseFloat(tr.querySelector(c).value) || 0);
+    const qty = num('.qty'), price = Math.round(num('.price') * 100), disc = Math.min(100, Math.round(num('.disc') * 100) / 100);
     const vatRaw = tr.querySelector('.vat').value;
     const vat = vatRaw === 'zw' ? 'zw' : parseFloat(vatRaw);
-    const net = r2(qty * price);
-    const vatAmt = vat === 'zw' ? 0 : r2(net * vat);
-    return { tr, name: tr.querySelector('.name').value.trim(), qty, unit: tr.querySelector('.unit').value.trim(), price, vat, net, vatAmt, gross: r2(net + vatAmt) };
+    const full = Math.round(Math.round(qty * 1e4) * price / 1e4), net = Math.round(full * Math.round((100 - disc) * 100) / 1e4);
+    const vatAmt = vat === 'zw' ? 0 : Math.round(net * vat / 100);
+    return { tr, name: tr.querySelector('.name').value.trim(), qty, unit: tr.querySelector('.unit').value.trim(), price, disc, vat, net, vatAmt, gross: net + vatAmt };
   });
 }
 function summary(list) {
   const by = {};
-  list.forEach(i => { const k = i.vat === 'zw' ? 'zw.' : Math.round(i.vat*100)+'%'; by[k] = by[k] || {net:0,vat:0,gross:0}; by[k].net += i.net; by[k].vat += i.vatAmt; by[k].gross += i.gross; });
+  list.forEach(i => { const k = pct(i.vat); by[k] = by[k] || {net:0,vat:0,gross:0}; by[k].net += i.net; by[k].vat += i.vatAmt; by[k].gross += i.gross; });
   const net = list.reduce((s,i)=>s+i.net,0), vat = list.reduce((s,i)=>s+i.vatAmt,0);
-  return { by, net:r2(net), vat:r2(vat), gross:r2(net+vat) };
+  return { by, net, vat, gross: net+vat };
 }
 function calc() {
   const list = items();
@@ -323,8 +328,8 @@ function calc() {
 }
 
 // ===== Kwota słownie (PL) =====
-function inWords(amount) {
-  const zl = Math.floor(amount + 1e-9), gr = Math.round((amount - zl) * 100);
+function inWords(grosze) {
+  const zl = Math.floor(grosze / 100), gr = grosze % 100;
   const j = ['','jeden','dwa','trzy','cztery','pięć','sześć','siedem','osiem','dziewięć','dziesięć','jedenaście','dwanaście','trzynaście','czternaście','piętnaście','szesnaście','siedemnaście','osiemnaście','dziewiętnaście'];
   const d = ['','','dwadzieścia','trzydzieści','czterdzieści','pięćdziesiąt','sześćdziesiąt','siedemdziesiąt','osiemdziesiąt','dziewięćdziesiąt'];
   const s = ['','sto','dwieście','trzysta','czterysta','pięćset','sześćset','siedemset','osiemset','dziewięćset'];
@@ -340,9 +345,9 @@ function inWords(amount) {
 // ===== Podgląd na żywo (ten sam układ co PDF) =====
 const sheet = $('sheet'), fit = $('fit');
 function renderPreview() {
-  const c = company(), list = items().filter(i => i.name || i.price), s = summary(list);
+  const c = company(), list = items().filter(i => i.name || i.price), s = summary(list), rab = list.some(i => i.disc);
   const v = id => esc($(id).value);
-  const rowsHtml = list.length ? list.map((i,k) => `<tr><td>${k+1}</td><td>${esc(i.name || '—')}</td><td class="r">${String(i.qty).replace('.',',')}</td><td>${esc(i.unit)}</td><td class="r">${money(i.price)}</td><td class="m">${i.vat==='zw'?'zw.':Math.round(i.vat*100)+'%'}</td><td class="r">${money(i.net)}</td><td class="r">${money(i.gross)}</td></tr>`).join('')
+  const rowsHtml = list.length ? list.map((i,k) => `<tr><td>${k+1}</td><td>${esc(i.name || '—')}</td><td class="r">${String(i.qty).replace('.',',')}</td><td>${esc(i.unit)}</td><td class="r">${money(i.price)}</td>${rab ? `<td class="r">${i.disc ? pct(i.disc) : '–'}</td>` : ''}<td class="m">${pct(i.vat)}</td><td class="r">${money(i.net)}</td><td class="r">${money(i.gross)}</td></tr>`).join('')
     : `<tr><td colspan="8" class="p-empty">Dodaj pozycję z nazwą i ceną, a pojawi się tutaj.</td></tr>`;
   const vatRows = Object.entries(s.by).map(([k,x]) => `<tr><td>VAT ${k}</td><td class="r">${money(x.net)}</td><td class="r">${money(x.vat)}</td><td class="r">${money(x.gross)}</td></tr>`).join('');
   const notes = $('notes').value.trim();
@@ -354,7 +359,7 @@ function renderPreview() {
     <div class="p-parties">
       <div><i>DLA</i><b>${v('clientName') || '—'}</b>${$('clientNip').value ? '<div>NIP ' + v('clientNip') + '</div>' : ''}${$('clientPerson').value ? '<div>Osoba kontaktowa: ' + v('clientPerson') + '</div>' : ''}</div>
       <div><i>OD</i><b>${esc(c.name)}</b><div>NIP ${c.nip}</div><div>${c.email}</div></div></div>
-    <table class="p-items"><thead><tr><th>Lp.</th><th>Produkt / usługa</th><th>Ilość</th><th>J.m.</th><th>Cena netto</th><th>VAT</th><th>Wartość netto</th><th>Wartość brutto</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+    <table class="p-items"><thead><tr><th>Lp.</th><th>Produkt / usługa</th><th>Ilość</th><th>J.m.</th><th>Cena netto</th>${rab ? '<th>Rabat</th>' : ''}<th>VAT</th><th>Wartość netto</th><th>Wartość brutto</th></tr></thead><tbody>${rowsHtml}</tbody></table>
     <div class="p-sum"><table class="p-vat"><thead><tr><th>Stawka</th><th class="r">Netto</th><th class="r">VAT</th><th class="r">Brutto</th></tr></thead>
       <tbody>${vatRows}<tr><td>RAZEM</td><td class="r">${money(s.net)}</td><td class="r">${money(s.vat)}</td><td class="r" style="color:${c.color}">${money(s.gross)}</td></tr></tbody></table></div>
     <div class="p-words">Słownie: ${inWords(s.gross)}</div>
@@ -375,11 +380,11 @@ if (document.fonts) document.fonts.ready.then(fitSheet);
 
 // ===== PDF =====
 function buildDoc() {
-  const c = company(), list = items().filter(i => i.name || i.price), s = summary(list);
-  const head = ['Lp.','Produkt / usługa','Ilość','J.m.','Cena netto','VAT','Wartość netto','Wartość brutto'].map(t => ({text:t, style:'th'}));
+  const c = company(), list = items().filter(i => i.name || i.price), s = summary(list), rab = list.some(i => i.disc);
+  const head = ['Lp.','Produkt / usługa','Ilość','J.m.','Cena netto',...(rab ? ['Rabat'] : []),'VAT','Wartość netto','Wartość brutto'].map(t => ({text:t, style:'th'}));
   const body = [head].concat(list.map((i,k) => [
     {text:String(k+1)}, {text:i.name || '—'}, {text:String(i.qty).replace('.',','), alignment:'right'}, {text:i.unit},
-    {text:money(i.price), alignment:'right'}, {text:i.vat==='zw'?'zw.':Math.round(i.vat*100)+'%', alignment:'center'},
+    {text:money(i.price), alignment:'right'}, ...(rab ? [{text:i.disc ? pct(i.disc) : '–', alignment:'right'}] : []), {text:pct(i.vat), alignment:'center'},
     {text:money(i.net), alignment:'right'}, {text:money(i.gross), alignment:'right'} ]));
   const vatRows = Object.entries(s.by).map(([k,v]) => [{text:`VAT ${k}`}, {text:money(v.net),alignment:'right'}, {text:money(v.vat),alignment:'right'}, {text:money(v.gross),alignment:'right'}]);
   return {
@@ -399,7 +404,7 @@ function buildDoc() {
       { margin:[0,22,0,0], columns:[
         { width:'*', stack:[ {text:'DLA', style:'h'}, {text:$('clientName').value || '—', bold:true, fontSize:11, margin:[0,3,0,0]}, {text:$('clientNip').value ? 'NIP ' + $('clientNip').value : ''}, {text:$('clientPerson').value ? 'Osoba kontaktowa: ' + $('clientPerson').value : ''} ] },
         { width:'*', stack:[ {text:'OD', style:'h'}, {text:c.name, bold:true, fontSize:11, margin:[0,3,0,0]}, {text:`NIP ${c.nip}`}, {text:c.email} ] } ] },
-      { margin:[0,20,0,0], table:{ headerRows:1, widths:[18,'*',34,30,62,30,66,70], body },
+      { margin:[0,20,0,0], table:{ headerRows:1, widths:[18,'*',34,30,62,...(rab ? [32] : []),30,66,70], body },
         layout:{ hLineColor:'#dfe4ea', vLineWidth:()=>0, hLineWidth:(i)=> i===0?0:.5, paddingTop:()=>5, paddingBottom:()=>5,
                  fillColor:(r)=> r>0 && r%2===0 ? '#f6f8fa' : null } },
       { margin:[0,12,0,0], columns:[ { width:'*', text:'' }, { width:250, table:{ widths:['*',62,52,66], body:
@@ -423,9 +428,9 @@ $('pdfBtn').addEventListener('click', () => {
 
 // ===== Przykładowe dane demo =====
 renderCompany();
-addRow({ name:'Audyt instalacji elektrycznej', qty:1, unit:'usł.', price:2400, vat:0.23 });
-addRow({ name:'Montaż oświetlenia LED (hala)', qty:40, unit:'szt.', price:185, vat:0.23 });
-addRow({ name:'Dokumentacja powykonawcza', qty:1, unit:'kpl.', price:650, vat:0.08 });
+addRow({ name:'Audyt instalacji elektrycznej', qty:1, unit:'usł.', price:2400, vat:23 });
+addRow({ name:'Montaż oświetlenia LED (hala)', qty:40, unit:'szt.', price:185, vat:23 });
+addRow({ name:'Dokumentacja powykonawcza', qty:1, unit:'kpl.', price:650, vat:8 });
 $('clientName').value = 'Przykładowy Klient Sp. z o.o.';
 $('clientNip').value = '123-456-78-90';
 $('clientPerson').value = 'Anna Kowalska';

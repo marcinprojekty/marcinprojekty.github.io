@@ -70,7 +70,7 @@
     const t = today();
     return {
       version: 1,
-      profile: { iso: false, skin: true, name: "", height: 180, birth: "1995-01-01", sex: "m", activity: 1.5, goal: "redukcja", ratePct: -0.5, startKcal: 2400, protein: 160, lead: 4, goalDate: "", upLo: 6, upHi: 10, legLo: 8, legHi: 15, benchLo: 80, benchHi: 90, method: "upper-lower", methodStart: "", benchGoal: 0, nextGoal: "", nextRate: 0.1, isoStart: "", isoMg: 0, isoSwitch: "", isoMg2: 0, isoEnd: "", isoKg: 0 },
+      profile: { iso: false, skin: true, name: "", height: 180, birth: "1995-01-01", sex: "m", activity: 1.5, goal: "redukcja", ratePct: -0.5, startKcal: 2400, protein: 160, fat: 70, lead: 4, goalDate: "", upLo: 6, upHi: 10, legLo: 8, legHi: 15, benchLo: 80, benchHi: 90, method: "upper-lower", methodStart: "", benchGoal: 0, nextGoal: "", nextRate: 0.1, isoStart: "", isoMg: 0, isoSwitch: "", isoMg2: 0, isoEnd: "", isoKg: 0 },
       theme: "noc",
       days: {},
       sessions: {},
@@ -713,7 +713,7 @@
       const x = v || 0, left = goal - x, over = !okOver && x > goal * 1.05;
       return `<div class="mac ${cls}"><div class="mac-l">${l}</div><div class="mac-v num"><b>${f0.format(x)}</b><span> / ${f0.format(goal)} ${u}</span></div><div class="mac-track"><span class="bar-fill${over ? " over" : ""}" data-w="${Math.min(100, x / goal * 100)}"></span></div><div class="mac-left faint">${left > 0 ? `zostało ${f0.format(left)} ${u}` : left === 0 || okOver ? "cel zrobiony" : `ponad o ${f0.format(-left)} ${u}`}</div></div>`;
     };
-    const burn = E.value, eaten = dT.kcal || 0, bal = eaten - burn, plan = M.kcal - burn;
+    const burn = burnDay(dd, E.series).total, eaten = dT.kcal || 0, bal = eaten - burn, plan = M.kcal - burn;
     const good = plan < 0 ? bal <= plan + 150 : Math.abs(bal - plan) <= 200;
     const balance = `<div class="bal"><div><span class="label">${isT ? "Spalasz dziś" : "Spalanie"}</span><b class="num">≈ ${f0.format(burn)}</b><small>kcal</small></div><div class="bal-op" aria-hidden="true">−</div><div><span class="label">Zjedzone</span><b class="num">${f0.format(eaten)}</b><small>kcal</small></div><div class="bal-op" aria-hidden="true">=</div><div><span class="label">${bal <= 0 ? "Deficyt" : "Nadwyżka"}</span><b class="num ${eaten ? good ? "pos" : "neg" : ""}">${f0.format(Math.abs(bal))}</b><small>kcal · plan: ${plan <= 0 ? "deficyt" : "nadwyżka"} ${f0.format(Math.abs(plan))}</small></div></div>`;
     return `    ${balance}
@@ -724,7 +724,7 @@
   const dashWk0 = (dd) => addDays(dd, -((parse(dd).getDay() + 6) % 7));
   function dashHead(E, dd) {
     const t = today(), isT = dd === t, ddName = isT ? "Dziś" : dd === addDays(t, -1) ? "Wczoraj" : cap(WD[parse(dd).getDay()]);
-    return `<div class="card-head">${ic("energy")}<h2>${esc(ddName)}</h2><span class="faint dd-date">${esc(parse(dd).getDate() + " " + MG[parse(dd).getMonth()])}</span><span class="dd-nav"><button type="button" class="btn small" data-dd="-1" aria-label="Poprzedni dzień">‹</button><button type="button" class="btn small" data-dd="1" aria-label="Następny dzień"${isT ? " disabled" : ""}>›</button></span><div class="right">${E.method === "dane" ? "spalanie z twoich danych" : "spalanie ze wzoru"}</div></div>`;
+    return `<div class="card-head">${ic("energy")}<h2>${esc(ddName)}</h2><span class="faint dd-date">${esc(parse(dd).getDate() + " " + MG[parse(dd).getMonth()])}</span><span class="dd-nav"><button type="button" class="btn small" data-dd="-1" aria-label="Poprzedni dzień">‹</button><button type="button" class="btn small" data-dd="1" aria-label="Następny dzień"${isT ? " disabled" : ""}>›</button></span><div class="right">spalanie z wagi, kroków i treningu</div></div>`;
   }
   function dashStrip(dd) {
     const t = today(), wk0 = dashWk0(dd);
@@ -1700,7 +1700,7 @@
     const bmr = 10 * w + 6.25 * P.height - 5 * age() + (P.sex === "m" ? 5 : -161);
     const base = bmr * 1.2, steps = (e.steps || 0) * 5e-4 * w;
     const train = daySessions(d).reduce((s, x) => s + trainKcal(x, w), 0);
-    return { bmr, base, steps, train, total: base + steps + train };
+    return { bmr, base, steps, train, total: Math.round((base + steps + train) / 10) * 10 };
   }
   function macroPlan(E = energy()) {
     const P = S.profile, kcal = P.kcal > 0 ? P.kcal : E.target, p = P.protein, f = P.fat, c = Math.max(0, Math.round((kcal - 4 * p - 9 * f) / 4));
@@ -2288,14 +2288,15 @@
     for (let i = 0; i <= 69; i++) {
       const d = addDays(start, i), w = 86 - i * 0.05 + (rnd() - 0.5) * 0.9;
       const e = {};
-      if (rnd() > 0.12) e.w = Math.round(w * 10) / 10;
-      if (rnd() > 0.1) {
-        e.kcal = Math.round((2350 + (rnd() - 0.5) * 400) / 10) * 10;
-        e.p = Math.round(160 + (rnd() - 0.5) * 40);
-        e.f = Math.round(70 + (rnd() - 0.5) * 20);
-        e.c = Math.round(250 + (rnd() - 0.5) * 60);
-      }
-      if (Object.keys(e).length) s.days[d] = e;
+      if (rnd() > 0.12 || i === 69) e.w = Math.round(w * 10) / 10;
+      e.kcal = Math.round((2350 + (rnd() - 0.5) * 400) / 10) * 10;
+      e.p = Math.round(160 + (rnd() - 0.5) * 40);
+      e.f = Math.round(70 + (rnd() - 0.5) * 20);
+      e.c = Math.round(250 + (rnd() - 0.5) * 60);
+      e.steps = Math.round(9500 + (rnd() - 0.5) * 5000);
+      e.sl = Math.round((7.3 + (rnd() - 0.5) * 1.6) * 10) / 10;
+      e.hr = Math.round(57 + (rnd() - 0.5) * 6);
+      s.days[d] = e;
     }
     const plan = {
       A: [["Bench Press", 80, 6], ["Bent Over Row", 70, 8], ["Dumbbell Seated Shoulder Press", 26, 8], ["Pull-up", 0, 8], ["Triceps Pushdown", 30, 10], ["Hammer Curl", 16, 10]],

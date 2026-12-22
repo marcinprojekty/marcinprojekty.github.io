@@ -28,7 +28,7 @@
 
   /* ---- Scena ---- */
   #view { position:relative; min-height:320px; overflow:hidden; }
-  #view canvas { display:block; width:100%; height:100%; cursor:grab; }
+  #view canvas { display:block; width:100%; height:100%; cursor:grab; touch-action:none; }
   #view canvas:active { cursor:grabbing; }
   .badge { position:absolute; left:16px; top:14px; z-index:2; background:var(--signal); color:var(--ink); font-size:14px; font-weight:700; padding:3px 10px; border-radius:2px; }
   .hint { position:absolute; right:16px; top:14px; z-index:2; max-width:min(46ch, calc(100% - 230px)); text-align:right; color:var(--steel); font-size:14px; line-height:1.3; }
@@ -253,7 +253,8 @@ let frames = [];
 function rebuild() {
   while (rig.children.length) rig.remove(rig.children[0]);
   frames = [];
-  const total = state.modules.reduce((s, m) => s + TYPES[m.type].w, 0);
+  const total = totalWidth();
+  if (total !== framed) { framed = total; dist = Math.max(6.2, fitDist()); }
   let x = -total/2;
   state.modules.forEach(m => {
     const g = buildModule(m), w = TYPES[m.type].w;
@@ -267,7 +268,14 @@ function rebuild() {
 }
 
 // ===== Kamera (własne obracanie bez dodatkowych bibliotek) =====
-let yaw = -0.45, pitch = 0.22, dist = 6.2;
+let yaw = -0.45, pitch = 0.22, dist = 6.2, framed = 0;
+const totalWidth = () => Math.round(state.modules.reduce((s, m) => s + TYPES[m.type].w, 0) * 10) / 10;
+// Odległość, z której cały zestaw mieści się w kadrze pod każdym kątem
+function fitDist() {
+  const half = Math.atan(Math.tan(camera.fov/2 * Math.PI/180) * Math.min(1, camera.aspect));
+  return Math.hypot(totalWidth()/2, H/2, D/2) / Math.sin(half);
+}
+function zoomTo(d) { dist = Math.min(Math.max(12, fitDist()*1.2), Math.max(2.5, d)); }
 function placeCamera() {
   const t = new THREE.Vector3(0, 1.0, 0);
   camera.position.set(t.x + dist*Math.sin(yaw)*Math.cos(pitch), t.y + dist*Math.sin(pitch), t.z + dist*Math.cos(yaw)*Math.cos(pitch));
@@ -285,7 +293,7 @@ renderer.domElement.addEventListener('pointermove', e => {
     pointers.set(e.pointerId, { x:e.clientX, y:e.clientY });
     const [c, d] = [...pointers.values()];
     const after = Math.hypot(c.x - d.x, c.y - d.y);
-    dist = Math.min(12, Math.max(2.5, dist * before / after)); moved = true; return;
+    zoomTo(dist * before / after); moved = true; return;
   }
   const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
   if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
@@ -297,7 +305,8 @@ renderer.domElement.addEventListener('pointerup', e => {
   if (!moved && drag) pick(e);
   drag = null;
 });
-renderer.domElement.addEventListener('wheel', e => { e.preventDefault(); dist = Math.min(12, Math.max(2.5, dist * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive:false });
+renderer.domElement.addEventListener('pointercancel', e => { pointers.delete(e.pointerId); drag = null; });
+renderer.domElement.addEventListener('wheel', e => { e.preventDefault(); zoomTo(dist * (1 + Math.sign(e.deltaY) * 0.08)); }, { passive:false });
 
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 function pick(e) {
@@ -311,8 +320,9 @@ function pick(e) {
 }
 
 function resize() {
-  const w = view.clientWidth, h = view.clientHeight;
+  const w = view.clientWidth, h = view.clientHeight, before = fitDist();
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  dist *= fitDist() / before;
 }
 window.addEventListener('resize', resize);
 (function loop() { placeCamera(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
@@ -328,11 +338,14 @@ function renderPanel() {
       <button data-act="left" title="Przesuń w lewo" aria-label="Przesuń moduł ${i+1} w lewo">◀</button><button data-act="right" title="Przesuń w prawo" aria-label="Przesuń moduł ${i+1} w prawo">▶</button><button data-act="del" title="Usuń" aria-label="Usuń moduł ${i+1}">✕</button></div>`).join('')
     || '<p class="empty">Brak modułów. Dodaj pierwszy powyżej.</p>';
   const m = state.modules.find(x => x.id === selected), opts = document.getElementById('opts');
-  if (!m) opts.innerHTML = '<p class="empty">Wybierz moduł z listy lub kliknij go na podglądzie.</p>';
-  else if (m.type === 'lockers') opts.innerHTML = `<label>Liczba rzędów: <b>${m.rows}</b><input type="range" min="2" max="10" value="${m.rows}" data-opt="rows"></label><label>Liczba kolumn: <b>${m.cols}</b><input type="range" min="1" max="3" value="${m.cols}" data-opt="cols"></label>`;
-  else if (m.type === 'drawers') opts.innerHTML = `<label>Liczba szuflad: <b>${m.count}</b><input type="range" min="3" max="10" value="${m.count}" data-opt="count"></label>`;
-  else opts.innerHTML = `<p class="empty">${esc(TYPES[m.type].name)} nie ma dodatkowych ustawień w wersji demo.</p>`;
-  const width = state.modules.reduce((s, x) => s + TYPES[x.type].w, 0);
+  if (opts.dataset.id !== String(selected)) { // te same suwaki zostają w miejscu, inaczej przeciąganie urywa się po jednym kroku
+    opts.dataset.id = selected;
+    if (!m) opts.innerHTML = '<p class="empty">Wybierz moduł z listy lub kliknij go na podglądzie.</p>';
+    else if (m.type === 'lockers') opts.innerHTML = `<label>Liczba rzędów: <b>${m.rows}</b><input type="range" min="2" max="10" value="${m.rows}" data-opt="rows"></label><label>Liczba kolumn: <b>${m.cols}</b><input type="range" min="1" max="3" value="${m.cols}" data-opt="cols"></label>`;
+    else if (m.type === 'drawers') opts.innerHTML = `<label>Liczba szuflad: <b>${m.count}</b><input type="range" min="3" max="10" value="${m.count}" data-opt="count"></label>`;
+    else opts.innerHTML = `<p class="empty">${esc(TYPES[m.type].name)} nie ma dodatkowych ustawień w wersji demo.</p>`;
+  }
+  const width = totalWidth();
   const comp = state.modules.reduce((s, x) => s + compartments(x), 0);
   document.getElementById('sum').innerHTML = `<div><span>Liczba modułów</span><b>${state.modules.length}</b></div><div><span>Szerokość zestawu</span><b>${(width*100).toFixed(0)} cm</b></div><div><span>Wysokość</span><b>${((H+0.08)*100).toFixed(0)} cm</b></div><div><span>Liczba skrytek / szuflad</span><b>${comp}</b></div>`;
   swatches('bodySw', BODY_COLORS, 'body'); swatches('frontSw', FRONT_COLORS, 'front');
@@ -367,7 +380,7 @@ document.querySelector('aside').addEventListener('click', e => {
 });
 document.getElementById('opts').addEventListener('input', e => {
   const m = state.modules.find(x => x.id === selected); if (!m || !e.target.dataset.opt) return;
-  m[e.target.dataset.opt] = +e.target.value; rebuild();
+  m[e.target.dataset.opt] = +e.target.value; e.target.previousElementSibling.textContent = e.target.value; rebuild();
 });
 function download(name, url) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
 document.getElementById('shot').addEventListener('click', () => download('konfiguracja.png', renderer.domElement.toDataURL('image/png')));
@@ -377,8 +390,6 @@ document.getElementById('json').addEventListener('click', () => {
 });
 
 resize();
-// Węższy ekran (telefon): kamera startuje dalej, żeby cały zestaw mieścił się w kadrze
-if (camera.aspect < 1.1) dist = Math.min(12, 6.2 * 1.1 / camera.aspect);
 rebuild();
 </script>
 </body>

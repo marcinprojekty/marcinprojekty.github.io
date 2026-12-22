@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LegalService","name":"Kancelaria Radcy Prawnego Łucja Korsak (projekt przykładowy)","description":"Jednoosobowa kancelaria dla przedsiębiorców: umowy, prawo pracy, nieruchomości, spory sądowe i stała obsługa firm.","founder":{"@type":"Person","name":"Łucja Korsak","jobTitle":"radca prawny"},"address":{"@type":"PostalAddress","streetAddress":"ul. Przykładowa 12","addressLocality":"Kraków","addressCountry":"PL"},"areaServed":"Polska","openingHours":"Mo-Fr 09:00-17:00","knowsAbout":["Prawo gospodarcze i umowy","Prawo pracy","Nieruchomości","Spory sądowe","Stała obsługa firm"]}
+{"@context":"https://schema.org","@type":"LegalService","name":"Kancelaria Radcy Prawnego Łucja Korsak (projekt przykładowy)","description":"Jednoosobowa kancelaria dla przedsiębiorców: umowy, prawo pracy, nieruchomości, spory sądowe i stała obsługa firm.","founder":{"@type":"Person","name":"Łucja Korsak","jobTitle":"radca prawny"},"address":{"@type":"PostalAddress","streetAddress":"ul. Krużgankowa 12/3","addressLocality":"Kraków","addressCountry":"PL"},"areaServed":"Polska","openingHours":"Mo-Fr 09:00-17:00","knowsAbout":["Prawo gospodarcze i umowy","Prawo pracy","Nieruchomości","Spory sądowe","Stała obsługa firm"]}
 </script>
 <style>
 /* Kancelaria jak dokument: papier, druk i jedna niebieska kreska podpisu. Niebieski pojawia się tylko tam, gdzie się podpisuje:
@@ -79,6 +79,7 @@ a:hover{color:var(--podpis)}
 .demo .wstecz{display:flex;align-items:center;gap:1.25rem;min-width:0}
 .demo .wstecz a{opacity:1;padding:0;font-weight:700}
 .demo .wstecz span{opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo .wstecz i{font-style:normal}
 .demo nav{display:flex}
 .demo a{display:flex;align-items:center;min-height:44px;padding:0 .75rem;text-decoration:none;opacity:.78;color:#fff}
 .demo nav a:last-child{margin-right:-.75rem}
@@ -260,6 +261,7 @@ input:not([type=checkbox]):focus,select:focus,textarea:focus{outline:0;border-co
 .dane h2{font-size:var(--t-lead);margin-bottom:.75rem}
 .dane h2:not(:first-child){margin-top:2rem}
 .dane p{margin:0}
+.tel a{display:inline-flex;align-items:center;min-height:44px;font:500 var(--t-teza)/1.2 var(--szeryf);font-variant-numeric:tabular-nums;white-space:nowrap}
 .dane dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:.35rem 1.5rem;max-width:22rem}
 .dane dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 
@@ -404,7 +406,11 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
 .podpisano{padding-block:2.5rem 3.5rem;margin:0}
 
 @media (max-width:560px){
-  .demo .wstecz span{display:none}
+  .demo .w{flex-wrap:wrap;gap:0}
+  .demo .wstecz{flex:1 0 100%;justify-content:space-between;gap:.75rem}
+  .demo .wstecz a{white-space:nowrap}
+  .demo .wstecz i{display:none}
+  .demo nav{margin-left:-.75rem}
   .podpis{flex-direction:column-reverse;align-items:flex-start}
   .hero .foto img{aspect-ratio:4/4.4}
 }
@@ -441,7 +447,7 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
 
 <div class="demo">
   <div class="w">
-    <div class="wstecz"><a href="../../">← Marcin – wszystkie projekty</a><span>projekt przykładowy – kancelaria i dane są fikcyjne</span></div>
+    <div class="wstecz"><a href="../../">← Marcin – wszystkie projekty</a><span>projekt przykładowy<i> – kancelaria i dane są fikcyjne</i></span></div>
     <nav aria-label="Części projektu">
       <a href="#start" data-czesc="strona">Strona</a>
       <a href="#ksiega-znaku" data-czesc="ksiega">Księga znaku</a>
@@ -533,7 +539,7 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
     <p class="wstep">Od kilkunastu lat pomagam właścicielom firm podejmować decyzje, pod którymi mogą się spokojnie podpisać.</p>
   </header>
   <div class="omnie w">
-    <figure class="foto pion"><img src="media/arkady.webp" width="1000" height="1253" alt="Arkadowy dziedziniec z kamienną balustradą" loading="lazy"><figcaption>Dziedziniec Collegium Iuridicum w Krakowie. Prawdziwy portret dojdzie po sesji w kancelarii.</figcaption></figure>
+    <figure class="foto pion"><img src="media/arkady.webp" width="1000" height="1253" alt="Arkadowy dziedziniec z kamienną balustradą" loading="lazy"><figcaption>Dziedziniec Collegium Iuridicum w Krakowie, pięć minut pieszo od kancelarii.</figcaption></figure>
     <div class="tekst">
       <p>Zanim otworzyłam własną kancelarię, pracowałam w dziale prawnym spółki produkcyjnej, a potem w kancelarii obsługującej średnie przedsiębiorstwa. Z obu miejsc wyniosłam to samo: prawnik jest potrzebny wtedy, gdy mówi zrozumiale i odpowiada na pytanie, które naprawdę zadano.</p>
       <p>Dziś pracuję sama i świadomie nie rozbudowuję zespołu. Biorę tyle spraw, ile jestem w stanie poprowadzić osobiście. Każdą umowę czytam od początku do końca, a każde pismo, które wychodzi z kancelarii, klient widzi wcześniej.</p>
@@ -732,7 +738,7 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
 <div data-view="kontakt" data-title="Kontakt" hidden>
   <header class="czolo w">
     <h1 tabindex="-1">Umów konsultację</h1>
-    <p class="wstep">Opisz krótko, z czym przychodzisz. Odpowiadam zwykle w ciągu jednego dnia roboczego i proponuję termin rozmowy.</p>
+    <p class="wstep">Opisz krótko, z czym przychodzisz, albo zadzwoń: <span style="white-space:nowrap"><a href="tel:+48120001200">12 000 12 00</a></span>. Na wiadomości odpowiadam zwykle w ciągu jednego dnia roboczego i proponuję termin rozmowy.</p>
   </header>
   <div class="kontakt w">
     <form name="kontakt" novalidate>
@@ -770,7 +776,7 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
       </div>
       <div class="zgoda">
         <input id="f-zgoda" name="zgoda" type="checkbox" required aria-describedby="e-zgoda">
-        <label for="f-zgoda">Wyrażam zgodę na przetwarzanie moich danych w celu udzielenia odpowiedzi. <span class="cichy">Klauzula zastępcza – treść klauzuli dostarczy kancelaria.</span> Szczegóły w <a href="#polityka-prywatnosci">polityce prywatności</a>.</label>
+        <label for="f-zgoda">Wyrażam zgodę na przetwarzanie moich danych w celu udzielenia odpowiedzi. Zgodę możesz wycofać w każdej chwili, szczegóły w <a href="#polityka-prywatnosci">polityce prywatności</a>.</label>
         <p class="blad" id="e-zgoda" hidden>Zaznacz zgodę – bez niej nie mogę odpowiedzieć.</p>
       </div>
       <div class="wysylka">
@@ -780,8 +786,8 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
     </form>
     <aside class="dane">
       <h2>Kancelaria</h2>
-      <p>ul. Przykładowa 12<br>Kraków</p>
-      <p class="cichy maly" style="margin-top:.4rem">Adres zastępczy – właściwy poda kancelaria.</p>
+      <p class="tel"><a href="tel:+48120001200">12 000 12 00</a></p>
+      <p>ul. Krużgankowa 12/3<br>Kraków</p>
       <h2>Godziny</h2>
       <dl><dt>poniedziałek–piątek</dt><dd>9.00–17.00</dd><dt>sobota, niedziela</dt><dd>nieczynne</dd></dl>
       <p class="cichy maly" style="margin-top:.6rem">Spotkania po wcześniejszym umówieniu, także online.</p>
@@ -809,16 +815,16 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
     <h1 tabindex="-1">Polityka prywatności</h1>
   </header>
   <div class="w">
-    <p class="notka">To szkielet dokumentu. Treść polityki prywatności i klauzuli informacyjnej dostarcza kancelaria – poniżej jest przygotowany układ, do którego wystarczy ją wkleić.</p>
+    <p class="notka">Kancelaria jest wymyślona, więc formularz na tej stronie niczego nie wysyła. Poniżej przykładowa polityka, jaką miałaby prawdziwa kancelaria.</p>
     <ol class="szkielet">
-      <li><h2>Administrator danych</h2><p>Treść dostarczy kancelaria.</p></li>
-      <li><h2>Jakie dane są przetwarzane i w jakim celu</h2><p>Treść dostarczy kancelaria.</p></li>
-      <li><h2>Podstawa przetwarzania</h2><p>Treść dostarczy kancelaria.</p></li>
-      <li><h2>Jak długo dane są przechowywane</h2><p>Treść dostarczy kancelaria.</p></li>
-      <li><h2>Komu dane mogą być przekazywane</h2><p>Treść dostarczy kancelaria.</p></li>
-      <li><h2>Prawa osób, których dane dotyczą</h2><p>Treść dostarczy kancelaria.</p></li>
-      <li><h2>Pliki cookies</h2><p>Treść dostarczy kancelaria.</p></li>
-      <li><h2>Kontakt w sprawach danych osobowych</h2><p>Treść dostarczy kancelaria.</p></li>
+      <li><h2>Administrator danych</h2><p>Łucja Korsak, Kancelaria Radcy Prawnego, ul. Krużgankowa 12/3, Kraków.</p></li>
+      <li><h2>Jakie dane są przetwarzane i w jakim celu</h2><p>Imię i nazwisko, adres e-mail, numer telefonu (jeśli go podasz) i to, co napiszesz w opisie sprawy. Służą tylko do odpowiedzi na wiadomość i umówienia rozmowy.</p></li>
+      <li><h2>Podstawa przetwarzania</h2><p>Twoja zgoda (art. 6 ust. 1 lit. a RODO), a jeśli pytasz o współpracę, także przygotowanie do zawarcia umowy (art. 6 ust. 1 lit. b RODO).</p></li>
+      <li><h2>Jak długo dane są przechowywane</h2><p>Do końca korespondencji, najdłużej 12 miesięcy od ostatniej wiadomości. Jeśli zostaniesz klientem, akta sprawy przechowuję 10 lat od końca roku, w którym się zakończyła.</p></li>
+      <li><h2>Komu dane mogą być przekazywane</h2><p>Firmie, która utrzymuje stronę i pocztę kancelarii, na podstawie umowy powierzenia. Treść sprawy chroni tajemnica zawodowa radcy prawnego.</p></li>
+      <li><h2>Prawa osób, których dane dotyczą</h2><p>Możesz zobaczyć swoje dane, poprawić je, usunąć, przenieść albo ograniczyć ich przetwarzanie, a zgodę wycofać w każdej chwili. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.</p></li>
+      <li><h2>Pliki cookies</h2><p>Strona nie zapisuje plików cookies. Szkic wiadomości trzyma tylko Twoja przeglądarka i usuwa go po wysłaniu formularza.</p></li>
+      <li><h2>Kontakt w sprawach danych osobowych</h2><p>Zadzwoń: 12 000 12 00 albo napisz na adres kancelarii.</p></li>
     </ol>
   </div>
 </div>
@@ -954,7 +960,7 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
             <div class="wizytowka na-ciemnym"><span class="znak mono" role="img" aria-label="Monogram ŁK"><b>L</b><i>K</i></span></div>
             <div class="wizytowka" style="background:#fff">
               <p><span class="znak"><b>L</b>ucja Korsak</span><br><span class="cichy">radca prawny</span></p>
-              <p class="cichy">ul. Przykładowa 12, Kraków<br>telefon i e-mail – dane kancelarii</p>
+              <p class="cichy">ul. Krużgankowa 12/3, Kraków<br>12 000 12 00</p>
             </div>
           </div>
           <figcaption class="cichy maly" style="margin-top:.9rem">Wizytówka 90 × 50 mm: awers z monogramem, rewers z danymi.</figcaption>
@@ -965,10 +971,10 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
             <div>
               <p>Z poważaniem</p>
               <span class="logo poz"><span class="znak mono"><b>L</b><i>K</i></span><span><span class="znak"><b>L</b>ucja Korsak</span><small>radca prawny</small></span></span>
-              <small>ul. Przykładowa 12, Kraków<br>Wiadomość jest przeznaczona wyłącznie dla adresata.</small>
+              <small>ul. Krużgankowa 12/3, Kraków, 12 000 12 00<br>Wiadomość jest przeznaczona wyłącznie dla adresata.</small>
             </div>
           </div>
-          <figcaption class="cichy maly" style="margin-top:.9rem">Stopka maila: wersja pozioma, pod nią adres i krótka formuła.</figcaption>
+          <figcaption class="cichy maly" style="margin-top:.9rem">Stopka maila: wersja pozioma, pod nią adres, telefon i krótka formuła.</figcaption>
         </figure>
         <figure style="margin:0">
           <div class="karta" data-ui><img src="favicon.svg" width="16" height="16" alt="">Łucja Korsak, radca prawny</div>
@@ -990,7 +996,8 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
       <p class="wstep">Pierwsza rozmowa służy temu, żeby ustalić, czy i jak mogę pomóc. Odpowiadam zwykle w ciągu jednego dnia roboczego.</p>
       <div class="akcje"><a class="cta" href="#kontakt">Umów konsultację</a></div>
       <div class="dane">
-        <p>ul. Przykładowa 12, Kraków</p>
+        <p class="tel"><a href="tel:+48120001200">12 000 12 00</a></p>
+        <p>ul. Krużgankowa 12/3, Kraków</p>
         <p class="cichy">poniedziałek–piątek 9.00–17.00</p>
       </div>
     </div>
@@ -1010,7 +1017,7 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
         <li><a href="#ksiega-znaku">Księga znaku</a></li>
       </ul>
     </nav>
-    <address>ul. Przykładowa 12, Kraków<br>poniedziałek–piątek 9.00–17.00</address>
+    <address><a href="tel:+48120001200" style="display:inline-flex;align-items:center;min-height:44px">12 000 12 00</a><br>ul. Krużgankowa 12/3, Kraków<br>poniedziałek–piątek 9.00–17.00</address>
     <div class="drobne">
       <p>Projekt przykładowy – wersja pokazowa, dane są przykładowe. Kancelaria i treści są fikcyjne.</p>
       <p>Układ przygotowany do odtworzenia w WordPressie (Kadence): każda sekcja to osobny blok, blog w edytorze.</p>

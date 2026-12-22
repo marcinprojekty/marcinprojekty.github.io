@@ -128,7 +128,9 @@ input[type=range]{width:100%;accent-color:var(--lakier);height:30px;margin:0}
 .bar i{position:absolute;inset:0;background:var(--grafit);transform-origin:left;transform:scaleX(var(--w));transition:transform .35s var(--ease)}
 .res-item.best .bar i{background:var(--lakier)}
 .pct{font-size:var(--s-small);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.res-item .meta{grid-column:1/-1;font-size:var(--s-small)}
+.res-item .meta{font-size:var(--s-small)}
+.ask{min-height:44px;padding:0 18px}
+.empty .ask{display:flex;margin-top:16px}
 .empty{font-size:16px;padding:20px;background:var(--bialy)}
 
 /* 2. karta maszyny */
@@ -271,6 +273,8 @@ footer{padding:80px 0 44px;background:var(--stal)}
   #przyklady{padding-top:96px}
   .filters{grid-template-columns:minmax(0,1fr)}
   .res-panel{padding:20px 16px}
+  .res-item .meta,.res-item .ask{grid-column:1/-1}
+  .res-item .ask{margin-top:6px}
   .cat th:nth-child(1),.cat td:nth-child(1),.cat th:nth-child(4),.cat td:nth-child(4),.cat th:nth-child(5),.cat td:nth-child(5){display:none}
   .cat td,.cat th{padding:12px 8px}
   .cat td:first-child,.cat th:first-child{padding-left:12px}
@@ -546,14 +550,31 @@ footer{padding:80px 0 44px;background:var(--stal)}
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 /* ---------- dane fikcyjne „Agro-Przykład” ---------- */
 // kw = zapotrzebowanie mocy w KM na metr (lub na ząb dla głębosza), speed = prędkość robocza km/h
+// do karty: sub = opis, el/val = dwa wiersze właściwe dla tej maszyny, v = zakres prędkości, ha = wydajność na metr szerokości, cnt = liczba elementów na rysunku
 const FAM = {
-  talerz:{pl:'Brona talerzowa BT',en:'Disc harrow BT',de:'Scheibenegge BT',kw:30,speed:12,unit:'m',
+  talerz:{pl:'Brona talerzowa BT',en:'Disc harrow BT',de:'Scheibenegge BT',kw:30,speed:12,unit:'m',v:'10–15',ha:[1,1.4],cnt:m=>m.disc,
+    sub:{pl:'Brona talerzowa zawieszana do uprawy pożniwnej i przedsiewnej. Talerze na łożyskach bezobsługowych, wał doprawiający do wyboru.',
+      en:'Mounted disc harrow for stubble and seedbed cultivation. Maintenance-free disc bearings, choice of rear rollers.',
+      de:'Angebaute Scheibenegge für Stoppel- und Saatbettbearbeitung. Wartungsfreie Scheibenlager, Nachläufer nach Wahl.'},
+    el:{pl:['Liczba talerzy','Średnica talerzy'],en:['Number of discs','Disc diameter'],de:['Anzahl der Scheiben','Scheibendurchmesser']},val:m=>[m.disc,'560 mm'],
     models:[{n:'BT 250',w:2.5,disc:20,kg:1450},{n:'BT 300',w:3.0,disc:24,kg:1720},{n:'BT 350',w:3.5,disc:28,kg:2050},{n:'BT 400',w:4.0,disc:32,kg:3380},{n:'BT 500',w:5.0,disc:40,kg:4250},{n:'BT 600',w:6.0,disc:48,kg:5100}]},
-  kult:{pl:'Kultywator ścierniskowy KS',en:'Stubble cultivator KS',de:'Grubber KS',kw:36,speed:10,unit:'m',
+  kult:{pl:'Kultywator ścierniskowy KS',en:'Stubble cultivator KS',de:'Grubber KS',kw:36,speed:10,unit:'m',v:'8–12',ha:[0.7,1.1],cnt:m=>m.tines,
+    sub:{pl:'Kultywator zawieszany do uprawy ścierniska i głębszego spulchniania. Zęby z zabezpieczeniem przeciążeniowym, wał doprawiający do wyboru.',
+      en:'Mounted cultivator for stubble and deeper loosening. Tines with overload protection, choice of rear rollers.',
+      de:'Angebauter Grubber für Stoppelbearbeitung und tiefere Lockerung. Zinken mit Überlastsicherung, Nachläufer nach Wahl.'},
+    el:{pl:['Liczba zębów','Rozstaw zębów'],en:['Number of tines','Tine spacing'],de:['Anzahl der Zinken','Strichabstand']},val:m=>[m.tines,Math.round(m.w*100/m.tines)+' cm'],
     models:[{n:'KS 250',w:2.5,tines:9,kg:1380},{n:'KS 300',w:3.0,tines:11,kg:1620},{n:'KS 400',w:4.0,tines:14,kg:2900},{n:'KS 500',w:5.0,tines:17,kg:3650}]},
-  aus:{pl:'Agregat uprawowo-siewny AUS',en:'Seedbed combination AUS',de:'Saatbettkombination AUS',kw:28,speed:9,unit:'m',
+  aus:{pl:'Agregat uprawowo-siewny AUS',en:'Seedbed combination AUS',de:'Saatbettkombination AUS',kw:28,speed:9,unit:'m',v:'7–11',ha:[0.6,1],cnt:m=>Math.round(m.w*10),
+    sub:{pl:'Zawieszany agregat do uprawy przedsiewnej. W jednym przejeździe spulchnia, wyrównuje i zagęszcza glebę pod siewnik.',
+      en:'Mounted seedbed combination. Loosens, levels and firms the soil ahead of the seed drill in a single pass.',
+      de:'Angebaute Saatbettkombination. Lockert, ebnet und verdichtet den Boden vor der Drillmaschine in einer Überfahrt.'},
+    el:{pl:['Elementy robocze','Średnica wału'],en:['Working tools','Roller diameter'],de:['Arbeitswerkzeuge','Walzendurchmesser']},val:(m,l)=>[{pl:'zęby sprężyste',en:'spring tines',de:'Federzinken'}[l],'400 mm'],
     models:[{n:'AUS 270',w:2.7,kg:1100},{n:'AUS 300',w:3.0,kg:1250},{n:'AUS 400',w:4.0,kg:1900}]},
-  glebosz:{pl:'Głębosz G',en:'Subsoiler G',de:'Tiefenlockerer G',kw:35,speed:6,unit:'z',
+  glebosz:{pl:'Głębosz G',en:'Subsoiler G',de:'Tiefenlockerer G',kw:35,speed:6,unit:'z',v:'4–8',ha:[0.4,0.75],cnt:m=>m.teeth,
+    sub:{pl:'Głębosz zawieszany do rozbijania podeszwy płużnej. Zęby z wymiennymi dłutami, za nimi wał doprawiający.',
+      en:'Mounted subsoiler for breaking up the plough pan. Tines with replaceable points, followed by a rear roller.',
+      de:'Angebauter Tiefenlockerer zum Aufbrechen der Pflugsohle. Zinken mit wechselbaren Meißelspitzen, dahinter ein Nachläufer.'},
+    el:{pl:['Liczba zębów','Głębokość robocza'],en:['Number of tines','Working depth'],de:['Anzahl der Zinken','Arbeitstiefe']},val:m=>[m.teeth,'35–50 cm'],
     models:[{n:'G 3',w:2.0,teeth:3,kg:780},{n:'G 5',w:3.0,teeth:5,kg:1150},{n:'G 7',w:4.2,teeth:7,kg:1640}]}
 };
 const fmt = (x,d=0)=>x.toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -573,8 +594,8 @@ function calc(){
   if(!fit.length){
     const smaller = list.filter(x=>x.req<=P).sort((a,b)=>b.req-a.req)[0];
     box.innerHTML = '<div class="empty">' + (smaller
-      ? 'Ciągnik ma zapas mocy – najbliżej pasuje '+smaller.m.n+' (potrzebuje ok. '+smaller.req+' KM). Przy tej mocy warto zapytać o większą szerokość lub wersję zawieszaną.'
-      : 'Najmniejszy model potrzebuje ok. '+list[0].req+' KM. Proszę o kontakt – dobierzemy rozwiązanie do Państwa ciągnika.') + '</div>';
+      ? 'Ciągnik ma zapas mocy – najbliżej pasuje '+smaller.m.n+' (potrzebuje ok. '+smaller.req+' KM). Przy tej mocy warto zapytać o szerszy model półzawieszany.'
+      : 'Najmniejszy model potrzebuje ok. '+list[0].req+' KM. Proszę o kontakt – dobierzemy rozwiązanie do Państwa ciągnika.') + (smaller?ask(smaller.m.n,1):ask('',1)) + '</div>';
     lastKey='';return;
   }
   const key=fit.map(x=>x.m.n).join();
@@ -593,9 +614,13 @@ function calc(){
       + '<span class="badge">'+(i===0?'Najlepiej pasuje':'Pasuje')+', <span class="pct">'+load+'% mocy</span></span>'
       + '<div class="bar" role="img" aria-label="Wykorzystanie mocy ciągnika: '+load+'%"><i style="--w:'+(load/100)+'"></i></div>'
       + '<div class="meta">Szerokość '+fmt(x.m.w,1)+' m. '+meta(f,x)+'</div>'
-      + '</div>';
+      + ask(x.m.n,i===0) + '</div>';
   }).join('');
 }
+// następny krok po doborze: zapytanie z modelem, mocą ciągnika i glebą
+function ask(n,main){return '<button type="button" class="btn '+(main?'btn-paint':'btn-line')+' ask" data-ask="'+n+'">'+(n?'Zapytaj o cenę<span class="sr"> '+n+'</span>':'Zapytaj o dobór')+'</button>'}
+document.getElementById('res').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b)return;
+  openModal((b.dataset.ask||'do ustalenia')+', ciągnik '+hp.value+' KM, gleba '+document.querySelector('#soil .on').textContent.toLowerCase())});
 function meta(f,x){const ha=x.m.w*f.speed*0.75/10;return 'Potrzebna moc ok. '+x.req+' KM, wydajność ok. '+fmt(ha,1)+' ha/h, masa '+fmt(x.m.kg)+' kg.'}
 hp.addEventListener('input',calc); work.addEventListener('change',()=>{lastKey='';calc()});
 document.querySelectorAll('#soil button').forEach(b=>b.addEventListener('click',()=>{
@@ -605,34 +630,37 @@ calc();
 
 /* ---------- 2. karta maszyny ---------- */
 const T = {
-  pl:{sub:'Brona talerzowa zawieszana do uprawy pożniwnej i przedsiewnej. Talerze na łożyskach bezobsługowych, wał doprowadzający do wyboru.',
-      rows:['Szerokość robocza','Liczba talerzy','Średnica talerzy','Masa','Zapotrzebowanie mocy','Prędkość robocza','Wydajność'],
+  pl:{rows:['Szerokość robocza','Masa','Zapotrzebowanie mocy','Prędkość robocza','Wydajność'],
       ask:'Zapytaj o ofertę',pdf:'Pobierz kartę PDF',hpU:'KM',hU:'ha/h',view:'Widok z góry',
       mT:'Zapytanie ofertowe',mI:'Model: ',l1:'Imię i nazwisko / firma',l2:'E-mail',l3:'Wiadomość (np. moc ciągnika, termin)',send:'Wyślij zapytanie',close:'Zamknij',sending:'Wysyłam',okH:'Zapytanie wysłane',
       ok:'Dziękujemy! W prawdziwym wdrożeniu zapytanie trafiłoby teraz do działu sprzedaży razem z wybranym modelem.'},
-  en:{sub:'Mounted disc harrow for stubble and seedbed cultivation. Maintenance-free disc bearings, choice of rear rollers.',
-      rows:['Working width','Number of discs','Disc diameter','Weight','Power requirement','Working speed','Output'],
+  en:{rows:['Working width','Weight','Power requirement','Working speed','Output'],
       ask:'Request a quote',pdf:'Download PDF data sheet',hpU:'HP',hU:'ha/h',view:'Top view',
       mT:'Request a quote',mI:'Model: ',l1:'Name / company',l2:'E-mail',l3:'Message (e.g. tractor power, date)',send:'Send request',close:'Close',sending:'Sending',okH:'Request sent',
       ok:'Thank you! In a real website the request would now go to the sales team together with the selected model.'},
-  de:{sub:'Angebaute Scheibenegge für Stoppel- und Saatbettbearbeitung. Wartungsfreie Scheibenlager, Nachläufer nach Wahl.',
-      rows:['Arbeitsbreite','Anzahl der Scheiben','Scheibendurchmesser','Gewicht','Leistungsbedarf','Arbeitsgeschwindigkeit','Flächenleistung'],
+  de:{rows:['Arbeitsbreite','Gewicht','Leistungsbedarf','Arbeitsgeschwindigkeit','Flächenleistung'],
       ask:'Angebot anfragen',pdf:'Datenblatt als PDF',hpU:'PS',hU:'ha/h',view:'Draufsicht',
       mT:'Angebot anfragen',mI:'Modell: ',l1:'Name / Firma',l2:'E-Mail',l3:'Nachricht (z. B. Traktorleistung, Termin)',send:'Anfrage senden',close:'Schließen',sending:'Wird gesendet',okH:'Anfrage gesendet',
       ok:'Vielen Dank! Auf einer echten Website ginge die Anfrage jetzt mit dem gewählten Modell an den Vertrieb.'}
 };
-let cLang='pl', cIdx=1;
-// rysunek brony z góry: szerokość ramy i liczba talerzy zależą od modelu
+let cLang='pl', cK='talerz', cIdx=1;
+// elementy robocze w widoku z góry (r = rząd: 0 przedni, 1 tylny)
+const TOOL={
+  talerz:(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="3.2" ry="14" transform="rotate(${r?-16:16} ${x} ${y})"/>`,
+  kult:(x,y)=>`<path d="M${x} ${y-11} l10 20 h-20 z"/>`,
+  aus:(x,y)=>`<rect x="${x-2}" y="${y-9}" width="4" height="18"/>`,
+  glebosz:(x,y)=>`<path d="M${x-6} ${y+15} v-22 l6 -13 l6 13 v22 z"/>`
+};
+// rysunek maszyny z góry: szerokość ramy i liczba elementów zależą od modelu
 function drawing(m,t,num){
-  const ink='#22262b',paint='#e2560f',steel='#aeb4ba',W=560,cx=W/2,px=82*m.w,x0=cx-px/2,x1=cx+px/2,n=m.disc/2,sp=px/n;
+  const ink='#22262b',paint='#e2560f',steel='#aeb4ba',W=560,cx=W/2,px=82*m.w,x0=cx-px/2,x1=cx+px/2,n=FAM[cK].cnt(m);
   let s=`<svg viewBox="0 0 ${W} 330" role="img" aria-label="${t.view}: ${m.n}, ${t.rows[0].toLowerCase()} ${num(m.w,1)} m">`;
   s+=`<defs><pattern id="roll" width="8" height="26" patternUnits="userSpaceOnUse"><rect width="8" height="26" fill="#fff"/><rect width="2" height="26" fill="${ink}"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="${ink}"/></marker></defs>`;
   s+=`<path d="M${cx-34} 74 L${cx-14} 26 L${cx+14} 26 L${cx+34} 74" fill="none" stroke="${ink}" stroke-width="3"/><rect x="${cx-20}" y="16" width="40" height="14" fill="${paint}" stroke="${ink}" stroke-width="2"/>`;
   s+=`<rect x="${x0-6}" y="72" width="${px+12}" height="16" fill="${paint}" stroke="${ink}" stroke-width="2"/>`;
-  [[112,16],[156,-16]].forEach(([y,a],r)=>{
+  [112,156].forEach((y,r)=>{
     s+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${ink}" stroke-width="3"/>`;
-    for(let i=0;i<n;i++){const x=x0+sp*(i+.5)+(r?sp/4:-sp/4);
-      s+=`<ellipse cx="${x.toFixed(1)}" cy="${y}" rx="3.2" ry="14" transform="rotate(${a} ${x.toFixed(1)} ${y})" fill="${steel}" stroke="${ink}" stroke-width="1.3"/>`;}
+    s+=`<g fill="${steel}" stroke="${ink}" stroke-width="1.3">`;for(let i=r;i<n;i+=2)s+=TOOL[cK](+(x0+px*(i+.5)/n).toFixed(1),y,r);s+='</g>';
     s+=`<line x1="${x0+4}" y1="88" x2="${x0+4}" y2="${y}" stroke="${ink}" stroke-width="2"/><line x1="${x1-4}" y1="88" x2="${x1-4}" y2="${y}" stroke="${ink}" stroke-width="2"/>`;
   });
   s+=`<line x1="${x0+4}" y1="156" x2="${x0+4}" y2="200" stroke="${ink}" stroke-width="2"/><line x1="${x1-4}" y1="156" x2="${x1-4}" y2="200" stroke="${ink}" stroke-width="2"/><rect x="${x0}" y="198" width="${px}" height="26" fill="url(#roll)" stroke="${ink}" stroke-width="2"/>`;
@@ -644,16 +672,16 @@ function drawing(m,t,num){
   return s+'</svg>';
 }
 function card(){
-  const f=FAM.talerz, m=f.models[cIdx], t=T[cLang];
+  const f=FAM[cK], m=f.models[cIdx], t=T[cLang];
   document.getElementById('mModel').textContent = m.n;
-  document.getElementById('mName').textContent = (cLang==='pl'?'Brona talerzowa ':cLang==='en'?'Disc harrow ':'Scheibenegge ') + m.n;
-  document.getElementById('mSub').textContent = t.sub;
+  document.getElementById('mName').textContent = f[cLang].replace(/ [A-Z]+$/,' ') + m.n;
+  document.getElementById('mSub').textContent = f.sub[cLang];
   document.getElementById('variants').innerHTML = f.models.map((x,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===cIdx)+'" class="'+(i===cIdx?'on':'')+'">'+x.n+'</button>').join('');
   document.querySelectorAll('#variants button').forEach(b=>b.addEventListener('click',()=>{cIdx=+b.dataset.i;card();document.querySelector('#variants button[data-i="'+cIdx+'"]').focus();}));
   const num=(x,d=0)=>x.toLocaleString(cLang==='en'?'en-GB':cLang==='de'?'de-DE':'pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d});
-  const req=Math.round(f.kw*m.w);
-  const vals=[num(m.w,1)+' m', m.disc, '560 mm', num(m.kg)+' kg', req+'–'+Math.round(req*1.25)+' '+t.hpU, '10–15 km/h', num(m.w*1.0,1)+'–'+num(m.w*1.4,1)+' '+t.hU];
-  document.getElementById('spec').innerHTML = t.rows.map((r,i)=>'<tr><th scope="row">'+r+'</th><td>'+vals[i]+'</td></tr>').join('');
+  const req=Math.round(f.unit==='z'?f.kw*m.teeth:f.kw*m.w), rows=[t.rows[0],...f.el[cLang],...t.rows.slice(1)];
+  const vals=[num(m.w,1)+' m', ...f.val(m,cLang), num(m.kg)+' kg', req+'–'+Math.round(req*1.25)+' '+t.hpU, f.v+' km/h', num(m.w*f.ha[0],1)+'–'+num(m.w*f.ha[1],1)+' '+t.hU];
+  document.getElementById('spec').innerHTML = rows.map((r,i)=>'<tr><th scope="row">'+r+'</th><td>'+vals[i]+'</td></tr>').join('');
   document.getElementById('mDraw').innerHTML = drawing(m,t,num);
   document.getElementById('askBtn').textContent=t.ask; document.getElementById('pdfBtn').textContent=t.pdf;
   document.getElementById('karta').setAttribute('lang',cLang);
@@ -679,7 +707,7 @@ function openModal(model,lang){
     box.animate([{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'});}
 }
 function closeModal(){if(!modal.classList.contains('on'))return;modal.classList.remove('on');if(lastFocus)lastFocus.focus()}
-document.getElementById('askBtn').addEventListener('click',()=>openModal(FAM.talerz.models[cIdx].n,cLang));
+document.getElementById('askBtn').addEventListener('click',()=>openModal(FAM[cK].models[cIdx].n,cLang));
 document.getElementById('mClose').addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
@@ -735,9 +763,9 @@ document.getElementById('fHp').addEventListener('input',catalog);
 document.querySelectorAll('#langCat button').forEach(b=>b.addEventListener('click',()=>{
   press('#langCat button',b); kLang=b.dataset.l; fillFilters(); catalog();
 }));
-// „Karta maszyny” przy bronie talerzowej od razu ustawia ten model w karcie
-document.getElementById('cat').addEventListener('click',e=>{const a=e.target.closest('a[data-n]');if(!a||a.dataset.k!=='talerz')return;
-  const i=FAM.talerz.models.findIndex(m=>m.n===a.dataset.n);if(i>=0){cIdx=i;card()}});
+// „Karta maszyny” od razu ustawia wybrany model w karcie
+document.getElementById('cat').addEventListener('click',e=>{const a=e.target.closest('a[data-n]');if(!a)return;
+  cK=a.dataset.k;cIdx=FAM[cK].models.findIndex(m=>m.n===a.dataset.n);card()});
 fillFilters(); catalog();
 
 /* ---------- wejścia sekcji ---------- */

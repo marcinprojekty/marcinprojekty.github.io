@@ -180,6 +180,26 @@ td{padding:18px 24px;border-bottom:1px solid #F0E9DA;font-size:16px}
 .stat b{font-family:'Baloo 2';font-size:28px;display:block;line-height:1.1}
 .stat span{font-size:14px;color:var(--muted);font-weight:700}
 .alert svg,.chip svg,.drop svg,.inp svg,.errtxt svg,.chk svg,.pill svg{flex:0 0 auto}
+/* ekrany wyniku na komputer */
+.scratch-d{margin:0;width:auto;height:100%;padding:56px 48px;display:flex;align-items:center;gap:44px}
+.scratch-d h2{font-size:60px;line-height:1}
+.scratch-d p{font-size:20px;line-height:1.5;opacity:.92;margin:14px 0 28px}
+.zgl{margin:14px 0 0}
+.zgl div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid var(--line);font-size:16px}
+.zgl div:first-child{border-top:0}
+.zgl dt{color:var(--muted)}
+.zgl dd{margin:0;font-weight:800;text-align:right}
+.win{position:relative;display:flex;justify-content:space-between;align-items:center;padding:64px 0 96px}
+.win h1{font-size:118px;font-weight:800;line-height:.9;letter-spacing:-1px;color:var(--ye);margin:22px 0 14px}
+.win .lead{font-size:26px;line-height:1.4}
+.win-karta{width:500px;height:520px;border-radius:40px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}
+.gra-dalej{display:flex;gap:28px}
+.gra{flex:1;display:flex;align-items:center;gap:28px;padding:28px}
+.gra .ill{flex:0 0 236px;height:220px}
+.gra .pill{border-radius:999px;padding:6px 14px;font-size:14px}
+.gra h3{font-size:32px;font-weight:800;margin-top:14px;line-height:1.05}
+.gra p{font-size:17px}
+[data-z]{overflow-wrap:anywhere}
 .wcard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
 
 
@@ -374,13 +394,13 @@ body{background:#E7E3DC !important;width:auto;margin:0}
     <g transform="rotate(-8 130 100)">
       <rect x="40" y="48" width="180" height="112" rx="14" fill="#000" opacity=".12" transform="translate(6 8)"/>
       <rect x="40" y="48" width="180" height="112" rx="14" fill="#FF7A1A"/>
-      <rect x="40" y="48" width="180" height="112" rx="14" fill="url(#gcg)"/>
+      <rect x="40" y="48" width="180" height="112" rx="14" fill="url(#gcg-1)"/>
       <rect x="184" y="48" width="16" height="112" fill="#FFD84D"/>
       <path d="M192 70 C 173 50, 157 60, 167 72 C 173 78, 185 76, 192 70 C 199 76, 211 78, 217 72 C 227 60, 211 50, 192 70 Z" fill="#FFD84D"/>
       <text x="58" y="88" font-family="Nunito" font-weight="800" font-size="11" fill="#fff" opacity=".9">KARTA PODARUNKOWA</text>
       <text x="58" y="136" font-family="Baloo 2" font-weight="800" font-size="40" fill="#fff">50 zł</text>
     </g>
-    <defs><linearGradient id="gcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient></defs>
+    <defs><linearGradient id="gcg-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient></defs>
   </svg></div>
       <div style="margin-top:22px"><span class="tag tag-or">Od razu</span></div><p class="cnt">1 500 ×</p><h3>karta podarunkowa 50 zł</h3><p>Wynik zobaczysz zaraz po wysłaniu zgłoszenia. Codziennie do zgarnięcia nawet 35 kart.</p></div><div class="prize"><div class="ill"><svg width="260" height="200" viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
     <circle cx="130" cy="100" r="92" fill="#C6F26B" opacity=".6"/>
@@ -642,13 +662,13 @@ body{background:#E7E3DC !important;width:auto;margin:0}
     <g transform="rotate(-8 130 100)">
       <rect x="40" y="48" width="180" height="112" rx="14" fill="#000" opacity=".12" transform="translate(6 8)"/>
       <rect x="40" y="48" width="180" height="112" rx="14" fill="#FF7A1A"/>
-      <rect x="40" y="48" width="180" height="112" rx="14" fill="url(#gcg)"/>
+      <rect x="40" y="48" width="180" height="112" rx="14" fill="url(#gcg-2)"/>
       <rect x="184" y="48" width="16" height="112" fill="#FFD84D"/>
       <path d="M192 70 C 173 50, 157 60, 167 72 C 173 78, 185 76, 192 70 C 199 76, 211 78, 217 72 C 227 60, 211 50, 192 70 Z" fill="#FFD84D"/>
       <text x="58" y="88" font-family="Nunito" font-weight="800" font-size="11" fill="#fff" opacity=".9">KARTA PODARUNKOWA</text>
       <text x="58" y="136" font-family="Baloo 2" font-weight="800" font-size="40" fill="#fff">50 zł</text>
     </g>
-    <defs><linearGradient id="gcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient></defs>
+    <defs><linearGradient id="gcg-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient></defs>
   </svg></div>
       <div style="margin-top:18px"><span class="tag tag-or">Od razu</span></div><p class="cnt">1 500 ×</p><h3>karta podarunkowa 50 zł</h3><p style="font-size:15px">Wynik zobaczysz zaraz po wysłaniu zgłoszenia. Codziennie do zgarnięcia nawet 35 kart.</p></div><div class="prize"><div class="ill"><svg width="208" height="160" viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
     <circle cx="130" cy="100" r="92" fill="#C6F26B" opacity=".6"/>
@@ -948,6 +968,73 @@ body{background:#E7E3DC !important;width:auto;margin:0}
   </svg><nav><a>Regulamin</a><a>Polityka prywatności</a><a>Kontakt</a><a>Ustawienia cookies</a></nav></div>
     <p class="legal">Organizatorem loterii promocyjnej „Wyciśnij wygraną!” jest Przykładowa Agencja sp. z o.o. Loteria prowadzona na podstawie zezwolenia Dyrektora Izby Administracji Skarbowej. Udział mogą wziąć osoby pełnoletnie. Szczegóły w regulaminie. Projekt koncepcyjny – marka „Jabłoniowe” jest fikcyjna.</p></div></footer>
   </div>
+<div data-screen="przyjete" data-dev="d" class="frame" style="width:1440px" data-name="A05 – Stan: zgłoszenie przyjęte – desktop">
+  <header class="hdr" data-name="Header">
+    <svg height="40" viewBox="0 0 208 44" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(0 2) scale(0.36)">
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 12 96, 40 114, 60 102 C 80 114, 108 96, 111 60 C 114 22, 78 12, 60 30 Z" fill="#E8443A"/>
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 10 72, 14 82, 20 90 C 16 60, 30 36, 56 34 Z" fill="#000" opacity=".08"/>
+    <ellipse cx="34" cy="48" rx="9" ry="14" transform="rotate(25 34 48)" fill="#fff" opacity=".35"/>
+    <path d="M60 30 C 60 20, 62 12, 68 4" stroke="#6B3F1D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M66 18 C 76 2, 98 2, 104 10 C 96 24, 76 26, 66 18 Z" fill="#3DBE6A"/>
+  </g>
+    <text x="48" y="31" font-family="Baloo 2" font-weight="800" font-size="28" fill="#fff">Jabłoniowe</text>
+  </svg>
+    <nav><a>Nagrody</a><a>Jak wziąć udział</a><a>Zwycięzcy</a><a>FAQ</a><a>Regulamin</a></nav>
+    <div class="acts"><a class="btn btn-sm btn-o">Sprawdź zgłoszenie</a><a class="btn btn-sm btn-p">Weź udział</a></div>
+  </header>
+  <section class="tband"><div class="wrap"><p class="crumbs">Strona główna <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m9 6 6 6-6 6"/></svg> Zgłoś paragon <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m9 6 6 6-6 6"/></svg> Potwierdzenie</p><h1>Zgłoszenie przyjęte!</h1><p>Potwierdzenie wysłaliśmy na <b data-z="email">anna.kowalska@example.com</b></p></div>
+    <div style="position:absolute;right:140px;top:36px"><svg width="240" height="170" viewBox="0 0 240 170"><g transform="translate(0 30) scale(1)">
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 12 96, 40 114, 60 102 C 80 114, 108 96, 111 60 C 114 22, 78 12, 60 30 Z" fill="#E8443A"/>
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 10 72, 14 82, 20 90 C 16 60, 30 36, 56 34 Z" fill="#000" opacity=".08"/>
+    <ellipse cx="34" cy="48" rx="9" ry="14" transform="rotate(25 34 48)" fill="#fff" opacity=".35"/>
+    <path d="M60 30 C 60 20, 62 12, 68 4" stroke="#6B3F1D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M66 18 C 76 2, 98 2, 104 10 C 96 24, 76 26, 66 18 Z" fill="#3DBE6A"/>
+  </g><path transform="translate(130 40) rotate(-25) scale(0.9)" d="M0 0 C 20 -26, 60 -26, 80 0 C 60 26, 20 26, 0 0 Z M6 0 H 74" fill="#C6F26B" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><g transform="translate(150 70) scale(0.9)">
+    <path d="M40 10 C 36 30, 26 46, 22 62 M40 10 C 50 30, 62 44, 70 60" stroke="#3F6B2A" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M40 10 C 52 0, 70 2, 76 10 C 66 18, 50 18, 40 10 Z" fill="#3DBE6A"/>
+    <circle cx="22" cy="76" r="18" fill="#C8233B"/><circle cx="70" cy="74" r="18" fill="#C8233B"/>
+    <circle cx="15" cy="70" r="5" fill="#fff" opacity=".4"/><circle cx="63" cy="68" r="5" fill="#fff" opacity=".4"/>
+  </g></svg></div></section>
+  <div class="wrap fgrid">
+    <div class="card" style="padding:22px">
+      <div class="scratch scratch-d">
+        <div style="position:absolute;inset:0;opacity:.22"><svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg"><rect x="637" y="130" width="9" height="8" rx="1.5" fill="#5BC0EB" transform="rotate(63 637 130)"/><circle cx="664" cy="26" r="5.9" fill="#C6F26B"/><circle cx="252" cy="194" r="5.0" fill="#FF5C8A"/><circle cx="221" cy="208" r="7.5" fill="#3DBE6A"/><circle cx="398" cy="81" r="6.5" fill="#FF7A1A"/><rect x="129" y="67" width="9" height="6" rx="1.5" fill="#FF7A1A" transform="rotate(55 129 67)"/><circle cx="169" cy="85" r="4.8" fill="#3DBE6A"/><circle cx="694" cy="320" r="7.9" fill="#C6F26B"/><circle cx="201" cy="196" r="5.7" fill="#3DBE6A"/><circle cx="149" cy="135" r="7.3" fill="#FF7A1A"/><rect x="600" y="1" width="14" height="5" rx="1.5" fill="#FF5C8A" transform="rotate(79 600 1)"/><rect x="363" y="419" width="14" height="6" rx="1.5" fill="#3DBE6A" transform="rotate(123 363 419)"/><circle cx="483" cy="360" r="7.9" fill="#C6F26B"/><rect x="23" y="383" width="9" height="9" rx="1.5" fill="#3DBE6A" transform="rotate(107 23 383)"/><rect x="374" y="192" width="16" height="5" rx="1.5" fill="#FF5C8A" transform="rotate(46 374 192)"/><rect x="638" y="100" width="16" height="7" rx="1.5" fill="#FF7A1A" transform="rotate(131 638 100)"/><rect x="363" y="268" width="10" height="9" rx="1.5" fill="#3DBE6A" transform="rotate(94 363 268)"/><rect x="302" y="18" width="10" height="6" rx="1.5" fill="#FFD84D" transform="rotate(87 302 18)"/><rect x="525" y="312" width="14" height="7" rx="1.5" fill="#3DBE6A" transform="rotate(179 525 312)"/><rect x="558" y="47" width="13" height="6" rx="1.5" fill="#3DBE6A" transform="rotate(20 558 47)"/><rect x="641" y="76" width="16" height="6" rx="1.5" fill="#5BC0EB" transform="rotate(12 641 76)"/><rect x="82" y="307" width="9" height="6" rx="1.5" fill="#FF5C8A" transform="rotate(152 82 307)"/><rect x="352" y="128" width="11" height="5" rx="1.5" fill="#FFD84D" transform="rotate(163 352 128)"/><circle cx="33" cy="410" r="4.8" fill="#FFD84D"/><rect x="577" y="67" width="15" height="5" rx="1.5" fill="#5BC0EB" transform="rotate(43 577 67)"/><circle cx="444" cy="190" r="5.7" fill="#C6F26B"/><rect x="144" y="232" width="16" height="8" rx="1.5" fill="#FF5C8A" transform="rotate(176 144 232)"/><circle cx="325" cy="245" r="5.6" fill="#3DBE6A"/><rect x="150" y="57" width="11" height="8" rx="1.5" fill="#FFD84D" transform="rotate(86 150 57)"/><circle cx="184" cy="45" r="7.1" fill="#FFD84D"/><rect x="514" y="184" width="14" height="9" rx="1.5" fill="#FF7A1A" transform="rotate(169 514 184)"/><rect x="35" y="388" width="13" height="8" rx="1.5" fill="#3DBE6A" transform="rotate(67 35 388)"/><rect x="707" y="366" width="14" height="6" rx="1.5" fill="#3DBE6A" transform="rotate(148 707 366)"/><rect x="11" y="242" width="14" height="7" rx="1.5" fill="#FF5C8A" transform="rotate(118 11 242)"/><rect x="295" y="418" width="14" height="7" rx="1.5" fill="#FF5C8A" transform="rotate(70 295 418)"/><rect x="659" y="176" width="15" height="7" rx="1.5" fill="#5BC0EB" transform="rotate(44 659 176)"/><rect x="704" y="230" width="11" height="9" rx="1.5" fill="#3DBE6A" transform="rotate(42 704 230)"/><circle cx="203" cy="185" r="4.3" fill="#FFD84D"/><circle cx="686" cy="373" r="7.1" fill="#FFD84D"/><rect x="594" y="264" width="13" height="9" rx="1.5" fill="#5BC0EB" transform="rotate(141 594 264)"/><rect x="652" y="138" width="12" height="6" rx="1.5" fill="#5BC0EB" transform="rotate(150 652 138)"/><circle cx="451" cy="319" r="7.0" fill="#5BC0EB"/><circle cx="184" cy="323" r="5.9" fill="#5BC0EB"/><rect x="231" y="84" width="10" height="7" rx="1.5" fill="#FF7A1A" transform="rotate(46 231 84)"/><circle cx="494" cy="99" r="5.9" fill="#FF5C8A"/><circle cx="389" cy="339" r="4.8" fill="#FF5C8A"/></svg></div>
+        <div style="position:relative;flex:0 0 236px"><svg width="236" height="228" viewBox="0 0 120 116"><g transform="translate(0 0) scale(1)">
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 12 96, 40 114, 60 102 C 80 114, 108 96, 111 60 C 114 22, 78 12, 60 30 Z" fill="#E8443A"/>
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 10 72, 14 82, 20 90 C 16 60, 30 36, 56 34 Z" fill="#000" opacity=".08"/>
+    <ellipse cx="34" cy="48" rx="9" ry="14" transform="rotate(25 34 48)" fill="#fff" opacity=".35"/>
+    <path d="M60 30 C 60 20, 62 12, 68 4" stroke="#6B3F1D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M66 18 C 76 2, 98 2, 104 10 C 96 24, 76 26, 66 18 Z" fill="#3DBE6A"/>
+  </g></svg></div>
+        <div style="position:relative">
+          <h2>Odkryj wynik</h2>
+          <p>Kliknij i sprawdź od razu, czy wygrałeś kartę podarunkową 50 zł.</p>
+          <span class="btn btn-y" style="height:62px;font-size:22px;padding:0 36px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F3D2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12"/><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg> Sprawdzam!</span>
+        </div>
+      </div>
+    </div>
+    <div class="stack" style="gap:24px">
+      <div class="card tips">
+        <h3>Twoje zgłoszenie</h3>
+        <dl class="zgl"><div><dt>Numer</dt><dd><b>JW-104532</b></dd></div><div><dt>Uczestnik</dt><dd data-z="osoba">Anna Kowalska</dd></div><div><dt>Paragon</dt><dd data-z="paragon">0418/2026</dd></div><div><dt>Data zakupu</dt><dd data-z="data">04.11.2026</dd></div><div><dt>Sklep</dt><dd data-z="sklep">Dyskont</dd></div></dl>
+      </div>
+      <div class="alert alert-info"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15603A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><b>Paragon gra dalej</b><br>Niezależnie od wyniku bierze udział w losowaniu <span data-rower>rowerów (<span data-z="losowanie">9.11</span>) i </span>nagrody głównej (18.12).</div></div>
+    </div>
+  </div>
+  <footer class="ftr" data-name="Footer"><div class="wrap">
+    <div class="top"><svg height="40" viewBox="0 0 208 44" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(0 2) scale(0.36)">
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 12 96, 40 114, 60 102 C 80 114, 108 96, 111 60 C 114 22, 78 12, 60 30 Z" fill="#E8443A"/>
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 10 72, 14 82, 20 90 C 16 60, 30 36, 56 34 Z" fill="#000" opacity=".08"/>
+    <ellipse cx="34" cy="48" rx="9" ry="14" transform="rotate(25 34 48)" fill="#fff" opacity=".35"/>
+    <path d="M60 30 C 60 20, 62 12, 68 4" stroke="#6B3F1D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M66 18 C 76 2, 98 2, 104 10 C 96 24, 76 26, 66 18 Z" fill="#3DBE6A"/>
+  </g>
+    <text x="48" y="31" font-family="Baloo 2" font-weight="800" font-size="28" fill="#fff">Jabłoniowe</text>
+  </svg><nav><a>Regulamin</a><a>Polityka prywatności</a><a>Kontakt</a><a>Ustawienia cookies</a></nav></div>
+    <p class="legal">Organizatorem loterii promocyjnej „Wyciśnij wygraną!” jest Przykładowa Agencja sp. z o.o. Loteria prowadzona na podstawie zezwolenia Dyrektora Izby Administracji Skarbowej. Udział mogą wziąć osoby pełnoletnie. Szczegóły w regulaminie. Projekt koncepcyjny – marka „Jabłoniowe” jest fikcyjna.</p></div></footer>
+  </div>
 <div data-screen="przyjete" data-dev="m" class="frame m state" style="background:var(--cream)" data-name="A05 – Stan: zgłoszenie przyjęte – mobile">
   <header class="hdr light" data-name="Header mobile"><svg height="32" viewBox="0 0 208 44" xmlns="http://www.w3.org/2000/svg">
     <g transform="translate(0 2) scale(0.36)">
@@ -963,7 +1050,7 @@ body{background:#E7E3DC !important;width:auto;margin:0}
   <div class="st-in">
     <div class="bigic" style="background:#DDF5E4"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div>
     <h1>Zgłoszenie przyjęte!</h1>
-    <p class="lead">Numer zgłoszenia: <b style="color:var(--g9)">JW-104532</b><br>Potwierdzenie wysłaliśmy na anna.kowalska@example.com</p>
+    <p class="lead">Numer zgłoszenia: <b style="color:var(--g9)">JW-104532</b><br>Potwierdzenie wysłaliśmy na <span data-z="email">anna.kowalska@example.com</span></p>
     <div class="scratch">
       <div style="position:absolute;inset:0;opacity:.18"><svg width="340" height="300" viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg"><circle cx="167" cy="168" r="5.0" fill="#FF7A1A"/><circle cx="27" cy="264" r="6.1" fill="#C6F26B"/><rect x="224" y="23" width="7" height="6" rx="1.5" fill="#3DBE6A" transform="rotate(42 224 23)"/><rect x="166" y="53" width="7" height="6" rx="1.5" fill="#FF7A1A" transform="rotate(169 166 53)"/><rect x="325" y="57" width="8" height="5" rx="1.5" fill="#3DBE6A" transform="rotate(99 325 57)"/><circle cx="335" cy="134" r="3.6" fill="#FFD84D"/><rect x="263" y="106" width="8" height="8" rx="1.5" fill="#3DBE6A" transform="rotate(14 263 106)"/><rect x="160" y="71" width="11" height="5" rx="1.5" fill="#C6F26B" transform="rotate(72 160 71)"/><circle cx="76" cy="135" r="5.7" fill="#FF7A1A"/><rect x="220" y="287" width="10" height="7" rx="1.5" fill="#FFD84D" transform="rotate(79 220 287)"/><rect x="153" y="132" width="7" height="5" rx="1.5" fill="#FFD84D" transform="rotate(43 153 132)"/><rect x="261" y="258" width="12" height="7" rx="1.5" fill="#5BC0EB" transform="rotate(167 261 258)"/><circle cx="189" cy="7" r="4.6" fill="#FFD84D"/><circle cx="233" cy="221" r="4.4" fill="#FFD84D"/><rect x="199" y="132" width="13" height="6" rx="1.5" fill="#FF7A1A" transform="rotate(178 199 132)"/><circle cx="159" cy="38" r="3.1" fill="#FF5C8A"/><rect x="53" y="212" width="8" height="7" rx="1.5" fill="#FF5C8A" transform="rotate(119 53 212)"/><rect x="57" y="11" width="13" height="7" rx="1.5" fill="#FF7A1A" transform="rotate(4 57 11)"/><rect x="50" y="148" width="7" height="5" rx="1.5" fill="#FF7A1A" transform="rotate(50 50 148)"/><circle cx="78" cy="89" r="3.0" fill="#FF5C8A"/><rect x="212" y="26" width="9" height="4" rx="1.5" fill="#3DBE6A" transform="rotate(20 212 26)"/><rect x="257" y="135" width="12" height="7" rx="1.5" fill="#FF5C8A" transform="rotate(61 257 135)"/><circle cx="91" cy="108" r="3.3" fill="#FF7A1A"/><circle cx="63" cy="91" r="4.5" fill="#FF7A1A"/><circle cx="184" cy="272" r="6.6" fill="#C6F26B"/><rect x="225" y="150" width="14" height="8" rx="1.5" fill="#5BC0EB" transform="rotate(122 225 150)"/></svg></div>
       <div style="position:relative">
@@ -979,8 +1066,62 @@ body{background:#E7E3DC !important;width:auto;margin:0}
         <span class="btn btn-y" style="margin-top:18px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F3D2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12"/><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg> Sprawdzam!</span>
       </div>
     </div>
-    <p style="font-size:14px;color:var(--muted);margin-top:22px;line-height:1.5">Niezależnie od wyniku paragon bierze udział w losowaniu rowerów (9.11) i nagrody głównej (18.12).</p>
+    <p style="font-size:14px;color:var(--muted);margin-top:22px;line-height:1.5">Niezależnie od wyniku paragon bierze udział w losowaniu <span data-rower>rowerów (<span data-z="losowanie">9.11</span>) i </span>nagrody głównej (18.12).</p>
   </div></div>
+<div data-screen="wygrana" data-dev="d" class="frame" style="width:1440px;background:var(--g7);color:#fff" data-name="A06 – Stan: wygrana – desktop">
+  <header class="hdr" data-name="Header">
+    <svg height="40" viewBox="0 0 208 44" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(0 2) scale(0.36)">
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 12 96, 40 114, 60 102 C 80 114, 108 96, 111 60 C 114 22, 78 12, 60 30 Z" fill="#E8443A"/>
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 10 72, 14 82, 20 90 C 16 60, 30 36, 56 34 Z" fill="#000" opacity=".08"/>
+    <ellipse cx="34" cy="48" rx="9" ry="14" transform="rotate(25 34 48)" fill="#fff" opacity=".35"/>
+    <path d="M60 30 C 60 20, 62 12, 68 4" stroke="#6B3F1D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M66 18 C 76 2, 98 2, 104 10 C 96 24, 76 26, 66 18 Z" fill="#3DBE6A"/>
+  </g>
+    <text x="48" y="31" font-family="Baloo 2" font-weight="800" font-size="28" fill="#fff">Jabłoniowe</text>
+  </svg>
+    <nav><a>Nagrody</a><a>Jak wziąć udział</a><a>Zwycięzcy</a><a>FAQ</a><a>Regulamin</a></nav>
+    <div class="acts"><a class="btn btn-sm btn-o">Sprawdź zgłoszenie</a><a class="btn btn-sm btn-p">Weź udział</a></div>
+  </header>
+  <div style="position:relative;overflow:hidden"><div style="position:absolute;inset:0;opacity:.8"><svg width="1440" height="700" viewBox="0 0 1440 700" xmlns="http://www.w3.org/2000/svg"><rect x="926" y="573" width="12" height="6" rx="1.5" fill="#FFD84D" transform="rotate(131 926 573)"/><rect x="974" y="644" width="10" height="8" rx="1.5" fill="#FF5C8A" transform="rotate(77 974 644)"/><rect x="1420" y="649" width="15" height="8" rx="1.5" fill="#FF7A1A" transform="rotate(167 1420 649)"/><rect x="1260" y="665" width="10" height="5" rx="1.5" fill="#C6F26B" transform="rotate(9 1260 665)"/><rect x="61" y="475" width="12" height="9" rx="1.5" fill="#3DBE6A" transform="rotate(59 61 475)"/><circle cx="1311" cy="301" r="4.3" fill="#FFD84D"/><rect x="1341" y="284" width="10" height="7" rx="1.5" fill="#FFD84D" transform="rotate(80 1341 284)"/><rect x="60" y="71" width="15" height="5" rx="1.5" fill="#FF5C8A" transform="rotate(74 60 71)"/><rect x="791" y="68" width="9" height="6" rx="1.5" fill="#FF7A1A" transform="rotate(53 791 68)"/><rect x="813" y="429" width="12" height="7" rx="1.5" fill="#FF7A1A" transform="rotate(86 813 429)"/><circle cx="31" cy="419" r="6.8" fill="#FF7A1A"/><rect x="22" y="61" width="11" height="9" rx="1.5" fill="#FFD84D" transform="rotate(48 22 61)"/><rect x="916" y="521" width="11" height="8" rx="1.5" fill="#C6F26B" transform="rotate(164 916 521)"/><circle cx="861" cy="217" r="7.9" fill="#FF7A1A"/><circle cx="1213" cy="311" r="5.6" fill="#FF7A1A"/><circle cx="1232" cy="657" r="8.0" fill="#FF5C8A"/><rect x="19" y="624" width="15" height="5" rx="1.5" fill="#3DBE6A" transform="rotate(19 19 624)"/><rect x="1303" y="248" width="14" height="9" rx="1.5" fill="#FF7A1A" transform="rotate(116 1303 248)"/><circle cx="1176" cy="138" r="4.6" fill="#FFD84D"/><rect x="467" y="625" width="11" height="9" rx="1.5" fill="#C6F26B" transform="rotate(50 467 625)"/><rect x="1406" y="397" width="15" height="5" rx="1.5" fill="#FFD84D" transform="rotate(26 1406 397)"/><rect x="223" y="39" width="12" height="8" rx="1.5" fill="#FF5C8A" transform="rotate(65 223 39)"/><circle cx="861" cy="610" r="4.7" fill="#FFD84D"/><rect x="981" y="572" width="10" height="7" rx="1.5" fill="#5BC0EB" transform="rotate(54 981 572)"/><circle cx="417" cy="16" r="5.8" fill="#FF7A1A"/><rect x="1171" y="134" width="16" height="7" rx="1.5" fill="#FF7A1A" transform="rotate(168 1171 134)"/><rect x="1415" y="534" width="9" height="5" rx="1.5" fill="#FF5C8A" transform="rotate(121 1415 534)"/><circle cx="43" cy="612" r="4.3" fill="#5BC0EB"/><circle cx="1118" cy="376" r="7.7" fill="#5BC0EB"/><rect x="854" y="30" width="15" height="8" rx="1.5" fill="#FFD84D" transform="rotate(149 854 30)"/><circle cx="25" cy="623" r="6.6" fill="#FF7A1A"/><rect x="1421" y="594" width="10" height="9" rx="1.5" fill="#FFD84D" transform="rotate(131 1421 594)"/><circle cx="61" cy="317" r="4.1" fill="#FF5C8A"/><rect x="1430" y="115" width="16" height="7" rx="1.5" fill="#FFD84D" transform="rotate(2 1430 115)"/><rect x="1388" y="626" width="14" height="8" rx="1.5" fill="#C6F26B" transform="rotate(127 1388 626)"/><rect x="1363" y="256" width="12" height="6" rx="1.5" fill="#C6F26B" transform="rotate(98 1363 256)"/><rect x="1016" y="359" width="13" height="6" rx="1.5" fill="#FF7A1A" transform="rotate(28 1016 359)"/><rect x="922" y="482" width="15" height="8" rx="1.5" fill="#3DBE6A" transform="rotate(160 922 482)"/><circle cx="1064" cy="505" r="7.4" fill="#5BC0EB"/><circle cx="1279" cy="463" r="4.1" fill="#3DBE6A"/><rect x="1244" y="42" width="14" height="7" rx="1.5" fill="#5BC0EB" transform="rotate(166 1244 42)"/><circle cx="1155" cy="19" r="5.8" fill="#5BC0EB"/><rect x="50" y="272" width="9" height="5" rx="1.5" fill="#C6F26B" transform="rotate(114 50 272)"/><rect x="223" y="645" width="14" height="5" rx="1.5" fill="#FF5C8A" transform="rotate(175 223 645)"/><rect x="22" y="483" width="11" height="6" rx="1.5" fill="#FF5C8A" transform="rotate(69 22 483)"/><rect x="1065" y="512" width="11" height="8" rx="1.5" fill="#FF5C8A" transform="rotate(179 1065 512)"/><rect x="794" y="133" width="9" height="8" rx="1.5" fill="#FFD84D" transform="rotate(140 794 133)"/><rect x="1164" y="668" width="14" height="8" rx="1.5" fill="#FF5C8A" transform="rotate(83 1164 668)"/><rect x="1333" y="209" width="10" height="6" rx="1.5" fill="#FF7A1A" transform="rotate(62 1333 209)"/><rect x="799" y="89" width="14" height="7" rx="1.5" fill="#3DBE6A" transform="rotate(4 799 89)"/><rect x="76" y="451" width="13" height="8" rx="1.5" fill="#3DBE6A" transform="rotate(7 76 451)"/><circle cx="71" cy="177" r="7.2" fill="#FF5C8A"/><rect x="1057" y="530" width="16" height="9" rx="1.5" fill="#5BC0EB" transform="rotate(176 1057 530)"/><rect x="1078" y="572" width="11" height="9" rx="1.5" fill="#3DBE6A" transform="rotate(131 1078 572)"/><rect x="1146" y="262" width="12" height="7" rx="1.5" fill="#3DBE6A" transform="rotate(36 1146 262)"/><rect x="1115" y="536" width="12" height="8" rx="1.5" fill="#3DBE6A" transform="rotate(137 1115 536)"/><rect x="1239" y="386" width="9" height="9" rx="1.5" fill="#FF7A1A" transform="rotate(102 1239 386)"/><rect x="1114" y="576" width="11" height="5" rx="1.5" fill="#FF7A1A" transform="rotate(137 1114 576)"/><circle cx="939" cy="423" r="5.9" fill="#FFD84D"/><circle cx="975" cy="537" r="5.7" fill="#3DBE6A"/><rect x="60" y="266" width="9" height="5" rx="1.5" fill="#C6F26B" transform="rotate(49 60 266)"/><rect x="1407" y="290" width="12" height="9" rx="1.5" fill="#3DBE6A" transform="rotate(127 1407 290)"/><rect x="1192" y="125" width="12" height="9" rx="1.5" fill="#FF5C8A" transform="rotate(111 1192 125)"/><rect x="47" y="384" width="11" height="9" rx="1.5" fill="#5BC0EB" transform="rotate(52 47 384)"/><circle cx="1292" cy="546" r="4.9" fill="#5BC0EB"/><rect x="1111" y="626" width="12" height="7" rx="1.5" fill="#FF5C8A" transform="rotate(46 1111 626)"/><rect x="794" y="99" width="15" height="9" rx="1.5" fill="#FFD84D" transform="rotate(32 794 99)"/><circle cx="1403" cy="18" r="6.7" fill="#FF7A1A"/><rect x="1035" y="649" width="12" height="5" rx="1.5" fill="#3DBE6A" transform="rotate(123 1035 649)"/><rect x="217" y="24" width="16" height="6" rx="1.5" fill="#FF7A1A" transform="rotate(48 217 24)"/><circle cx="1378" cy="97" r="7.8" fill="#FF5C8A"/><circle cx="946" cy="79" r="5.9" fill="#FF7A1A"/><circle cx="1055" cy="363" r="5.5" fill="#FFD84D"/><circle cx="1298" cy="41" r="5.8" fill="#C6F26B"/><rect x="1238" y="169" width="9" height="7" rx="1.5" fill="#FF7A1A" transform="rotate(21 1238 169)"/><rect x="1288" y="414" width="14" height="7" rx="1.5" fill="#FF5C8A" transform="rotate(71 1288 414)"/><rect x="1422" y="378" width="15" height="6" rx="1.5" fill="#FFD84D" transform="rotate(47 1422 378)"/><rect x="960" y="103" width="9" height="6" rx="1.5" fill="#FF7A1A" transform="rotate(69 960 103)"/><circle cx="1364" cy="306" r="5.6" fill="#3DBE6A"/><rect x="797" y="527" width="10" height="8" rx="1.5" fill="#FFD84D" transform="rotate(147 797 527)"/><circle cx="46" cy="117" r="4.9" fill="#FF5C8A"/><circle cx="908" cy="411" r="4.8" fill="#FF5C8A"/><circle cx="769" cy="11" r="5.1" fill="#FF7A1A"/><rect x="1040" y="425" width="10" height="8" rx="1.5" fill="#FF5C8A" transform="rotate(165 1040 425)"/><rect x="1368" y="46" width="11" height="8" rx="1.5" fill="#FFD84D" transform="rotate(120 1368 46)"/><rect x="1251" y="610" width="16" height="8" rx="1.5" fill="#FF7A1A" transform="rotate(72 1251 610)"/><circle cx="1078" cy="408" r="6.1" fill="#FF5C8A"/><rect x="989" y="670" width="13" height="7" rx="1.5" fill="#3DBE6A" transform="rotate(6 989 670)"/><circle cx="28" cy="250" r="4.6" fill="#FF5C8A"/><rect x="1401" y="399" width="15" height="5" rx="1.5" fill="#FF7A1A" transform="rotate(148 1401 399)"/><rect x="879" y="489" width="12" height="5" rx="1.5" fill="#3DBE6A" transform="rotate(133 879 489)"/><circle cx="854" cy="466" r="4.2" fill="#FF7A1A"/><rect x="1081" y="158" width="11" height="8" rx="1.5" fill="#FF7A1A" transform="rotate(116 1081 158)"/><rect x="1230" y="268" width="15" height="7" rx="1.5" fill="#5BC0EB" transform="rotate(135 1230 268)"/><circle cx="1039" cy="639" r="6.4" fill="#3DBE6A"/></svg></div>
+  <div class="wrap win">
+    <div style="width:610px">
+      <span class="badge" style="background:var(--ye);color:var(--g9);border-color:var(--ye)">Nagroda natychmiastowa</span>
+      <h1>Wygrywasz!</h1>
+      <p class="lead">Kartę podarunkową o wartości 50 zł</p>
+      <div class="card" style="color:var(--g9);padding:26px 28px;margin-top:32px">
+        <h3 style="font-size:24px;font-weight:800;margin-bottom:14px">Co dalej?</h3>
+        <div class="stack" style="gap:12px"><div class="chk"><span class="box on" style="background:var(--ye);border-color:var(--ye);color:var(--g9);font-weight:900;font-size:13px">1</span><span>Sprawdzimy paragon w ciągu 5 dni roboczych.</span></div><div class="chk"><span class="box on" style="background:var(--ye);border-color:var(--ye);color:var(--g9);font-weight:900;font-size:13px">2</span><span>Kod karty wyślemy na <b data-z="email">anna.kowalska@example.com</b></span></div><div class="chk"><span class="box on" style="background:var(--ye);border-color:var(--ye);color:var(--g9);font-weight:900;font-size:13px">3</span><span>Oryginał paragonu zachowaj do 31.01.2027.</span></div></div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:32px"><a class="btn btn-y">Zgłoś kolejny paragon</a><a class="btn btn-o"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg> Pochwal się znajomym</a></div>
+    </div>
+    <div class="win-karta"><svg width="480" height="369" viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="130" cy="100" r="92" fill="#FFD84D" opacity=".55"/>
+    <g transform="rotate(-8 130 100)">
+      <rect x="40" y="48" width="180" height="112" rx="14" fill="#000" opacity=".12" transform="translate(6 8)"/>
+      <rect x="40" y="48" width="180" height="112" rx="14" fill="#FF7A1A"/>
+      <rect x="40" y="48" width="180" height="112" rx="14" fill="url(#gcg-wygrana-d)"/>
+      <rect x="184" y="48" width="16" height="112" fill="#FFD84D"/>
+      <path d="M192 70 C 173 50, 157 60, 167 72 C 173 78, 185 76, 192 70 C 199 76, 211 78, 217 72 C 227 60, 211 50, 192 70 Z" fill="#FFD84D"/>
+      <text x="58" y="88" font-family="Nunito" font-weight="800" font-size="11" fill="#fff" opacity=".9">KARTA PODARUNKOWA</text>
+      <text x="58" y="136" font-family="Baloo 2" font-weight="800" font-size="40" fill="#fff">50 zł</text>
+    </g>
+    <defs><linearGradient id="gcg-wygrana-d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient></defs>
+  </svg></div>
+  </div></div>
+  <footer class="ftr" data-name="Footer"><div class="wrap">
+    <div class="top"><svg height="40" viewBox="0 0 208 44" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(0 2) scale(0.36)">
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 12 96, 40 114, 60 102 C 80 114, 108 96, 111 60 C 114 22, 78 12, 60 30 Z" fill="#E8443A"/>
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 10 72, 14 82, 20 90 C 16 60, 30 36, 56 34 Z" fill="#000" opacity=".08"/>
+    <ellipse cx="34" cy="48" rx="9" ry="14" transform="rotate(25 34 48)" fill="#fff" opacity=".35"/>
+    <path d="M60 30 C 60 20, 62 12, 68 4" stroke="#6B3F1D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M66 18 C 76 2, 98 2, 104 10 C 96 24, 76 26, 66 18 Z" fill="#3DBE6A"/>
+  </g>
+    <text x="48" y="31" font-family="Baloo 2" font-weight="800" font-size="28" fill="#fff">Jabłoniowe</text>
+  </svg><nav><a>Regulamin</a><a>Polityka prywatności</a><a>Kontakt</a><a>Ustawienia cookies</a></nav></div>
+    <p class="legal">Organizatorem loterii promocyjnej „Wyciśnij wygraną!” jest Przykładowa Agencja sp. z o.o. Loteria prowadzona na podstawie zezwolenia Dyrektora Izby Administracji Skarbowej. Udział mogą wziąć osoby pełnoletnie. Szczegóły w regulaminie. Projekt koncepcyjny – marka „Jabłoniowe” jest fikcyjna.</p></div></footer>
+  </div>
 <div data-screen="wygrana" data-dev="m" class="frame m state" style="background:var(--g7);color:#fff" data-name="A06 – Stan: wygrana – mobile">
   <div style="position:absolute;inset:0;opacity:.75"><svg width="390" height="844" viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg"><circle cx="253" cy="763" r="6.0" fill="#FFD84D"/><rect x="76" y="276" width="13" height="8" rx="1.5" fill="#FF5C8A" transform="rotate(61 76 276)"/><rect x="202" y="251" width="8" height="7" rx="1.5" fill="#3DBE6A" transform="rotate(80 202 251)"/><circle cx="46" cy="659" r="5.2" fill="#FF7A1A"/><rect x="232" y="552" width="6" height="4" rx="1.5" fill="#FF5C8A" transform="rotate(67 232 552)"/><rect x="159" y="731" width="13" height="5" rx="1.5" fill="#FF7A1A" transform="rotate(141 159 731)"/><circle cx="299" cy="665" r="6.5" fill="#C6F26B"/><rect x="300" y="689" width="8" height="5" rx="1.5" fill="#C6F26B" transform="rotate(85 300 689)"/><rect x="196" y="186" width="9" height="5" rx="1.5" fill="#3DBE6A" transform="rotate(91 196 186)"/><rect x="266" y="606" width="7" height="5" rx="1.5" fill="#5BC0EB" transform="rotate(6 266 606)"/><rect x="322" y="288" width="11" height="4" rx="1.5" fill="#FF7A1A" transform="rotate(83 322 288)"/><rect x="30" y="262" width="11" height="6" rx="1.5" fill="#5BC0EB" transform="rotate(87 30 262)"/><circle cx="39" cy="493" r="6.4" fill="#3DBE6A"/><rect x="300" y="533" width="11" height="7" rx="1.5" fill="#FF7A1A" transform="rotate(153 300 533)"/><rect x="175" y="596" width="7" height="5" rx="1.5" fill="#C6F26B" transform="rotate(101 175 596)"/><circle cx="254" cy="459" r="5.9" fill="#FFD84D"/><rect x="99" y="35" width="13" height="7" rx="1.5" fill="#FF7A1A" transform="rotate(174 99 35)"/><circle cx="164" cy="303" r="6.1" fill="#FFD84D"/><rect x="4" y="324" width="9" height="5" rx="1.5" fill="#C6F26B" transform="rotate(167 4 324)"/><rect x="199" y="243" width="7" height="4" rx="1.5" fill="#FF7A1A" transform="rotate(28 199 243)"/><circle cx="233" cy="672" r="4.6" fill="#FF5C8A"/><circle cx="351" cy="323" r="6.3" fill="#C6F26B"/><rect x="204" y="154" width="12" height="7" rx="1.5" fill="#3DBE6A" transform="rotate(157 204 154)"/><circle cx="206" cy="182" r="3.3" fill="#FF5C8A"/><circle cx="294" cy="410" r="5.7" fill="#FFD84D"/><circle cx="75" cy="443" r="6.7" fill="#FF5C8A"/><circle cx="69" cy="562" r="3.7" fill="#C6F26B"/><circle cx="16" cy="204" r="6.0" fill="#FF7A1A"/><rect x="46" y="494" width="14" height="7" rx="1.5" fill="#C6F26B" transform="rotate(163 46 494)"/><circle cx="12" cy="317" r="4.0" fill="#FF7A1A"/><rect x="356" y="708" width="14" height="6" rx="1.5" fill="#FF5C8A" transform="rotate(56 356 708)"/><circle cx="114" cy="267" r="4.3" fill="#FF7A1A"/><circle cx="28" cy="86" r="5.0" fill="#C6F26B"/><rect x="198" y="366" width="10" height="8" rx="1.5" fill="#FFD84D" transform="rotate(115 198 366)"/><rect x="252" y="329" width="11" height="4" rx="1.5" fill="#FF5C8A" transform="rotate(112 252 329)"/><circle cx="97" cy="820" r="3.2" fill="#3DBE6A"/><rect x="81" y="386" width="13" height="6" rx="1.5" fill="#3DBE6A" transform="rotate(48 81 386)"/><rect x="234" y="792" width="12" height="7" rx="1.5" fill="#C6F26B" transform="rotate(38 234 792)"/><circle cx="140" cy="362" r="3.8" fill="#C6F26B"/><rect x="387" y="840" width="8" height="5" rx="1.5" fill="#5BC0EB" transform="rotate(10 387 840)"/><circle cx="259" cy="554" r="3.9" fill="#FF5C8A"/><rect x="299" y="7" width="10" height="7" rx="1.5" fill="#FF7A1A" transform="rotate(139 299 7)"/><circle cx="137" cy="113" r="5.5" fill="#FF5C8A"/><circle cx="7" cy="401" r="3.1" fill="#C6F26B"/><rect x="133" y="306" width="8" height="7" rx="1.5" fill="#3DBE6A" transform="rotate(75 133 306)"/><rect x="50" y="628" width="8" height="4" rx="1.5" fill="#3DBE6A" transform="rotate(69 50 628)"/><rect x="321" y="446" width="11" height="4" rx="1.5" fill="#FF5C8A" transform="rotate(35 321 446)"/><circle cx="353" cy="228" r="5.5" fill="#FF5C8A"/><rect x="365" y="309" width="6" height="8" rx="1.5" fill="#FFD84D" transform="rotate(88 365 309)"/><rect x="133" y="238" width="8" height="6" rx="1.5" fill="#FF5C8A" transform="rotate(149 133 238)"/><circle cx="28" cy="16" r="4.1" fill="#5BC0EB"/><circle cx="375" cy="509" r="6.5" fill="#FF7A1A"/><rect x="112" y="712" width="12" height="6" rx="1.5" fill="#5BC0EB" transform="rotate(163 112 712)"/><circle cx="29" cy="521" r="5.3" fill="#FF7A1A"/><circle cx="246" cy="434" r="3.8" fill="#FF7A1A"/><rect x="329" y="808" width="11" height="4" rx="1.5" fill="#FFD84D" transform="rotate(156 329 808)"/><circle cx="109" cy="645" r="5.3" fill="#FF5C8A"/><circle cx="318" cy="56" r="6.0" fill="#FF5C8A"/><rect x="350" y="398" width="13" height="7" rx="1.5" fill="#FF7A1A" transform="rotate(146 350 398)"/><circle cx="121" cy="792" r="3.1" fill="#3DBE6A"/></svg></div>
   <header class="hdr" data-name="Header mobile"><svg height="32" viewBox="0 0 208 44" xmlns="http://www.w3.org/2000/svg">
@@ -1003,13 +1144,13 @@ body{background:#E7E3DC !important;width:auto;margin:0}
     <g transform="rotate(-8 130 100)">
       <rect x="40" y="48" width="180" height="112" rx="14" fill="#000" opacity=".12" transform="translate(6 8)"/>
       <rect x="40" y="48" width="180" height="112" rx="14" fill="#FF7A1A"/>
-      <rect x="40" y="48" width="180" height="112" rx="14" fill="url(#gcg)"/>
+      <rect x="40" y="48" width="180" height="112" rx="14" fill="url(#gcg-3)"/>
       <rect x="184" y="48" width="16" height="112" fill="#FFD84D"/>
       <path d="M192 70 C 173 50, 157 60, 167 72 C 173 78, 185 76, 192 70 C 199 76, 211 78, 217 72 C 227 60, 211 50, 192 70 Z" fill="#FFD84D"/>
       <text x="58" y="88" font-family="Nunito" font-weight="800" font-size="11" fill="#fff" opacity=".9">KARTA PODARUNKOWA</text>
       <text x="58" y="136" font-family="Baloo 2" font-weight="800" font-size="40" fill="#fff">50 zł</text>
     </g>
-    <defs><linearGradient id="gcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient></defs>
+    <defs><linearGradient id="gcg-3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient></defs>
   </svg></div>
     <div style="background:#fff;color:var(--g9);border-radius:24px;padding:20px;margin-top:20px;width:100%;text-align:left">
       <b style="font-family:'Baloo 2';font-size:21px">Co dalej?</b>
@@ -1019,6 +1160,78 @@ body{background:#E7E3DC !important;width:auto;margin:0}
     <a class="btn btn-y btn-block" style="margin-top:22px">Zgłoś kolejny paragon</a>
     <a class="btn btn-o btn-block" style="margin-top:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg> Pochwal się znajomym</a>
   </div></div>
+<div data-screen="przegrana" data-dev="d" class="frame" style="width:1440px" data-name="A07 – Stan: przegrana – desktop">
+  <header class="hdr" data-name="Header">
+    <svg height="40" viewBox="0 0 208 44" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(0 2) scale(0.36)">
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 12 96, 40 114, 60 102 C 80 114, 108 96, 111 60 C 114 22, 78 12, 60 30 Z" fill="#E8443A"/>
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 10 72, 14 82, 20 90 C 16 60, 30 36, 56 34 Z" fill="#000" opacity=".08"/>
+    <ellipse cx="34" cy="48" rx="9" ry="14" transform="rotate(25 34 48)" fill="#fff" opacity=".35"/>
+    <path d="M60 30 C 60 20, 62 12, 68 4" stroke="#6B3F1D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M66 18 C 76 2, 98 2, 104 10 C 96 24, 76 26, 66 18 Z" fill="#3DBE6A"/>
+  </g>
+    <text x="48" y="31" font-family="Baloo 2" font-weight="800" font-size="28" fill="#fff">Jabłoniowe</text>
+  </svg>
+    <nav><a>Nagrody</a><a>Jak wziąć udział</a><a>Zwycięzcy</a><a>FAQ</a><a>Regulamin</a></nav>
+    <div class="acts"><a class="btn btn-sm btn-o">Sprawdź zgłoszenie</a><a class="btn btn-sm btn-p">Weź udział</a></div>
+  </header>
+  <section class="tband"><div class="wrap"><p class="crumbs">Strona główna <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m9 6 6 6-6 6"/></svg> Zgłoś paragon <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m9 6 6 6-6 6"/></svg> Wynik</p><h1>Tym razem bez<br>nagrody od razu</h1><p>Ale to nie koniec! Twój paragon <b>JW-104532</b> gra dalej o:</p></div>
+    <div style="position:absolute;right:140px;top:36px"><svg width="240" height="170" viewBox="0 0 240 170"><g transform="translate(0 30) scale(1)">
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 12 96, 40 114, 60 102 C 80 114, 108 96, 111 60 C 114 22, 78 12, 60 30 Z" fill="#E8443A"/>
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 10 72, 14 82, 20 90 C 16 60, 30 36, 56 34 Z" fill="#000" opacity=".08"/>
+    <ellipse cx="34" cy="48" rx="9" ry="14" transform="rotate(25 34 48)" fill="#fff" opacity=".35"/>
+    <path d="M60 30 C 60 20, 62 12, 68 4" stroke="#6B3F1D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M66 18 C 76 2, 98 2, 104 10 C 96 24, 76 26, 66 18 Z" fill="#3DBE6A"/>
+  </g><path transform="translate(130 40) rotate(-25) scale(0.9)" d="M0 0 C 20 -26, 60 -26, 80 0 C 60 26, 20 26, 0 0 Z M6 0 H 74" fill="#C6F26B" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><g transform="translate(150 70) scale(0.9)">
+    <path d="M40 10 C 36 30, 26 46, 22 62 M40 10 C 50 30, 62 44, 70 60" stroke="#3F6B2A" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M40 10 C 52 0, 70 2, 76 10 C 66 18, 50 18, 40 10 Z" fill="#3DBE6A"/>
+    <circle cx="22" cy="76" r="18" fill="#C8233B"/><circle cx="70" cy="74" r="18" fill="#C8233B"/>
+    <circle cx="15" cy="70" r="5" fill="#fff" opacity=".4"/><circle cx="63" cy="68" r="5" fill="#fff" opacity=".4"/>
+  </g></svg></div></section>
+  <div class="wrap" style="margin-top:-100px;position:relative;padding-bottom:96px">
+    <div class="gra-dalej">
+      <div class="prize gra" data-rower><div class="ill"><svg width="260" height="200" viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="130" cy="100" r="92" fill="#C6F26B" opacity=".6"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="70" cy="132" r="38" stroke="#0F3D2E" stroke-width="7"/>
+      <circle cx="190" cy="132" r="38" stroke="#0F3D2E" stroke-width="7"/>
+      <circle cx="70" cy="132" r="6" fill="#0F3D2E" stroke="none"/><circle cx="190" cy="132" r="6" fill="#0F3D2E"/>
+      <path d="M70 132 L 112 132 L 160 78 L 104 78 Z M104 78 L 96 60 M112 132 L 96 60 M160 78 L 190 132 M160 78 L 154 56 L 172 52" stroke="#FF7A1A" stroke-width="8"/>
+      <path d="M84 58 L 110 58" stroke="#0F3D2E" stroke-width="9"/>
+      <circle cx="112" cy="132" r="10" stroke="#0F3D2E" stroke-width="5"/>
+    </g>
+    <rect x="150" y="64" width="34" height="20" rx="4" fill="#1F7A4D"/>
+  </svg></div><div><span class="pill tag-g">Losowanie tygodniowe</span><h3>Rower miejski</h3><p>Losujemy <b><span data-z="losowanie">9.11</span>.2026</b>, do wygrania 10 rowerów.</p></div></div>
+      <div class="prize gra"><div class="ill"><svg width="260" height="200" viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="130" cy="100" r="92" fill="#FFD84D" opacity=".45"/>
+    <circle cx="196" cy="48" r="24" fill="#FFD84D"/>
+    <path d="M196 12 v8 M196 76 v8 M160 48 h8 M224 48 h8 M171 23 l6 6 M215 67 l6 6 M221 23 l-6 6 M177 67 l-6 6" stroke="#FFD84D" stroke-width="4" stroke-linecap="round"/>
+    <path d="M100 52 C 100 34, 160 34, 160 52" stroke="#0F3D2E" stroke-width="9" fill="none"/>
+    <rect x="60" y="52" width="140" height="120" rx="16" fill="#FF7A1A"/>
+    <rect x="60" y="52" width="140" height="120" rx="16" fill="#000" opacity=".06"/>
+    <rect x="92" y="52" width="12" height="120" fill="#0F3D2E" opacity=".85"/><rect x="156" y="52" width="12" height="120" fill="#0F3D2E" opacity=".85"/>
+    <circle cx="130" cy="96" r="18" fill="#C6F26B"/><text x="130" y="101" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="13" fill="#0F3D2E">20K</text>
+    <rect x="114" y="128" width="34" height="22" rx="5" fill="#fff" transform="rotate(-10 131 139)"/>
+    <circle cx="80" cy="180" r="7" fill="#0F3D2E"/><circle cx="180" cy="180" r="7" fill="#0F3D2E"/>
+    <path transform="translate(24 150) rotate(-60) scale(0.8)" d="M0 0 C 20 -26, 60 -26, 80 0 C 60 26, 20 26, 0 0 Z M6 0 H 74" fill="#3DBE6A" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><path transform="translate(30 160) rotate(-20) scale(0.7)" d="M0 0 C 20 -26, 60 -26, 80 0 C 60 26, 20 26, 0 0 Z M6 0 H 74" fill="#1F7A4D" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+  </svg></div><div><span class="pill tag-y">Losowanie finałowe</span><h3>Wakacje za 20&nbsp;000&nbsp;zł</h3><p>Losujemy <b>18.12.2026</b>, do wygrania 3 vouchery.</p></div></div>
+    </div>
+    <div class="alert alert-info" style="margin-top:28px;font-size:17px;align-items:center;padding:20px 24px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15603A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Każdy kolejny paragon to nowa szansa na kartę 50 zł. Dziś możesz zgłosić jeszcze 4.</span></div>
+    <div style="display:flex;align-items:center;gap:32px;margin-top:36px"><a class="btn btn-p" style="height:62px;font-size:22px;padding:0 40px">Zgłoś kolejny paragon</a><a style="font-weight:800;font-size:17px;color:var(--g7);text-decoration:underline">Wróć na stronę główną</a></div>
+  </div>
+  <footer class="ftr" data-name="Footer"><div class="wrap">
+    <div class="top"><svg height="40" viewBox="0 0 208 44" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(0 2) scale(0.36)">
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 12 96, 40 114, 60 102 C 80 114, 108 96, 111 60 C 114 22, 78 12, 60 30 Z" fill="#E8443A"/>
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 10 72, 14 82, 20 90 C 16 60, 30 36, 56 34 Z" fill="#000" opacity=".08"/>
+    <ellipse cx="34" cy="48" rx="9" ry="14" transform="rotate(25 34 48)" fill="#fff" opacity=".35"/>
+    <path d="M60 30 C 60 20, 62 12, 68 4" stroke="#6B3F1D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M66 18 C 76 2, 98 2, 104 10 C 96 24, 76 26, 66 18 Z" fill="#3DBE6A"/>
+  </g>
+    <text x="48" y="31" font-family="Baloo 2" font-weight="800" font-size="28" fill="#fff">Jabłoniowe</text>
+  </svg><nav><a>Regulamin</a><a>Polityka prywatności</a><a>Kontakt</a><a>Ustawienia cookies</a></nav></div>
+    <p class="legal">Organizatorem loterii promocyjnej „Wyciśnij wygraną!” jest Przykładowa Agencja sp. z o.o. Loteria prowadzona na podstawie zezwolenia Dyrektora Izby Administracji Skarbowej. Udział mogą wziąć osoby pełnoletnie. Szczegóły w regulaminie. Projekt koncepcyjny – marka „Jabłoniowe” jest fikcyjna.</p></div></footer>
+  </div>
 <div data-screen="przegrana" data-dev="m" class="frame m state" style="background:var(--cream)" data-name="A07 – Stan: przegrana – mobile">
   <header class="hdr light" data-name="Header mobile"><svg height="32" viewBox="0 0 208 44" xmlns="http://www.w3.org/2000/svg">
     <g transform="translate(0 2) scale(0.36)">
@@ -1042,13 +1255,117 @@ body{background:#E7E3DC !important;width:auto;margin:0}
     <h1 style="font-size:34px">Tym razem bez nagrody od razu</h1>
     <p class="lead">Ale to nie koniec! Twój paragon <b style="color:var(--g9)">JW-104532</b> gra dalej o:</p>
     <div class="stack" style="width:100%;margin-top:22px;gap:12px">
-      <div class="chip"><div class="ci" style="background:#DDF5E4"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/></svg></div><div><b>Rower miejski</b><span>Losowanie tygodniowe • 9.11.2026</span></div></div>
+      <div class="chip" data-rower><div class="ci" style="background:#DDF5E4"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/></svg></div><div><b>Rower miejski</b><span>Losowanie tygodniowe • <i data-z="losowanie" style="font-style:normal">9.11</i>.2026</span></div></div>
       <div class="chip"><div class="ci" style="background:#FFF1C2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B88A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><div><b>Wakacje za 20 000 zł</b><span>Losowanie finałowe • 18.12.2026</span></div></div>
     </div>
     <div class="alert alert-info" style="margin-top:20px;text-align:left;width:100%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15603A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Każdy kolejny paragon to nowa szansa na kartę 50 zł. Dziś możesz zgłosić jeszcze 4.</span></div>
     <a class="btn btn-p btn-block" style="margin-top:24px">Zgłoś kolejny paragon</a>
     <a style="margin-top:18px;font-weight:800;color:var(--g7);text-decoration:underline">Wróć na stronę główną</a>
   </div></div>
+<div data-screen="blad" data-dev="d" class="frame" style="width:1440px" data-name="A08 – Stan: błąd formularza – desktop">
+  <header class="hdr" data-name="Header">
+    <svg height="40" viewBox="0 0 208 44" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(0 2) scale(0.36)">
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 12 96, 40 114, 60 102 C 80 114, 108 96, 111 60 C 114 22, 78 12, 60 30 Z" fill="#E8443A"/>
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 10 72, 14 82, 20 90 C 16 60, 30 36, 56 34 Z" fill="#000" opacity=".08"/>
+    <ellipse cx="34" cy="48" rx="9" ry="14" transform="rotate(25 34 48)" fill="#fff" opacity=".35"/>
+    <path d="M60 30 C 60 20, 62 12, 68 4" stroke="#6B3F1D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M66 18 C 76 2, 98 2, 104 10 C 96 24, 76 26, 66 18 Z" fill="#3DBE6A"/>
+  </g>
+    <text x="48" y="31" font-family="Baloo 2" font-weight="800" font-size="28" fill="#fff">Jabłoniowe</text>
+  </svg>
+    <nav><a>Nagrody</a><a>Jak wziąć udział</a><a>Zwycięzcy</a><a>FAQ</a><a>Regulamin</a></nav>
+    <div class="acts"><a class="btn btn-sm btn-o">Sprawdź zgłoszenie</a><a class="btn btn-sm btn-p">Weź udział</a></div>
+  </header>
+  <section class="tband"><div class="wrap"><p class="crumbs">Strona główna <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m9 6 6 6-6 6"/></svg> Zgłoś paragon</p><h1>Zgłoś paragon</h1><p>Wypełnienie formularza zajmie ok. 2 minuty. Wynik zobaczysz od razu.</p></div>
+    <div style="position:absolute;right:140px;top:36px"><svg width="240" height="170" viewBox="0 0 240 170"><g transform="translate(0 30) scale(1)">
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 12 96, 40 114, 60 102 C 80 114, 108 96, 111 60 C 114 22, 78 12, 60 30 Z" fill="#E8443A"/>
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 10 72, 14 82, 20 90 C 16 60, 30 36, 56 34 Z" fill="#000" opacity=".08"/>
+    <ellipse cx="34" cy="48" rx="9" ry="14" transform="rotate(25 34 48)" fill="#fff" opacity=".35"/>
+    <path d="M60 30 C 60 20, 62 12, 68 4" stroke="#6B3F1D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M66 18 C 76 2, 98 2, 104 10 C 96 24, 76 26, 66 18 Z" fill="#3DBE6A"/>
+  </g><path transform="translate(130 40) rotate(-25) scale(0.9)" d="M0 0 C 20 -26, 60 -26, 80 0 C 60 26, 20 26, 0 0 Z M6 0 H 74" fill="#C6F26B" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><g transform="translate(150 70) scale(0.9)">
+    <path d="M40 10 C 36 30, 26 46, 22 62 M40 10 C 50 30, 62 44, 70 60" stroke="#3F6B2A" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M40 10 C 52 0, 70 2, 76 10 C 66 18, 50 18, 40 10 Z" fill="#3DBE6A"/>
+    <circle cx="22" cy="76" r="18" fill="#C8233B"/><circle cx="70" cy="74" r="18" fill="#C8233B"/>
+    <circle cx="15" cy="70" r="5" fill="#fff" opacity=".4"/><circle cx="63" cy="68" r="5" fill="#fff" opacity=".4"/>
+  </g></svg></div></section>
+  <div class="wrap fgrid">
+    <div class="card fcard">
+  <div class="alert alert-err pt-alert" style="margin-bottom:28px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C42B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Nie udało się wysłać zgłoszenia</b><br>Popraw 3 zaznaczone pola i spróbuj ponownie.</div></div>
+  <div class="fsec"><span class="n">1</span>Twoje dane</div>
+  <div class="grid2">
+    <div class="field"><label>Imię</label><div class="inp">Anna</div></div>
+    <div class="field"><label>Nazwisko</label><div class="inp">Kowalska</div></div>
+    <div class="field"><label>E-mail</label><div class="inp ok">anna.kowalska@example.com <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3DBE6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div></div>
+    <div class="field"><label>Telefon</label><div class="inp">+48 600 100 200</div></div>
+  </div>
+  <div class="fsec"><span class="n">2</span>Dane z paragonu</div>
+  <div class="grid2">
+    <div class="field"><label>Numer wydruku paragonu</label><div class="inp err">0418/2026 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></div><span class="errtxt">Ten paragon został już zgłoszony 2.11.2026.</span></div>
+    <div class="field"><label>Data zakupu</label><div class="inp err">30.10.2026 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><span class="errtxt">Zakup musi być w okresie loterii: 2.11–15.12.2026.</span></div>
+  </div>
+  <div class="field" style="margin-top:18px"><label>Sklep</label><div class="inp ok pt-select" data-pt-ready="1">Dyskont <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F3D2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"/></svg></div></div>
+  <div class="field" style="margin-top:18px"><label>Zdjęcie paragonu</label>
+    <div class="drop" style="border-color:var(--red);background:#FFF5F5"><div class="th" style="opacity:.55"><svg width="66" height="88" viewBox="0 0 180 240" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="20,14 160,14 160,226 146,218 132,226 118,218 104,226 90,218 76,226 62,218 48,226 34,218 20,226" fill="#000" opacity=".1" transform="translate(5 6)"/>
+    <polygon points="20,14 160,14 160,226 146,218 132,226 118,218 104,226 90,218 76,226 62,218 48,226 34,218 20,226" fill="#fff"/>
+    <text x="90" y="40" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11" fill="#333">SKLEP SPOŻYWCZY</text>
+    <text x="90" y="54" text-anchor="middle" font-family="Nunito" font-size="8" fill="#777">PARAGON FISKALNY</text>
+    
+    <text x="34" y="78" font-family="Nunito" font-size="9" fill="#333">SOK JABŁONIOWE 1L</text><text x="146" y="78" text-anchor="end" font-family="Nunito" font-size="9" fill="#333">7,99</text>
+    <text x="34" y="91" font-family="Nunito" font-size="9" fill="#333">SOK JABŁONIOWE 1L</text><text x="146" y="91" text-anchor="end" font-family="Nunito" font-size="9" fill="#333">7,99</text>
+    <rect x="34" y="104" width="80" height="5" rx="2" fill="#ddd"/><rect x="34" y="116" width="60" height="5" rx="2" fill="#ddd"/><rect x="34" y="128" width="90" height="5" rx="2" fill="#ddd"/>
+    <path d="M30 146 H150" stroke="#ccc" stroke-dasharray="4 3"/>
+    <text x="34" y="164" font-family="Nunito" font-weight="800" font-size="11" fill="#333">SUMA PLN</text><text x="146" y="164" text-anchor="end" font-family="Nunito" font-weight="800" font-size="11" fill="#333">24,47</text>
+    
+    <text x="90" y="189" text-anchor="middle" font-family="Nunito" font-size="8" fill="#555">Nr wydruku: 0418/2026</text>
+  </svg></div>
+      <div style="flex:1"><b style="font-size:16px">IMG_2231.jpg</b><p class="hint" style="margin-top:4px">0,3 MB</p><p style="margin-top:8px;font-weight:800;color:var(--g7);font-size:15px;display:flex;gap:6px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Dodaj nowe zdjęcie</p></div>
+      </div>
+    <span class="errtxt">Zdjęcie jest nieostre – numer wydruku musi być czytelny.</span></div>
+  <div class="fsec"><span class="n">3</span>Zgody</div>
+  <div class="stack" style="gap:14px">
+    <div class="chk"><span class="box on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span>Oświadczam, że mam ukończone 18 lat. *</span></div>
+    <div class="chk"><span class="box on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span>Akceptuję <u>regulamin loterii</u> i zapoznałam/-em się z informacją o przetwarzaniu danych osobowych. *</span></div>
+    <div class="chk"><span class="box"></span><span>Chcę otrzymywać informacje o kolejnych akcjach marki Jabłoniowe (opcjonalnie).</span></div>
+  </div>
+      <a class="btn btn-p" style="margin-top:34px;height:62px;font-size:22px;padding:0 40px">Wyślij i sprawdź wynik <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m9 6 6 6-6 6"/></svg></a>
+      <p class="hint" style="margin-top:14px">* pola wymagane. Wszystkie pola formularza są wymagane, chyba że zaznaczono inaczej.</p>
+    </div>
+    <div class="stack" style="gap:24px">
+      <div class="card tips"><div style="display:flex;justify-content:center;background:var(--cream);border-radius:20px;padding:18px 0"><svg width="170" height="226" viewBox="0 0 180 240" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="20,14 160,14 160,226 146,218 132,226 118,218 104,226 90,218 76,226 62,218 48,226 34,218 20,226" fill="#000" opacity=".1" transform="translate(5 6)"/>
+    <polygon points="20,14 160,14 160,226 146,218 132,226 118,218 104,226 90,218 76,226 62,218 48,226 34,218 20,226" fill="#fff"/>
+    <text x="90" y="40" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11" fill="#333">SKLEP SPOŻYWCZY</text>
+    <text x="90" y="54" text-anchor="middle" font-family="Nunito" font-size="8" fill="#777">PARAGON FISKALNY</text>
+    <rect x="30" y="66" width="120" height="30" rx="4" fill="#FFD84D" opacity=".7"/>
+    <text x="34" y="78" font-family="Nunito" font-size="9" fill="#333">SOK JABŁONIOWE 1L</text><text x="146" y="78" text-anchor="end" font-family="Nunito" font-size="9" fill="#333">7,99</text>
+    <text x="34" y="91" font-family="Nunito" font-size="9" fill="#333">SOK JABŁONIOWE 1L</text><text x="146" y="91" text-anchor="end" font-family="Nunito" font-size="9" fill="#333">7,99</text>
+    <rect x="34" y="104" width="80" height="5" rx="2" fill="#ddd"/><rect x="34" y="116" width="60" height="5" rx="2" fill="#ddd"/><rect x="34" y="128" width="90" height="5" rx="2" fill="#ddd"/>
+    <path d="M30 146 H150" stroke="#ccc" stroke-dasharray="4 3"/>
+    <text x="34" y="164" font-family="Nunito" font-weight="800" font-size="11" fill="#333">SUMA PLN</text><text x="146" y="164" text-anchor="end" font-family="Nunito" font-weight="800" font-size="11" fill="#333">24,47</text>
+    <rect x="30" y="176" width="120" height="18" rx="4" fill="none" stroke="#FF7A1A" stroke-width="2"/>
+    <text x="90" y="189" text-anchor="middle" font-family="Nunito" font-size="8" fill="#555">Nr wydruku: 0418/2026</text>
+  </svg></div>
+        <h3 style="margin-top:22px">Jak zrobić dobre zdjęcie?</h3>
+        <ul><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3DBE6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Cały paragon w kadrze, na płaskiej powierzchni.</li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3DBE6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Czytelny numer wydruku, data i oba soki.</li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3DBE6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Bez zagięć, cieni i odblasków lampy.</li></ul></div>
+      <div class="alert alert-info"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15603A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><b>Pamiętaj</b><br>Jeden paragon = jedno zgłoszenie. Możesz wysłać maks. 5 zgłoszeń dziennie. Oryginał paragonu zachowaj do 31.01.2027.</div></div>
+    </div>
+  </div>
+  <footer class="ftr" data-name="Footer"><div class="wrap">
+    <div class="top"><svg height="40" viewBox="0 0 208 44" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(0 2) scale(0.36)">
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 12 96, 40 114, 60 102 C 80 114, 108 96, 111 60 C 114 22, 78 12, 60 30 Z" fill="#E8443A"/>
+    <path d="M60 30 C 42 12, 6 22, 9 60 C 10 72, 14 82, 20 90 C 16 60, 30 36, 56 34 Z" fill="#000" opacity=".08"/>
+    <ellipse cx="34" cy="48" rx="9" ry="14" transform="rotate(25 34 48)" fill="#fff" opacity=".35"/>
+    <path d="M60 30 C 60 20, 62 12, 68 4" stroke="#6B3F1D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M66 18 C 76 2, 98 2, 104 10 C 96 24, 76 26, 66 18 Z" fill="#3DBE6A"/>
+  </g>
+    <text x="48" y="31" font-family="Baloo 2" font-weight="800" font-size="28" fill="#fff">Jabłoniowe</text>
+  </svg><nav><a>Regulamin</a><a>Polityka prywatności</a><a>Kontakt</a><a>Ustawienia cookies</a></nav></div>
+    <p class="legal">Organizatorem loterii promocyjnej „Wyciśnij wygraną!” jest Przykładowa Agencja sp. z o.o. Loteria prowadzona na podstawie zezwolenia Dyrektora Izby Administracji Skarbowej. Udział mogą wziąć osoby pełnoletnie. Szczegóły w regulaminie. Projekt koncepcyjny – marka „Jabłoniowe” jest fikcyjna.</p></div></footer>
+  </div>
 <div data-screen="blad" data-dev="m" class="frame m" style="width:390px;background:var(--cream)" data-name="A08 – Stan: błąd formularza – mobile">
   <header class="hdr light" data-name="Header mobile"><svg height="32" viewBox="0 0 208 44" xmlns="http://www.w3.org/2000/svg">
     <g transform="translate(0 2) scale(0.36)">
@@ -1063,7 +1380,7 @@ body{background:#E7E3DC !important;width:auto;margin:0}
     <div style="display:flex;gap:10px;align-items:center"><a class="btn btn-p" style="height:40px;padding:0 16px;font-size:16px">Weź udział</a><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F3D2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div></header>
   <div style="padding:20px 16px 36px">
     <h1 style="font-size:32px">Zgłoś paragon</h1>
-    <div class="alert alert-err" style="margin-top:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C42B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Nie udało się wysłać zgłoszenia</b><br>Popraw 3 zaznaczone pola i spróbuj ponownie.</div></div>
+    <div class="alert alert-err pt-alert" style="margin-top:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C42B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Nie udało się wysłać zgłoszenia</b><br>Popraw 3 zaznaczone pola i spróbuj ponownie.</div></div>
     <div class="card" style="padding:22px 18px;margin-top:16px;border-radius:24px">
       <div class="stack">
         <div class="field"><label>Numer wydruku paragonu</label><div class="inp err">0418/2026 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></div><span class="errtxt">Ten paragon został już zgłoszony 2.11.2026.</span></div>
@@ -1204,10 +1521,24 @@ body{background:#E7E3DC !important;width:auto;margin:0}
     'Kiedy otrzymam nagrodę?': 'Kartę podarunkową wysyłamy e-mailem w ciągu 5 dni roboczych od sprawdzenia paragonu. Rowery i vouchery – do 30 dni od losowania.',
     'Jak sprawdzić status zgłoszenia?': 'Kliknij „Sprawdź zgłoszenie” i podaj numer z e-maila potwierdzającego.'
   },
+  // Data DD.MM.RRRR istniejąca w kalendarzu albo null
+  data(v) { const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(v), t = m && new Date(+m[3], m[2] - 1, +m[1]); return t && t.getMonth() === m[2] - 1 ? t : null; },
   actions: {
     submit(el, v, api) {
       const root = api.active();
-      if (!api.validate(root)) { api.layout(); return; }
+      const field = (lab, v) => {
+        if (!/^Data/.test(lab)) return;
+        const t = PT.data(v);
+        if (!t) return 'Wpisz datę w formacie DD.MM.RRRR, np. 04.11.2026.';
+        if (t < new Date(2026, 10, 2) || t > new Date(2026, 11, 15)) return 'Zakup musi być w okresie loterii: 2.11–15.12.2026.';
+      };
+      if (!api.validate(root, { field })) { api.layout(); return; }
+      const dane = api.store.get('dane', {});
+      for (const [k, re] of [['imie', /^Imię/], ['nazwisko', /^Nazwisko/], ['email', /^E-mail/], ['paragon', /^Numer/], ['data', /^Data/], ['sklep', /^Sklep/]]) {
+        const fl = api.$$('.field', root).find(f => re.test(api.T(f.querySelector('label'))));
+        if (fl) dane[k] = api.T(fl.querySelector('.inp'));
+      }
+      api.store.set('dane', dane);
       const nr = 'JW-' + (100000 + Math.floor(Math.random() * 899999));
       api.store.set('nr', nr);
       const n = api.store.get('count', 0) + 1; api.store.set('count', n);
@@ -1223,6 +1554,14 @@ body{background:#E7E3DC !important;width:auto;margin:0}
   onShow(id, f) {
     const nr = (() => { try { return JSON.parse(localStorage.getItem('pt_A_nr')); } catch (e) { return null; } })();
     if (nr) f.querySelectorAll('b').forEach(b => { if (/^JW-\d+/.test(b.textContent)) b.textContent = nr; });
+    let d = null; try { d = JSON.parse(localStorage.getItem('pt_A_dane')); } catch (e) {}
+    if (d) {
+      if (d.imie) d.osoba = d.imie + ' ' + d.nazwisko;
+      // rowery losujemy w poniedziałki po zakupie, ostatni raz 14.12
+      const t = PT.data(d.data); t.setDate(t.getDate() + ((8 - t.getDay()) % 7 || 7)); d.losowanie = t.getDate() + '.' + (t.getMonth() + 1);
+      f.querySelectorAll('[data-z]').forEach(e => { if (d[e.dataset.z]) e.textContent = d[e.dataset.z]; });
+      f.querySelectorAll('[data-rower]').forEach(e => { e.style.display = t > new Date(2026, 11, 14) ? 'none' : ''; });
+    }
     if (id === 'przegrana') {
       let n = 0; try { n = JSON.parse(localStorage.getItem('pt_A_count')) || 0; } catch (e) {}
       const left = Math.max(0, 5 - Math.max(1, n));
@@ -1233,10 +1572,11 @@ body{background:#E7E3DC !important;width:auto;margin:0}
     const f = api.active();
     const label = api.T(b);
     const mode = /Co tydzień/.test(label) ? 'week' : /Główna|Nagroda główna/.test(label) ? 'main' : 'now';
+    const tb = f.querySelector('tbody'), list = f.querySelector('.wcard') && f.querySelector('.wcard').parentElement, host = tb || list;
+    if (!host) return true; // zwykła etykieta, nie zakładka
     if (b.matches('.tabs span')) { sib.forEach(s => s.classList.toggle('on', s === b)); }
     else { sib.forEach(s => { const on = s === b; s.style.background = on ? '#1F7A4D' : '#fff'; s.style.color = on ? '#fff' : ''; s.style.border = on ? '0' : '2px solid #E6DCC8'; }); }
-    const tb = f.querySelector('tbody'), list = f.querySelector('.wcard') && f.querySelector('.wcard').parentElement;
-    const host = tb || list; if (!host) return true;
+    const dzien = f.querySelector('.tabs') && f.querySelector('.pt-select'); if (dzien) dzien.firstChild.textContent = 'Wszystkie dni ';
     if (!host.dataset.orig) host.dataset.orig = host.innerHTML;
     const week = [['16.11.2026', 'Monika J.', '*** *** 318'], ['16.11.2026', 'Adam K.', '*** *** 774'], ['16.11.2026', 'Zofia W.', '*** *** 062'], ['9.11.2026', 'Bartosz M.', '*** *** 451'], ['9.11.2026', 'Iwona S.', '*** *** 909']];
     if (mode === 'now') host.innerHTML = host.dataset.orig;
@@ -1246,17 +1586,32 @@ body{background:#E7E3DC !important;width:auto;margin:0}
     else host.innerHTML = mode === 'week'
       ? week.map(r => `<div class="wcard"><div><b style="font-size:17px">${r[1]}</b><p class="hint" style="margin-top:2px">${r[0]} • ${r[2]}</p></div><div style="text-align:right"><span class="pill" style="font-size:14px">Rower</span></div></div>`).join('')
       : `<div class="wcard" style="justify-content:center;color:var(--muted);text-align:center;padding:28px">Losowanie nagrody głównej: 18.12.2026</div>`;
+    PT.licznik(f, { now: '', week: 'Wyświetlono 1–5 z 20', main: ' ' }[mode]);
     api.layout();
     return true;
   },
-  onInput(v, api) {
-    const inp = v.closest('.inp');
-    if (inp && inp.classList.contains('pt-search')) {
-      const q = v.textContent.trim().toLowerCase();
-      api.active().querySelectorAll('tbody tr, .wcard').forEach(r => { r.style.display = !q || r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
-      api.layout();
-    }
-  }
+  // lista dni na stronie zwycięzców (jedyna lista spoza formularza): dni z aktualnej tabeli
+  optionsFor(inp) {
+    if (inp.closest('.field')) return null;
+    return ['Wszystkie dni', ...new Set([...inp.closest('.frame').querySelectorAll('tbody td:first-child:not([colspan])')].map(td => td.textContent))];
+  },
+  onSelect(inp, api) { if (!inp.closest('.field')) { inp.classList.remove('ok'); PT.filtruj(api); } },
+  // podpis pod tabelą; pusty tekst przywraca pierwotny
+  licznik(f, t) {
+    const h = [...f.querySelectorAll('.hint')].find(h => h.dataset.licznik || /^Wyświetlono/.test(h.textContent)); if (!h) return;
+    h.dataset.licznik = h.dataset.licznik || h.textContent; h.textContent = t || h.dataset.licznik;
+  },
+  filtruj(api) {
+    const f = api.active(), dzien = f.querySelector('.pt-select'), szukaj = f.querySelector('.pt-search .pt-val');
+    const d = dzien ? api.T(dzien) : 'Wszystkie dni', q = szukaj.textContent.trim().toLowerCase();
+    if (!q) szukaj.textContent = ''; // żeby wróciła podpowiedź
+    f.querySelectorAll('tbody tr, .wcard').forEach(r => { r.style.display = (d === 'Wszystkie dni' || r.textContent.startsWith(d)) && r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+    const n = [...f.querySelectorAll('tbody tr, .wcard')].filter(r => r.style.display !== 'none').length;
+    PT.licznik(f, d === 'Wszystkie dni' && !q ? '' : n ? `Znaleziono: ${n}` : 'Nikogo nie znaleziono. Zmień dzień albo nazwisko.');
+    if (!n && !f.querySelector('[data-licznik]')) api.toast('Nikogo nie znaleziono. Zmień dzień albo nazwisko.');
+    api.layout();
+  },
+  onInput(v, api) { if (v.closest('.pt-search')) PT.filtruj(api); }
 };
 </script>
 <script>// Kod uruchomieniowy prototypu (wstrzykiwany do strony jako <script>)
@@ -1354,13 +1709,13 @@ body{background:#E7E3DC !important;width:auto;margin:0}
 
   // lista rozwijana (np. sklep)
   function openSelect(inp) {
-    const opts = PT.selectOptions || ['Opcja 1', 'Opcja 2'];
+    const opts = (PT.optionsFor && PT.optionsFor(inp)) || PT.selectOptions || ['Opcja 1', 'Opcja 2'];
     let m = inp.querySelector('.pt-menu');
     if (m) { m.remove(); return; }
     m = document.createElement('div'); m.className = 'pt-menu';
     m.innerHTML = opts.map(o => `<div>${o}</div>`).join('');
     inp.appendChild(m);
-    m.onclick = e => { e.stopPropagation(); const o = e.target.closest('div'); if (!o || o === m) return; const tn = [...inp.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (tn) tn.textContent = o.textContent + ' '; inp.classList.remove('ph', 'err'); inp.classList.add('ok'); clearErr(inp); m.remove(); };
+    m.onclick = e => { e.stopPropagation(); const o = e.target.closest('div'); if (!o || o === m) return; const tn = [...inp.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (tn) tn.textContent = o.textContent + ' '; inp.classList.remove('ph', 'err'); inp.classList.add('ok'); clearErr(inp); m.remove(); if (PT.onSelect) PT.onSelect(inp, api); };
   }
 
   // checkboxy
@@ -1382,7 +1737,7 @@ body{background:#E7E3DC !important;width:auto;margin:0}
       const b = box.querySelector('b'); if (b) b.textContent = f.name;
       const hint = box.querySelector('.hint'); if (hint) hint.textContent = size + ' • przesłano';
       box.classList.remove('pt-errbox'); box.style.borderColor = ''; box.style.background = '';
-      const e = box.parentElement.querySelector('.pt-err'); if (e) e.remove();
+      const e = box.parentElement.querySelector('.errtxt'); if (e) e.remove();
       if (PT.onUpload) PT.onUpload(box, url, f);
       toast('Dodano plik: ' + f.name);
     };
@@ -1390,7 +1745,7 @@ body{background:#E7E3DC !important;width:auto;margin:0}
   };
 
   /* ---------- walidacja ---------- */
-  function clearErr(inp) { inp.classList.remove('err'); const n = inp.nextElementSibling; if (n && n.classList.contains('pt-err')) n.remove(); }
+  function clearErr(inp) { inp.classList.remove('err'); const n = inp.nextElementSibling; if (n && n.classList.contains('errtxt')) n.remove(); }
   function setErr(el, msg) {
     if (el.classList.contains('inp')) { el.classList.add('err'); el.classList.remove('ok'); }
     let n = el.nextElementSibling;
@@ -1400,8 +1755,9 @@ body{background:#E7E3DC !important;width:auto;margin:0}
   function validate(root, rules = {}) {
     let bad = 0;
     $$('.pt-err, .pt-alert', root).forEach(e => e.remove());
-    $$('.inp.err', root).forEach(i => i.classList.remove('err'));
+    $$('.inp.err', root).forEach(i => { if (!i.parentElement.querySelector('.errtxt')) i.classList.remove('err'); });
     $$('.field', root).forEach(fl => {
+      if (fl.querySelector('.errtxt')) { bad++; return; } // błąd pokazany na ekranie „Błąd formularza”, jeszcze niepoprawiony
       const lab = T(fl.querySelector('label')); const inp = fl.querySelector('.inp'); if (!inp || /opcjonaln/i.test(lab)) return;
       if (inp.classList.contains('pt-search')) return;
       if (inp.classList.contains('pt-select')) { if (inp.classList.contains('ph')) { setErr(inp, 'Wybierz z listy.'); bad++; } return; }
@@ -1420,7 +1776,7 @@ body{background:#E7E3DC !important;width:auto;margin:0}
       const host = root.querySelector('.fcard') || root.querySelector('.card') || (hd && hd.nextElementSibling) || root;
       const a = document.createElement('div'); a.className = 'alert pt-alert ' + (PT.concept === 'A' ? 'alert-err' : 'alert-e');
       a.style.marginBottom = '18px';
-      a.innerHTML = `<b>Popraw ${bad} ${bad === 1 ? 'pole' : (bad < 5 ? 'pola' : 'pól')}</b>&nbsp;– zaznaczyliśmy je na czerwono.`;
+      a.innerHTML = `<span><b>Popraw ${bad} ${bad === 1 ? 'pole' : (bad < 5 ? 'pola' : 'pól')}</b> – zaznaczyliśmy je na czerwono.</span>`;
       host.prepend(a);
       a.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }

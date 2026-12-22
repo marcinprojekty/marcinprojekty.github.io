@@ -62,6 +62,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg)}
 .btn:active{transform:scale(.98)}
 .btn-main{background:var(--accent);color:var(--accent-ink)}
 .btn-main:hover{background:var(--accent-hi)}
+.btn-main:disabled{background:var(--surface-2);color:var(--muted);cursor:default}
 .btn-line{background:var(--surface);color:var(--ink)}
 .btn-line:hover{background:var(--surface-2)}
 .btn-block{width:100%}
@@ -181,6 +182,7 @@ footer{padding:160px 0 32px}
 .qty{display:inline-flex;align-items:center;background:var(--surface);margin-top:8px}
 .qty button{border:0;background:transparent;width:36px;height:36px;font-weight:600;font-size:18px;transition:background .15s}
 .qty button:hover{background:var(--surface-2)}
+.qty button:disabled{opacity:.35;cursor:default;background:none}
 .qty span{min-width:28px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
 .rm{border:0;background:none;color:var(--muted);font-size:var(--s-small);text-decoration:underline;padding:4px 0;margin-top:4px}
 .code{display:flex;gap:8px;margin-bottom:6px}
@@ -248,6 +250,8 @@ footer{padding:160px 0 32px}
 .receipt .line{font-size:16px;align-items:flex-start}
 .receipt hr{border:0;height:2px;background:var(--surface-2);margin:16px 0}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f2[hidden]{display:none}
+#invBox{margin-top:14px}
 .fld{margin-bottom:12px}
 .fld label{display:block;font-size:16px;font-weight:600;margin-bottom:6px}
 .fld input{width:100%;background:var(--bg);border:0;border-bottom:2px solid var(--surface-2);padding:12px;font-size:16px;transition:border-color .15s}
@@ -294,6 +298,7 @@ footer{padding:160px 0 32px}
 @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
 
 @media (max-width:980px){
+  html{scroll-padding-top:132px}
   .nav{display:none}
   .head{flex-wrap:wrap;gap:12px 16px}
   .search{order:3;flex-basis:100%;max-width:none;margin-left:0}
@@ -573,6 +578,8 @@ function renderGrid(){
 }
 function clearF(){$('q').value='';$('pmin').value='';$('pmax').value='';$('fSale').checked=false;$('fNew').checked=false;fCat='all';renderCats();renderGrid()}
 ['q','pmin','pmax'].forEach(id=>$(id).addEventListener('input',renderGrid));
+/* wyniki są pod wstępem, więc po wpisaniu słowa lista sama podjeżdża pod nagłówek (dopiero w następnej klatce, bo po literze przeglądarka sama przewija do pola) */
+$('q').addEventListener('input',()=>{if(!$('q').value.trim())return;goShop();requestAnimationFrame(()=>$('found').scrollIntoView())});
 ['sort','fSale','fNew'].forEach(id=>$(id).addEventListener('change',renderGrid));
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('shopTop').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 $('filtersBtn').onclick=()=>{const o=$('aside').classList.toggle('open');$('filtersBtn').setAttribute('aria-expanded',o)};
@@ -604,8 +611,8 @@ function drawP(){
     <div class="opts">${p.colors.map((c,i)=>`<button type="button" class="swatch ${i===sel.color?'on':''}" style="background:${c[1]}" title="${c[0]}" aria-label="${c[0]}" aria-pressed="${i===sel.color}" onclick="sel.color=${i};drawP()"></button>`).join('')}</div>
     <div class="opt-l">Wariant</div>
     <div class="opts">${p.sizes.map((s,i)=>`<button type="button" class="${i===sel.size?'on':''}" aria-pressed="${i===sel.size}" onclick="sel.size=${i};drawP()">${s}</button>`).join('')}</div>
-    <div class="buy"><div class="qty"><button type="button" onclick="sel.qty=Math.max(1,sel.qty-1);drawP()" aria-label="Mniej">−</button><span aria-label="Ilość">${sel.qty}</span><button type="button" onclick="sel.qty=Math.min(${p.stock},sel.qty+1);drawP()" aria-label="Więcej">+</button></div>
-      <button type="button" class="btn btn-main" onclick="addSel()">Dodaj do koszyka, ${zl(price*sel.qty)}</button></div>
+    <div class="buy"><div class="qty"><button type="button" onclick="sel.qty=Math.max(1,sel.qty-1);drawP()" aria-label="Mniej">−</button><span aria-label="Ilość">${sel.qty}</span><button type="button" onclick="sel.qty++;drawP()" aria-label="Więcej" ${sel.qty>=avail(p.id)?'disabled':''}>+</button></div>
+      <button type="button" class="btn btn-main" onclick="addSel()" ${avail(p.id)<1?'disabled':''}>${avail(p.id)<1?'Wszystkie sztuki są w koszyku':'Dodaj do koszyka, '+zl(price*sel.qty)}</button></div>
     <div class="stock ${p.stock<=6?'low':''}">${p.stock<=6?`Zostało tylko ${p.stock} szt.`:'Dostępny, wysyłka w 24 h'}</div>
     <div class="tabs" role="tablist">${[['opis','Opis'],['wysylka','Wysyłka i zwroty'],['opinie','Opinie ('+p.rev+')']].map(t=>`<button type="button" role="tab" aria-selected="${sel.tab===t[0]}" class="${sel.tab===t[0]?'on':''}" onclick="sel.tab='${t[0]}';drawP()">${t[1]}</button>`).join('')}</div>
     <div class="tab-c" role="tabpanel">${tabC[sel.tab]}</div>
@@ -614,7 +621,7 @@ function drawP(){
 }
 function addSel(){const p=P.find(x=>x.id===sel.id);addCart(p.id,p.colors[sel.color][0],p.sizes[sel.size],sel.qty);closeAll(true);openCart()}
 function quickAdd(id,btn){
-  const p=P.find(x=>x.id===id);addCart(id,p.colors[0][0],p.sizes[0],1);
+  const p=P.find(x=>x.id===id);if(!addCart(id,p.colors[0][0],p.sizes[0],1))return;
   if(btn){fly(btn.closest('.p').querySelector('.img img'));btn.classList.add('ok');btn.textContent='Dodano';clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove('ok');btn.textContent='Do koszyka'},1400)}
   toast('Dodano do koszyka: '+p.name);
 }
@@ -630,12 +637,15 @@ function fly(img){
 }
 
 /* ---------- koszyk ---------- */
+/* ile sztuk można jeszcze dołożyć: stan magazynu jest wspólny dla wszystkich wariantów */
+const avail=id=>P.find(p=>p.id===id).stock-cart.reduce((s,i)=>s+(i.id===id?i.qty:0),0);
 function addCart(id,color,size,qty){
+  qty=Math.min(qty,avail(id));if(qty<1){toast(`Więcej nie mamy. Wszystkie sztuki (${P.find(p=>p.id===id).stock}) są już w koszyku`);return false}
   const ex=cart.find(i=>i.id===id&&i.color===color&&i.size===size);
   if(ex)ex.qty+=qty;else cart.push({id,color,size,qty});
-  save();
+  save();return true;
 }
-function save(){store.set('lumi_cart',cart);store.set('lumi_code',code);renderCount();if($('drawer').classList.contains('on'))renderCart();if($('coView').classList.contains('on'))renderSum()}
+function save(){store.set('lumi_cart',cart);store.set('lumi_code',code);renderCount();if($('drawer').classList.contains('on'))renderCart();if($('coView').classList.contains('on')){if(cart.length||co.step===4)renderSum();else goShop()}}
 function totals(){
   const sub=cart.reduce((s,i)=>s+unit(i)*i.qty,0);
   const disc=code==='START10'?Math.round(sub*10)/100:0;
@@ -651,7 +661,7 @@ function renderCart(){
   $('dBody').innerHTML=`<div class="progress">${left>0?`Dodaj produkty za <b>${zl(left)}</b>, a dostawa będzie gratis`:'Masz <b>darmową dostawę</b>.'}<div class="wickbar" role="progressbar" aria-label="Postęp do darmowej dostawy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(100,(t.sub-t.disc)/FREE*100))}"><i style="width:${Math.min(100,(t.sub-t.disc)/FREE*100)}%"></i></div></div>`+
   cart.map((i,k)=>{const p=P.find(x=>x.id===i.id);
     return `<div class="ci"><div class="th"><img src="${IMG(p.img)}" alt="" width="64" height="80"></div><div><div class="t">${p.name}</div><div class="v">${i.color}, ${i.size.replace(/ \(\+\d+ zł\)/,'')}</div>
-    <div class="qty"><button type="button" onclick="chq(${k},-1)" aria-label="Mniej">−</button><span>${i.qty}</span><button type="button" onclick="chq(${k},1)" aria-label="Więcej">+</button></div></div>
+    <div class="qty"><button type="button" onclick="chq(${k},-1)" aria-label="Mniej">−</button><span>${i.qty}</span><button type="button" onclick="chq(${k},1)" aria-label="Więcej" ${avail(i.id)<1?'disabled':''}>+</button></div>${avail(i.id)<1?'<div class="v">To już wszystkie sztuki</div>':''}</div>
     <div style="text-align:right;font-variant-numeric:tabular-nums"><b>${zl(unit(i)*i.qty)}</b><br><button type="button" class="rm" onclick="cart.splice(${k},1);save()">Usuń</button></div></div>`}).join('');
   $('dFoot').innerHTML=`<div class="code"><input id="codeIn" placeholder="Kod rabatowy" aria-label="Kod rabatowy" value="${code||''}"><button type="button" onclick="applyCode()">Użyj</button></div><div class="msg ${code?'ok':''}" id="codeMsg" aria-live="polite">${code?'Kod START10: −10% naliczone':'Wpisz START10, żeby sprawdzić rabat'}</div>
   <div class="sum"><span>Produkty</span><span>${zl(t.sub)}</span></div>${t.disc?`<div class="sum disc"><span>Rabat</span><span>−${zl(t.disc)}</span></div>`:''}
@@ -662,7 +672,7 @@ function renderCart(){
   if(lastTotal!==null&&nt!==lastTotal&&!reduce){$('dTot').animate([{transform:`translateY(${nt>lastTotal?'60%':'-60%'})`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}
   lastTotal=nt;
 }
-function chq(k,d){const p=P.find(x=>x.id===cart[k].id);cart[k].qty=Math.min(p.stock,cart[k].qty+d);if(cart[k].qty<1)cart.splice(k,1);save()}
+function chq(k,d){cart[k].qty+=Math.min(d,avail(cart[k].id));if(cart[k].qty<1)cart.splice(k,1);save()}
 function applyCode(){const v=$('codeIn').value.trim().toUpperCase();if(v==='START10'){code=v;save();toast('Rabat −10% naliczony')}else{$('codeMsg').className='msg err';$('codeMsg').textContent='Ten kod nie działa. Spróbuj START10.'}}
 function openCart(){if(!lastFocus)lastFocus=document.activeElement;lastTotal=null;renderCart();$('drawer').classList.add('on');$('shade').classList.add('on');setTimeout(()=>$('drawer').querySelector('.x').focus(),30)}
 function closeAll(keepFocus){['drawer','modal','shade'].forEach(i=>$(i).classList.remove('on'));if(!keepFocus&&lastFocus&&document.contains(lastFocus)){lastFocus.focus()}if(!keepFocus)lastFocus=null}
@@ -689,15 +699,18 @@ function renderSum(){
   `<hr><div class="sum"><span>Produkty</span><span>${zl(t.sub)}</span></div>${t.disc?`<div class="sum disc"><span>Rabat START10</span><span>−${zl(t.disc)}</span></div>`:''}
   <div class="sum"><span>Dostawa</span><span>${t.ship===null?'wybierz w kroku Dostawa':t.ship===0?'0,00 zł':zl(t.ship)}</span></div><div class="sum tot"><span>Do zapłaty</span><span>${zl(t.total)}</span></div>
   ${co.step<4?'<button type="button" class="btn btn-line btn-block" onclick="goShop()">Wróć do sklepu</button>':''}`;
+  const pay=$('payBtn');if(pay&&!pay.classList.contains('busy'))pay.textContent='Zamawiam i płacę '+zl(t.total);
 }
-function fld(id,l,type,ph,v,ac){return `<div class="fld"><label for="${id}">${l}</label><input id="${id}" type="${type}" placeholder="${ph||''}" value="${v||''}" autocomplete="${ac||'off'}" aria-describedby="${id}E"><div class="e" id="${id}E"></div></div>`}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
+function fld(id,l,type,ph,v,ac){return `<div class="fld"><label for="${id}">${l}</label><input id="${id}" type="${type}" placeholder="${ph||''}" value="${esc(v||'')}" autocomplete="${ac||'off'}" aria-describedby="${id}E"><div class="e" id="${id}E"></div></div>`}
 function renderCo(){
   renderSteps();renderSum();const d=co.data;let h='';
   if(co.step===1){
     h=`<h3>Dane do zamówienia</h3><div class="f2">${fld('fName','Imię i nazwisko','text','Anna Kowalska',d.name,'name')}${fld('fMail','E-mail','email','anna@example.com',d.mail,'email')}</div>
     <div class="f2">${fld('fPhone','Telefon (do SMS od kuriera)','tel','500 600 700',d.phone,'tel')}${fld('fZip','Kod pocztowy','text','00-000',d.zip,'postal-code')}</div>
     ${fld('fStreet','Ulica i numer','text','ul. Lipowa 5/2',d.street,'street-address')}${fld('fCity','Miasto','text','Kraków',d.city,'address-level2')}
-    <label class="chk"><input type="checkbox" id="fInv"> Chcę fakturę na firmę</label>
+    <label class="chk"><input type="checkbox" id="fInv" ${d.inv?'checked':''} aria-controls="invBox" aria-expanded="${!!d.inv}" onchange="$('invBox').hidden=!this.checked;this.setAttribute('aria-expanded',this.checked)"> Chcę fakturę na firmę</label>
+    <div class="f2" id="invBox" ${d.inv?'':'hidden'}>${fld('fNip','NIP','text','10 cyfr',d.nip)}${fld('fFirm','Nazwa firmy','text','Kawiarnia Lipowa sp. z o.o.',d.firm,'organization')}</div>
     <div class="nav-btns"><span></span><button type="button" class="btn btn-main" onclick="step1()">Dalej: dostawa</button></div>`;
   }
   if(co.step===2){
@@ -718,7 +731,7 @@ function renderCo(){
     const now=new Date(), today=now.getHours()<14&&now.getDay()%6!==0;
     const when=co.ship==='odbior'?'Napiszemy SMS-a, gdy paczka będzie gotowa do odbioru, zwykle w ciągu 2 godzin.':today?'Paczka wyjedzie z pracowni jeszcze dziś.':'Paczka wyjedzie z pracowni w najbliższy dzień roboczy.';
     h=`<div class="done-box"><figure><img src="media/sklep/zapalanie.webp" alt="Dłoń zapala zapałką białe świece" width="1024" height="633"></figure><div>
-      <h3>Dziękujemy, ${d.name.split(' ')[0]}</h3><p class="when">${when}</p><p>Zamówienie <b>${nr}</b> jest opłacone. Wyślemy je ${where}. Potwierdzenie trafiło na <b>${d.mail}</b>.</p>
+      <h3>Dziękujemy, ${d.name.split(' ')[0]}</h3><p class="when">${when}</p><p>Zamówienie <b>${nr}</b> jest opłacone. Wyślemy je ${where}. Potwierdzenie${d.inv?` i faktura dla firmy <b>${esc(d.firm)}</b> (NIP ${d.nip}) trafiły`:' trafiło'} na <b>${d.mail}</b>.</p>
       <p class="muted" style="font-size:16px">To sklep demonstracyjny: zamówienie nie zostanie zrealizowane, a płatność nie została pobrana.</p><button type="button" class="btn btn-main" onclick="cart=[];code=null;save();co={step:1,data:{},ship:null,locker:null,pay:'blik',blik:''};goShop()">Wróć do sklepu</button></div></div>`;
   }
   $('coPanel').innerHTML=h; if(co.step===2&&co.ship==='inpost')drawLockers();
@@ -730,9 +743,10 @@ function drawLockers(){
   $('lkList').innerHTML=list.length?list.map(l=>`<button type="button" class="lk ${co.locker&&co.locker[0]===l[0]?'on':''}" aria-pressed="${!!(co.locker&&co.locker[0]===l[0])}" onclick="event.preventDefault();co.locker=${JSON.stringify(l).replace(/"/g,'&quot;')};drawLockers()"><span><b>${l[0]}</b>${l[1]}</span><span class="muted">${l[2]}</span></button>`).join(''):'<div class="muted" style="font-size:16px">Brak paczkomatów dla tej frazy w demo. Spróbuj „Kraków”, „Warszawa” lub „Kielce”.</div>';
 }
 function step1(){
-  const v={name:$('fName').value.trim(),mail:$('fMail').value.trim(),phone:$('fPhone').value.trim(),zip:$('fZip').value.trim(),street:$('fStreet').value.trim(),city:$('fCity').value.trim()};
+  const v={name:$('fName').value.trim(),mail:$('fMail').value.trim(),phone:$('fPhone').value.trim(),zip:$('fZip').value.trim(),street:$('fStreet').value.trim(),city:$('fCity').value.trim(),inv:$('fInv').checked,nip:$('fNip').value.replace(/\D/g,''),firm:$('fFirm').value.trim()};
   const rules={fName:[v.name.split(' ').length>=2,'Podaj imię i nazwisko'],fMail:[/^\S+@\S+\.\S+$/.test(v.mail),'Sprawdź adres e-mail'],fPhone:[v.phone.replace(/\D/g,'').length>=9,'Podaj 9-cyfrowy numer'],
-    fZip:[/^\d{2}-\d{3}$/.test(v.zip),'Format: 00-000'],fStreet:[v.street.length>3,'Podaj ulicę i numer'],fCity:[v.city.length>1,'Podaj miasto']};
+    fZip:[/^\d{2}-\d{3}$/.test(v.zip),'Format: 00-000'],fStreet:[v.street.length>3,'Podaj ulicę i numer'],fCity:[v.city.length>1,'Podaj miasto'],
+    ...(v.inv&&{fNip:[v.nip.length===10,'NIP ma 10 cyfr'],fFirm:[v.firm.length>1,'Podaj nazwę firmy']})};
   let ok=true,first=null;Object.entries(rules).forEach(([id,[good,msg]])=>{$(id).classList.toggle('bad',!good);$(id).setAttribute('aria-invalid',!good);$(id+'E').textContent=good?'':msg;if(!good){ok=false;first=first||id}});
   co.data=v;if(ok){co.step=2;renderCo();window.scrollTo(0,0)}else $(first).focus();
 }

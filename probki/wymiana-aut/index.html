@@ -741,8 +741,8 @@ const TABY=[['karty','karty','Karty'],['czat','czat','Czat'],['moj','auto','Mój
 const trasa=()=>{const [r,a,b]=(location.hash.slice(1)||'karty').split('/');return {r:W[r]?r:'karty',a,b}};
 let ost={r:'karty'};
 function liczniki(){const p=S.pow.filter(x=>x.n).length,c=S.mat.filter(i=>S.czaty[i].n).length;$('#lPow').textContent=p||'';$('#dzw').setAttribute('aria-label','Powiadomienia'+(p?', nowych: '+p:''));const l=$('#lCzat');if(l)l.textContent=c||''}
-function rysuj(zmiana=1){let t=trasa();const w=$('#widok'),sc=w.scrollTop;
-  if(t.r=='czat'&&SZER.matches){panelId=t.a||null;t=ost}else if(t.r!='czat')ost=t; // na komputerze czat mieszka w panelu bocznym
+function rysuj(zmiana=1){let t=trasa();const w=$('#widok'),sc=w.scrollTop,bok=t.r=='czat'&&SZER.matches;
+  if(bok){panelId=t.a||null;if(ost.r=='match')ost={r:'karty'};t=ost}else if(t.r!='czat')ost=t; // na komputerze czat mieszka w panelu bocznym
   kontr=zmiana?-1:kontr;
   w.innerHTML=W[t.r](t.a,t.b);
   $('#app').className='app r-'+t.r+(t.r=='match'||t.r=='start-konto'||t.r=='premium'&&t.a=='gotowe'?' pelny':'');
@@ -751,7 +751,8 @@ function rysuj(zmiana=1){let t=trasa();const w=$('#widok'),sc=w.scrollTop;
   if(SZER.matches)$('#panel').innerHTML=czatHTML(panelId);
   liczniki();rysujTalie();
   const wi=$('#wiad');if(wi)wi.scrollTop=wi.scrollHeight;
-  if(zmiana){w.scrollTop=0;w.classList.remove('wej');void w.offsetWidth;w.classList.add('wej');const af=$('[autofocus]',w);af&&af.focus()}else w.scrollTop=sc}
+  if(bok){w.scrollTop=sc;if(zmiana&&panelId)$('#panel [name=t]')?.focus({preventScroll:true})}
+  else if(zmiana){w.scrollTop=0;w.classList.remove('wej');void w.offsetWidth;w.classList.add('wej');const af=$('[autofocus]',w);af&&af.focus()}else w.scrollTop=sc}
 addEventListener('hashchange',()=>rysuj());SZER.addEventListener('change',()=>rysuj(0));
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instal=e;const b=$('#bInst');if(b)b.hidden=false});
 rysuj();
