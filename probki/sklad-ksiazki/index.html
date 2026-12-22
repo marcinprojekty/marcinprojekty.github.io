@@ -55,8 +55,9 @@ h2{font-size:clamp(36px,4.6vw,72px);padding:0 var(--m)}
 .roz button:last-child{font-size:28px}
 .czytnik{justify-self:center;width:min(100%,430px);background:#0a1f26;padding:18px 18px 52px;border-radius:22px;box-shadow:0 0 0 1px #35565f}
 .ekran{background:#f1f2ee;color:#15181a;height:540px;overflow-y:auto;padding:30px 28px;font-size:var(--f,19px);line-height:1.45;overscroll-behavior:contain;scrollbar-width:thin}
-.ekran p{text-align:justify;hyphens:manual}.ekran .a{text-indent:1.3em}.ekran .gw{text-align:center;margin:1em 0}.ekran .kap{font-variant:small-caps;letter-spacing:.04em}
+.ekran{container-type:inline-size}.ekran p{text-align:justify;hyphens:manual}.ekran .a{text-indent:1.3em}.ekran .gw{text-align:center;margin:1em 0}.ekran .kap{font-variant:small-caps;letter-spacing:.04em}
 .ekran h3{font:900 2.4em/1 Big;margin:.6em 0 .9em}
+@container (max-width:12em){.ekran p:not(.gw){text-align:left}} /* przy dużych literach justowanie robi dziury w krótkim wierszu */
 footer{border-top:1px solid #35565f;margin:0 var(--m);padding:24px 0 48px;font-size:18px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
 @media(min-width:900px){.gora{grid-template-columns:7fr 4fr;gap:6vw;align-items:end}.ebook{grid-template-columns:1fr 1fr;gap:6vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

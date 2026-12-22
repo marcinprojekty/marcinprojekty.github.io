@@ -21,7 +21,9 @@
   .mail-body { padding:20px; }
   .mail-body p { margin:0 0 12px; }
   .sig { margin-top:20px; }
-  .sig img { display:block; width:400px; max-width:100%; height:auto; }
+  .sig a:hover { text-decoration:underline !important; }
+  .sig a:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+  .nota { margin:14px 0 0; padding:10px 14px; border-radius:8px; background:var(--bg); font-size:14px; }
   .disc { font-size:11px; color:#8a8a90; max-width:400px; margin:10px 0 0; line-height:1.45; }
   ul { margin:12px 0 0; padding-left:18px; color:var(--muted); font-size:14px; }
   footer { color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:20px; }
@@ -42,7 +44,15 @@
         <p>w załączniku przesyłam projekt umowy z naniesionymi uwagami.</p>
         <p>Z wyrazami szacunku</p>
         <div class="sig">
-          <img src="altmore.gif" width="400" alt="Stopka: Katarzyna Wolska, Radca prawny, Altmore Kancelaria Prawna">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:400px;border-collapse:collapse">
+            <tr>
+              <td rowspan="2" valign="top" style="width:21.75%;padding:0"><a href="https://altmore.pl"><img src="altmore-foto.gif" width="87" height="96" alt="Otwórz stronę altmore.pl" style="display:block;width:100%;height:auto;border:0"></a></td>
+              <td valign="top" style="padding:0"><img src="altmore-nazwa.gif" width="313" height="60" alt="Katarzyna Wolska, radca prawny, partner, Altmore Kancelaria Prawna" style="display:block;width:100%;height:auto;border:0"></td>
+            </tr>
+            <tr>
+              <td valign="top" height="36" style="padding:0 0 0 3px;height:36px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#333333"><a href="tel:+48221234567" style="color:#1b2540;text-decoration:none;white-space:nowrap;display:inline-block;padding:4px 14px 4px 0">+48 22 123 45 67</a> <a href="https://altmore.pl" style="color:#1b2540;text-decoration:none;white-space:nowrap;display:inline-block;padding:4px 14px 4px 0">altmore.pl</a> <a href="mailto:k.wolska@altmore.pl" style="color:#1b2540;text-decoration:none;white-space:nowrap;display:inline-block;padding:4px 14px 4px 0">k.wolska@altmore.pl</a></td>
+            </tr>
+          </table>
           <p class="disc">Wiadomość może zawierać informacje poufne objęte tajemnicą zawodową. Jeśli nie jest Pan/Pani adresatem, prosimy o jej usunięcie i kontakt z nadawcą.</p>
         </div>
       </div>
@@ -59,18 +69,38 @@
         <p>paczka została nadana, numer przesyłki znajdzie Pani w panelu klienta.</p>
         <p>Pozdrawiam</p>
         <div class="sig">
-          <img src="velnio.gif" width="400" alt="Stopka: Michał Zieliński, Opieka nad klientem, Velnio">
-          <img src="velnio-baner.gif" width="400" alt="Black Week: −25% na całą kolekcję, kod VELNIO25" style="margin-top:8px;border-radius:6px">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:400px;border-collapse:collapse">
+            <tr>
+              <td rowspan="2" valign="top" style="width:21.75%;padding:0"><a href="https://velnio.pl"><img src="velnio-foto.gif" width="87" height="96" alt="Otwórz stronę velnio.pl" style="display:block;width:100%;height:auto;border:0"></a></td>
+              <td valign="top" style="padding:0"><img src="velnio-nazwa.gif" width="313" height="60" alt="Michał Zieliński, opieka nad klientem, Velnio, design do Twojego domu" style="display:block;width:100%;height:auto;border:0"></td>
+            </tr>
+            <tr>
+              <td valign="top" height="36" style="padding:2px 0 0 3px;height:34px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#333333"><a href="tel:+48227654321" style="color:#4a3df0;text-decoration:none;white-space:nowrap;display:inline-block;padding:4px 14px 4px 0">+48 22 765 43 21</a> <a href="https://velnio.pl" style="color:#4a3df0;text-decoration:none;white-space:nowrap;display:inline-block;padding:4px 14px 4px 0">velnio.pl</a> <a href="mailto:michal@velnio.pl" style="color:#4a3df0;text-decoration:none;white-space:nowrap;display:inline-block;padding:4px 14px 4px 0">michal@velnio.pl</a></td>
+            </tr>
+          </table>
+          <a href="https://velnio.pl" style="display:block;max-width:400px"><img src="velnio-baner.gif" width="400" height="80" alt="Black Week: −25% na całą kolekcję, kod VELNIO25" style="display:block;width:100%;max-width:400px;height:auto;margin-top:8px;border-radius:6px"></a>
         </div>
       </div>
     </div>
   </section>
 
   <footer>
-    Stopka to animowany obrazek w prostej tabeli, więc wyświetla się w Gmailu, Outlooku (web i nowa aplikacja) i Apple Mail.
-    Klasyczny Outlook na Windows pokazuje pierwszą klatkę, a ta zawiera już pełne dane.<br>
+    Zdjęcie, nazwisko i logo to animowane obrazki w prostej tabeli, więc wyświetlają się w Gmailu, Outlooku (web i nowa aplikacja) i Apple Mail.
+    Klasyczny Outlook na Windows pokazuje pierwszą klatkę. Telefon, strona i mail to zwykły tekst z linkami: można w nie kliknąć albo je skopiować.<br>
     Marcin
   </footer>
 </main>
+<script>
+// domeny zmyślonych firm nie istnieją, więc zamiast błędu przeglądarki pokazujemy, co by się stało
+document.addEventListener('click', e => {
+  const a = e.target.closest('.sig a[href^="https:"]');
+  if (!a) return;
+  e.preventDefault();
+  const mail = a.closest('.mail-body');
+  let n = mail.querySelector('.nota');
+  if (!n) { n = document.createElement('p'); n.className = 'nota'; n.setAttribute('role', 'status'); mail.append(n); }
+  n.textContent = 'W prawdziwym mailu otworzyłaby się teraz strona ' + a.hostname + '. Ta firma jest zmyślona, więc strony nie ma.';
+});
+</script>
 </body>
 </html>

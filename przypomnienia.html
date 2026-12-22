@@ -7,171 +7,259 @@
 <meta name="description" content="Arkusz Google, który codziennie przypomina kontrahentom o fakturach z Twojego Gmaila, a po terminie przygotowuje przedsądowe wezwanie do zapłaty w PDF z odsetkami. Dane zostają u Ciebie.">
 <meta property="og:title" content="Przypomnienia o płatnościach w Arkuszu Google">
 <meta property="og:description" content="Uprzejme przypomnienia o fakturach wysyłane automatycznie z Twojego Gmaila i wezwanie do zapłaty w PDF. Wersja darmowa do 3 faktur.">
-<meta property="og:image" content="przypomnienia-okladka.jpg">
+<meta property="og:image" content="https://marcinprojekty.github.io/przypomnienia-okladka.jpg">
 <style>
+  /* Pomysł strony: jedna oś dni od terminu płatności (−3, 0, +7, +14). Im dłużej faktura zalega, tym grubsza cyfra i czerwony klin. */
+  @font-face { font-family: "Big Shoulders"; font-weight: 100 900; font-display: swap; src: url(przypomnienia-fonty/bigshoulders-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4; }
+  @font-face { font-family: "Big Shoulders"; font-weight: 100 900; font-display: swap; src: url(przypomnienia-fonty/bigshoulders-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Hanken Grotesk"; font-weight: 300 700; font-display: swap; src: url(przypomnienia-fonty/hanken-grotesk-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4; }
+  @font-face { font-family: "Hanken Grotesk"; font-weight: 300 700; font-display: swap; src: url(przypomnienia-fonty/hanken-grotesk-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
   :root {
-    --bg: #f5f6f8; --surface: #ffffff; --ink: #18212b; --muted: #5d6875;
-    --line: #e1e5ea; --accent: #e2681c; --accent-ink: #ffffff; --navy: #1f3a5f; --chip: #eef1f5;
-    --ok-bg: #e6f4ea; --ok: #137333; --warn-bg: #fff8c5; --warn: #6b5300;
-    --today-bg: #ffe9c7; --today: #8a4b00; --late-bg: #fbe3e3; --late: #a50e0e;
-    --sheet-head: #1f3a5f; --sheet-auto: #5f6b7a;
+    --bg: #ffffff; --ink: #17150f; --muted: #5c574a; --line: #d9d4c6; --late: #c4200f;
+    --field: #ffd426; --field-ink: #17150f; --field-muted: #403a20; --night: #17150f; --night-ink: #f6f2e4; --night-muted: #b8b2a0;
+    --btn: #17150f; --btn-ink: #ffffff; --paper: #ffffff; --h: "Big Shoulders", "Arial Narrow", sans-serif;
+    --sheet-line: #e1e5ea; --sheet-muted: #5d6875; --sheet-head: #1f3a5f; --sheet-auto: #5f6b7a; --chip: #eef1f5;
+    --s-ok-bg: #e6f4ea; --s-ok: #137333; --s-warn-bg: #fff8c5; --s-warn: #6b5300; --s-today-bg: #ffe9c7; --s-today: #8a4b00; --s-late-bg: #fbe3e3; --s-late: #a50e0e;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #12161b; --surface: #1a2028; --ink: #e9edf2; --muted: #a2adb9;
-      --line: #2b333d; --accent: #f08a45; --accent-ink: #15110d; --navy: #9cc0ea; --chip: #232a33;
-      --ok-bg: #173323; --ok: #8fd6a5; --warn-bg: #3a3313; --warn: #f1dd85;
-      --today-bg: #44301a; --today: #ffc58a; --late-bg: #47201f; --late: #ff9d95;
-      --sheet-head: #2a4a75; --sheet-auto: #46525f;
+      --bg: #12110c; --ink: #f3efe2; --muted: #b0aa98; --line: #38342a; --late: #ff705c;
+      --field: #221e10; --field-ink: #ffd426; --field-muted: #d9d2bb; --night: #1c1a13;
+      --btn: #ffd426; --btn-ink: #17150f; --paper: #1b1912;
+      --sheet-line: #38342a; --sheet-muted: #b0aa98; --sheet-head: #2a4a75; --sheet-auto: #46525f; --chip: #2c2920;
+      --s-ok-bg: #173323; --s-ok: #8fd6a5; --s-warn-bg: #3a3313; --s-warn: #f1dd85; --s-today-bg: #44301a; --s-today: #ffc58a; --s-late-bg: #47201f; --s-late: #ff9d95;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #12161b; --surface: #1a2028; --ink: #e9edf2; --muted: #a2adb9;
-    --line: #2b333d; --accent: #f08a45; --accent-ink: #15110d; --navy: #9cc0ea; --chip: #232a33;
-    --ok-bg: #173323; --ok: #8fd6a5; --warn-bg: #3a3313; --warn: #f1dd85;
-    --today-bg: #44301a; --today: #ffc58a; --late-bg: #47201f; --late: #ff9d95;
-    --sheet-head: #2a4a75; --sheet-auto: #46525f;
+    --bg: #12110c; --ink: #f3efe2; --muted: #b0aa98; --line: #38342a; --late: #ff705c;
+    --field: #221e10; --field-ink: #ffd426; --field-muted: #d9d2bb; --night: #1c1a13;
+    --btn: #ffd426; --btn-ink: #17150f; --paper: #1b1912;
+    --sheet-line: #38342a; --sheet-muted: #b0aa98; --sheet-head: #2a4a75; --sheet-auto: #46525f; --chip: #2c2920;
+    --s-ok-bg: #173323; --s-ok: #8fd6a5; --s-warn-bg: #3a3313; --s-warn: #f1dd85; --s-today-bg: #44301a; --s-today: #ffc58a; --s-late-bg: #47201f; --s-late: #ff9d95;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
-  a { color: inherit; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Hanken Grotesk", "Segoe UI", sans-serif; }
+  main { overflow-x: clip; }
+  a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  h1, h2, h3, p, ul { margin: 0; }
+  h1, h2 { font-family: var(--h); font-weight: 800; text-wrap: balance; }
+  h2 { font-size: clamp(42px, 5.4vw, 76px); line-height: 1; letter-spacing: -.005em; }
+  .wrap { max-width: 1288px; margin: 0 auto; padding: 0 clamp(18px, 3.4vw, 48px); }
+  .sub { color: var(--muted); max-width: 56ch; margin-top: 16px; }
+  :focus-visible { outline: 3px solid var(--late); outline-offset: 3px; border-radius: 4px; }
 
-  header.top { padding: 22px 0 8px; }
-  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; }
-  .mono { width: 38px; height: 38px; border-radius: 10px; background: var(--navy); color: var(--bg); display: grid; place-items: center; font-weight: 800; font-size: 19px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 700; text-decoration: none; border-radius: 999px; padding: 12px 20px; border: 2px solid transparent; }
-  .btn.primary { background: var(--accent); color: var(--accent-ink); }
-  .btn.ghost { border-color: var(--line); background: var(--surface); }
-  @media (max-width: 520px) { header.top .btn { padding: 8px 14px; font-size: 14px; } }
+  /* Pierwszy ekran */
+  .hero { background: linear-gradient(var(--field) calc(100% - 170px), var(--bg) 0); color: var(--field-ink); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; min-height: 44px; }
+  .mono { width: 34px; height: 34px; background: var(--field-ink); color: var(--field); display: grid; place-items: center; font: 800 23px/1 var(--h); }
+  .top > a:last-child { padding: 10px 0; font-weight: 600; }
+  .hero h1 { font-size: clamp(54px, 8.3vw, 120px); line-height: 1.02; letter-spacing: -.012em; margin: clamp(26px, 4vw, 48px) 0 0; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 56px; align-items: end; margin: clamp(20px, 2.4vw, 32px) 0 clamp(30px, 3.4vw, 44px); }
+  .lead { font-size: clamp(17px, 1.45vw, 20px); line-height: 1.5; max-width: 62ch; color: var(--field-muted); }
+  .cta { display: flex; align-items: center; gap: 14px 26px; flex-wrap: wrap; font-weight: 600; }
+  .cta > a:last-child { padding: 10px 0; }
+  .note { grid-column: 1 / -1; font-size: 15px; color: var(--field-muted); margin-top: -8px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; background: var(--btn); color: var(--btn-ink); font-weight: 700; font-size: 18px; text-decoration: none; border-radius: 4px; transition: transform .16s cubic-bezier(.2, .8, .2, 1); }
+  .btn:active { transform: scale(.97); }
+  .btn.ghost { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+  @media (hover: hover) { .btn:hover { transform: translateY(-2px); } .btn:active { transform: scale(.97); } }
 
-  .hero { padding-top: 34px; padding-bottom: 26px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; }
-  .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-  .hero h1 { font-size: clamp(30px, 4.8vw, 48px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
-  .hero p.lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; max-width: 54ch; }
-  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
-  .note { font-size: 14px; color: var(--muted); margin-top: 12px; }
-  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 26px; } }
-
-  /* Arkusz */
-  .sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 12px 32px rgba(16, 24, 40, .10); }
-  .sheet-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  /* Podgląd arkusza */
+  .sheet { margin: 0; background: var(--paper); color: var(--ink); border: 1px solid var(--field-ink); box-shadow: 0 26px 44px -28px rgba(23, 21, 15, .55); }
+  .sheet-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; font-size: 15px; color: var(--sheet-muted); }
   .sheet-bar b { color: var(--ink); }
-  .sheet-bar .menu { margin-left: auto; font-weight: 700; color: var(--ink); background: var(--chip); padding: 3px 9px; border-radius: 6px; }
-  .sheet-scroll { overflow-x: auto; }
-  @media (max-width: 520px) { .sheet-bar .tab { display: none; } }
-  table.grid { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 12.5px; }
-  table.grid th { background: var(--sheet-head); color: #fff; text-align: left; font-weight: 700; padding: 8px 7px; white-space: nowrap; }
+  .sheet-bar .menu { margin-left: auto; font-weight: 700; color: var(--ink); background: var(--chip); padding: 4px 11px; border-radius: 4px; white-space: nowrap; }
+  table.grid { border-collapse: collapse; width: 100%; font-size: clamp(14px, 1.25vw, 17px); }
+  table.grid th { background: var(--sheet-head); color: #fff; text-align: left; font-weight: 600; font-size: .9em; padding: 9px 16px; white-space: nowrap; }
   table.grid th.auto { background: var(--sheet-auto); }
-  table.grid td { padding: 7px 7px; border-top: 1px solid var(--line); white-space: nowrap; }
-  table.grid td.num { text-align: right; font-variant-numeric: tabular-nums; }
-  table.grid tr.paid td { color: var(--muted); }
-  .st { display: inline-block; font-weight: 700; padding: 2px 8px; border-radius: 6px; font-size: 12px; }
-  .st.ok { background: var(--ok-bg); color: var(--ok); font-weight: 600; }
-  .st.warn { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
-  .st.today { background: var(--today-bg); color: var(--today); }
-  .st.late { background: var(--late-bg); color: var(--late); }
-  .sent { color: var(--muted); font-size: 12px; }
-  .box { display: inline-block; width: 13px; height: 13px; border: 1.5px solid var(--muted); border-radius: 3px; vertical-align: -2px; }
-  .box.on { background: var(--muted); }
+  table.grid td { padding: 11px 16px; border-top: 1px solid var(--sheet-line); white-space: nowrap; }
+  table.grid .num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.grid tr.paid td { color: var(--sheet-muted); }
+  .st { display: inline-block; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
+  .st.ok { background: var(--s-ok-bg); color: var(--s-ok); }
+  .st.warn { background: var(--s-warn-bg); color: var(--s-warn); }
+  .st.today { background: var(--s-today-bg); color: var(--s-today); }
+  .st.late { background: var(--s-late-bg); color: var(--s-late); }
+  .sent { color: var(--sheet-muted); }
+  .box { display: inline-grid; place-items: center; width: 16px; height: 16px; border: 1.5px solid var(--sheet-muted); border-radius: 3px; vertical-align: -3px; }
+  .box.on { background: var(--sheet-muted); }
+  .box.on::after { content: ""; width: 4px; height: 8px; border: solid var(--paper); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
 
-  section { padding: 34px 0; }
-  h2 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.15; margin: 0 0 8px; text-wrap: balance; }
-  .sub { color: var(--muted); margin: 0 0 24px; max-width: 64ch; }
+  section { padding: clamp(68px, 9vw, 132px) 0; }
 
-  /* Oś czasu */
-  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; position: relative; }
-  .step .when { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
-  .step:nth-child(1) .when { color: var(--warn); }
-  .step:nth-child(2) .when { color: var(--today); }
-  .step:nth-child(3) .when, .step:nth-child(4) .when { color: var(--late); }
-  .step h3 { margin: 0 0 6px; font-size: 18px; }
-  .step p { margin: 0; color: var(--muted); font-size: 15px; }
-  @media (max-width: 860px) { .timeline { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 520px) { .timeline { grid-template-columns: 1fr; } }
+  /* Oś terminu: odległości między etapami są w skali dni */
+  .axis { --d: calc((100% - 250px) / 17); list-style: none; padding: 0; margin: clamp(36px, 4.6vw, 64px) 0 0; position: relative; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 7fr) 250px; }
+  .axis::before { content: ""; position: absolute; left: 0; width: calc(var(--d) * 3); top: 152px; height: 3px; background: var(--ink); }
+  .wedge { position: absolute; left: calc(var(--d) * 3); right: calc((100% - 100vw) / 2 - 8px); top: 137px; height: 33px; background: var(--late); clip-path: polygon(0 15px, 100% 0, 100% 100%, 0 18px); }
+  .ticks { position: absolute; left: 0; width: calc(var(--d) * 17 + 2px); top: 176px; height: 9px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px var(--d)); opacity: .4; }
+  .axis li { padding-right: 18px; }
+  .axis .day { display: block; font: 200 132px/1 var(--h); height: 137px; margin-left: -.03em; }
+  .axis li:nth-of-type(2) .day { font-weight: 500; }
+  .axis li:nth-of-type(3) .day { font-weight: 700; color: var(--late); }
+  .axis li:nth-of-type(4) .day { font-weight: 900; color: var(--late); }
+  .axis .when { font-size: 16px; font-weight: 600; margin-top: 66px; white-space: nowrap; }
+  .axis h3 { font: 800 26px/1.1 var(--h); margin: 4px 0 8px; }
+  .axis p { color: var(--muted); max-width: 30ch; font-size: 16px; line-height: 1.45; }
 
   /* Mail i PDF */
-  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
-  @media (max-width: 860px) { .duo { grid-template-columns: 1fr; } }
-  .mail { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .mail-head { padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 14px; }
-  .mail-head .subj { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
-  .mail-head .meta { color: var(--muted); }
-  .mail-body { padding: 16px; font-size: 15px; white-space: pre-line; }
-  .doc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px; box-shadow: 0 12px 32px rgba(16, 24, 40, .10); }
-  .doc img { display: block; width: 100%; height: auto; border-radius: 6px; }
-  .caption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  .night { background: var(--night); color: var(--night-ink); }
+  .night h2 { color: #ffd426; }
+  .night .sub, .night .caption { color: var(--night-muted); }
+  .duo { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); align-items: start; }
+  .mail { background: #fff; color: #17150f; margin-top: 40px; margin-right: -46px; padding: 26px 74px 30px 28px; }
+  .subj { font-weight: 700; font-size: 19px; line-height: 1.3; }
+  .meta { color: #5c574a; font-size: 15px; margin-top: 6px; padding-bottom: 16px; border-bottom: 1px solid #d9d4c6; }
+  .mail-body { padding-top: 16px; font-size: 16px; white-space: pre-line; }
+  .doc { margin: 84px 0 0; position: relative; }
+  .doc img { display: block; width: 100%; height: auto; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8); }
+  .caption { font-size: 15px; margin: 18px 0 0 72px; max-width: 60ch; }
 
-  /* Funkcje */
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-  .feature h3 { margin: 0 0 6px; font-size: 17px; }
-  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
-  @media (max-width: 860px) { .features { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 520px) { .features { grid-template-columns: 1fr; } }
+  /* Listy zamiast kart */
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 32px 64px; align-items: start; }
+  .split > :first-child { position: sticky; top: 32px; }
+  .rows > div { display: grid; grid-template-columns: 5fr 8fr; gap: 4px 28px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .rows > div:first-child { border-top: 3px solid var(--ink); }
+  .rows h3 { font: 800 27px/1.05 var(--h); }
+  .rows p { color: var(--muted); }
 
-  /* Cennik */
-  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .plan { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-  .plan.best { border: 2px solid var(--accent); }
-  .plan .name { font-weight: 800; font-size: 18px; }
-  .plan .price { font-size: 34px; font-weight: 800; line-height: 1; }
-  .plan .price small { font-size: 15px; font-weight: 600; color: var(--muted); }
-  .plan ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
-  .plan .btn { margin-top: auto; }
-  .badge { align-self: flex-start; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
-  @media (max-width: 860px) { .plans { grid-template-columns: 1fr; } }
+  /* Cennik wystawiony jak faktura */
+  .field { background: var(--field); color: var(--field-ink); }
+  .field .sub { color: var(--field-muted); }
+  .bill { background: var(--paper); color: var(--ink); margin-top: clamp(28px, 3.4vw, 48px); padding: 6px clamp(18px, 3vw, 44px); box-shadow: 0 26px 44px -28px rgba(23, 21, 15, .55); }
+  .plan { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto 210px; gap: 10px 36px; align-items: center; padding: 28px 0; }
+  .plan + .plan { border-top: 1px solid var(--line); }
+  .plan .name { font: 800 34px/1 var(--h); }
+  .plan ul { padding: 0; list-style: none; color: var(--muted); font-size: 16px; }
+  .plan .price { font: 800 76px/.9 var(--h); text-align: right; white-space: nowrap; }
+  .plan .price small { margin-left: -.5em; font: 600 16px/1 "Hanken Grotesk", sans-serif; color: var(--muted); }
+  .badge { display: inline-block; background: #ffd426; color: #17150f; font: 700 14px/1 "Hanken Grotesk", sans-serif; padding: 5px 9px; margin-bottom: 8px; }
 
-  /* FAQ */
-  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
-  summary { font-weight: 700; cursor: pointer; }
-  details p { margin: 10px 0 0; color: var(--muted); }
+  /* Pytania */
+  details { border-top: 1px solid var(--line); }
+  details:first-of-type { border-top: 3px solid var(--ink); }
+  summary { display: flex; justify-content: space-between; gap: 20px; font-weight: 600; font-size: 19px; line-height: 1.35; padding: 18px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 400 34px/.75 var(--h); transition: transform .18s ease-out; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); padding: 0 44px 22px 0; max-width: 66ch; }
 
-  footer { padding: 30px 0 44px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 20px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  footer { background: var(--night); color: var(--night-muted); padding: 30px 0 38px; font-size: 15px; }
+  footer a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; }
+
+  @media (max-width: 1240px) {
+    .axis { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+    .axis::before, .wedge, .ticks { display: none; }
+    .axis .day { height: auto; line-height: .9; }
+    .axis li { border-top: 3px solid var(--ink); padding-top: 14px; }
+    .axis li:nth-of-type(3) { border-top: 9px solid var(--late); }
+    .axis li:nth-of-type(4) { border-top: 18px solid var(--late); }
+    .axis .when { margin-top: 12px; }
+  }
+  @media (max-width: 1080px) {
+    .plan { grid-template-columns: minmax(0, 1fr) auto; gap: 14px 24px; }
+    .plan .price { grid-row: 1; grid-column: 2; }
+    .plan ul { grid-row: 2; grid-column: 1; }
+    .plan .btn { grid-row: 2; grid-column: 2; }
+  }
+  @media (max-width: 860px) {
+    .intro, .duo, .split { grid-template-columns: minmax(0, 1fr); }
+    .note { margin-top: 0; }
+    table.grid th, table.grid td { padding-left: 9px; padding-right: 9px; }
+    .split > :first-child { position: static; }
+    .caption { margin-left: 0; }
+    .mail { margin-right: 0; padding: 20px 18px 24px; margin-top: 30px; }
+    .doc { margin: -14px -6px 0 22px; }
+  }
+  @media (max-width: 640px) {
+    .hero h1 { margin-top: 18px; }
+    .intro { gap: 14px; margin-bottom: 24px; }
+    .cta { gap: 6px; }
+    .cta .btn { width: 100%; }
+    /* arkusz na telefonie: ta sama faktura w dwóch liniach, status zawsze w całości */
+    table.grid thead { position: absolute; clip-path: inset(50%); }
+    table.grid, table.grid tbody { display: block; }
+    table.grid tr { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 7px 6px; align-items: center; padding: 13px 14px; border-top: 1px solid var(--sheet-line); font-size: 16px; }
+    table.grid tbody tr:first-child { border-top: 3px solid var(--sheet-head); }
+    table.grid td { padding: 0; border: 0; }
+    table.grid td:nth-child(1) { grid-area: 1 / 2; font-weight: 600; }
+    table.grid td:nth-child(2) { grid-area: 1 / 3; }
+    table.grid td:nth-child(4) { grid-area: 1 / 1; }
+    table.grid td:nth-child(5) { grid-area: 2 / 2; }
+    table.grid td:nth-child(3) { grid-area: 2 / 3; font-size: 15px; color: var(--sheet-muted); }
+    table.grid td:nth-child(3)::before { content: "termin "; }
+    table.grid td:nth-child(6) { grid-area: 3 / 2 / auto / span 2; font-size: 15px; white-space: normal; }
+    table.grid td:nth-child(6)::before { content: "wysłane: "; }
+    .sheet-bar { padding: 11px 14px; }
+    .sheet-bar .tab { display: none; }
+
+    /* oś pionowo: klin rośnie w dół razem z zaległością */
+    .axis { grid-template-columns: 1fr; gap: 0; padding-left: 34px; }
+    .axis::before { display: block; left: 0; top: 8px; width: 3px; height: 210px; }
+    .wedge { display: block; left: 0; right: auto; top: 212px; bottom: 0; width: 22px; height: auto; clip-path: polygon(0 0, 3px 0, 100% 100%, 0 100%); }
+    .axis li, .axis li:nth-of-type(n) { border: 0; padding: 0 0 44px; }
+    .axis li:last-of-type { padding-bottom: 0; }
+    .axis .day { font-size: 96px; line-height: .8; }
+    .axis h3 { font-size: 29px; }
+    .axis p { max-width: none; }
+    .rows > div { grid-template-columns: 1fr; }
+    .plan { gap: 12px; padding: 24px 0 26px; align-items: end; }
+    .plan .price { font-size: 52px; }
+    .plan ul, .plan .btn { grid-column: 1 / -1; }
+    .plan .btn { grid-row: 3; margin-top: 6px; }
+    details p { padding-right: 0; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    /* poranne sprawdzanie: statusy pojawiają się wiersz po wierszu, tylko przy wejściu na stronę */
+    .st, .sent { animation: check .26s cubic-bezier(.2, .8, .2, 1) calc(.35s + var(--i) * .11s) backwards; }
+    .sent { animation-delay: calc(.45s + var(--i) * .11s); }
+    @keyframes check { from { opacity: 0; transform: translateY(5px); } }
+    @supports (animation-timeline: view()) {
+      .wedge { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+      @keyframes grow { from { transform: scaleX(0); } }
+      .wedge { transform-origin: 0 50%; }
+      @media (max-width: 640px) { @keyframes grow { from { transform: scaleY(0); } } .wedge { transform-origin: 50% 0; } }
+    }
+  }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./"><span class="mono">M</span><span>Marcin – projekty</span></a>
-    <a class="btn ghost" href="#cennik">Cennik</a>
-  </div>
-</header>
-
 <main>
-  <div class="wrap hero">
-    <div>
-      <span class="eyebrow">Arkusz Google + Twój Gmail</span>
-      <h1>Przypomnienia o płatnościach, które wysyłają się same</h1>
-      <p class="lead">Wpisujesz faktury do arkusza. Arkusz codziennie rano sprawdza terminy i wysyła kontrahentom uprzejme przypomnienia z Twojego Gmaila, a po terminie przygotowuje przedsądowe wezwanie do zapłaty w PDF z odsetkami.</p>
+  <div class="hero">
+    <header class="wrap top">
+      <a class="brand" href="./"><span class="mono">M</span><span>Marcin – projekty</span></a>
+      <a href="#cennik">Cennik</a>
+    </header>
+    <div class="wrap">
+      <h1>Przypomnienia o&nbsp;płatnościach, które wysyłają się same</h1>
+      <div class="intro">
+      <p class="lead"><b>Arkusz Google + Twój Gmail.</b> Wpisujesz faktury do arkusza. Arkusz codziennie rano sprawdza terminy i wysyła kontrahentom uprzejme przypomnienia z Twojego Gmaila, a po terminie przygotowuje przedsądowe wezwanie do zapłaty w PDF z odsetkami.</p>
       <div class="cta">
         <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1_CR0NoqUiiz55AziofRHmF4lVoLRYPq3fCeVFhMMHEE/copy">Pobierz wersję darmową</a>
-        <a class="btn ghost" href="#cennik">Pełna wersja: cennik</a>
+        <a href="#cennik">Pełna wersja: cennik</a>
       </div>
       <p class="note">Wersja darmowa obsługuje 3 niezapłacone faktury. Bez instalowania programów i bez zakładania kont.</p>
-    </div>
+      </div>
 
-    <div class="sheet" role="img" aria-label="Podgląd arkusza z fakturami i statusami płatności">
+    <figure class="sheet" aria-label="Podgląd arkusza z fakturami i statusami płatności">
       <div class="sheet-bar"><b>Przypomnienia o płatnościach</b><span class="tab">· Faktury</span><span class="menu">Przypomnienia ▾</span></div>
-      <div class="sheet-scroll">
         <table class="grid">
           <thead>
-            <tr><th>Kontrahent</th><th>Kwota</th><th>Termin</th><th>Zapł.</th><th class="auto">Status</th><th class="auto">Wysłane</th></tr>
+            <tr><th>Kontrahent</th><th class="num">Kwota</th><th>Termin</th><th>Zapł.</th><th class="auto">Status</th><th class="auto">Wysłane</th></tr>
           </thead>
           <tbody>
-            <tr><td>Kwiaciarnia Bukiet</td><td class="num">1 845,00 zł</td><td>26.10</td><td><span class="box"></span></td><td><span class="st warn">Za 3 dni</span></td><td class="sent">przed terminem 23.10</td></tr>
-            <tr><td>Auto Serwis Nowak</td><td class="num">3 690,00 zł</td><td>23.10</td><td><span class="box"></span></td><td><span class="st today">Dziś termin</span></td><td class="sent">w dniu terminu 23.10</td></tr>
-            <tr><td>Studio Lilia</td><td class="num">615,00 zł</td><td>15.10</td><td><span class="box"></span></td><td><span class="st late">Po terminie 8 dni</span></td><td class="sent">po terminie 22.10</td></tr>
-            <tr><td>Hurtownia Budmat</td><td class="num">12 300,00 zł</td><td>07.10</td><td><span class="box"></span></td><td><span class="st late">Po terminie 16 dni</span></td><td class="sent">wezwanie 23.10</td></tr>
-            <tr class="paid"><td>Pracownia Neon</td><td class="num">2 460,00 zł</td><td>03.10</td><td><span class="box on"></span></td><td><span class="st ok">Zapłacona</span></td><td class="sent">po terminie 10.10</td></tr>
+            <tr style="--i:1"><td>Kwiaciarnia Bukiet</td><td class="num">1 845,00 zł</td><td>26.10</td><td><span class="box"></span></td><td><span class="st warn">Za 3 dni</span></td><td class="sent">przed terminem 23.10</td></tr>
+            <tr style="--i:2"><td>Auto Serwis Nowak</td><td class="num">3 690,00 zł</td><td>23.10</td><td><span class="box"></span></td><td><span class="st today">Dziś termin</span></td><td class="sent">w dniu terminu 23.10</td></tr>
+            <tr style="--i:3"><td>Studio Lilia</td><td class="num">615,00 zł</td><td>15.10</td><td><span class="box"></span></td><td><span class="st late">Po terminie 8 dni</span></td><td class="sent">po terminie 22.10</td></tr>
+            <tr style="--i:4"><td>Hurtownia Budmat</td><td class="num">12 300,00 zł</td><td>07.10</td><td><span class="box"></span></td><td><span class="st late">Po terminie 16 dni</span></td><td class="sent">wezwanie 23.10</td></tr>
+            <tr style="--i:5" class="paid"><td>Pracownia Neon</td><td class="num">2 460,00 zł</td><td>03.10</td><td><span class="box on"></span></td><td><span class="st ok">Zapłacona</span></td><td class="sent">po terminie 10.10</td></tr>
           </tbody>
         </table>
-      </div>
+    </figure>
     </div>
   </div>
 
@@ -179,25 +267,23 @@
     <div class="wrap">
       <h2>Cztery przypomnienia, zanim zaczniesz dzwonić</h2>
       <p class="sub">Domyślny harmonogram możesz zmienić w ustawieniach. Do jednej faktury wychodzi najwyżej jeden mail dziennie, a każdy etap tylko raz.</p>
-      <div class="timeline">
-        <div class="step"><div class="when">3 dni przed terminem</div><h3>Uprzejme przypomnienie</h3><p>Kwota, termin i numer konta w jednym miejscu, żeby przelew zajął klientowi minutę.</p></div>
-        <div class="step"><div class="when">W dniu terminu</div><h3>Dziś mija termin</h3><p>Krótka wiadomość z danymi do przelewu.</p></div>
-        <div class="step"><div class="when">7 dni po terminie</div><h3>Zaległa płatność</h3><p>Prośba o wpłatę albo informację, kiedy przelew dotrze.</p></div>
-        <div class="step"><div class="when">14 dni po terminie</div><h3>Wezwanie do zapłaty</h3><p>Gotowy PDF z odsetkami. Domyślnie trafia najpierw do Ciebie do sprawdzenia.</p></div>
-      </div>
+      <ol class="axis">
+        <li><span class="day" aria-hidden="true">−3</span><div class="when">3 dni przed terminem</div><h3>Uprzejme przypomnienie</h3><p>Kwota, termin i numer konta w jednym miejscu, żeby przelew zajął klientowi minutę.</p></li>
+        <li><i class="wedge" aria-hidden="true"></i><i class="ticks" aria-hidden="true"></i><span class="day" aria-hidden="true">0</span><div class="when">W dniu terminu</div><h3>Dziś mija termin</h3><p>Krótka wiadomość z danymi do przelewu.</p></li>
+        <li><span class="day" aria-hidden="true">+7</span><div class="when">7 dni po terminie</div><h3>Zaległa płatność</h3><p>Prośba o wpłatę albo informację, kiedy przelew dotrze.</p></li>
+        <li><span class="day" aria-hidden="true">+14</span><div class="when">14 dni po terminie</div><h3>Wezwanie do zapłaty</h3><p>Gotowy PDF z odsetkami. Domyślnie trafia najpierw do Ciebie do sprawdzenia.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section>
+  <section class="night">
     <div class="wrap duo">
       <div>
         <h2>Brzmi jak Ty, nie jak automat</h2>
         <p class="sub">Treść każdego maila zmieniasz w zakładce Szablony. Mail wychodzi z Twojej skrzynki, pod nazwą Twojej firmy, a odpowiedzi trafiają do Ciebie.</p>
-        <div class="mail" aria-label="Przykładowe przypomnienie">
-          <div class="mail-head">
+        <div class="mail" role="group" aria-label="Przykładowe przypomnienie">
             <div class="subj">Przypomnienie o płatności: faktura FV/10/2026/014</div>
             <div class="meta">Od: Pracownia Mebli Dębowy Stół · Do: Kwiaciarnia Bukiet</div>
-          </div>
           <div class="mail-body">Dzień dobry,
 
 uprzejmie przypominamy, że 26.10.2026 mija termin płatności faktury nr FV/10/2026/014 na kwotę 1 845,00 zł.
@@ -212,50 +298,51 @@ Anna Kowalska
 Pracownia Mebli Dębowy Stół</div>
         </div>
       </div>
-      <div>
-        <div class="doc"><img src="przypomnienia-wezwanie.jpg" width="794" height="780" alt="Przykładowe przedsądowe wezwanie do zapłaty w PDF z należnością główną, odsetkami i sumą do zapłaty" loading="lazy"></div>
-        <p class="caption">Wezwanie do zapłaty w PDF: należność, odsetki za opóźnienie w transakcjach handlowych, opcjonalnie rekompensata 40/70/100 EUR po kursie NBP.</p>
-      </div>
+      <figure class="doc">
+        <img src="przypomnienia-wezwanie.jpg" width="794" height="780" alt="Przykładowe przedsądowe wezwanie do zapłaty w PDF z należnością główną, odsetkami i sumą do zapłaty" loading="lazy">
+        <figcaption class="caption">Wezwanie do zapłaty w PDF: należność, odsetki za opóźnienie w transakcjach handlowych, opcjonalnie rekompensata 40/70/100 EUR po kursie NBP.</figcaption>
+      </figure>
     </div>
   </section>
 
   <section>
-    <div class="wrap">
+    <div class="wrap split">
+      <div>
       <h2>Co dostajesz</h2>
       <p class="sub">Jeden arkusz Google z gotowym automatem. Kopiujesz go na swój Dysk, wpisujesz dane firmy i faktury, włączasz codzienną wysyłkę.</p>
-      <div class="features">
-        <div class="feature"><h3>Dane zostają u Ciebie</h3><p>Faktury i kontrahenci są tylko w Twoim arkuszu na Twoim koncie Google. Nikt poza Tobą nie ma do nich dostępu.</p></div>
-        <div class="feature"><h3>Działa bez komputera</h3><p>Sprawdzanie odbywa się na serwerach Google codziennie o wybranej godzinie, także gdy masz wyłączony komputer.</p></div>
-        <div class="feature"><h3>Podgląd przed wysyłką</h3><p>Jednym kliknięciem widzisz, co pójdzie dziś i do kogo. Wszystko, co wyszło, zapisuje się w dzienniku.</p></div>
-        <div class="feature"><h3>Status każdej faktury</h3><p>Kolory od razu pokazują, co jest przed terminem, co dziś, a co zalega. Po zaznaczeniu „Zapłacona” przypomnienia się zatrzymują.</p></div>
-        <div class="feature"><h3>Odsetki i rekompensata</h3><p>Wezwanie samo liczy odsetki za opóźnienie i może doliczyć rekompensatę 40, 70 lub 100 EUR według kursu NBP.</p></div>
-        <div class="feature"><h3>Twoje zasady</h3><p>Ustawiasz dni przypomnień, godzinę wysyłki, weekendy, kopię każdego maila do siebie i to, czy wezwanie idzie od razu do kontrahenta.</p></div>
+      </div>
+      <div class="rows">
+        <div><h3>Dane zostają u Ciebie</h3><p>Faktury i kontrahenci są tylko w Twoim arkuszu na Twoim koncie Google. Nikt poza Tobą nie ma do nich dostępu.</p></div>
+        <div><h3>Działa bez komputera</h3><p>Sprawdzanie odbywa się na serwerach Google codziennie o wybranej godzinie, także gdy masz wyłączony komputer.</p></div>
+        <div><h3>Podgląd przed wysyłką</h3><p>Jednym kliknięciem widzisz, co pójdzie dziś i do kogo. Wszystko, co wyszło, zapisuje się w dzienniku.</p></div>
+        <div><h3>Status każdej faktury</h3><p>Kolory od razu pokazują, co jest przed terminem, co dziś, a co zalega. Po zaznaczeniu „Zapłacona” przypomnienia się zatrzymują.</p></div>
+        <div><h3>Odsetki i rekompensata</h3><p>Wezwanie samo liczy odsetki za opóźnienie i może doliczyć rekompensatę 40, 70 lub 100 EUR według kursu NBP.</p></div>
+        <div><h3>Twoje zasady</h3><p>Ustawiasz dni przypomnień, godzinę wysyłki, weekendy, kopię każdego maila do siebie i to, czy wezwanie idzie od razu do kontrahenta.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="cennik">
+  <section id="cennik" class="field">
     <div class="wrap">
       <h2>Cennik</h2>
       <p class="sub">Ten sam arkusz w każdej wersji. Klucz licencyjny z Gumroad zdejmuje limit faktur.</p>
-      <div class="plans">
+      <div class="bill">
         <div class="plan">
           <div class="name">Darmowa</div>
-          <div class="price">0 zł</div>
           <ul><li>3 niezapłacone faktury naraz</li><li>Wszystkie przypomnienia i wezwanie PDF</li><li>Bez limitu czasu</li></ul>
+          <div class="price">0 zł</div>
           <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1_CR0NoqUiiz55AziofRHmF4lVoLRYPq3fCeVFhMMHEE/copy">Pobierz arkusz</a>
         </div>
         <div class="plan">
           <div class="name">Miesięcznie</div>
-          <div class="price">29 zł <small>/ mies.</small></div>
           <ul><li>Bez limitu faktur</li><li>Pomoc mailowa przy ustawieniu</li><li>Anulujesz w każdej chwili</li></ul>
+          <div class="price">29 zł <small>/ mies.</small></div>
           <a class="btn primary" href="https://projekty8.gumroad.com/l/przypomnienia-o-platnosciach">Kup na Gumroad</a>
         </div>
-        <div class="plan best">
-          <span class="badge">Najtaniej</span>
-          <div class="name">Rocznie</div>
-          <div class="price">199 zł <small>/ rok</small></div>
+        <div class="plan">
+          <div class="name"><span class="badge">Najtaniej</span><br>Rocznie</div>
           <ul><li>Wszystko z wersji miesięcznej</li><li>Wychodzi ok. 16,60 zł miesięcznie</li><li>Jedna płatność na 12 miesięcy</li></ul>
+          <div class="price">199 zł <small>/ rok</small></div>
           <a class="btn primary" href="https://projekty8.gumroad.com/l/przypomnienia-o-platnosciach">Kup na Gumroad</a>
         </div>
       </div>
@@ -263,14 +350,16 @@ Pracownia Mebli Dębowy Stół</div>
   </section>
 
   <section>
-    <div class="wrap">
+    <div class="wrap split">
       <h2>Pytania</h2>
+      <div>
       <details><summary>Czy muszę coś instalować?</summary><p>Nie. Potrzebujesz tylko konta Google (zwykłego Gmaila albo Google Workspace). Arkusz kopiujesz jednym kliknięciem na swój Dysk.</p></details>
       <details><summary>Co to za ostrzeżenie Google przy pierwszym uruchomieniu?</summary><p>Przy pierwszym użyciu Google pyta o zgodę na działanie skryptu w Twoim arkuszu: dostęp do tego jednego arkusza i wysyłanie maili z Twojego konta. Komunikat o niezweryfikowanej aplikacji pojawia się przy każdym własnym skrypcie. Instrukcja krok po kroku jest w zakładce Start.</p></details>
       <details><summary>Ile maili dziennie mogę wysłać?</summary><p>Darmowy Gmail pozwala skryptom wysłać ok. 100 maili dziennie, Google Workspace ok. 1500. Jeśli tego dnia przypomnień jest więcej, reszta pójdzie następnego dnia.</p></details>
       <details><summary>Czy kontrahent zobaczy, że to automat?</summary><p>Mail wychodzi z Twojego Gmaila jako zwykła wiadomość, z Twoim podpisem i treścią, którą sam ustawisz.</p></details>
       <details><summary>Jak przejść z wersji darmowej na pełną?</summary><p>Kupujesz abonament na Gumroad, dostajesz mailem klucz licencyjny i wklejasz go w menu Przypomnienia, opcja „Aktywuj licencję”. Faktury i ustawienia zostają bez zmian.</p></details>
       <details><summary>Co się stanie, gdy zrezygnuję z abonamentu?</summary><p>Arkusz i wszystkie dane zostają u Ciebie. Po końcu opłaconego okresu automat wraca do limitu 3 niezapłaconych faktur.</p></details>
+      </div>
     </div>
   </section>
 </main>
