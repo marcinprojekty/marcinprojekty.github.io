@@ -7,7 +7,7 @@ const pion = (w, h) => Math.max(1 / Math.tan((w < h ? 40 : 31) * RAD), w / h / 1
 const P = {
   wejscie: { x: .95, y: 4.25, yaw: 101, pitch: -8, n: 'Wejście' },
   stol:    { x: 4.3, y: 1.75, yaw: 0, pitch: -9, n: 'Stół z nowościami' },
-  regaly:  { x: 3.5, y: 4.75, krag: [4.1, 4.87, 0], yaw: 50, pitch: -2, n: 'Regał' },
+  regaly:  { x: 3.5, y: 4.75, krag: [4.1, 4.87, 0], dol: true, yaw: 50, pitch: -2, n: 'Regał' },
   kacik:   { x: 2.1, y: 3.2, yaw: 181, pitch: -15, n: 'Kącik do czytania' },
   kasa:    { x: 5.9, y: 3.9, krag: [5.9, 4.2, 0], yaw: innerWidth < 600 ? 99 : 105, get pitch() { const v = Math.atan(1 / pion(W, H)) / RAD; return v < 24.5 ? Math.min(v - 30, 15 - v) : Math.max(24.5 - v, Math.min(-1, v - 30)); }, n: 'Lada' }   // w każdym oknie widać blat, a szyld w całości albo wcale
 };
@@ -147,6 +147,7 @@ function klatka(t) {
 
 // ---------- znaki: kręgi na podłodze i plusy z opisem
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; return e; };
+// dol w P: podłoga jest tu pod dolną krawędzią okna, więc etykiety kręgów trzymają się tej krawędzi
 // krag w P: miejsce kręgu, gdy ma leżeć obok punktu (przy ladzie wchodziłby na nogę stołu, przy regale pod dolną krawędź okna)
 const kregi = Object.entries(P).map(([n, p]) => { const e = el('div', 'krag', `<button type="button" aria-label="Przejdź: ${p.n}"><i></i><span>${p.n}</span></button>`); e.firstChild.onclick = () => idz(n); znaki.append(e); return { e, n, ety: e.querySelector('span'), p: p.krag || [p.x, p.y, 0] }; });
 const plusy = INFO.map((i, k) => {
@@ -168,8 +169,9 @@ function zaslania(q) {                                // czy bryła stoi między
 function widoczne() { for (const w of kregi) w.ok = w.n !== tu && !zaslania(w.p); for (const w of plusy) w.ok = Math.hypot(w.p[0] - poz[0], w.p[1] - poz[1]) < 5.2 && !zaslania(w.p); }
 function ustawZnaki(o) {
   for (const w of [...kregi, ...plusy]) {
-    const m = w.b ? -20 : 70, q = w.ok && rzut(o, w.p), s = q && .3 * o.fy * H / q.z, h = q && Math.max(8, s * OCZY / Math.hypot(w.p[0] - poz[0], w.p[1] - poz[1], OCZY));
-    const jest = q && q.y > -m && (w.n ? q.x + s / 2 > 0 && q.x - s / 2 < W && q.y < H : q.x > -m && q.x < W + m && q.y < H + m); w.e.hidden = !jest;
+    const m = w.b ? -20 : 70, q = w.ok && rzut(o, w.p); let s = q && .3 * o.fy * H / q.z, h = q && Math.max(8, s * OCZY / Math.hypot(w.p[0] - poz[0], w.p[1] - poz[1], OCZY));
+    if (w.n) { const dol = !!q && !!P[tu].dol && q.y - h / 2 > H - 28; w.e.classList.toggle('nizej', dol); if (dol) { q.y = H - 28; s = h = 0; } }
+    const jest = q && q.y > -m && (w.n ? q.x + s / 2 > 0 && q.x - s / 2 < W && (q.y < H || P[tu].dol) : q.x > -m && q.x < W + m && q.y < H + m); w.e.hidden = !jest;
     if (!jest) { if (w.d?.classList.contains('widac')) zamknij(); continue; }
     w.e.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`;
     if (w.n) { w.e.style.setProperty('--s', s.toFixed(1) + 'px'); w.e.style.setProperty('--h', h.toFixed(1) + 'px'); const pol = (w.sz ||= w.ety.offsetWidth) / 2 + 8; w.e.style.setProperty('--d', Math.max(pol - q.x, Math.min(0, W - pol - q.x)).toFixed(1) + 'px'); }   // etykieta zawsze cała w oknie
