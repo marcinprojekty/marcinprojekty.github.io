@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#d9dfd4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e7ead9'/%3E%3Cpath d='M8 25C9 15 21 18 23 8' fill='none' stroke='%23c8102e' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='8' r='4.5' fill='%23c8102e'/%3E%3C/svg%3E">
+<title>Mapa historyczna do książki, kolor i czerń (projekt przykładowy)</title>
+<meta name="description" content="Mapa do książki w formacie 165 × 235 mm: granica z 1914 roku, trasa marszu z datami, legenda i podziałka. PDF do druku w CMYK i w samej czerni.">
+<meta property="og:title" content="Mapa do książki: Z Krakowa do Kielc (projekt przykładowy)">
+<meta property="og:description" content="Mapa do książki w formacie 165 × 235 mm: granica z 1914 roku, trasa marszu z datami, legenda i podziałka. PDF do druku w CMYK i w samej czerni.">
+<meta property="og:image" content="https://marcinprojekty.github.io/probki/mapa-do-ksiazki/og.jpg">
+<style>
+@font-face{font-family:Alegreya;font-weight:700;src:url(fonty/alegreya-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:400;src:url(fonty/alegreya-sans-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:700;src:url(fonty/alegreya-sans-700.woff2) format("woff2");font-display:swap}
+:root{--stol:#d9dfd4;--tusz:#24262a;--cichy:#4d5550;--linia:#b3bdae;--trasa:#c4122b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stol);color:var(--tusz);font:400 19px/1.45 "Alegreya Sans",sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--tusz);outline-offset:3px}
+h1,h2{font-family:Alegreya,serif;font-weight:700;text-wrap:balance;margin:0}
+.pasek{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,56px);font-size:16px}
+.pasek a{text-decoration:none;padding:4px 0}.pasek a:hover{text-decoration:underline}
+main{padding:0 clamp(16px,4vw,56px);max-width:1440px;margin:auto}
+.gora{display:grid;gap:28px;padding:18px 0 72px}
+h1{font-size:clamp(38px,5.2vw,76px);line-height:.98;letter-spacing:-.015em}
+.slowa p{max-width:38ch;margin:20px 0 0}
+.pliki{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:26px}
+.przycisk{background:var(--trasa);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px 14px;transition:transform .12s ease-out,background .12s}
+.przycisk:hover{background:#a50d22}.przycisk:active{transform:scale(.97)}
+.strona{position:relative;width:100%;max-width:720px;aspect-ratio:165/235;background:#fff;box-shadow:0 1px 1px #0003,0 26px 50px -26px #1c2a1fa6;touch-action:pan-y pinch-zoom;cursor:ew-resize;user-select:none;container-type:inline-size;--n:62;--p:calc(var(--n)*1%)}
+.strona::before{content:"";position:absolute;inset:0 auto 0 0;width:7%;background:linear-gradient(90deg,#1c2a1f38,#1c2a1f00);z-index:3;pointer-events:none}
+.strona img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.strona .szara{clip-path:inset(0 0 0 var(--p))}
+.ciecie{position:absolute;inset:0 auto 0 var(--p);width:2px;margin-left:-1px;background:var(--tusz);z-index:4;pointer-events:none}
+.ciecie b{position:absolute;top:50%;left:clamp(14px - var(--n)*1cqw,1px,(100 - var(--n))*1cqw - 14px);width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--tusz);color:#fff;display:grid;place-items:center;font-size:22px;line-height:1;transition:transform .15s ease-out}
+.strona:active .ciecie b{transform:scale(1.12)}
+.strona input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:5;pointer-events:none}
+.strona:has(input:focus-visible){outline:3px solid var(--tusz);outline-offset:4px}
+.podpis{display:flex;justify-content:space-between;max-width:720px;margin:10px 0 0;font-size:16px;color:var(--cichy)}
+h2{font-size:clamp(28px,3.4vw,46px);line-height:1.05}
+.blisko{display:grid;gap:14px;margin:0 calc(-1*clamp(16px,4vw,56px));padding:0 clamp(16px,4vw,56px) 80px}
+.blisko h2{max-width:18ch;margin-bottom:14px}
+figure{margin:0}figure img{display:block;width:100%;height:auto}figcaption{padding:10px 0 0;font-size:17px;color:var(--cichy);max-width:52ch}
+.zrodla{display:grid;gap:44px;padding:0 0 84px}
+dl{margin:22px 0 0;display:grid;grid-template-columns:minmax(6.6em,auto) 1fr;border-top:1px solid var(--linia)}
+dt,dd{margin:0;padding:9px 0;border-bottom:1px solid var(--linia)}dt{font-weight:700;color:var(--trasa);padding-right:18px}
+.uwaga{max-width:46ch;margin:20px 0 0;font-size:17px;color:var(--cichy)}
+.zrodla ul{margin:22px 0 0;padding:0;list-style:none;font-size:17px}.zrodla li{padding:0 0 12px;max-width:58ch}
+footer{border-top:1px solid var(--linia);padding:22px 0 44px;font-size:17px;color:var(--cichy)}
+@media(min-width:900px){
+ .gora{grid-template-columns:minmax(300px,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:start;padding-top:34px}
+ .slowa{position:sticky;top:40px}.mapa{justify-self:end;width:min(100%,720px)}
+ .blisko{grid-template-columns:1fr 1fr;gap:14px 28px}.blisko h2{grid-column:1/-1}
+ .zrodla{grid-template-columns:5fr 7fr;gap:clamp(40px,7vw,120px)}
+}
+@media(max-width:899px){.ciecie b{top:86%;width:44px;height:44px;margin:-22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<noscript><style>.zjs,.ciecie b{display:none}</style></noscript>
+</head>
+<body>
+<nav class="pasek"><a href="../../">← Marcin – wszystkie projekty</a><span>Projekt przykładowy</span></nav>
+<main>
+ <section class="gora">
+  <div class="slowa">
+   <h1>Jedna mapa, dwa druki: kolor i&nbsp;czerń</h1>
+   <p>Strona książki 165 × 235 mm, skala 1:600 000. Granica państw z&nbsp;1914 roku, trasa marszu z&nbsp;datami, miejscowości, rzeźba terenu, legenda i&nbsp;podziałka. Pliki do&nbsp;druku w&nbsp;PDF/X-4.</p>
+   <p><span class="zjs">Przesuń suwak. </span>Wersja czarno-biała ma osobno dobrane odcienie, dlatego granica, rzeki i&nbsp;trasa nie zlewają się w&nbsp;druku jedną farbą.</p>
+   <div class="pliki"><a class="przycisk" href="mapa-kolor.pdf">PDF w kolorze (CMYK, 2,7&nbsp;MB)</a><a href="mapa-czarno-biala.pdf">PDF w samej czerni (1,7&nbsp;MB)</a></div>
+  </div>
+  <div class="mapa">
+   <div class="strona" id="strona">
+    <img src="kolor.webp" width="1500" height="2137" alt="Mapa „Z Krakowa do Kielc”: trasa marszu I Kompanii Kadrowej od Krakowa przez granicę w Michałowicach, Słomniki, Miechów, Jędrzejów i Chęciny do Kielc, 6–12 sierpnia 1914" fetchpriority="high">
+    <img class="szara" src="szara.webp" width="1500" height="2137" alt="">
+    <span class="ciecie"><b aria-hidden="true">↔</b></span>
+    <input type="range" min="0" max="100" value="62" step="1" aria-label="Porównaj wersję kolorową i czarno-białą">
+   </div>
+   <p class="podpis"><span>kolor</span><span>sama czerń</span></p>
+  </div>
+ </section>
+
+ <section class="blisko">
+  <h2>Ten sam fragment z&nbsp;bliska</h2>
+  <figure><img src="detal-granica-kolor.webp" width="1301" height="663" loading="lazy" alt="Powiększenie: przejście granicy w Michałowicach w wersji kolorowej"><figcaption>Granica ma linię i&nbsp;kolorowy pas po każdej stronie. Od razu widać, gdzie kończą się Austro-Węgry, a&nbsp;zaczyna Imperium Rosyjskie.</figcaption></figure>
+  <figure><img src="detal-granica-szara.webp" width="1301" height="663" loading="lazy" alt="Powiększenie: ten sam fragment w wersji czarno-białej"><figcaption>Bez koloru państwa rozróżnia jasność tła, a&nbsp;trasa zostaje najgrubszą linią na mapie.</figcaption></figure>
+ </section>
+
+ <section class="zrodla">
+  <div>
+   <h2>Każda data ma źródło</h2>
+   <dl>
+    <dt>6 sierpnia</dt><dd>Kraków, Oleandry: zbiórka o&nbsp;3.00. Michałowice: granica ok.&nbsp;9.45. Wieczorem Słomniki</dd>
+    <dt>7 sierpnia</dt><dd>Miechów</dd>
+    <dt>8 sierpnia</dt><dd>Miechów: dołączają kolejne oddziały</dd>
+    <dt>9 sierpnia</dt><dd>Postój w&nbsp;Książu Wielkim, potem przez Wodzisław do&nbsp;Jędrzejowa</dd>
+    <dt>10 sierpnia</dt><dd>Postój w&nbsp;Jędrzejowie</dd>
+    <dt>11 sierpnia</dt><dd>Przeprawa przez Nidę w&nbsp;Brzegach, Chęciny, nocleg w&nbsp;Słowiku</dd>
+    <dt>12 sierpnia</dt><dd>Kielce</dd>
+   </dl>
+   <p class="uwaga">Źródła różnią się w&nbsp;dwóch miejscach. 6&nbsp;sierpnia kalendarium Szlaku podaje zbiórkę o&nbsp;3.00, ale godzinę wymarszu każde źródło ma inną: <a href="https://pl.wikipedia.org/wiki/Pierwsza_Kompania_Kadrowa">Wikipedia</a> 2.42, Kasprzyk i&nbsp;Wywiał ok.&nbsp;3.30, <a href="https://web.archive.org/web/20250114001355/http://kadrowka.org/kadrowka-1914/10/">kadrowka.org</a> 4.00. 11&nbsp;sierpnia kalendarium podaje nocleg w&nbsp;Słowiku, a&nbsp;kadrowka.org nocleg na pobliskiej Czerwonej Górze i&nbsp;marsz obok Chęcin. Mapa idzie za kalendarium Szlaku, a&nbsp;wejście do Chęcin podaje „Polska Zbrojna”.</p>
+  </div>
+  <div>
+   <h2>Skąd są dane</h2>
+   <ul>
+    <li><b>Trasa i&nbsp;daty:</b> <a href="https://web.archive.org/web/20190722063200/http://1914szlak.mec.edu.pl/kalendarium/">kalendarium Małopolskiego Szlaku I&nbsp;Kompanii Kadrowej</a>, <a href="https://web.archive.org/web/20241007074423/http://kadrowka.org/kadrowka-1914/15/">kalendarium kadrowka.org</a> (kopie archiwalne) oraz publikacja J.&nbsp;J. Kasprzyka i&nbsp;P.&nbsp;Wywiała <a href="http://1914szlak.mec.edu.pl/wp-content/uploads/2017/06/Marsz-Szlakiem-I-Kompanii-publikacja-okolicznościowa.pdf">„Marsz Szlakiem I&nbsp;Kompanii Kadrowej”</a>. Wejście do Chęcin 11&nbsp;sierpnia: <a href="https://www.polska-zbrojna.pl/Mobile/ArticleShow/37807">„Polska Zbrojna”</a>.</li>
+    <li><b>Granice z&nbsp;1914 roku:</b> <a href="https://www.openhistoricalmap.org/">OpenHistoricalMap</a> (CC0), odcinek wzdłuż Wisły odrysowany tam z&nbsp;austro-węgierskiej mapy wojskowej. Miejscami odchodzi od rzeki, bo Wisła jest narysowana w&nbsp;dzisiejszym korycie.</li>
+    <li><b>Rzeki, tory i&nbsp;przebieg dróg pod trasą:</b> © <a href="https://www.openstreetmap.org/copyright">autorzy OpenStreetMap</a> (ODbL). To dzisiejszy przebieg, uproszczony. Tory położone po 1914 roku są pominięte.</li>
+    <li><b>Rzeźba terenu:</b> produced using Copernicus WorldDEM-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-90.</li>
+    <li><b>Wybrzeże i&nbsp;rzeki na małej mapce:</b> Natural Earth, domena publiczna. <b>Fonty:</b> Alegreya i&nbsp;Alegreya Sans (OFL).</li>
+   </ul>
+  </div>
+ </section>
+ <footer>Projekt przykładowy, nie jest fragmentem wydanej książki. Wszystkie projekty: <a href="../../">marcinprojekty.github.io</a></footer>
+</main>
+<script>
+const s=document.getElementById('strona'),i=s.querySelector('input');
+const ustaw=v=>s.style.setProperty('--n',v);
+i.addEventListener('input',()=>ustaw(i.value));
+// klik i przeciąganie w dowolnym miejscu mapy, nie tylko na uchwycie
+const zX=e=>{const r=s.getBoundingClientRect();i.value=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));ustaw(i.value)};
+let przed,gest; // dotyk: suwak rusza dopiero z palcem, a drugi palec (powiększanie) cofa go na miejsce
+s.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button)return;
+ if(!e.isPrimary){gest=s.onpointermove=null;i.value=przed;ustaw(przed);return}
+ przed=i.value;gest=e.clientX;if(e.pointerType==='mouse')zX(e);
+ s.setPointerCapture(e.pointerId);s.onpointermove=m=>{if(m.isPrimary&&(m.pointerType==='mouse'||Math.abs(m.clientX-gest)>6))zX(m)}});
+s.addEventListener('pointerup',e=>{if(gest!=null&&e.isPrimary)zX(e);gest=s.onpointermove=null});
+s.addEventListener('pointercancel',()=>{gest=s.onpointermove=null});
+</script>
+</body>
+</html>
