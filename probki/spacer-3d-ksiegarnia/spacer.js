@@ -9,7 +9,7 @@ const P = {
   stol:    { x: 4.3, y: 1.75, yaw: 0, pitch: -9, n: 'Stół z nowościami' },
   regaly:  { x: 3.5, y: 4.75, krag: [4.1, 4.87, 0], yaw: 50, pitch: -2, n: 'Regał' },
   kacik:   { x: 2.1, y: 3.2, yaw: 181, pitch: -15, n: 'Kącik do czytania' },
-  kasa:    { x: 5.9, y: 3.9, krag: [5.9, 4.2, 0], yaw: innerWidth < 600 ? 99 : 105, get pitch() { const v = Math.atan(1 / pion(okno.clientWidth, okno.clientHeight)) / RAD; return v < 24.5 ? Math.min(v - 30, 15 - v) : Math.max(24.5 - v, Math.min(-1, v - 30)); }, n: 'Lada' }   // w każdym oknie widać blat, a szyld w całości albo wcale
+  kasa:    { x: 5.9, y: 3.9, krag: [5.9, 4.2, 0], yaw: innerWidth < 600 ? 99 : 105, get pitch() { const v = Math.atan(1 / pion(W, H)) / RAD; return v < 24.5 ? Math.min(v - 30, 15 - v) : Math.max(24.5 - v, Math.min(-1, v - 30)); }, n: 'Lada' }   // w każdym oknie widać blat, a szyld w całości albo wcale
 };
 const TLO = [4, 3.5, 2.65], skad = n => n === 'tlo' ? TLO : [P[n].x, P[n].y, OCZY];   // tlo: panorama spod sufitu, tylko do zakrywania dziur w przejściach
 const INFO = [
@@ -21,7 +21,8 @@ const INFO = [
   { p: [8.96, 3.5, 2.36], t: 'Szyld', o: 'Mosiężne litery na granatowej ścianie. Listwa nad napisem oświetla go także po zmroku.' }
 ];
 const linki = [...document.querySelectorAll('#punkty a,#naplanie a')];
-function zaznacz(n) { for (const a of linki) { const on = a.getAttribute('href') === '#' + n; on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); if (on && a.closest('nav')) { const v = a.parentNode; v.scrollTo({ left: a.offsetLeft - (v.clientWidth - a.offsetWidth) / 2, behavior: SPOKOJ ? 'auto' : 'smooth' }); } } }
+function zaznacz(n) { for (const a of linki) { const on = a.getAttribute('href') === '#' + n; on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); if (on && a.closest('nav')) doSrodka(a); } }
+function doSrodka(a) { const v = a.parentNode; v.scrollTo({ left: a.offsetLeft - (v.clientWidth - a.offsetWidth) / 2, behavior: SPOKOJ ? 'auto' : 'smooth' }); }
 if ('IntersectionObserver' in window) { const io = new IntersectionObserver(l => { for (const x of l) if (x.isIntersecting && !html.classList.contains('gl')) zaznacz(x.target.id); }, { root: $('.kadry'), threshold: .6 }); for (const f of document.querySelectorAll('.kadry figure')) io.observe(f); }   // bez WebGL: menu idzie za przesuwanym zdjęciem
 const gl = cv.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' });
 if (!gl) return;
@@ -101,7 +102,7 @@ async function wezDuza(n) {
 }
 
 // ---------- kamera
-let tu = P[location.hash.slice(1)] ? location.hash.slice(1) : 'wejscie', yaw = P[tu].yaw, pitch = P[tu].pitch, zoom = 1, poz = [P[tu].x, P[tu].y], ruch = null, obrot = null, vy = 0, vp = 0, W = 1, H = 1, czeka = 0, trzyma = false, mieszam = 0, ostro = 1;
+let W = okno.clientWidth, H = okno.clientHeight, tu = P[location.hash.slice(1)] ? location.hash.slice(1) : 'wejscie', yaw = P[tu].yaw, pitch = P[tu].pitch, zoom = 1, poz = [P[tu].x, P[tu].y], ruch = null, obrot = null, vy = 0, vp = 0, czeka = 0, trzyma = false, mieszam = 0, ostro = 1;
 const BL = [.005, .07];                                // metry od punktu: bliżej samo jego zdjęcie, dalej składanie z kilku
 const lagodnie = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2, najkrocej = d => ((d + 540) % 360 + 360) % 360 - 180;
 function osie() {
@@ -118,7 +119,7 @@ let ost = 0;
 function klatka(t) {
   czeka = 0; const dt = Math.min(50, t - ost || 16); ost = t; let dalej = false, a = tu, b = tu, m = 0;
   if (obrot) {
-    const k = Math.min(1, (t - (obrot.s ??= t)) / obrot.ms), e = lagodnie(k); yaw = obrot.y0 + obrot.dy * e; pitch = obrot.p0 + obrot.dp * e; if (k < 1) dalej = true; else obrot = null;
+    const k = Math.max(0, Math.min(1, (t - (obrot.s ??= t)) / obrot.ms)), e = lagodnie(k); yaw = obrot.y0 + obrot.dy * e + (obrot.wychyl || 0) * Math.sin(Math.PI * k) ** 2; pitch = obrot.p0 + obrot.dp * e; if (k < 1) dalej = true; else obrot = null;
   } else if (!trzyma) {
     if (Math.abs(vy) + Math.abs(vp) > .002) { yaw += vy * dt; pitch += vp * dt; const h = Math.exp(-dt / 220); vy *= h; vp *= h; dalej = true; }
     const g = Math.max(-72, Math.min(72, pitch)); if (Math.abs(g - pitch) > .02) { pitch += (g - pitch) * (1 - Math.exp(-dt / 90)); vp = 0; dalej = true; }
@@ -198,12 +199,13 @@ function powiedz(t) { rada.textContent = t; rada.classList.remove('precz'); }
 const palce = new Map(); let start = null, rozstaw = 0;
 const naStopien = () => 2 * Math.atan(1 / osie().fy) / RAD / H;
 okno.addEventListener('pointerdown', e => {           // także na kręgu i plusie: przeciągnięcie obraca, samo dotknięcie klika
-  if (!html.classList.contains('gl') || e.target.closest('.karta')) return; if (e.target === cv) cv.setPointerCapture(e.pointerId); palce.set(e.pointerId, [e.clientX, e.clientY]); trzyma = true; obrot = null; vy = vp = 0; start = { x: e.clientX, y: e.clientY, t: e.timeStamp, d: 0, cv: e.target === cv }; rozstaw = 0;
+  if (!html.classList.contains('gl') || e.target.closest('.karta')) return; if (e.target === cv) cv.setPointerCapture(e.pointerId); palce.set(e.pointerId, [e.clientX, e.clientY]); trzyma = true; if (!ruch) obrot = null; vy = vp = 0; start = { x: e.clientX, y: e.clientY, t: e.timeStamp, d: 0, cv: e.target === cv }; rozstaw = 0;
 });
 okno.addEventListener('pointermove', e => {
   const p = palce.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1], s = naStopien(); palce.set(e.pointerId, [e.clientX, e.clientY]);
   if (!cv.hasPointerCapture(e.pointerId) && (palce.size === 2 || start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 7)) cv.setPointerCapture(e.pointerId);
   if (palce.size === 2) { const [a, b] = [...palce.values()], r = Math.hypot(a[0] - b[0], a[1] - b[1]); if (rozstaw) zoomuj(r / rozstaw); rozstaw = r; start = null; return; }
+  if (palce.size === 2 || start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 7) obrot = null;   // w trakcie przejścia dopiero przeciągnięcie przejmuje widok
   if (start) start.d += Math.abs(dx) + Math.abs(dy); const guma = Math.abs(pitch) > 72 ? .3 : 1, dt = Math.max(4, e.timeStamp - (p.t || e.timeStamp - 16)); palce.get(e.pointerId).t = e.timeStamp;
   yaw -= dx * s; pitch += dy * s * guma; vy = vy * .4 - dx * s / dt * .6; vp = vp * .4 + dy * s / dt * .6; if (start?.d > 8) schowajRade(); rysuj();
 });
@@ -214,6 +216,7 @@ const pusc = e => {
 };
 okno.addEventListener('pointerup', pusc); okno.addEventListener('pointercancel', pusc);
 function klik(e) {                                    // klik w podłogę: idź do najbliższego punktu
+  if (ruch && e.timeStamp - (ruch.s ?? e.timeStamp) < 450) return;   // drugie kliknięcie z dwukliku w krąg
   zamknij(); const b = cv.getBoundingClientRect(), o = osie(), x = ((e.clientX - b.left) / W * 2 - 1) / o.fx, y = (1 - (e.clientY - b.top) / H * 2) / o.fy, d = [0, 1, 2].map(i => o.f[i] + o.r[i] * x + o.u[i] * y);
   if (d[2] > -.05) return; const k = OCZY / -d[2], q = [poz[0] + d[0] * k, poz[1] + d[1] * k], [n, r] = Object.entries(P).filter(([n]) => n !== tu).map(([n, p]) => [n, Math.hypot(p.x - q[0], p.y - q[1])]).sort((a, b) => a[1] - b[1])[0]; if (r < 1.3) idz(n);
 }
@@ -228,10 +231,12 @@ cv.addEventListener('keydown', e => {
 addEventListener('keydown', e => { if (e.key === 'Escape') zamknij(); });
 
 // ---------- start
-function rozmiar() { const r = Math.min(devicePixelRatio || 1, 2); W = okno.clientWidth; H = okno.clientHeight; cv.width = W * r; cv.height = H * r; gl.viewport(0, 0, cv.width, cv.height); if (okno.classList.contains('gotowe')) rysuj(); }
+function rozmiar() {
+  const r = Math.min(devicePixelRatio || 1, 2), byl = P[tu].pitch; W = okno.clientWidth; H = okno.clientHeight; if (!ruch && !obrot && Math.abs(pitch - byl) < .5) pitch = P[tu].pitch;   // obrócony telefon: kadr dobrany do nowego okna
+  cv.width = W * r; cv.height = H * r; gl.viewport(0, 0, cv.width, cv.height); const a = $('nav a[aria-current]'); if (a) doSrodka(a); if (okno.classList.contains('gotowe')) rysuj(); }
 Promise.all([bryla(), wezMala(tu)]).then(() => {
   html.classList.add('gl'); cv.hidden = false; rozmiar(); new ResizeObserver(rozmiar).observe(okno); widoczne(); zaznacz(tu);
-  if (!SPOKOJ) { const y = yaw; yaw -= 9; obroc(y, pitch, 1500); }   // krótki obrót na start: widać, że obraz jest przestrzenny
+  if (!SPOKOJ) obrot = { y0: yaw, p0: pitch, dy: 0, dp: 0, ms: 2400, wychyl: -7, s: performance.now() + 400 };   // lekkie wychylenie i powrót: widać, że obraz jest przestrzenny
   rysuj(); requestAnimationFrame(() => okno.classList.add('gotowe')); rada.hidden = false;
   document.addEventListener('click', e => { const a = e.target.closest('#punkty a,#naplanie a'); if (!a) return; if (!html.classList.contains('gl')) return zaznacz(a.getAttribute('href').slice(1)); e.preventDefault(); if (a.closest('#naplanie')) scrollTo({ top: 0, behavior: SPOKOJ ? 'auto' : 'smooth' }); idz(a.getAttribute('href').slice(1), true); });
   addEventListener('hashchange', () => { const n = location.hash.slice(1); if (P[n] && html.classList.contains('gl')) { scrollTo(0, 0); idz(n, true); } });
