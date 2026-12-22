@@ -1,0 +1,3 @@
+Linux Libertine G: Philipp H. Poll i inni, licencja SIL OFL 1.1 / GPL z wyjatkiem dla fontow.
+Big Shoulders: The Big Shoulders Project Authors, licencja SIL OFL 1.1.
+https://openfontlicense.org

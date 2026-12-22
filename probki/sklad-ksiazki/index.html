@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6c90e">
+<title>Skład powieści, okładka ze skrzydełkami i e-book (projekt przykładowy)</title>
+<meta name="description" content="Fragment powieści „Lina”: skład 130 × 200 mm, okładka ze skrzydełkami i EPUB. PDF-y ze spadami w CMYK do pobrania.">
+<meta property="og:title" content="Skład powieści, okładka ze skrzydełkami i e-book (projekt przykładowy)">
+<meta property="og:image" content="https://marcinprojekty.github.io/probki/sklad-ksiazki/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6c90e'/%3E%3Cpath d='M0 19h32v13H0z' fill='%2310323c'/%3E%3Cpath d='M9 4h6v11h7v4H9z' fill='%2310323c'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Lib;src:url(fonty/LinLibertine_R_G.woff) format("woff");font-display:swap}
+@font-face{font-family:Lib;font-style:italic;src:url(fonty/LinLibertine_RI_G.woff) format("woff");font-display:swap}
+@font-face{font-family:Big;font-weight:100 900;src:url(fonty/bigshoulders-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Big;font-weight:100 900;src:url(fonty/bigshoulders-latin-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+:root{--niebo:#f6c90e;--woda:#10323c;--lina:#d8391d;--piana:#dfe9ea;--m:clamp(18px,4vw,64px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--woda);color:var(--piana);font:20px/1.45 Lib,Georgia,serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h1,h2{font-family:Big,sans-serif;font-weight:900;margin:0;text-wrap:balance;line-height:.95}
+p{margin:0}
+.niebo{background:var(--niebo);color:#0d2830}
+nav{display:flex;justify-content:space-between;gap:16px;padding:10px var(--m);font-size:18px}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}nav span{padding:10px 0}
+.gora{display:grid;gap:24px;padding:clamp(20px,4vw,56px) var(--m) clamp(28px,4vw,56px)}
+h1{font-size:clamp(46px,7.6vw,118px)}
+.gora p{max-width:36ch;font-size:clamp(20px,1.6vw,24px)}
+.pliki{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:22px}
+.btn{display:inline-block;background:#0d2830;color:#fff;text-decoration:none;padding:13px 22px 14px;transition:transform .12s ease-out,background .15s}
+.btn:hover{background:#1c4b59}.btn:active{transform:scale(.97)}
+.pliki a:not(.btn){padding:10px 0}
+.arkusz{overflow-x:auto;background:linear-gradient(var(--niebo) 57%,var(--woda) 57%);scrollbar-width:none}
+.arkusz::-webkit-scrollbar{display:none}
+.arkusz>div{min-width:940px}
+.arkusz img{display:block;width:100%;height:auto}
+.pola{display:grid;grid-template-columns:80fr 130fr 17fr 130fr 80fr;font-size:17px;line-height:1.25;text-align:center}
+.pola span{border-left:1px solid #7d979d;padding:12px 4px 0;white-space:nowrap}.pola span:first-child{border-left:0}
+.pola span:nth-child(3){overflow:visible;display:flex;justify-content:center}
+section{padding:clamp(64px,9vw,140px) 0 0}
+h2{font-size:clamp(36px,4.6vw,72px);padding:0 var(--m)}
+.lead{padding:18px var(--m) 0;max-width:calc(58ch + 2*var(--m))}
+.rozk{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px var(--m) 28px;scroll-padding:0 var(--m);scrollbar-color:#7d979d transparent}
+.rozk a{flex:0 0 min(1080px,calc(100vw - 2*var(--m) - 60px));min-width:660px;scroll-snap-align:center;position:relative;background:#fff;box-shadow:0 30px 50px -30px #000}
+.rozk a::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,#0002 49.8%,#0003 50%,#0001 50.4%,transparent 55%)}
+.rozk img{display:block;width:100%;height:auto}
+.ebook{display:grid;gap:36px;padding:clamp(64px,9vw,140px) var(--m) clamp(72px,9vw,130px);align-items:center}
+.ebook h2,.ebook .lead{padding-left:0;padding-right:0}
+.ebook .lead{max-width:40ch}
+.roz{display:flex;gap:12px;margin-top:26px}
+.roz button{font:inherit;color:inherit;background:none;border:1.5px solid #7d979d;min-width:60px;height:52px;cursor:pointer;transition:background .15s,transform .12s ease-out}
+.roz button:hover{background:#1c4b59}.roz button:active{transform:scale(.95)}.roz button:disabled{opacity:.4;cursor:default}
+.roz button:last-child{font-size:28px}
+.czytnik{justify-self:center;width:min(100%,430px);background:#0a1f26;padding:18px 18px 52px;border-radius:22px;box-shadow:0 0 0 1px #35565f}
+.ekran{background:#f1f2ee;color:#15181a;height:540px;overflow-y:auto;padding:30px 28px;font-size:var(--f,19px);line-height:1.45;overscroll-behavior:contain;scrollbar-width:thin}
+.ekran p{text-align:justify;hyphens:manual}.ekran .a{text-indent:1.3em}.ekran .gw{text-align:center;margin:1em 0}.ekran .kap{font-variant:small-caps;letter-spacing:.04em}
+.ekran h3{font:900 2.4em/1 Big;margin:.6em 0 .9em}
+footer{border-top:1px solid #35565f;margin:0 var(--m);padding:24px 0 48px;font-size:18px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+@media(min-width:900px){.gora{grid-template-columns:7fr 4fr;gap:6vw;align-items:end}.ebook{grid-template-columns:1fr 1fr;gap:6vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="niebo">
+ <nav><a href="../../">← Marcin – wszystkie projekty</a><span>Projekt przykładowy</span></nav>
+ <header class="gora">
+  <h1>Z&nbsp;pliku z&nbsp;tekstem do drukarni i&nbsp;na czytnik</h1>
+  <div><p>„Lina”, wymyślona powieść w&nbsp;formacie 130 × 200 mm: skład środka, okładka ze skrzydełkami i&nbsp;e-book.</p>
+  <div class="pliki"><a class="btn" href="lina-srodek.pdf">Środek (PDF)</a><a href="lina-okladka.pdf">Okładka (PDF)</a><a href="lina.epub" download>E-book (EPUB)</a></div></div>
+ </header>
+</div>
+<div class="arkusz" id="arkusz" tabindex="0" role="region" aria-label="Rozłożona okładka"><div>
+ <img src="okladka.webp" width="2581" height="1181" fetchpriority="high" alt="Rozłożona okładka powieści „Lina”: żółte niebo, granatowa rzeka i czerwona lina promu biegnąca od lewego do prawego skrzydełka; tytuł odbija się w wodzie">
+ <div class="pola"><span>skrzydełko<br>80 mm</span><span>tył<br>130 mm</span><span>grzbiet<br>17 mm</span><span>przód<br>130 mm</span><span>skrzydełko<br>80 mm</span></div>
+</div></div>
+<main>
+<section>
+ <h2>Środek, który czyta się bez potknięć</h2>
+ <p class="lead">Wiersze obu stron rozkładówki leżą na tej samej wysokości. Krótkie słowa nie wiszą na końcu wiersza, a&nbsp;akapit nie zostawia samotnej linijki na następnej stronie.</p>
+ <div class="rozk" tabindex="0" role="region" aria-label="Rozkładówki">
+  <a href="lina-srodek.pdf"><img src="r3.webp" width="1740" height="1339" loading="lazy" alt="Strony 6 i 7: tekst rozdziału z żywą paginą, numerami stron i gwiazdką między scenami"></a>
+  <a href="lina-srodek.pdf"><img src="r2.webp" width="1740" height="1339" loading="lazy" alt="Strony 4 i 5: strona redakcyjna i początek rozdziału"></a>
+  <a href="lina-srodek.pdf"><img src="r1.webp" width="1740" height="1339" loading="lazy" alt="Strony 2 i 3: strona tytułowa"></a>
+ </div>
+</section>
+<div class="ebook">
+ <div><h2>W&nbsp;e-booku rozmiar liter wybiera czytelnik</h2>
+ <p class="lead">Dlatego EPUB to osobny plik, a&nbsp;nie kopia PDF-a. Tekst układa się od nowa na każdym ekranie, a&nbsp;akapity, dialogi i&nbsp;przerwy między scenami zostają na miejscu.</p>
+ <div class="roz" role="group" aria-label="Rozmiar liter"><button id="m" aria-label="Mniejsze litery">A</button><button id="w" aria-label="Większe litery">A</button></div></div>
+ <div class="czytnik"><div class="ekran" id="ekran" tabindex="0" role="region" aria-label="Podgląd e-booka"><h3>1</h3>
+<p class="pierwszy"><span class="kap">Prom odchodził wtedy,</span> kiedy ktoś na niego cze­kał. Taki był roz­kład i in­nego nie było, cho­ciaż gmina dwa razy przy­sy­łała ta­bliczkę z go­dzi­nami. Pierw­szą oj­ciec przy­bił do ściany budki tyłem do drogi. Druga le­żała w szu­fla­dzie pod za­pał­kami.</p>
+<p class="a">Marta zna­la­zła ją we wto­rek, trze­ciego dnia po po­grze­bie, kiedy szu­kała klu­cza do kłódki. Od­czy­tała go­dziny na głos, jakby spraw­dzała, czy do cze­goś pa­sują. Szó­sta, siódma trzy­dzie­ści, dzie­wiąta. O dzie­wią­tej było już po wszyst­kim: kto miał je­chać do szkoły albo do mle­czarni, ten dawno był po dru­giej stro­nie.</p>
+<p class="a">Klucz wi­siał na gwoź­dziu, na wy­so­ko­ści jej oczu. Oj­ciec był o głowę wyż­szy, więc po­wie­sił go tam dla kogoś in­nego.</p>
+<p class="a">Ze­szła na brzeg. Rzeka po desz­czach pod­nio­sła się o dwa szcze­ble i za­brała kładkę, którą co roku trzeba było robić od nowa. Lina szła nisko nad wodą, od pala przy budce do pala pod to­po­lami, i drżała tak drobno, że widać to było tylko po kro­plach. Spa­dały z niej równo, jedna obok dru­giej, jakby ktoś je od­li­czał.</p>
+<p class="a">– Nie pój­dzie – po­wie­dział ktoś za jej ple­cami.</p>
+<p class="a">Na skar­pie stał We­ncel z ro­we­rem. Do kie­row­nicy miał przy­wią­zaną kankę, do ba­gaż­nika skrzynkę po jabł­kach, a w skrzynce kurę.</p>
+<p class="a">– Dla­czego ma nie pójść?</p>
+<p class="a">– Bo pan Józef przy ta­kiej wo­dzie nie pusz­czał.</p>
+<p class="a">– Pusz­czał. Tylko panu mówił, że nie pusz­cza.</p>
+<p class="a">We­ncel po­my­ślał nad tym długo i uczci­wie, z ręką na skrzynce, żeby kura się nie wtrą­cała.</p>
+<p class="a">– To by się zga­dzało – przy­znał w końcu.</p>
+<p class="gw">*</p>
+<p class="pierwszy">Pierw­szy raz prze­pro­wa­dziła prom sama, kiedy miała je­de­na­ście lat. Oj­ciec sie­dział wtedy na bur­cie, tyłem do niej, i obie­rał jajko. Nie po­wie­dział ani słowa, do­póki nie do­bili. Do­piero na brzegu strzep­nął sko­rupki do wody i oznaj­mił, że lina nie lubi, kiedy się ją cią­gnie. Linę trzeba trzy­mać, a cią­gnie rzeka.</p>
+<p class="a">Przez wiele lat uwa­żała to za jedno z tych zdań, które do­ro­śli mówią, żeby nie mówić cze­goś in­nego. W mie­ście po­wta­rzała je zna­jo­mym jako aneg­dotę. Śmiali się, ona też się śmiała i za każ­dym razem ro­biło jej się tro­chę wstyd, jak po od­da­niu cu­dzej rze­czy.</p>
+<p class="a">Teraz za­ło­żyła rę­ka­wice. Były za duże i sztywne od smaru, a w środku, w pal­cach, zo­stało coś z kształtu tam­tych dłoni. Od­wią­zała cumę. Prom drgnął, ob­ró­cił się dzio­bem pod prąd, tak jak po­wi­nien, i lina wzięła na sie­bie cały cię­żar z dźwię­kiem, któ­rego nie sły­szała od dwu­dzie­stu lat, a który roz­po­znała od razu, ple­cami.</p>
+<p class="a">– Wsiada pan czy nie?</p>
+<p class="a">We­ncel wpro­wa­dził rower. Kura spoj­rzała na wodę jed­nym okiem, potem dru­gim.</p>
+<p class="a">Od­bili. Na środku nurtu za­wsze była taka chwila, że oba brzegi ro­biły się jed­na­kowo da­le­kie i czło­wiek prze­sta­wał wie­dzieć, z któ­rego wy­pły­nął. Oj­ciec na­zy­wał ją po­łu­dniem, nie­za­leż­nie od go­dziny. Marta stała z dłońmi na linie i ni­czego nie cią­gnęła. Woda szła pod de­skami sze­roko, brą­zowo, bez po­śpie­chu, nio­sła ga­łę­zie, pianę i czy­jąś nie­bie­ską miskę.</p>
+<p class="a">– Pani zo­staje? – za­py­tał We­ncel.</p>
+<p class="a">Pa­trzył przy tym na kurę, żeby py­ta­nie nie wy­glą­dało na ważne.</p>
+<p class="a">– Do nie­dzieli.</p>
+<p class="a">– Pan Józef też tak mówił. Że do nie­dzieli. – Po­pra­wił kankę. – W sześć­dzie­sią­tym ósmym.</p>
+<p class="gw">*</p>
+<p class="pierwszy">Pod to­po­lami cze­kały trzy osoby i pies. Nikt się nie zdzi­wił. Na­uczy­cielka po­dała jej dwa złote, od­li­czone, cie­płe od trzy­ma­nia w ręce, a li­sto­nosz za­py­tał, czy teraz pocztę do budki ma zo­sta­wiać na jej na­zwi­sko. Marta po­wie­działa, że na razie na stare.</p>
+<p class="a">– Na­zwi­sko jest to samo – za­uwa­żył li­sto­nosz.</p>
+<p class="a">– No to nie ma kło­potu.</p>
+<p class="a">Pies wszedł na po­kład pierw­szy i po­ło­żył się do­kład­nie tam, gdzie kładł się od lat, przy lewym słupku, na desce ja­śniej­szej od in­nych. Do­piero wtedy zo­ba­czyła, że ta deska jest wy­tarta w kształt psa, i to nie jed­nego, tylko kilku po kolei, coraz mniej­szych.</p>
+<p class="a">Wra­cali we czworo. Słońce wy­szło nisko, pod chmurą, i na chwilę zro­biło z rzeki bla­chę. Marta zmru­żyła oczy. Lina szła przed nią pro­sto w to świa­tło i nie było widać, do czego jest przy­wią­zana.</p>
+<p class="a">Wie­czo­rem wy­jęła z szu­flady ta­bliczkę z go­dzi­nami. Obej­rzała ją z obu stron, po­szu­kała młotka i przy­biła obok pierw­szej, tak samo, tyłem do drogi. Potem usia­dła na progu budki i cze­kała, aż ktoś po dru­giej stro­nie za­pali la­tarkę.</p>
+ </div></div>
+</div>
+</main>
+<footer><span>Książka i&nbsp;autorka są wymyślone. Projekt przykładowy.</span><a href="../../">Inne projekty Marcina</a></footer>
+<script>
+const e=document.getElementById('ekran'),m=document.getElementById('m'),w=document.getElementById('w');let f=19;
+function u(d){const p=e.scrollTop/e.scrollHeight;f=Math.min(31,Math.max(15,f+d));e.style.setProperty('--f',f+'px');e.scrollTop=p*e.scrollHeight;m.disabled=f<=15;w.disabled=f>=31}
+m.onclick=()=>u(-2);w.onclick=()=>u(2);
+const a=document.getElementById('arkusz');a.scrollLeft=(a.scrollWidth-a.clientWidth)*.78;
+</script>
+</body>
+</html>
