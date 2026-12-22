@@ -649,10 +649,10 @@
   function startGame() {
     kameraMenu = state === 'menu' ? { r: G.r, a: -Math.PI / 2 + ((G.angle + Math.PI / 2 + Math.PI) % TAU + TAU) % TAU - Math.PI } : null;
     newGame(); acc = 0; shownScore = -1; state = 'play';
-    ui.best.textContent = best; ui.hud.hidden = false; show(null);
+    ui.best.textContent = best; ui.hud.hidden = false; show(null); document.activeElement.blur(); // spacja nie klika już ukrytego „Graj”
   }
   function pauseGame() { if (state !== 'play') return; state = 'pause'; show(ui.pause); }
-  function resumeGame() { if (state !== 'pause') return; state = 'play'; last = performance.now(); acc = 0; show(null); }
+  function resumeGame() { if (state !== 'pause') return; state = 'play'; last = performance.now(); acc = 0; show(null); document.activeElement.blur(); }
   function toMenu() {
     state = 'menu'; newGame(); G.r = RINGS[0]; ui.hud.hidden = true;
     ui.startBest.textContent = best ? 'Twój rekord: ' + best : ''; show(ui.start);
@@ -700,6 +700,7 @@
 
   window.addEventListener('keydown', e => {
     const k = e.key;
+    if (state !== 'play' && (k === 'Enter' || k === ' ') && e.target.closest('button, summary, a')) return; // przycisk z fokusem działa sam
     if (state === 'play') {
       if (k === 'ArrowUp' || k === 'w' || k === 'W') { setRing(G.ring + 1); e.preventDefault(); }
       else if (k === 'ArrowDown' || k === 's' || k === 'S') { setRing(G.ring - 1); e.preventDefault(); }

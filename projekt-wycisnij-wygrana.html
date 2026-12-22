@@ -1586,8 +1586,8 @@ body{background:#E7E3DC !important;width:auto;margin:0}
     else host.innerHTML = mode === 'week'
       ? week.map(r => `<div class="wcard"><div><b style="font-size:17px">${r[1]}</b><p class="hint" style="margin-top:2px">${r[0]} • ${r[2]}</p></div><div style="text-align:right"><span class="pill" style="font-size:14px">Rower</span></div></div>`).join('')
       : `<div class="wcard" style="justify-content:center;color:var(--muted);text-align:center;padding:28px">Losowanie nagrody głównej: 18.12.2026</div>`;
-    PT.licznik(f, { now: '', week: 'Wyświetlono 1–5 z 20', main: ' ' }[mode]);
-    api.layout();
+    PT.zakladka = mode;
+    if (f.querySelector('.pt-search')) PT.filtruj(api); else { PT.licznik(f, PT.podpis[mode]); api.layout(); }
     return true;
   },
   // lista dni na stronie zwycięzców (jedyna lista spoza formularza): dni z aktualnej tabeli
@@ -1596,6 +1596,7 @@ body{background:#E7E3DC !important;width:auto;margin:0}
     return ['Wszystkie dni', ...new Set([...inp.closest('.frame').querySelectorAll('tbody td:first-child:not([colspan])')].map(td => td.textContent))];
   },
   onSelect(inp, api) { if (!inp.closest('.field')) { inp.classList.remove('ok'); PT.filtruj(api); } },
+  zakladka: 'now', podpis: { now: '', week: 'Wyświetlono 1–5 z 20', main: ' ' },
   // podpis pod tabelą; pusty tekst przywraca pierwotny
   licznik(f, t) {
     const h = [...f.querySelectorAll('.hint')].find(h => h.dataset.licznik || /^Wyświetlono/.test(h.textContent)); if (!h) return;
@@ -1605,9 +1606,10 @@ body{background:#E7E3DC !important;width:auto;margin:0}
     const f = api.active(), dzien = f.querySelector('.pt-select'), szukaj = f.querySelector('.pt-search .pt-val');
     const d = dzien ? api.T(dzien) : 'Wszystkie dni', q = szukaj.textContent.trim().toLowerCase();
     if (!q) szukaj.textContent = ''; // żeby wróciła podpowiedź
+    if (PT.zakladka === 'main') { PT.licznik(f, PT.podpis.main); return api.layout(); } // tu jest tylko informacja o losowaniu
     f.querySelectorAll('tbody tr, .wcard').forEach(r => { r.style.display = (d === 'Wszystkie dni' || r.textContent.startsWith(d)) && r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
     const n = [...f.querySelectorAll('tbody tr, .wcard')].filter(r => r.style.display !== 'none').length;
-    PT.licznik(f, d === 'Wszystkie dni' && !q ? '' : n ? `Znaleziono: ${n}` : 'Nikogo nie znaleziono. Zmień dzień albo nazwisko.');
+    PT.licznik(f, d === 'Wszystkie dni' && !q ? PT.podpis[PT.zakladka] : n ? `Znaleziono: ${n}` : 'Nikogo nie znaleziono. Zmień dzień albo nazwisko.');
     if (!n && !f.querySelector('[data-licznik]')) api.toast('Nikogo nie znaleziono. Zmień dzień albo nazwisko.');
     api.layout();
   },

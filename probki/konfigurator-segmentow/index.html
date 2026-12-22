@@ -443,8 +443,9 @@ function wymiary(els, total, gleb, g, w, W, H, waski, v) {
   const miesci = seg.reduce((a, s, i) => a + Math.max(22, szer(pelne[i])) + zapas, 0) < W - 12;
   const op = seg.map((s, i) => { const t = miesci ? pelne[i] : fmt(s.h); return {...s, t, w: Math.max(22, szer(t)) + zapas}; });
   const miejsca = rozsun(op, 4, W - 4), wprost = miejsca.every((c, i) => Math.abs(c - op[i].c) < 1), H1 = g.nad * w.s + (wprost ? 8 : 26);   // jest miejsce: opis tuż nad swoim segmentem
+  const ys = miejsca.map((c, i) => wprost ? op[i].gora - op[i].nad : dol(c) - H1), wDol = Math.max(0, 37 - Math.min(...ys));   // wysoka, krótka ławka: numery nie wychodzą ponad rysunek
   miejsca.forEach((c, i) => {
-    const s = op[i], y = wprost ? s.gora - s.nad : dol(c) - H1;
+    const s = op[i], y = ys[i] + wDol;
     out += `<path d="M${c} ${y + 3}${wprost ? "" : `L${s.c} ${dol(s.c) - H1 + 24}`}V${s.gora}" fill="none" stroke="var(--ink)" stroke-width="1" stroke-opacity=".7"/><circle cx="${s.c}" cy="${s.gora}" r="2.6" fill="#fff" stroke="var(--ink)"/>`;
     out += `<g class="wys"><rect x="${c - 9}" y="${y - 33}" width="18" height="18" rx="3" fill="var(--accent)"/><text x="${c}" y="${y - 19.5}" text-anchor="middle" class="nr">${s.n}</text><text x="${c}" y="${y - 2}" text-anchor="middle" class="opis">${s.t}</text></g>`;
   });
@@ -526,7 +527,7 @@ function update() {
   cart.setAttribute("aria-disabled", v.errs.length ? "true" : "false");
   cart.dataset.price = sum.toFixed(2);
   $("#kasa").classList.toggle("zle", !!v.errs.length);
-  if (v.errs.length) { cancelAnimationFrame(licznik); $("#suma").textContent = "Popraw zaznaczone wymiary"; } else przewin(sum);
+  if (v.errs.length) { cancelAnimationFrame(licznik); $("#suma").textContent = Object.keys(v.field).length ? "Popraw zaznaczone wymiary" : `Skróć ławkę do ${fmt(LIM.maxTotal)} mm`; } else przewin(sum);
   $("#suma-opis").textContent = v.errs.length ? "" : "brutto, cennik przykładowy";
   return v;
 }

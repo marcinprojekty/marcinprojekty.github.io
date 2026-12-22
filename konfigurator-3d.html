@@ -40,6 +40,9 @@
   .dim-seg { flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:4px; padding:0 8px;
     font:600 15px/1 var(--font); color:var(--ink); background:transparent; border:0; border-right:1px solid var(--ink); cursor:pointer; font-variant-numeric:tabular-nums; }
   .dim-seg:last-child { border-right:0; }
+  .dim-seg { container-type:inline-size; }  /* ciasno: najpierw znika numer, przy bardzo wielu modułach zostaje sam numer */
+  @container (max-width:38px) { .dim-seg b { display:none; } .dim-seg span { margin:auto; } }
+  @container (max-width:23px) { .dim-seg b { display:inline; margin:auto; font-size:11px; } .dim-seg span { display:none; } }
   .dim-seg b { font-weight:700; }
   .dim-seg span { color:var(--steel); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:clip; }
   .dim-seg:hover { background:rgba(245,183,0,.25); }
