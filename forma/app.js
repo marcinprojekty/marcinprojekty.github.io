@@ -1737,7 +1737,7 @@
     const macroK = p != null && f != null && c != null ? p * 4 + f * 9 + c * 4 : null;
     const pct = (g, k) => macroK ? Math.round(g * k * 100 / macroK) + "%" : "";
     const tile = (l, v, s = "") => `<div class="st-tile"><span>${l}</span><b class="num">${v}</b>${s ? `<small>${s}</small>` : ""}</div>`;
-    const kc = (v) => v == null ? "–" : f0.format(Math.round(v / 10) * 10);
+    const r10 = (v) => Math.round(v / 10) * 10, kc = (v) => v == null ? "–" : f0.format(r10(v));
     const by = n <= 62 ? "d" : n <= 400 ? "w" : "m";
     const key = (d) => by === "d" ? d : by === "w" ? weekKey(d) : d.slice(0, 7);
     const groups = [];
@@ -1775,8 +1775,8 @@
       <section class="card c12"><div class="card-head"><h2>Energia</h2><div class="right">${kRows.length} z ${n} dni z kaloriami</div></div>
         <div class="st-tiles">
           ${tile("Zjedzone średnio", kc(eat), "kcal / dzień")}
-          ${tile("Spalone średnio", kc(burnAll), "kcal / dzień, szacunek")}
-          ${tile("Bilans", bal == null ? "–" : signed(Math.round(bal / 10) * 10, f0), bal == null ? "" : `kcal / dzień · ok. ${signed(bal * 7 / 7700, f2)} kg / tydz.`)}
+          ${tile("Spalone średnio", kc(burnK ?? burnAll), "kcal / dzień, szacunek")}
+          ${tile("Bilans", bal == null ? "–" : signed(r10(eat) - r10(burnK), f0), bal == null ? "" : `kcal / dzień · ok. ${signed(bal * 7 / 7700, f2)} kg / tydz.`)}
           ${tile("Waga (trend)", wA != null && wB != null ? signed(wB - wA, f1) + " kg" : "–", wB != null ? `teraz ${f1.format(wB)} kg` : "")}
         </div>
         <div class="card-head" style="margin-top:18px"><h3>Spalone i zjedzone${n > 120 ? " (średnie tygodniowe)" : ""}</h3><div class="right" id="lgBurn"></div></div>
@@ -1791,8 +1791,8 @@
       <section class="card c12"><div class="card-head"><h2>${by === "d" ? "Dzień po dniu" : by === "w" ? "Tydzień po tygodniu" : "Miesiąc po miesiącu"}</h2><div class="right">${by === "d" ? "kliknij dzień, żeby poprawić" : "średnie dzienne"}</div></div>
         <div class="st-table"><table class="rows"><thead><tr><th>${by === "d" ? "Dzień" : "Okres"}</th><th class="num">Zjedzone</th><th class="num">Spalone</th><th class="num">Bilans</th><th class="num hide-phone">Podstawa</th><th class="num hide-phone">Kroki</th><th class="num hide-phone">Trening</th><th class="num hide-phone">Sen</th></tr></thead><tbody>
         ${groups.slice().reverse().map(({ k, rs }) => {
-      const ke = rs.filter((r) => r.e.kcal != null), K = ke.length ? avg(ke.map((r) => r.e.kcal)) : null, B = avg(rs.map((r) => r.b.total)), st = rs.filter((r) => r.e.steps != null), sl = rs.filter((r) => r.e.sl != null), bl = ke.length ? avg(ke.map((r) => r.e.kcal - r.b.total)) : null;
-      return `<tr${by === "d" ? ` class="click" data-log="${k}" tabindex="0"` : ""}><td>${gLabel(k)}</td><td class="num" data-l="zjedzone">${kc(K)}</td><td class="num" data-l="spalone">${kc(B)}</td><td data-l="bilans" class="num ${bl == null ? "" : bl > 0 ? "st-up" : "st-down"}">${bl == null ? "–" : signed(Math.round(bl / 10) * 10, f0)}</td><td class="num muted hide-phone">${kc(avg(rs.map((r) => r.b.base)))}</td><td class="num muted hide-phone">${st.length ? f0.format(avg(st.map((r) => r.e.steps))) : "–"}</td><td class="num muted hide-phone">${rs.some((r) => r.tr.length) ? kc(avg(rs.map((r) => r.b.train))) : "–"}</td><td class="num muted hide-phone">${sl.length ? sleepText(avg(sl.map((r) => r.e.sl))) : "–"}</td></tr>`;
+      const ke = rs.filter((r) => r.e.kcal != null), K = ke.length ? avg(ke.map((r) => r.e.kcal)) : null, B = avg((ke.length ? ke : rs).map((r) => r.b.total)), st = rs.filter((r) => r.e.steps != null), sl = rs.filter((r) => r.e.sl != null), bl = ke.length ? avg(ke.map((r) => r.e.kcal - r.b.total)) : null;
+      return `<tr${by === "d" ? ` class="click" data-log="${k}" tabindex="0"` : ""}><td>${gLabel(k)}</td><td class="num" data-l="zjedzone">${kc(K)}</td><td class="num" data-l="spalone">${kc(B)}</td><td data-l="bilans" class="num ${bl == null ? "" : bl > 0 ? "st-up" : "st-down"}">${bl == null ? "–" : signed(r10(K) - r10(B), f0)}</td><td class="num muted hide-phone">${kc(avg(rs.map((r) => r.b.base)))}</td><td class="num muted hide-phone">${st.length ? f0.format(avg(st.map((r) => r.e.steps))) : "–"}</td><td class="num muted hide-phone">${rs.some((r) => r.tr.length) ? kc(avg(rs.map((r) => r.b.train))) : "–"}</td><td class="num muted hide-phone">${sl.length ? sleepText(avg(sl.map((r) => r.e.sl))) : "–"}</td></tr>`;
     }).join("")}
         </tbody></table></div></section>
     </div>`;

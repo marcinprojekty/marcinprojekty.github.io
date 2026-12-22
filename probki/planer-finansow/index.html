@@ -614,7 +614,7 @@ const PAGES = {
       <div class="leg"><span><i class="dot" style="--c:var(--c-inc)"></i>przychody</span><span><i class="dot" style="--c:var(--c-exp)"></i>wydatki</span><span>stuknij miesiąc, żeby go otworzyć</span></div>
     </section>
     <section class="panel p-bills"><div class="ph"><h2>Najbliższe opłaty</h2><a class="lnk" href="#oplaty">Wszystkie</a></div>
-      ${up.length ? `<div class="rows">${up.map(b => billRow(b, YM, 1)).join('')}</div>` : '<p class="empty">Wszystkie opłaty w tym miesiącu są zapłacone.</p>'}
+      ${up.length ? `<div class="rows">${up.map(b => billRow(b, YM, 1)).join('')}</div>` : `<p class="empty">${S.bills.some(b => b.paid[YM]) ? 'Wszystkie opłaty w tym miesiącu są zapłacone.' : 'Do końca miesiąca nie masz już żadnych opłat.'}</p>`}
     </section>
     <section class="panel p-goals"><div class="ph"><h2>Cele</h2><a class="lnk" href="#cele">Wszystkie</a></div>
       ${S.goals.length ? S.goals.map((g, i) => `<a class="gmini" href="#cele"><div><b>${esc(g.name)}</b><span class="num">${num(g.saved)} z ${zl0(g.target)}</span></div>${bar(g.saved / g.target * 100, i)}</a>`).join('') : '<p class="empty">Nie masz jeszcze celu. <a class="lnk" href="#cele">Ustaw pierwszy</a></p>'}
@@ -663,7 +663,7 @@ const PAGES = {
     const cell = d => { const on = bs.filter(b => b.day === d), allPaid = on.length && on.every(b => b.paid[ym]); return `<div class="${on.length ? (allPaid ? 'paid' : cur && d < TD ? 'late' : 'due') : ''} ${cur && d === TD ? 'today' : ''}">${d}</div>`; };
     return hdr('Stałe opłaty') + `<div class="mrow">${mSwitch()}<button class="btn pri" data-act="bnew" aria-label="Dodaj opłatę">${ic('plus', 18)} Dodaj</button></div><div class="two-col">
     <div class="stack"><section class="panel"><div class="ph"><h2>Zapłacone ${zl(pd)} z ${zl(tot)}</h2></div>${bar(pd / (tot || 1) * 100)}
-      <div class="rows" style="margin-top:8px">${todo.map(b => billRow(b, ym)).join('') || '<p class="empty">Wszystko zapłacone. Do następnego miesiąca masz spokój.</p>'}</div>
+      <div class="rows" style="margin-top:8px">${todo.map(b => billRow(b, ym)).join('') || `<p class="empty">${paid.length ? 'Wszystko zapłacone. Do następnego miesiąca masz spokój.' : 'Nie ma tu jeszcze żadnych opłat.'}</p>`}</div>
       ${paid.length ? `<button class="lnk" data-act="paidopen" aria-expanded="${ui.paidOpen}">${ui.paidOpen ? 'Ukryj' : 'Pokaż'} zapłacone (${paid.length})</button>${ui.paidOpen ? `<div class="rows">${paid.map(b => billRow(b, ym)).join('')}</div>` : ''}` : ''}</section></div>
     <div class="stack"><section class="panel"><h2>Kalendarz: ${mName(ym)}</h2><div class="cal" aria-hidden="true">${['pn', 'wt', 'śr', 'cz', 'pt', 'so', 'nd'].map(d => `<span>${d}</span>`).join('')}${'<i></i>'.repeat(first)}${Array.from({ length: dim(ym) }, (_, i) => cell(i + 1)).join('')}</div>
       <div class="leg" style="margin-top:10px"><span><i class="dot" style="--c:var(--acc-soft)"></i>termin opłaty</span><span><i class="dot" style="--c:var(--bad-soft)"></i>po terminie</span></div></section>

@@ -207,8 +207,8 @@ input[type=range]{width:100%;accent-color:var(--green);height:28px}
 /* configurator */
 .conf{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px;align-items:start}
 .machine{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;position:sticky;top:88px}
-.machine .ph{background:#fff;aspect-ratio:900/490;display:grid;place-items:center}
-.machine .ph img{width:100%;height:100%;object-fit:contain}
+.machine .ph{background:#fff}.machine .cap{margin:0;padding:0 16px 14px;font-size:13px;color:var(--ink-2)}
+.machine .ph img{display:block;width:100%;height:auto;aspect-ratio:900/490;object-fit:contain}
 .machine .meta{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .machine .meta div{padding:14px;border-right:1px solid var(--line)}
 .machine .meta div:last-child{border-right:0}
@@ -262,7 +262,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
 .dempty{padding:40px 10px;text-align:center;color:var(--ink-2)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;z-index:80;pointer-events:none;max-width:calc(100% - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.drawer.open~.toast{bottom:auto;top:16px;z-index:70}
+.drawer.open~.toast{bottom:300px;width:max-content;z-index:70}
 .modal{position:fixed;inset:0;display:none;place-items:center;z-index:90;background:rgba(12,24,16,.55);padding:16px}
 .modal.open{display:grid}
 .modal .box{background:#fff;border-radius:12px;max-width:460px;width:100%;padding:26px}
@@ -323,7 +323,7 @@ header.top.fit-4 .tools{margin-left:auto}
   .demobar .wrap{flex-direction:column;align-items:flex-start;gap:2px}
   .cartbtn .lbl2{display:none}
   .finder{grid-template-columns:1fr}
-  .lbl{font-size:26px}
+  .lbl{font-size:26px}html[lang=de] .lbl[data-l=odkladnia]{font-size:22px}
   .cap{font-size:20px}
   .hero .wrap{padding-top:28px}
   .stats{gap:18px}
@@ -353,7 +353,7 @@ header.top.fit-4 .tools{margin-left:auto}
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#" aria-label="Ornal – części i maszyny">
-    <svg viewBox="0 0 196 64" role="img" aria-hidden="true"><path d="M5 48C9 25 25 10 51 7L46 22C33 26 25 34 22 48Z" fill="#167A3D"/><path d="M3 51H22L18 59H0Z" fill="#F2B500"/><text x="60" y="38" font-family="Archivo" font-weight="850" font-size="33" style="font-variation-settings:'wdth' 108" fill="#18241C">ORNAL</text><text x="61" y="55" font-family="Archivo" font-weight="600" font-size="12.5" fill="#167A3D">części i maszyny</text></svg>
+    <svg viewBox="0 0 196 64" role="img" aria-hidden="true"><path d="M5 48C9 25 25 10 51 7L46 22C33 26 25 34 22 48Z" fill="#167A3D"/><path d="M3 51H22L18 59H0Z" fill="#F2B500"/><text x="60" y="38" font-family="Archivo" font-weight="850" font-size="33" style="font-variation-settings:'wdth' 108" fill="#18241C">ORNAL</text><text x="61" y="55" font-family="Archivo" font-weight="600" font-size="12.5" fill="#167A3D" data-i="tagline">części i maszyny</text></svg>
   </a>
   <nav class="main" aria-label="Sekcje" data-ia="navL">
     <a href="#czesci" data-i="nav1">Części do pługów</a>
@@ -441,7 +441,7 @@ header.top.fit-4 .tools{margin-left:auto}
         <path class="leader" d="M138 190 L104 150 L46 150"/><text class="lbl" data-l="kroj" x="46" y="140">Krój</text>
         <path class="leader" d="M362 218 L392 156 L446 156"/><text class="lbl" data-l="przedpluzek" x="392" y="146">Przedpłużek</text>
         <path class="leader" d="M642 150 L690 132 L726 132"/><text class="lbl" data-l="korpus" x="690" y="122">Korpus</text>
-        <path class="leader" d="M720 214 L746 176 L796 176"/><text class="lbl" data-l="odkladnia" x="796" y="166" text-anchor="end">Odkładnia</text>
+        <path class="leader" d="M720 214 L746 176 L814 176"/><text class="lbl" data-l="odkladnia" x="814" y="166" text-anchor="end">Odkładnia</text>
         <path class="leader" d="M460 320 L420 330 L380 330"/><text class="lbl" data-l="piers" x="374" y="336" text-anchor="end">Pierś</text>
         <path class="leader" d="M690 404 L697 440 L703 440"/><text class="lbl" data-l="ploza" x="709" y="446">Płoza</text>
         <path class="leader" d="M500 406 L512 440 L548 440"/><text class="lbl" data-l="lemiesz" x="554" y="446">Lemiesz</text>
@@ -526,7 +526,7 @@ header.top.fit-4 .tools{margin-left:auto}
   <div class="sec-head"><div><h2 id="h-conf" data-i="hConf">Skonfiguruj agregat Karpat AB</h2><p data-i="pConf">Wybierz szerokość, wał doprawiający i wyposażenie. Cena i wymagana moc ciągnika liczą się na bieżąco.</p></div></div>
   <div class="conf">
     <div class="machine">
-      <div class="ph"><img src="img/agregat.webp" alt="Agregat bezorkowy Ornal Karpat AB" data-ia-alt="agregatAlt" width="900" height="490"></div>
+      <div class="ph"><img src="img/agregat.webp" alt="Agregat bezorkowy Ornal Karpat AB" data-ia-alt="agregatAlt" width="900" height="490"><p class="cap" data-i="capMach">Rysunek poglądowy. Liczba redlic zależy od szerokości roboczej.</p></div>
       <div class="meta">
         <div><b class="num" id="mW"></b><span data-i="mW">szerokość robocza</span></div>
         <div><b class="num" id="mT"></b><span data-i="mT">redlic typu Horsch</span></div>
@@ -546,7 +546,7 @@ header.top.fit-4 .tools{margin-left:auto}
 </main>
 
 <footer><div class="wrap">
-  <div><h4>Ornal – części i maszyny</h4><p data-i="fAbout">Producent części do maszyn rolniczych i maszyn uprawowych.</p></div>
+  <div><h4>Ornal – <span data-i="tagline">części i maszyny</span></h4><p data-i="fAbout">Producent części do maszyn rolniczych i maszyn uprawowych.</p></div>
   <div><h4 data-i="fContact">Kontakt</h4><p>ul. Przykładowa 12, 00-000 Miasto<br>+48 000 000 000<br>biuro@ornal.example</p></div>
   <p class="fine" data-i="fine">Projekt przykładowy – firma Ornal jest fikcyjna, a ceny, dane kontaktowe i założenia kalkulatorów są przykładowe.</p>
 </div></footer>
@@ -601,7 +601,7 @@ const T = {
     hConf: 'Grubber Karpat AB konfigurieren', pConf: 'Wählen Sie Arbeitsbreite, Nachlaufwalze und Ausstattung. Preis und benötigte Traktorleistung werden sofort berechnet.',
     mW: 'Arbeitsbreite', mT: 'Zinken Typ Horsch', mHp: 'benötigte Leistung', mKg: 'Gewicht mit Walze',
     cModel: 'Modell', cRoller: 'Nachlaufwalze', cOpts: 'Zusatzausstattung', cHp: 'Leistung Ihres Traktors (PS)',
-    fAbout: 'Hersteller von Ersatzteilen für Landmaschinen und von Bodenbearbeitungsgeräten.',
+    tagline: 'Teile und Maschinen', capMach: 'Beispielbild. Die Zahl der Zinken hängt von der Arbeitsbreite ab.', fAbout: 'Hersteller von Ersatzteilen für Landmaschinen und von Bodenbearbeitungsgeräten.',
     fContact: 'Kontakt', fNow: 'Aktuelle Website',
     fine: 'Beispielprojekt – die Firma Ornal ist fiktiv; Preise, Teilegrafiken, Kontaktdaten und Rechnerannahmen sind Beispiele.'
   }
