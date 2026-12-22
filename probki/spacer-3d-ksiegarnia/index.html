@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1d3140">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d3140'/%3E%3Cpath d='M6 5H15V20L27 27H12L6 20Z' fill='%23e3b06c'/%3E%3C/svg%3E">
+<title>Spacer 3D po księgarni (projekt przykładowy)</title>
+<meta name="description" content="Spacer po wnętrzu wymyślonej księgarni w przeglądarce: pięć punktów, rozglądanie się dookoła i opisy na miejscu. Działa na telefonie i komputerze.">
+<meta property="og:description" content="Spacer po wnętrzu wymyślonej księgarni w przeglądarce: pięć punktów, rozglądanie się dookoła i opisy na miejscu. Działa na telefonie i komputerze.">
+<meta property="og:title" content="Spacer 3D po księgarni (projekt przykładowy)">
+<meta property="og:image" content="https://marcinprojekty.github.io/probki/spacer-3d-ksiegarnia/og.jpg">
+<link rel="preload" as="image" href="kadr-wejscie.webp" media="(min-aspect-ratio:801/1000)">
+<link rel="preload" as="image" href="kadr-wejscie-pion.webp" media="(max-aspect-ratio:4/5)">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<header class="pasek"><a href="../../index.html">← Marcin<span class="dalej"> – wszystkie projekty</span></a><span>Projekt przykładowy</span></header>
+<main>
+<section class="spacer" aria-label="Spacer po księgarni">
+ <div class="okno" id="okno">
+  <div class="kadry">
+   <figure id="wejscie"><picture><source media="(max-aspect-ratio:4/5)" srcset="kadr-wejscie-pion.webp"><img src="kadr-wejscie.webp" width="1600" height="1000" alt="Widok od drzwi: po lewej regał na całą ścianę, w środku stół z książkami, w głębi granatowa ściana z szyldem i lada."></picture><figcaption><b>Wejście</b> Sala 9 × 6 m. Od drzwi widać całość: regał, stół i ladę w głębi.</figcaption></figure>
+   <figure id="stol"><picture><source media="(max-aspect-ratio:4/5)" srcset="kadr-stol-pion.webp"><img src="kadr-stol.webp" width="1600" height="1000" loading="lazy" alt="Dębowy stół ze stosami nowości, nad nim trzy szklane kule, w tle regał pełen książek."></picture><figcaption><b>Stół z nowościami</b> Blat 230 × 110 cm na wysokości 76 cm, pod nim półka na&nbsp;zapas.</figcaption></figure>
+   <figure id="regaly"><picture><source media="(max-aspect-ratio:4/5)" srcset="kadr-regaly-pion.webp"><img src="kadr-regaly.webp" width="1600" height="1000" loading="lazy" alt="Regał z bliska: podświetlone półki, grzbiety książek i kilka okładek ustawionych przodem."></picture><figcaption><b>Regał</b> Osiem metrów dębu, siedem półek, listwa świetlna pod każdą.</figcaption></figure>
+   <figure id="kacik"><picture><source media="(max-aspect-ratio:4/5)" srcset="kadr-kacik-pion.webp"><img src="kadr-kacik.webp" width="1600" height="1000" loading="lazy" alt="Kącik do czytania: dwa skórzane fotele, stolik z filiżanką i siedziska w oknach."></picture><figcaption><b>Kącik do czytania</b> Dwa fotele, stolik i szerokie parapety z materacem.</figcaption></figure>
+   <figure id="kasa"><picture><source media="(max-aspect-ratio:4/5)" srcset="kadr-kasa-pion.webp"><img src="kadr-kasa.webp" width="1600" height="1000" loading="lazy" alt="Lada z czarnym blatem i dębowymi listwami, za nią granatowa ściana z mosiężnym napisem Boczne Światło."></picture><figcaption><b>Lada</b> Dębowe listwy, ciemny blat na wysokości 107,5 cm, szyld z mosiądzu.</figcaption></figure>
+  </div>
+  <canvas id="gl" tabindex="0" role="img" aria-label="Widok 360 stopni. Strzałki obracają widok, plus i minus przybliżają." hidden></canvas>
+  <div id="znaki"></div>
+  <p class="rada" id="rada" role="status" hidden>Przeciągnij, żeby się rozejrzeć</p>
+ </div>
+ <div class="sciana">
+  <h1>Boczne Światło</h1>
+  <nav aria-label="Punkty spaceru" id="punkty"><a href="#wejscie">Wejście</a><a href="#stol">Stół z nowościami</a><a href="#regaly">Regał</a><a href="#kacik">Kącik do czytania</a><a href="#kasa">Lada</a></nav>
+ </div>
+</section>
+
+<section class="opis">
+ <div class="slowa">
+  <h2>Tego lokalu nie&nbsp;ma. Można już sprawdzić, czy stół nie&nbsp;stoi za blisko regału: jest 183 cm.</h2>
+  <p>Księgarnia jest wymyślona, ale ma prawdziwe wymiary: każdy mebel stoi tam, gdzie na planie, a oczy są na wysokości 155 cm. Światło wpada przez trzy okna od południa.</p>
+  <p>Spacer otwiera się z linku, bez instalowania czegokolwiek. Tak samo można pokazać sklep przed remontem, mieszkanie przed odbiorem albo stoisko targowe.</p>
+ </div>
+ <figure class="plan">
+  <svg viewBox="-62 -22 1000 690" role="group" aria-label="Plan księgarni, 9 na 6 metrów, z pięcioma punktami spaceru">
+   <path class="mur" d="M-30 -20H920V645H800V600H900V0H0V125H-30ZM-30 225H0V600H100V645H-30ZM280 600H360V645H280ZM540 600H620V645H540Z"/>
+   <path class="szkło" d="M-20 125V225M100 640H280M360 640H540M620 640H800"/>
+   <g class="mebel"><path d="M50 0H850V32H50Z"/><path d="M150 0V32M250 0V32M350 0V32M450 0V32M550 0V32M650 0V32M750 0V32"/><path d="M315 215H545V325H315Z"/><path d="M575 423H700V475H575Z"/><path d="M720 145H775V355H720Z"/><path d="M868 90H900V410H868Z"/><path class="dywan" d="M75 365H345V545H75Z"/><path d="M159 542 264 538 271 531 269 484 262 478 156 482 149 489 151 536Z"/><path d="M102 479 158 456 159 424 155 408 148 392 137 378 121 364 66 385 39 417 37 425 44 453 55 470 61 474Z"/><path d="M284 482 373 473 371 404 286 400 274 403 276 481Z"/><path d="M539 46H656V126H539Z"/><path d="M568 46V126M597 46V126M627 46V126"/><circle cx="50" cy="362" r="19"/><path d="M100 603H280V636H100ZM360 603H540V636H360ZM620 603H800V636H620Z"/></g>
+   <path class="odstep" d="M520 34V213M508 34H532M508 213H532"/>
+   <g class="wymiar"><text class="cm" x="506" y="190">183 cm</text><text x="450" y="-34">9 m</text><text x="-44" y="300" transform="rotate(-90 -44 300)">6 m</text></g>
+   <g id="naplanie"><a href="#wejscie" aria-label="Wejście"><circle class="pole" cx="95" cy="175" r="66"/><circle cx="95" cy="175" r="24"/><text x="95" y="183">1</text></a><a href="#stol" aria-label="Stół z nowościami"><circle class="pole" cx="430" cy="425" r="66"/><circle cx="430" cy="425" r="24"/><text x="430" y="433">2</text></a><a href="#regaly" aria-label="Regał"><circle class="pole" cx="350" cy="125" r="66"/><circle cx="350" cy="125" r="24"/><text x="350" y="133">3</text></a><a href="#kacik" aria-label="Kącik do czytania"><circle class="pole" cx="210" cy="280" r="66"/><circle cx="210" cy="280" r="24"/><text x="210" y="288">4</text></a><a href="#kasa" aria-label="Lada"><circle class="pole" cx="590" cy="210" r="66"/><circle cx="590" cy="210" r="24"/><text x="590" y="218">5</text></a></g>
+  </svg>
+  <figcaption>Kliknij numer, żeby tam stanąć: 1 wejście, 2 stół, 3 regał, 4 kącik, 5 lada.</figcaption>
+ </figure>
+</section>
+
+<section class="zrodla">
+ <h2>Skąd są materiały</h2>
+ <ul>
+  <li>Fotele, stolik, lampka, drabina, kosz, okulary, rośliny, naczynia, tekstury drewna, tynku i tkanin oraz widok za oknami: <a href="https://polyhaven.com/license">Poly Haven</a>, licencja CC0 (można używać także komercyjnie).</li>
+  <li>Sala, regały, stół, lada, lampy, siedziska, poduszki, plakaty, szyld i&nbsp;układ światła: własny projekt, zbudowany w&nbsp;Blenderze.</li>
+  <li>Książki: własne okładki i grzbiety. Książki są wymyślone, tak jak sama księgarnia; zbieżność tytułów i&nbsp;nazwisk jest przypadkowa.</li>
+  <li>Pisma: Young Serif i Instrument Sans, a na okładkach także Archivo Narrow, Bebas Neue, Bricolage Grotesque, DM Serif Display, Fraunces, Gloock, Josefin Sans, Playfair Display i Rubik; wszystkie na licencji <a href="fonty/OFL.txt">SIL Open Font License</a>.</li>
+ </ul>
+</section>
+</main>
+<footer>Projekt przykładowy z wymyśloną marką, nie realizacja dla klienta. <a href="../../index.html">Zobacz inne projekty</a></footer>
+<script src="spacer.js"></script>
+</body>
+</html>

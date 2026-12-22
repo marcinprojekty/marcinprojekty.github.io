@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#a7c6cc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4b52e'/%3E%3Cpath d='M16 4C20 11 24 15 24 20A8 8 0 0 1 8 20C8 15 12 11 16 4Z' fill='%231f546d'/%3E%3C/svg%3E">
+<title>Kap, plum, dzyń! Kartonówka dla dzieci 3–5 lat (projekt przykładowy)</title>
+<meta name="description" content="Podgląd kartonówki „Kap, plum, dzyń!”: okładka z grzbietem, 8 stron, 2 karty pracy i pliki PDF/X-4 do druku.">
+<meta property="og:title" content="Kap, plum, dzyń! Kartonówka dla dzieci 3–5 lat (projekt przykładowy)">
+<meta property="og:description" content="Podgląd kartonówki „Kap, plum, dzyń!”: okładka z grzbietem, 8 stron, 2 karty pracy i pliki PDF/X-4 do druku.">
+<meta property="og:image" content="https://marcinprojekty.github.io/probki/ksiazeczka-kap-plum/og.jpg">
+<link rel="preload" href="fonty/titan-one.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:"Titan One";src:url(fonty/titan-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Andika;font-weight:400;src:url(fonty/andika-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Andika;font-weight:700;src:url(fonty/andika-700.woff2) format("woff2");font-display:swap}
+:root{--niebo:#a7c6cc;--nam:#f4b52e;--namJ:#f9ca5b;--namD:#dd9620;--tusz:#1d2a3a;--noc:#17304a;--czer:#c4371f;--krem:#f8f0dd;--bok:clamp(16px,4vw,64px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
+body{margin:0;background:var(--noc);color:var(--tusz);font:400 19px/1.5 Andika,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,h3{font-family:"Titan One",sans-serif;font-weight:400;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,60px);line-height:1.04}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.przycisk{display:inline-block;border:0;background:var(--czer);color:#fff;font:400 22px/1 "Titan One",sans-serif;text-decoration:none;padding:19px 26px 20px;border-radius:6px;transition:transform .14s ease-out,background-color .14s}
+.przycisk:focus-visible{outline-color:var(--tusz)}
+.plik{display:inline-block;padding:9px 0;font-weight:700}
+
+/* deszcz: pierwszy ekran */
+.gora{position:relative;overflow:hidden;padding-inline:max(0px,(100% - 1560px)/2 - var(--bok));background:var(--niebo);display:grid;grid-template:auto auto 1fr/minmax(0,1fr)}
+.deszcz{position:absolute;inset:0;width:100%;height:100%}
+.pasek{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px var(--bok);font-size:17px;white-space:nowrap}
+.pasek a{text-decoration:none;line-height:44px}
+.slowa{position:relative;z-index:2;padding:14px var(--bok) 0}
+h1{font-size:clamp(46px,14vw,64px);line-height:.94}
+.podtytul{font-weight:700;font-size:clamp(20px,2vw,27px);line-height:1.25;margin-top:20px}
+.slowa .opis{max-width:32ch;margin-top:10px;text-wrap:balance}
+.slowa .przycisk{margin-top:20px}
+.scena{position:relative;display:grid;justify-items:center;align-items:end;--k:min(74vw,330px);margin-top:16px;padding:62px 0 38px}
+.namiot{position:absolute;bottom:0;left:50%;height:100%;aspect-ratio:2400/900;translate:-50% 0;max-width:none;overflow:visible}
+.ksiazka{position:relative;width:var(--k);perspective:3200px;display:block}
+.cien{position:absolute;left:-3%;bottom:-7.5%;width:106%;overflow:visible}
+.bryla{display:block;position:relative;aspect-ratio:1;transform-style:preserve-3d;transform:rotateY(-31deg);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.bryla img{width:100%;height:100%;border-radius:2px 0 0 2px}
+.bryla::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#0b1a2a2e,#0b1a2a00 1.6%,#0b1a2a00 3.6%,#0b1a2a38 4.4%,#ffffff2e 5.2%,#ffffff00 7%)}
+.bryla::after{content:"";position:absolute;left:100%;top:0;width:5.4%;height:100%;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#1f546d 0 17%,#122b3f 17% 19%,#f1e8d2 19% 34%,#9b8f74 34% 36%,#f1e8d2 36% 49%,#9b8f74 49% 51%,#f1e8d2 51% 65%,#9b8f74 65% 67%,#f1e8d2 67% 81%,#122b3f 81% 83%,#1f546d 83%)}
+
+/* w namiocie: szpigiel i karty */
+.namiotem{background:var(--nam);padding:44px var(--bok) 0}
+.srodek,.karty,.po>*{max-width:1560px;margin-inline:auto}
+.wstep{display:flex;align-items:center;gap:14px;margin-top:12px;max-width:52ch}
+.wstep svg{flex:none;width:74px;height:58px}
+.strony{display:grid;gap:44px;margin-top:34px}
+.strony a{display:block;background:var(--namD);box-shadow:0 0 0 1px #7a4a0052,0 2px 2px #5a390033,0 18px 26px -18px #5a3900b3;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.strony h3{font:700 17px/1.4 Andika,sans-serif;margin-top:12px}
+.strony .tekst{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:17px;line-height:1.45}
+.strony .okl .tekst{display:block}
+.strony .okl a{max-width:656px}
+.karty{display:grid;gap:30px;padding:76px 0 0}
+.karty .o p{max-width:44ch;margin-top:14px}
+.arkusze{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:14px;margin-bottom:-70px;position:relative;z-index:1}
+.arkusze a{display:block;background:#fff;box-shadow:0 2px 2px #5a390033,0 24px 34px -20px #3f2a0499;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.arkusze a:first-child{rotate:-1.4deg}.arkusze a:last-child{rotate:1deg;margin-top:26px}
+
+/* noc po deszczu: druk i materiały */
+.po{position:relative;background:var(--noc);color:var(--krem);padding:132px var(--bok) 40px}
+.po .brzeg{position:absolute;top:-1px;left:0;width:100%;max-width:none;height:34px}
+.druk{display:grid;gap:34px}
+.druk>div>p{max-width:46ch;margin-top:14px}
+.pliki{margin-top:22px;border-top:2px solid var(--krem)}
+.pliki li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;border-bottom:1px solid #f8f0dd59;padding:7px 0}
+.rozwarcie{align-self:center;container-type:inline-size}
+.arkusz{position:relative}.arkusz::after{content:"";position:absolute;inset:1.7% .85%;border:1.5px dashed #f8f0ddd9}
+.miary{display:grid;grid-template-columns:170fr 8fr 170fr;padding:8px .85% 0;font-size:16px;text-align:center;font-variant-numeric:tabular-nums}
+.miary span{white-space:nowrap;justify-self:center}
+.rozwarcie figcaption{font-size:16px;margin-top:6px;max-width:56ch}
+.nb{white-space:nowrap}
+.zczego{margin-top:84px!important;display:grid;gap:22px}
+.zczego h2{font-size:clamp(28px,3vw,40px)}
+.zczego a{display:inline-block;padding:8px 0;margin:-8px 0}
+.zczego ul{display:grid;gap:14px;max-width:64ch}
+footer{margin-top:64px!important;padding-top:20px;border-top:1px solid #f8f0dd59;font-size:17px}
+footer a{display:inline-block;padding:10px 0}
+
+/* układ planszowy tylko z JS; bez JS strony idą jedna pod drugą */
+.js .strony{grid-template-columns:1fr 1fr;gap:34px 14px}
+.js .strony li{grid-column:span 2}
+.js .strony .przod{display:none}
+.js .strony .tyl{display:grid;grid-template-columns:subgrid;align-items:start}
+.nota{margin:12px 0 0;font-size:16px}
+.js .strony .tyl h3{margin-top:0}.js .strony .tyl .tekst{font-size:16px}
+
+/* czytnik */
+#czytnik:not([open]){display:none}
+#czytnik{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#fff;background:var(--noc);overflow:hidden;transition:background-color .2s;
+ --s:min((100vw - 48px)/2,100dvh - 172px);display:grid;grid-template:"g g g" 60px "t t t" 1fr "p m n" 96px/auto 1fr auto;align-items:center}
+#czytnik::backdrop{background:none}
+#czytnik :focus-visible{outline-color:var(--namJ)}
+.gorny,.mini,.tekst-cz,.strzalka{transition:opacity .16s}
+@starting-style{#czytnik[open]{background-color:#17304a00}#czytnik[open] :is(.gorny,.mini,.tekst-cz,.strzalka){opacity:0}}
+#czytnik.znika{background-color:#17304a00}#czytnik.znika :is(.gorny,.mini,.tekst-cz,.strzalka){opacity:0}
+.gorny{grid-area:g;display:flex;align-items:center;gap:8px;padding:0 24px}
+.licznik{white-space:nowrap;font:400 20px/1 "Titan One",sans-serif;margin-right:auto}
+.gorny button{height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;background:none;padding:0 12px;border-radius:6px;font-size:17px}
+.gorny button[hidden]{display:none}
+.gorny button[aria-pressed=true]{background:#ffffff24}
+.gorny svg{width:24px;height:24px;flex:none}.gorny .sl{width:36px;height:26px}
+.tor{grid-area:t;align-self:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;outline:none!important}
+.tor::-webkit-scrollbar{display:none}
+.tor.leci{scroll-snap-type:none}
+.tor ol{position:relative;display:flex;height:100%;align-items:center}
+.tor li:first-child{touch-action:pan-right pan-y} /* przed okładką nic nie ma: bez tego telefon cofa całą stronę */
+.tor li{position:relative;flex:0 0 100%;display:grid;justify-items:center;scroll-snap-align:start;scroll-snap-stop:always}
+.ramka{position:relative;width:calc(2*var(--s));aspect-ratio:2;background:#26496a;box-shadow:0 26px 40px -22px #000a}
+.okl .ramka{width:var(--s);aspect-ratio:1}
+.ramka img{width:100%;height:100%}
+.ramka:not(.okl *)::after{content:"";position:absolute;inset:0 47%;background:linear-gradient(90deg,#0b1a2a00,#0b1a2a24 49%,#0b1a2a3d 50%,#ffffff1f 51%,#fff0)}
+.cel{display:none}
+.kolko{position:absolute;aspect-ratio:1;translate:-50% -50%;border:5px solid #fff;outline:3px solid var(--tusz);border-radius:50%;opacity:0;scale:1.7;transition:opacity .16s,scale .26s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.widac .kolko{opacity:1;scale:1}
+.tekst-cz{grid-area:x;display:none}
+.strzalka{width:112px;height:64px;border:0;border-radius:6px;background:var(--nam);color:var(--tusz);font:400 22px/1 "Titan One",sans-serif;transition:transform .14s ease-out,opacity .16s}
+.strzalka svg{display:block;width:34px;height:34px;margin:auto}
+.wstecz{grid-area:p;margin-left:24px;background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}
+.dalej{grid-area:n;margin-right:24px}
+.strzalka:disabled{opacity:.3;cursor:default}
+.mini{grid-area:m;display:flex;justify-content:center;gap:4px}
+.mini button{border:0;background:none;padding:6px;border-radius:4px;min-width:48px;height:60px;display:grid;place-items:center}
+.mini img{height:44px;width:auto;opacity:.62;transition:opacity .14s}
+.mini [aria-current=true]{box-shadow:inset 0 -4px var(--nam)}.mini [aria-current=true] img{opacity:1}
+
+@media(max-aspect-ratio:1/1){
+ #czytnik{--s:min(100vw,100dvh - 306px);grid-template:"g g" 56px "t t" auto "x x" 1fr "m m" 56px "p n" 84px/1fr 1fr}
+ .gorny{padding:0 6px 0 16px}
+ .tor{width:var(--s);height:var(--s);justify-self:center}
+ .tor ol{gap:16px;width:max-content}
+ .tor li{flex:none;scroll-snap-align:none}
+ .tor .okl{scroll-snap-align:start}
+ .cel{display:block;position:absolute;inset:0 50% 0 0;scroll-snap-align:start;scroll-snap-stop:always}.cel+.cel{inset:0 0 0 50%}
+ .ramka{box-shadow:none}
+ .tekst-cz{display:block;align-self:stretch;padding:16px 18px 4px;font-size:20px;line-height:1.42;overflow-y:auto;max-width:36em;justify-self:center;width:100%;text-wrap:pretty;touch-action:pan-y}
+ .mini{gap:2px;padding:0 10px}.mini button{padding:4px 2px;height:52px;flex:0 1 72px}.mini img{height:auto;max-height:34px;width:auto;max-width:100%}
+ .strzalka{width:auto;height:60px;justify-self:stretch}.wstecz{margin:0 6px 0 12px}.dalej{margin:0 12px 0 6px}
+}
+/* telefon poziomo: rozkładówka na całą wysokość, przyciski po bokach */
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+ #czytnik{--s:min((100vw - 136px)/2,100dvh - 12px);grid-template:"p t g" 60px "p t n" 1fr/64px 1fr 64px}
+ .tekst-cz,.mini,.gorny .slowo,.gorny .pelny{display:none}
+ .gorny{grid-area:1/1/-1/-1;align-self:stretch;position:relative;z-index:1;padding:0;pointer-events:none}
+ .gorny>*{position:absolute;pointer-events:auto}.gorny button{padding:0 4px;top:8px}.podp{left:10px}.zamknij{right:10px}
+ .licznik{left:0;bottom:14px;width:64px;font-size:13px;line-height:1.25;text-align:center;white-space:normal;pointer-events:none}
+ .strzalka{width:52px;height:min(180px,60dvh);margin:0;justify-self:center;font-size:16px}.dalej{grid-area:1/3/-1/4}
+}
+@media(max-aspect-ratio:1/1) and (max-height:830px){#czytnik .tekst-cz.dlugi{font-size:17px;line-height:1.32;padding:8px 18px 0}}
+@media(max-aspect-ratio:1/1) and (max-height:830px) and (min-aspect-ratio:1/2){.tekst-cz.dlugi .reszta{display:none}}
+@media(max-width:340px) and (max-height:600px){#czytnik .tekst-cz.dlugi{font-size:15.5px;line-height:1.26;padding-top:6px}}
+@media(max-aspect-ratio:1/1) and (max-height:700px){#czytnik .tekst-cz{font-size:17px;line-height:1.32;padding:8px 18px 0}.tekst-cz .reszta{display:none}}
+@media(max-width:820px) and (min-aspect-ratio:1/1) and (min-height:501px){.strzalka{width:64px}.wstecz{margin-left:12px}.dalej{margin-right:12px}.mini{min-width:0;padding:0 8px}.mini button{padding:6px 2px;min-width:0;flex:0 1 84px}.mini button:first-child,.mini button:last-child{flex-basis:46px}.mini img{height:auto;max-height:44px;max-width:100%}}
+@media(max-width:599px){.gorny .slowo,.pasek .dl{display:none}.pasek{font-size:clamp(14px,4.2vw,16px)}.licznik{font-size:18px}.gorny{gap:2px}}
+@media(hover:hover){
+ .pasek a:hover{text-decoration:underline}
+ .przycisk:hover{background:#a52a15}
+ .gora:has(.otworz:hover) .bryla{transform:rotateY(-20deg)}
+ .strony a:hover,.arkusze a:hover{transform:translateY(-5px)}
+ .gorny button:hover{background:#ffffff1a}.mini button:hover img{opacity:1}
+}
+.przycisk:active,.strzalka:active:not(:disabled){transform:scale(.97)}
+
+@media(min-width:700px) and (max-width:999px){
+ .js .strony{gap:40px 20px}.arkusze{gap:30px}
+ .scena{--k:min(56vw,430px)}h1{font-size:84px}.slowa .opis{max-width:44ch}
+}
+@media(min-width:1000px){
+ .gora{height:max(600px,min(100svh,1000px));grid-template:auto 1fr/minmax(400px,5fr) 7fr}
+ .pasek{grid-area:1/1/2/-1;padding-block:14px}
+ .slowa{grid-area:2/1;align-self:center;padding:0 0 13vh var(--bok)}
+ h1{font-size:clamp(68px,7.1vw,118px)}
+ .slowa .opis{margin-top:16px}.slowa .przycisk{margin-top:30px;font-size:26px;padding:23px 32px 25px}
+ .scena{--k:min(66svh,660px,42vw);margin:0;padding:0 0 5.5vh;grid-area:1/2/-1/3}
+ .namiot{height:max(100%,38vw)}
+ .namiotem{padding-top:64px}
+ /* rozkładówka = 2 szerokości okładki, więc wszystkie obrazki w rzędzie mają tę samą wysokość */
+ .js .strony{--g:clamp(18px,2vw,34px);--u:calc((100% - 2*var(--g))/5 - .1px);display:flex;flex-wrap:wrap;gap:56px var(--g);margin-top:44px}
+ .js .strony li{width:calc(2*var(--u))}.js .strony .okl{display:block;width:var(--u)}
+ .js .strony .tyl h3{margin-top:12px}
+ .karty{grid-template-columns:4fr 8fr;gap:clamp(40px,6vw,110px);padding-top:120px}
+ .karty .o{position:sticky;top:60px;align-self:start}
+ .arkusze{gap:clamp(20px,2.4vw,40px);margin-bottom:-110px}
+ .po{padding-top:200px}
+ .druk{grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,110px)}
+ .zczego{grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,110px);margin-top:110px!important}
+}
+@media(max-height:500px) and (min-width:600px) and (max-width:999px){
+ .gora{min-height:100svh;grid-template:auto 1fr/minmax(0,1fr) minmax(0,1fr)}
+ .pasek{grid-area:1/1/2/-1}
+ .slowa{grid-area:2/1;align-self:center;padding:0 0 20px var(--bok)}
+ h1{font-size:clamp(38px,6.4vw,54px)}.podtytul{font-size:19px;margin-top:12px}.slowa .opis{font-size:17px;line-height:1.4}.slowa .przycisk{margin-top:14px}
+ .scena{--k:min(66svh,40vw);grid-area:1/2/-1/3;margin:0;padding:0 0 7svh}.namiot{height:88%}
+}
+@media(max-height:360px) and (min-width:600px) and (max-width:999px){.namiot{height:79%}.slowa{padding-bottom:10px}h1{font-size:38px}.podtytul{margin-top:8px;font-size:18px}.slowa .opis{margin-top:4px;font-size:16px}.slowa .przycisk{margin-top:10px;padding:10px 20px 12px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="slimak" viewBox="-42 -56 96 58"><path d="M-34,0C-40,-4-38,-12-28,-12C-10,-10 8,-10 22,-14C26,-22 27,-30 34,-32C42,-33 45,-25 42,-18C39,-8 34,0 22,0Z" fill="#f0d5ab"/><path d="M36,-30L33,-43M41,-29L46,-41" stroke="#f0d5ab" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="-44" r="3" fill="#1d2a3a"/><circle cx="46.500" cy="-42" r="3" fill="#1d2a3a"/><path d="M-26,-10C-36,-34-20,-52 0,-50C20,-48 26,-26 14,-11Q-6,-7-26,-10Z" fill="#d8412b"/><path d="M-2,-12C-22,-12-24,-38-4,-40C10,-40 12,-22 0,-21C-9,-21-9,-31-2,-31" fill="none" stroke="#f8f0dd" stroke-width="3.400" stroke-linecap="round"/></symbol>
+ <filter id="brzeg" x="0" y="-2%" width="100%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+
+<header class="gora">
+ <svg class="deszcz" aria-hidden="true"><defs><pattern id="krople" width="260" height="230" patternUnits="userSpaceOnUse"><path d="M36,18l-9,34M121,70l-6,24M203,8l-11,42M77,128l-10,38M168,140l-7,28M239,112l-9,34M14,186l-6,24M131,196l-7,27" stroke="#e4f0f2" stroke-width="4" stroke-linecap="round" opacity=".5"/></pattern></defs><rect width="100%" height="100%" fill="url(#krople)"/></svg>
+ <nav class="pasek"><a href="../../">← Marcin – <span class="dl">wszystkie </span>projekty</a><span>Projekt przykładowy</span></nav>
+ <div class="slowa">
+  <h1>Kap, plum, dzyń!</h1>
+  <p class="podtytul">Deszczowy koncert wydry Bronki</p>
+  <p class="opis">Kartonówka dla dzieci <span style="white-space:nowrap">3–5 lat</span>. Okładka z&nbsp;grzbietem, 8&nbsp;stron i&nbsp;2&nbsp;karty pracy.</p>
+  <a class="przycisk otworz" href="#srodek">Otwórz książeczkę</a>
+ </div>
+ <div class="scena">
+  <svg class="namiot" viewBox="0 0 2400 900" aria-hidden="true">
+   <defs>
+    <filter id="ziarno" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="46" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -.3" result="a"/><feComposite in="b" in2="a" operator="arithmetic" k2="1" k3="1" k4="-1" result="m"/><feComponentTransfer in="m" result="m2"><feFuncA type="linear" slope="7"/></feComponentTransfer><feComponentTransfer in="b" result="k"><feFuncA type="linear" slope="400"/></feComponentTransfer><feComposite in="k" in2="m2" operator="in"/></filter>
+    <clipPath id="plotno"><path d="M1200,34C1120,250 960,540 700,690C540,775 300,792 -20,792L-20,920L2420,920L2420,792C2100,792 1860,775 1700,690C1440,540 1280,250 1200,34Z"/></clipPath>
+   </defs>
+   <g filter="url(#brzeg)">
+    <path d="M1200,40L1186,4M1200,40L1213,2" stroke="#603a26" stroke-width="10" stroke-linecap="round"/>
+    <path d="M1200,34C1120,250 960,540 700,690C540,775 300,792 -20,792L-20,920L2420,920L2420,792C2100,792 1860,775 1700,690C1440,540 1280,250 1200,34Z" fill="#f4b52e"/>
+    <g clip-path="url(#plotno)">
+     <path d="M1200,34C1182,250 1147,540 1090,846C1050,891 998,912 914,960L368,960C611,879 765,837 880,762C1046,540 1149,250 1200,34ZM1200,34C1218,250 1253,540 1310,846C1350,891 1402,912 1486,960L2032,960C1789,879 1635,837 1520,762C1354,540 1251,250 1200,34Z" fill="#f9ca5b"/>
+     <path d="M1200,34C1182,250 1147,540 1090,846C1050,891 998,912 914,960M1200,34C1149,250 1046,540 880,762C765,837 611,879 368,960M1200,34C1218,250 1253,540 1310,846C1350,891 1402,912 1486,960M1200,34C1251,250 1354,540 1520,762C1635,837 1789,879 2032,960" fill="none" stroke="#dd9620" stroke-width="4" stroke-dasharray="20 12"/>
+     <ellipse cx="640" cy="800" rx="330" ry="60" transform="rotate(-20 640 800)" fill="#dd9620" filter="url(#ziarno)" opacity=".8"/>
+     <ellipse cx="1760" cy="800" rx="330" ry="60" transform="rotate(20 1760 800)" fill="#dd9620" filter="url(#ziarno)" opacity=".8"/>
+     <ellipse cx="1200" cy="955" rx="1600" ry="130" fill="#f4b52e" filter="url(#ziarno)"/>
+    </g>
+   </g>
+   <path d="M-1500,794H4V920H-1500ZM2396,794H3900V920H2396Z" fill="#f4b52e"/>
+  </svg>
+  <a class="ksiazka otworz" href="#srodek" tabindex="-1" aria-hidden="true"><svg class="cien" viewBox="0 0 600 90"><defs><filter id="ziarno2" x="-20%" y="-100%" width="140%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -.3" result="a"/><feComposite in="b" in2="a" operator="arithmetic" k2="1" k3="1" k4="-1" result="m"/><feComponentTransfer in="m" result="m2"><feFuncA type="linear" slope="7"/></feComponentTransfer><feFlood flood-color="#a3650c"/><feComposite operator="in" in2="m2"/></filter></defs><path d="M20,30L560,58L575,64L300,74L-10,50Z" fill="#7d4c08" filter="url(#ziarno2)"/></svg><span class="bryla"><img src="okladka.webp" width="1200" height="1200" alt="" fetchpriority="high"></span></a>
+ </div>
+</header>
+
+<main class="namiotem">
+ <section class="srodek" id="srodek">
+  <h2>Osiem stron i&nbsp;dziurka w&nbsp;namiocie</h2>
+  <div class="wstep"><svg aria-hidden="true"><use href="#slimak"/></svg><p>Na&nbsp;każdej rozkładówce jest ślimak. Wybierz stronę, żeby ją powiększyć i&nbsp;poszukać.</p></div>
+  <!-- data-slimak="x y": środek ślimaka w procentach obrazka, z tego bierze się kółko w czytniku -->
+  <ol class="strony">
+   <li class="okl przod">
+    <a href="okladka.webp"><img src="okladka.webp" width="1200" height="1200" loading="lazy" alt="Okładka: Bronka z garnkiem na głowie i dwiema drewnianymi łyżkami, w deszczu"></a>
+    <h3>Okładka</h3>
+    <div class="tekst"><p>Kap, plum, dzyń! Deszczowy koncert wydry Bronki</p></div>
+   </li>
+   <li data-slimak="6.4 76.3">
+    <a href="r1.webp"><img src="r1.webp" width="2400" height="1200" loading="lazy" alt="Strony 1 i 2: żółty namiot nad rzeką w deszczu, a obok zbliżenie dziurki w płótnie i pierwszej kropli"></a>
+    <h3>Strony 1–2</h3>
+    <div class="tekst"><p>Padało od śniadania. Na&nbsp;rzekę, na&nbsp;szuwary i&nbsp;na namiot wydry Bronki.</p><p>A&nbsp;w&nbsp;namiocie była dziurka. Malutka. W&nbsp;sam raz na jedną kroplę.</p></div>
+   </li>
+   <li data-slimak="9.9 91.1">
+    <a href="r2.webp"><img src="r2.webp" width="2400" height="1200" loading="lazy" alt="Strony 3 i 4: wielkie KAP! i zdziwiona Bronka z kroplą na nosie"></a>
+    <h3>Strony 3–4</h3>
+    <div class="tekst"><p>KAP! Kropla wylądowała Bronce na nosie.</p><p>–&#8288;&nbsp;Oho&nbsp;– powiedziała Bronka. –&#8288;&nbsp;Mam gościa.</p></div>
+   </li>
+   <li data-slimak="43 91.2">
+    <a href="r3.webp"><img src="r3.webp" width="2400" height="1200" loading="lazy" alt="Strony 5 i 6: krople wpadają do garnka, kubka i czerwonego kalosza, Bronka patrzy na kalosz"></a>
+    <h3>Strony 5–6</h3>
+    <div class="tekst"><p>Potem zrobiły się następne dziurki. Bronka podstawiła garnek. PLUM! Podstawiła kubek. DZYŃ!</p><p>Podstawiła kalosz. CHLUP! Kalosz był zdziwiony najbardziej.</p></div>
+   </li>
+   <li data-slimak="68.8 88.2">
+    <a href="r4.webp"><img src="r4.webp" width="2400" height="1200" loading="lazy" alt="Strony 7 i 8: Bronka dyryguje łyżkami na odwróconym wiadrze, a potem siedzi nocą przed namiotem pod księżycem"></a>
+    <h3>Strony 7–8</h3>
+    <div class="tekst"><p>Bronka chwyciła dwie łyżki i&nbsp;dała znak. –&#8288;&nbsp;Trzy, <span class="nb">czte-ry!</span> Zagrał cały namiot. KAP! PLUM! DZYŃ! CHLUP!</p><p>Kiedy przestało padać, Bronka wyszła przed namiot, spojrzała w&nbsp;niebo i&nbsp;poprosiła: –&#8288;&nbsp;Bis!</p></div>
+   </li>
+   <li class="okl tyl" data-slimak="88.8 90.6">
+    <a href="tyl.webp"><img src="tyl.webp" width="1200" height="1200" loading="lazy" alt="Tył okładki: garnek, kubek i kalosz w deszczu"></a>
+    <div><h3>Tył okładki</h3>
+    <div class="tekst"><p>Pada. W&nbsp;namiocie jest dziurka, a&nbsp;wydra Bronka ma garnek, kubek i&nbsp;jeden kalosz. To&nbsp;wystarczy na&nbsp;koncert. <span class="reszta">Do&nbsp;czytania na&nbsp;głos: każda kropla brzmi inaczej. </span>Na&nbsp;każdej rozkładówce jest ślimak. Znajdziesz go?</p></div><p class="nota">Projekt przykładowy. Książka nie ukazała się drukiem.</p></div>
+   </li>
+  </ol>
+ </section>
+
+ <section class="karty">
+  <div class="o">
+   <h2>Dwie karty pracy</h2>
+   <p>„Którędy kapie?” to rysowanie po&nbsp;śladzie, od&nbsp;linii prostej do&nbsp;pętli. W&nbsp;„Dokończ rytm” dziecko dorysowuje, co będzie dalej.</p>
+   <p>Format A4, sam czarny, do&nbsp;zwykłej drukarki.</p>
+   <p><a class="plik" href="karty-pracy.pdf" download>Pobierz obie karty (PDF,&nbsp;0,3&nbsp;MB)</a></p>
+  </div>
+  <div class="arkusze">
+   <a href="karty-pracy.pdf#page=1"><img src="kp1.webp" width="1240" height="1754" loading="lazy" alt="Karta 1, „Którędy kapie?”: cztery ślady od kropli do garnka, kubka, kalosza i wiadra"></a>
+   <a href="karty-pracy.pdf#page=2"><img src="kp2.webp" width="1240" height="1754" loading="lazy" alt="Karta 2, „Dokończ rytm”: trzy rzędy obrazków z pustymi polami i Bronka do pokolorowania"></a>
+  </div>
+ </section>
+</main>
+
+<div class="po">
+ <svg class="brzeg" viewBox="0 0 2400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M-20,-20H2420V14Q2000,30 1500,16T600,20T-20,14Z" fill="#f4b52e" filter="url(#brzeg)"/></svg>
+ <section class="druk">
+  <div>
+   <h2>Pliki do druku</h2>
+   <p>Strona <span class="nb">170 × 170 mm</span>, spad 3&nbsp;mm, CMYK FOGRA39, <span class="nb">PDF/X-4</span>.</p>
+   <ul class="pliki">
+    <li><span>Środek: 4&nbsp;rozkładówki <span class="nb">340 × 170 mm</span></span><a class="plik" href="kap-plum-dzyn-srodek.pdf" download>Pobierz środek (PDF,&nbsp;8,9&nbsp;MB)</a></li>
+    <li><span>Okładka: <span class="nb">348 × 170 mm</span> z&nbsp;grzbietem</span><a class="plik" href="kap-plum-dzyn-okladka.pdf" download>Pobierz okładkę (PDF,&nbsp;2,5&nbsp;MB)</a></li>
+   </ul>
+  </div>
+  <figure class="rozwarcie">
+   <div class="arkusz"><img src="okladka-spad.webp" width="1770" height="880" loading="lazy" alt="Rozłożona okładka ze spadem: tył z garnkiem, kubkiem i kaloszem, grzbiet z tytułem i przód z Bronką"></div>
+   <div class="miary" aria-hidden="true"><span>tył 170 mm</span><span>8</span><span>przód 170 mm</span></div>
+   <figcaption>Linia przerywana pokazuje cięcie, za nią jest 3&nbsp;mm spadu. Grzbiet 8&nbsp;mm jest założeniem, ostateczną grubość podaje drukarnia.</figcaption>
+  </figure>
+ </section>
+
+ <section class="zczego">
+  <h2>Z&nbsp;czego powstała</h2>
+  <ul>
+   <li><b>Tekst, postać i&nbsp;ilustracje</b> powstały do&nbsp;tego projektu, bez gotowych grafik. Rysunki są zapisane w&nbsp;kodzie jako ścieżki SVG, a&nbsp;Bronka ma jeden model, dlatego wygląda tak samo na każdej stronie.</li>
+   <li><b>W&nbsp;plikach do druku</b> ilustracje są obrazem CMYK 350&nbsp;dpi, a&nbsp;tekst i&nbsp;karty pracy zostają wektorowe.</li>
+   <li><b>Fonty:</b> Titan One w&nbsp;tytule, nagłówkach, okrzykach i&nbsp;dźwiękach kropli, Andika w&nbsp;tekście do czytania. Oba na licencji OFL (<a href="fonty/TitanOne-OFL.txt">Titan One</a>, <span class="nb"><a href="fonty/Andika-OFL.txt">Andika</a>).</span></li>
+   <li><b>Kolor:</b> profil FOGRA39 z&nbsp;projektu colord (CC0).</li>
+  </ul>
+ </section>
+ <footer>Projekt przykładowy. Książka nie ukazała się drukiem.<br><a href="../../">Wszystkie projekty: marcinprojekty.github.io</a></footer>
+</div>
+
+<template id="wzor">
+<dialog id="czytnik" aria-label="Podgląd książeczki „Kap, plum, dzyń!”">
+ <div class="gorny">
+  <p class="licznik" aria-live="polite"></p>
+  <button type="button" class="podp" aria-pressed="false" aria-label="Pokaż ślimaka"><svg class="sl" aria-hidden="true"><use href="#slimak"/></svg><span class="slowo">Pokaż ślimaka</span></button>
+  <button type="button" class="pelny" aria-label="Pełny ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" aria-hidden="true"><path d="M3,9V3h6M15,3h6v6M21,15v6h-6M9,21H3v-6"/></svg></button>
+  <button type="button" class="zamknij" aria-label="Zamknij"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4,4L20,20M20,4L4,20"/></svg></button>
+ </div>
+ <div class="tor" tabindex="-1" role="group" aria-label="Strony książeczki" autofocus><ol></ol></div>
+ <p class="tekst-cz"></p>
+ <button type="button" class="strzalka wstecz" aria-label="Poprzednia strona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20,12H4M11,5L4,12L11,19"/></svg></button>
+ <div class="mini" role="group" aria-label="Wybierz stronę"></div>
+ <button type="button" class="strzalka dalej"></button>
+</dialog>
+</template>
+
+<script>
+document.body.append(document.getElementById('wzor').content);
+const $=s=>document.querySelector(s),cz=$('#czytnik'),tor=$('.tor'),ol=$('.tor ol'),okladka=$('.bryla');
+const jedna=matchMedia('(max-aspect-ratio:1/1)'),spokoj=matchMedia('(prefers-reduced-motion:reduce)');
+const STRZALKA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4,12H20M13,5L20,12L13,19"/></svg>';
+const plan=[...document.querySelectorAll('.strony>li')],strony=[];
+let i=0,ruch,lot,zrodlo,szer=0,byla=0; // byla: ostatnia strona w pionie, żeby obrót tam i z powrotem jej nie gubił
+
+plan.forEach((p,n)=>{
+ const okl=p.classList.contains('okl'),img=p.querySelector('img'),li=document.createElement('li'),m=document.createElement('button');
+ li.className=okl?'okl':'';
+ li.innerHTML='<div class="ramka"></div>'+(okl?'':'<b class="cel"></b><b class="cel"></b>');
+ li.firstChild.append(img.cloneNode());
+ if(p.dataset.slimak){const[x,y]=p.dataset.slimak.split(' ');li.firstChild.insertAdjacentHTML('beforeend',`<i class="kolko" style="left:${x}%;top:${y}%;width:${okl?17:8.5}%"></i>`)}
+ ol.append(li);
+ const nazwa=p.querySelector('h3').textContent,start=strony.length;
+ [...p.querySelectorAll('.tekst p')].forEach((t,pol)=>strony.push({li,n,pol,okl,nazwa:okl?nazwa:`Strona ${2*n-1+pol} z 8`,razem:nazwa,tekst:t.innerHTML}));
+ m.type='button';m.setAttribute('aria-label',nazwa);m.innerHTML=`<img src="${img.getAttribute('src')}" width="${okl?44:88}" height="44" loading="lazy" alt="">`;
+ m.onclick=()=>idz(start);$('.mini').append(m);
+ const a=p.querySelector('a');
+ a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();otworz(start,a)});
+});
+document.querySelectorAll('.otworz').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();otworz(1,okladka)}));
+
+addEventListener('load',()=>{new Image().src='r1.webp'}); // pierwsza rozkładówka gotowa, zanim ktoś otworzy
+
+const stoi=k=>jedna.matches||!strony[k].pol; // na szerokim ekranie zatrzymujemy się tylko na całych rozkładówkach
+const gdzie=k=>strony[k].li.offsetLeft+(jedna.matches?strony[k].pol*strony[k].li.offsetWidth/2:0);
+function pokaz(k){
+ i=k;if(jedna.matches)byla=k;const s=strony[k],koniec=s.n===plan.length-1;
+ $('.licznik').textContent=jedna.matches?s.nazwa:s.razem;
+ $('.tekst-cz').innerHTML=s.tekst;$('.tekst-cz').classList.toggle('dlugi',s.okl);$('.tekst-cz').scrollTop=0;
+ $('.wstecz').disabled=k===0;
+ const d=$('.dalej');d.innerHTML=koniec?'Bis!':STRZALKA;d.setAttribute('aria-label',koniec?'Bis! Czytaj od początku':'Następna strona');
+ [...$('.mini').children].forEach((m,n)=>m.setAttribute('aria-current',n===s.n));
+ $('.podp').hidden=!s.li.querySelector('.kolko');podpowiedz(false);
+ const f=document.activeElement;if(cz.open&&(!cz.contains(f)||f.disabled||f.hidden))tor.focus({preventScroll:true}); // wygaszony przycisk zabrałby strzałki klawiatury
+}
+function idz(k,plynnie=true){
+ const przed=ol.getBoundingClientRect().left,w=tor.clientWidth;
+ ruch?.cancel();tor.classList.add('leci');
+ tor.scrollTo({left:gdzie(k),behavior:'instant'});pokaz(k);
+ const dx=Math.max(-w,Math.min(w,przed-ol.getBoundingClientRect().left));
+ if(!plynnie||spokoj.matches||!dx)return tor.classList.remove('leci');
+ ruch=ol.animate([{transform:`translateX(${dx}px)`},{transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'});
+ ruch.onfinish=()=>tor.classList.remove('leci');
+}
+function krok(o){
+ if(o>0&&strony[i].n===plan.length-1)return idz(0);
+ let k=i+o;while(strony[k]&&!stoi(k))k+=o;if(strony[k])idz(k);
+}
+function podpowiedz(tak){
+ if(tak&&jedna.matches&&!strony[i].okl){const s=strony[i],pol=+(parseFloat(s.li.querySelector('.kolko').style.left)>50);if(pol!==s.pol)idz(i+pol-s.pol)}
+ $('.podp').setAttribute('aria-pressed',tak);ol.classList.toggle('widac',tak);
+}
+tor.addEventListener('scroll',()=>{
+ if(ruch?.playState==='running'||tor.clientWidth!==szer)return; // po obrocie ekranu najpierw wracamy na swoją stronę
+ let b=i;strony.forEach((_,k)=>{if(stoi(k)&&Math.abs(gdzie(k)-tor.scrollLeft)<Math.abs(gdzie(b)-tor.scrollLeft)-1)b=k});
+ if(b!==i)pokaz(b);
+},{passive:true});
+new ResizeObserver(()=>{szer=tor.clientWidth;if(cz.open)idz(!stoi(i)?i-1:jedna.matches&&strony[byla].n===strony[i].n?byla:i,false)}).observe(tor);
+
+// lot z miejsca okładki albo miniatury; rozkładówka rozchyla się w lewo od okładki
+function klatka(){
+ const a=zrodlo.getBoundingClientRect(),t=tor.getBoundingClientRect(),f=jedna.matches?t:strony[i].li.firstChild.getBoundingClientRect(),m=a.height/f.height;
+ const pol=f.width>f.height*1.5&&a.width<a.height*1.5?f.width/2:0,x=f.left-t.left+pol,wbok=jedna.matches&&a.width>a.height*1.5?strony[i].pol*a.width/2:0;
+ return{transformOrigin:'0 0',transform:`translate(${a.left+wbok-t.left-m*x}px,${a.top-t.top-m*(f.top-t.top)}px) scale(${m})`,clipPath:`inset(0 ${t.right-f.right}px 0 ${x}px)`};
+}
+const CALE={transformOrigin:'0 0',transform:'none',clipPath:'inset(0 0 0 0)'};
+function otworz(k,skad){
+ zrodlo=skad;ol.querySelectorAll('img').forEach(x=>x.loading='eager');cz.classList.remove('znika');cz.showModal();idz(k,false);
+ if(!spokoj.matches)lot=tor.animate([klatka(),CALE],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
+}
+function zamknij(){
+ if(cz.classList.contains('znika'))return;
+ const wroc=()=>{cz.close();(zrodlo===okladka?$('.przycisk'):zrodlo).focus({preventScroll:true})}; // fokus na stronę, na której skończono
+ const leci=lot?.playState==='running';
+ if(!leci&&zrodlo!==okladka){zrodlo=plan[strony[i].n].querySelector('a');if(!zrodlo.offsetWidth)zrodlo=okladka;zrodlo.scrollIntoView({block:'nearest',behavior:'instant'})}
+ if(spokoj.matches)return wroc();
+ if(leci)lot.reverse(); // przerwane otwieranie wraca z miejsca, w którym było
+ else{
+  lot=tor.animate([CALE,klatka()],{duration:200,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+ }
+ cz.classList.add('znika');lot.onfinish=()=>{wroc();lot.cancel()};
+}
+cz.addEventListener('cancel',e=>{e.preventDefault();zamknij()});
+cz.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const co={ArrowRight:()=>krok(1),PageDown:()=>krok(1),ArrowLeft:()=>krok(-1),PageUp:()=>krok(-1),Home:()=>idz(0),End:()=>idz(strony.length-1)}[e.key];
+ if(co){e.preventDefault();co()}
+});
+$('.dalej').onclick=()=>krok(1);$('.wstecz').onclick=()=>krok(-1);$('.zamknij').onclick=zamknij;
+// machnięcie po tekście pod obrazkiem też przewraca stronę
+let dotyk;const pod=$('.tekst-cz');
+pod.addEventListener('touchstart',e=>dotyk=e.touches[0],{passive:true});
+pod.addEventListener('touchend',e=>{const k=e.changedTouches[0],dx=k.clientX-dotyk.clientX;if(Math.abs(dx)>40&&Math.abs(dx)>2*Math.abs(k.clientY-dotyk.clientY)&&!(dx<0&&strony[i].n===plan.length-1))krok(dx<0?1:-1)});
+$('.podp').onclick=()=>podpowiedz($('.podp').getAttribute('aria-pressed')!=='true');
+// pełny ekran dotyczy całej strony, bo <dialog> sam nie może być pełnoekranowy
+if(document.fullscreenEnabled)$('.pelny').onclick=async()=>{
+ if(document.fullscreenElement)return document.exitFullscreen();
+ try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch{} // poza Androidem obrotu nie da się wymusić
+};else $('.pelny').remove();
+cz.addEventListener('close',()=>document.fullscreenElement&&document.exitFullscreen());
+</script>
+</body>
+</html>
