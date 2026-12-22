@@ -571,7 +571,7 @@ const ramp = (d, f) => { const t = Math.max(0, 1 - d / f); return t * t * (3 - 2
 function softCopy(im, f, [l, r, t, b]) {
   const key = [l, r, t, b].join(), old = soft.get(im); if (old && old.key === key) return old;
   const x = small(MW, MH), tiny = small(16, 10), mask = small(MW, MH), px = mask.createImageData(MW, MH);
-  x.drawImage(im, 0, 0, MW, MH); tiny.drawImage(x.canvas, 0, 0, 16, 10); x.drawImage(tiny.canvas, 0, 0, MW, MH);
+  x.drawImage(im.tiny || im, 0, 0, MW, MH); tiny.drawImage(x.canvas, 0, 0, 16, 10); x.drawImage(tiny.canvas, 0, 0, MW, MH);
   const top = Math.round(f.t * MH); if (t) x.drawImage(x.canvas, 0, top, MW, 1, 0, 0, MW, top); // ściana ciągnie się w górę bez ciemnego brzegu zdjęcia
   const full = small(MW, MH); full.drawImage(x.canvas, 0, 0); // bez maski: na pola poza zdjęciem
   for (let i = 0; i < MW * MH; i++) {
@@ -611,7 +611,9 @@ class Seq {
   load(i) {
     if (this.imgs[i]) return this.imgs[i].p;
     const rec = { im: null, ok: false };
-    rec.p = getImg(this.src(i)).then(im => { if (!im) return; rec.im = im; rec.ok = true; if (Math.abs(i - this.cur) < 4 || this.drawn < 0) this.draw(this.cur, true); }).catch(() => {});
+    rec.p = getImg(this.src(i)).then(async im => {
+      if (!im) return; im.tiny = await createImageBitmap(im, { resizeWidth: MW, resizeHeight: MH, resizeQuality: 'medium' }).catch(() => null); // mała kopia na rozmyte tło: bez rozkodowywania całego zdjęcia przy przewijaniu
+      rec.im = im; rec.ok = true; if (Math.abs(i - this.cur) < 4 || this.drawn < 0) this.draw(this.cur, true); }).catch(() => {});
     this.imgs[i] = rec; return rec.p;
   }
   loadAll() {
@@ -820,8 +822,8 @@ function files(s, a) {
   const i = '-' + id2(a), sat = s.fin === 'satyna', carbon = PARTS.some(p => p.sec && s[p.id] === 'karbon' && (!['stripes', 'side', 'num'].includes(p.id) || s[p.id + 'V']));
   return [sat ? 'SB' : 'B', { polysk: 'W', metalik: 'MT', satyna: 'SW' }[s.fin], carbon && 'K', 'maska', s.design, ...ORDER.map(p => s[p + 'V'])].map(n => n && META[n + i] ? n + i : null);
 }
-const glc = document.createElement('canvas'); let G = null;
-function glInit() {
+const glc = document.createElement('canvas'); let G = null, glp = null;
+async function glInit() {
   const gl = glc.getContext('webgl2', { alpha: false, antialias: false, depth: false }); if (!gl || gl.isContextLost()) return null;
   const P = ORDER.map((_, i) => i), NT = 5 + P.length;
   const fs = `#version 300 es
@@ -853,8 +855,10 @@ void main() {
   o_ = vec4(${(10 / 255).toFixed(5)} + g * (1. - .3 * t * t * (3. - 2. * t)) * ${(245 / 255).toFixed(5)} + n / 255., 1);
 }`;
   const pr = gl.createProgram();
-  for (const [t, src] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0,1);}'], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); }
-  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  for (const [t, src] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0,1);}'], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s); }
+  gl.linkProgram(pr); const par = gl.getExtension('KHR_parallel_shader_compile'); // kompilacja w tle, bez zacięcia strony
+  while (par && !gl.isContextLost() && !gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) await new Promise(requestAnimationFrame);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { if (!gl.isContextLost()) console.error(gl.getProgramInfoLog(pr)); return null; }
   gl.useProgram(pr); const U = n => gl.getUniformLocation(pr, n), tex = [];
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
   for (let i = 0; i <= NT; i++) {
@@ -869,13 +873,16 @@ void main() {
 }
 glc.addEventListener('webglcontextlost', e => { e.preventDefault(); G = null; });
 glc.addEventListener('webglcontextrestored', () => { G = null; again(); });
-function paintGL(s, names, bmps, W, H) {
+// Składanie jednego ujęcia to ok. 20 ms kopiowania zdjęć na kartę. W tle robimy to porcjami po kilka ms na klatkę ekranu, żeby nic nie przycinało.
+async function paintGL(s, names, bmps, W, H, calm) {
   const { gl, U, tex, NT } = G, box = new Int32Array(NT * 4);
   if (glc.width !== W || glc.height !== H) { glc.width = W; glc.height = H; } gl.viewport(0, 0, W, H);
-  names.forEach((n, i) => {
-    if (!n) return; box.set(META[n], i * 4); if (tex[i].n === n) return;
-    gl.activeTexture(gl.TEXTURE0 + i); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, bmps[i]); tex[i].n = n;
-  });
+  let t0 = performance.now();
+  for (const [i, n] of names.entries()) {
+    if (!n) continue; box.set(META[n], i * 4); if (tex[i].n === n) continue;
+    if (calm() && performance.now() - t0 > 5) { await new Promise(requestAnimationFrame); t0 = performance.now(); }
+    gl.activeTexture(gl.TEXTURE0 + i); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, bmps[i]); tex[i].n = n;
+  }
   const off = [-1, 0, 0, 0], v = id => s[id + 'V'] ? col(s[id], s) : off, lum = h => { const [r, g, b] = rgb(h); return .2 * r + .7 * g + .1 * b; };
   gl.uniform4iv(U('b'), box); gl.uniform2f(U('size'), W, H);
   gl.uniform4fv(U('c'), [col('body', s), ...['hood', 'roof', 'engine', 'mir', 'intake', 'lip', 'sills', 'diff'].map(i => col(s[i], s)), v('stripes'), v('side'), v('num'), s.numV ? col(lum(s.num) > .3 ? '#111112' : '#f0eee8', s) : off].flat());
@@ -912,17 +919,23 @@ function fit(W, H, { cx, z, wy, fy, byW, cover }) {
 // Gotowe ujęcia: złożone raz, w wielkości, w jakiej auto stoi na ekranie. Przy obracaniu zostaje jeden obrazek na klatkę.
 const frames = new Map(); let sk = '';
 const fkey = (a, s) => (s ? JSON.stringify(s) : sk) + a;
-const frame = (s, a, w) => compute(s, a, w).catch(() => null); // błąd jednego ujęcia nie może zatrzymać podglądu
-async function compute(s, a, w) {
+let line = Promise.resolve(), urgent = 0; // jedno płótno WebGL: ujęcia składamy po kolei, a to, na które ktoś czeka, bez przerw
+const frame = (s, a, w, bg) => { if (!bg) urgent++; return compute(s, a, w, bg).catch(() => null).finally(() => { if (!bg) urgent--; }); }; // błąd jednego ujęcia nie może zatrzymać podglądu
+async function compute(s, a, w, bg) {
   s = { ...s }; const key = fkey(a, s), old = frames.get(key); if (old && old.width >= w) return old;
   if (!await kmeta()) return null;
   const ns = files(s, a); if (!ns[0]) return null;
   const blobs = await Promise.all(ns.map(n => n && kload(n))); if (ns.some((n, i) => n && !blobs[i])) return null;
-  if (!G && !(G = glInit())) return null;
+  if (!G && !(G = await (glp ||= glInit().finally(() => { glp = null; })))) return null;
   const bmps = await Promise.all(blobs.map((b, i) => b && createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }))); // dekodowanie poza głównym wątkiem
   if (!G) return null;
-  const big = a === 'k', W = big ? 2160 : K.w, H = big ? 1350 : K.h; paintGL(s, ns, bmps, W, H); bmps.forEach(b => b?.close());
-  const x = small(w, Math.round(w * K.h / K.w)); x.drawImage(glc, 0, 0, x.canvas.width, x.canvas.height);
+  const big = a === 'k', W = big ? 2160 : K.w, H = big ? 1350 : K.h, x = small(w, Math.round(w * K.h / K.w));
+  const job = line.then(async () => {
+    if (bg) await new Promise(requestAnimationFrame);
+    if (!G || bg && JSON.stringify(cfg) !== JSON.stringify(s)) return false; // w międzyczasie wybrano co innego
+    await paintGL(s, ns, bmps, W, H, () => !urgent); x.drawImage(glc, 0, 0, x.canvas.width, x.canvas.height); return true;
+  });
+  line = job.catch(() => {}); const done = await job.finally(() => bmps.forEach(b => b?.close())); if (!done) return null;
   x.canvas.dx = big ? 0 : mid(a); frames.set(key, x.canvas); return x.canvas;
 }
 const width = () => Math.min(view.mode === 'wheel' ? 2160 : K.w, Math.ceil(fit(cv.width, cv.height, KF(view.mode)).w));
@@ -1006,7 +1019,7 @@ function kwarm(patch) {
   const keep = new Set(['k', ...near].map(a => fkey(a, s)));
   for (const k of frames.keys()) if (!keep.has(k)) frames.delete(k); // pamięć: ujęcia tylko dla bieżącej konfiguracji
   queue = [now(), ...near, 'k'];
-  while (workers < 4 && queue.length) { workers++; (async () => { while (queue.length) { await frame(cfg, queue.shift(), width()); await new Promise(requestAnimationFrame); } workers--; })(); }
+  while (workers < 4 && queue.length) { workers++; (async () => { while (queue.length) { await frame(cfg, queue.shift(), width(), true); } workers--; })(); }
 }
 let warm = 0, chose = !!back?.line; // czy ktoś w ogóle coś wybrał
 function pick(patch, mode) {
