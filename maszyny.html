@@ -273,6 +273,8 @@ footer{padding:80px 0 44px;background:var(--stal)}
   #przyklady{padding-top:96px}
   .filters{grid-template-columns:minmax(0,1fr)}
   .res-panel{padding:20px 16px}
+  .res-item{grid-template-columns:auto 1fr;column-gap:12px}
+  .badge{white-space:normal}
   .res-item .meta,.res-item .ask{grid-column:1/-1}
   .res-item .ask{margin-top:6px}
   .cat th:nth-child(1),.cat td:nth-child(1),.cat th:nth-child(4),.cat td:nth-child(4),.cat th:nth-child(5),.cat td:nth-child(5){display:none}
@@ -549,28 +551,28 @@ footer{padding:80px 0 44px;background:var(--stal)}
 <script>
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 /* ---------- dane fikcyjne „Agro-Przykład” ---------- */
-// kw = zapotrzebowanie mocy w KM na metr (lub na ząb dla głębosza), speed = prędkość robocza km/h
+// kw = zapotrzebowanie mocy w KM na metr (lub na ząb dla głębosza), ha = wydajność w ha/h na metr szerokości
 // do karty: sub = opis, el/val = dwa wiersze właściwe dla tej maszyny, v = zakres prędkości, ha = wydajność na metr szerokości, cnt = liczba elementów na rysunku
 const FAM = {
-  talerz:{pl:'Brona talerzowa BT',en:'Disc harrow BT',de:'Scheibenegge BT',kw:30,speed:12,unit:'m',v:'10–15',ha:[1,1.4],cnt:m=>m.disc,
+  talerz:{pl:'Brona talerzowa BT',en:'Disc harrow BT',de:'Scheibenegge BT',kw:30,unit:'m',v:'10–15',ha:[1,1.4],cnt:m=>m.disc,
     sub:{pl:'Brona talerzowa zawieszana do uprawy pożniwnej i przedsiewnej. Talerze na łożyskach bezobsługowych, wał doprawiający do wyboru.',
       en:'Mounted disc harrow for stubble and seedbed cultivation. Maintenance-free disc bearings, choice of rear rollers.',
       de:'Angebaute Scheibenegge für Stoppel- und Saatbettbearbeitung. Wartungsfreie Scheibenlager, Nachläufer nach Wahl.'},
     el:{pl:['Liczba talerzy','Średnica talerzy'],en:['Number of discs','Disc diameter'],de:['Anzahl der Scheiben','Scheibendurchmesser']},val:m=>[m.disc,'560 mm'],
     models:[{n:'BT 250',w:2.5,disc:20,kg:1450},{n:'BT 300',w:3.0,disc:24,kg:1720},{n:'BT 350',w:3.5,disc:28,kg:2050},{n:'BT 400',w:4.0,disc:32,kg:3380},{n:'BT 500',w:5.0,disc:40,kg:4250},{n:'BT 600',w:6.0,disc:48,kg:5100}]},
-  kult:{pl:'Kultywator ścierniskowy KS',en:'Stubble cultivator KS',de:'Grubber KS',kw:36,speed:10,unit:'m',v:'8–12',ha:[0.7,1.1],cnt:m=>m.tines,
+  kult:{pl:'Kultywator ścierniskowy KS',en:'Stubble cultivator KS',de:'Grubber KS',kw:36,unit:'m',v:'8–12',ha:[0.7,1.1],cnt:m=>m.tines,
     sub:{pl:'Kultywator zawieszany do uprawy ścierniska i głębszego spulchniania. Zęby z zabezpieczeniem przeciążeniowym, wał doprawiający do wyboru.',
       en:'Mounted cultivator for stubble and deeper loosening. Tines with overload protection, choice of rear rollers.',
       de:'Angebauter Grubber für Stoppelbearbeitung und tiefere Lockerung. Zinken mit Überlastsicherung, Nachläufer nach Wahl.'},
     el:{pl:['Liczba zębów','Rozstaw zębów'],en:['Number of tines','Tine spacing'],de:['Anzahl der Zinken','Strichabstand']},val:m=>[m.tines,Math.round(m.w*100/m.tines)+' cm'],
     models:[{n:'KS 250',w:2.5,tines:9,kg:1380},{n:'KS 300',w:3.0,tines:11,kg:1620},{n:'KS 400',w:4.0,tines:14,kg:2900},{n:'KS 500',w:5.0,tines:17,kg:3650}]},
-  aus:{pl:'Agregat uprawowo-siewny AUS',en:'Seedbed combination AUS',de:'Saatbettkombination AUS',kw:28,speed:9,unit:'m',v:'7–11',ha:[0.6,1],cnt:m=>Math.round(m.w*10),
+  aus:{pl:'Agregat uprawowo-siewny AUS',en:'Seedbed combination AUS',de:'Saatbettkombination AUS',kw:28,unit:'m',v:'7–11',ha:[0.6,1],cnt:m=>Math.round(m.w*10),
     sub:{pl:'Zawieszany agregat do uprawy przedsiewnej. W jednym przejeździe spulchnia, wyrównuje i zagęszcza glebę pod siewnik.',
       en:'Mounted seedbed combination. Loosens, levels and firms the soil ahead of the seed drill in a single pass.',
       de:'Angebaute Saatbettkombination. Lockert, ebnet und verdichtet den Boden vor der Drillmaschine in einer Überfahrt.'},
     el:{pl:['Elementy robocze','Średnica wału'],en:['Working tools','Roller diameter'],de:['Arbeitswerkzeuge','Walzendurchmesser']},val:(m,l)=>[{pl:'zęby sprężyste',en:'spring tines',de:'Federzinken'}[l],'400 mm'],
     models:[{n:'AUS 270',w:2.7,kg:1100},{n:'AUS 300',w:3.0,kg:1250},{n:'AUS 400',w:4.0,kg:1900}]},
-  glebosz:{pl:'Głębosz G',en:'Subsoiler G',de:'Tiefenlockerer G',kw:35,speed:6,unit:'z',v:'4–8',ha:[0.4,0.75],cnt:m=>m.teeth,
+  glebosz:{pl:'Głębosz G',en:'Subsoiler G',de:'Tiefenlockerer G',kw:35,unit:'z',v:'4–8',ha:[0.4,0.75],cnt:m=>m.teeth,
     sub:{pl:'Głębosz zawieszany do rozbijania podeszwy płużnej. Zęby z wymiennymi dłutami, za nimi wał doprawiający.',
       en:'Mounted subsoiler for breaking up the plough pan. Tines with replaceable points, followed by a rear roller.',
       de:'Angebauter Tiefenlockerer zum Aufbrechen der Pflugsohle. Zinken mit wechselbaren Meißelspitzen, dahinter ein Nachläufer.'},
@@ -621,7 +623,7 @@ function calc(){
 function ask(n,main){return '<button type="button" class="btn '+(main?'btn-paint':'btn-line')+' ask" data-ask="'+n+'">'+(n?'Zapytaj o cenę<span class="sr"> '+n+'</span>':'Zapytaj o dobór')+'</button>'}
 document.getElementById('res').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b)return;
   openModal((b.dataset.ask||'do ustalenia')+', ciągnik '+hp.value+' KM, gleba '+document.querySelector('#soil .on').textContent.toLowerCase())});
-function meta(f,x){const ha=x.m.w*f.speed*0.75/10;return 'Potrzebna moc ok. '+x.req+' KM, wydajność ok. '+fmt(ha,1)+' ha/h, masa '+fmt(x.m.kg)+' kg.'}
+function meta(f,x){return 'Potrzebna moc ok. '+x.req+' KM, wydajność '+fmt(x.m.w*f.ha[0],1)+'–'+fmt(x.m.w*f.ha[1],1)+' ha/h, masa '+fmt(x.m.kg)+' kg.'}
 hp.addEventListener('input',calc); work.addEventListener('change',()=>{lastKey='';calc()});
 document.querySelectorAll('#soil button').forEach(b=>b.addEventListener('click',()=>{
   press('#soil button',b); soil=+b.dataset.v; calc();
@@ -765,7 +767,8 @@ document.querySelectorAll('#langCat button').forEach(b=>b.addEventListener('clic
 }));
 // „Karta maszyny” od razu ustawia wybrany model w karcie
 document.getElementById('cat').addEventListener('click',e=>{const a=e.target.closest('a[data-n]');if(!a)return;
-  cK=a.dataset.k;cIdx=FAM[cK].models.findIndex(m=>m.n===a.dataset.n);card()});
+  cK=a.dataset.k;cIdx=FAM[cK].models.findIndex(m=>m.n===a.dataset.n);
+  document.querySelector('#langCard [data-l="'+kLang+'"]').click()}); // karta w języku katalogu
 fillFilters(); catalog();
 
 /* ---------- wejścia sekcji ---------- */

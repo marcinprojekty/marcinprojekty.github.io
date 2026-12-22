@@ -332,7 +332,7 @@ h4{font-weight:600;font-size:var(--s-body);margin:24px 0 8px}
   header.top .wrap{gap:12px}
   .brand small{display:none}
   .brand b{white-space:nowrap}
-  .fav-btn{padding:0 14px}
+  .fav-btn{padding:0 11px}
   .filters{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -557,7 +557,7 @@ document.querySelectorAll('#list th[data-k]').forEach(th=>{th.onclick=()=>{const
   th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();th.click()}}});
 const goList=()=>$('mieszkania').scrollIntoView({behavior:RM.matches?'auto':'smooth'});
 function resetF(){['fArea','fPrice','fFloor','fBld'].forEach(id=>$(id).value='');$('fFree').checked=true;$('fFav').checked=false;document.querySelector('#fRooms [data-v="0"]').click()}
-$('favBtn').onclick=()=>{resetF();$('fFav').checked=true;$('fFree').checked=false;render();goList()};
+$('favBtn').onclick=()=>{resetF();$('fFav').checked=true;$('fFree').checked=false;render();if(innerWidth<=1080)$('found').scrollIntoView({behavior:RM.matches?'auto':'smooth'});else goList()};
 document.querySelectorAll('[data-floor]').forEach(b=>b.onclick=()=>{resetF();$('fFloor').value=b.dataset.floor;render();goList()});
 // klawiatura: Enter/spacja na wierszu, karcie lub lokalu na elewacji otwiera kartę
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest&&e.target.closest('tr.row,.ucard,.unit');if(!t||e.target.closest('.heart'))return;e.preventDefault();openU(t.dataset.id)});

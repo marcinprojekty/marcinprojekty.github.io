@@ -579,7 +579,7 @@ function renderGrid(){
 function clearF(){$('q').value='';$('pmin').value='';$('pmax').value='';$('fSale').checked=false;$('fNew').checked=false;fCat='all';renderCats();renderGrid()}
 ['q','pmin','pmax'].forEach(id=>$(id).addEventListener('input',renderGrid));
 /* wyniki są pod wstępem, więc po wpisaniu słowa lista sama podjeżdża pod nagłówek (dopiero w następnej klatce, bo po literze przeglądarka sama przewija do pola) */
-$('q').addEventListener('input',()=>{if(!$('q').value.trim())return;goShop();requestAnimationFrame(()=>$('found').scrollIntoView())});
+$('q').addEventListener('input',()=>{if(!$('q').value.trim())return;goShop();requestAnimationFrame(()=>$('found').closest('.toolbar').scrollIntoView())});
 ['sort','fSale','fNew'].forEach(id=>$(id).addEventListener('change',renderGrid));
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('shopTop').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 $('filtersBtn').onclick=()=>{const o=$('aside').classList.toggle('open');$('filtersBtn').setAttribute('aria-expanded',o)};
@@ -732,9 +732,10 @@ function renderCo(){
     const when=co.ship==='odbior'?'Napiszemy SMS-a, gdy paczka będzie gotowa do odbioru, zwykle w ciągu 2 godzin.':today?'Paczka wyjedzie z pracowni jeszcze dziś.':'Paczka wyjedzie z pracowni w najbliższy dzień roboczy.';
     h=`<div class="done-box"><figure><img src="media/sklep/zapalanie.webp" alt="Dłoń zapala zapałką białe świece" width="1024" height="633"></figure><div>
       <h3>Dziękujemy, ${d.name.split(' ')[0]}</h3><p class="when">${when}</p><p>Zamówienie <b>${nr}</b> jest opłacone. Wyślemy je ${where}. Potwierdzenie${d.inv?` i faktura dla firmy <b>${esc(d.firm)}</b> (NIP ${d.nip}) trafiły`:' trafiło'} na <b>${d.mail}</b>.</p>
-      <p class="muted" style="font-size:16px">To sklep demonstracyjny: zamówienie nie zostanie zrealizowane, a płatność nie została pobrana.</p><button type="button" class="btn btn-main" onclick="cart=[];code=null;save();co={step:1,data:{},ship:null,locker:null,pay:'blik',blik:''};goShop()">Wróć do sklepu</button></div></div>`;
+      <p class="muted" style="font-size:16px">To sklep demonstracyjny: zamówienie nie zostanie zrealizowane, a płatność nie została pobrana.</p><button type="button" class="btn btn-main" onclick="co={step:1,data:{},ship:null,locker:null,pay:'blik',blik:''};goShop()">Wróć do sklepu</button></div></div>`;
   }
   $('coPanel').innerHTML=h; if(co.step===2&&co.ship==='inpost')drawLockers();
+  if(co.step===4){cart=[];code=null;store.set('lumi_cart',cart);store.set('lumi_code',code);renderCount()} // podsumowanie obok zostaje
   if(co.step===4&&!reduce){[...$('coPanel').querySelectorAll('.done-box img, .done-box h3, .done-box p, .done-box .btn')].forEach((el,i)=>el.animate([{opacity:0,transform:i===0?'scale(1.08)':'translateY(18px)'},{opacity:1,transform:'none'}],{duration:i===0?900:500,delay:i*90,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}
 }
 function drawLockers(){

@@ -282,6 +282,7 @@ td.num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.js [data-in] > *{opacity:1;transform:none}}
 
 /* RWD */
+@media (max-width:1280px){.win-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1000px){
   .hero-grid{grid-template-columns:1fr}
   .hero-main{padding-bottom:0}
@@ -718,6 +719,7 @@ td.num{font-variant-numeric:tabular-nums}
 <script>
 // ---------- Mock API (w produkcji: fetch do endpointów klienta) ----------
 const DAY = 864e5;
+const plusDni = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); // w dobie zmiany czasu jest 23 albo 25 godzin
 const mockApi = {
   used: new Set(),
   wait: ms => new Promise(r => setTimeout(r, ms)),
@@ -744,14 +746,14 @@ const mockApi = {
     });
     const data = [];
     for (let w = 0; w < weeks; w++) {
-      const drawDay = new Date(start.getTime() + (w * 7 + 7) * DAY);
+      const drawDay = plusDni(start, w * 7 + 7);
       const rows = [row(w, drawDay, 2), row(w, drawDay, 2)];
       for (let k = 0; k < 5; k++) rows.push(row(w + '' + k, drawDay, 3));
-      const from = new Date(start.getTime() + w * 7 * DAY), to = new Date(from.getTime() + 6 * DAY);
+      const from = plusDni(start, w * 7), to = plusDni(from, 6);
       data.push({ id: 'w' + (w + 1), label: 'Tydzień ' + (w + 1), caption: `Tydzień ${w + 1}: zgłoszenia z dni ${fmt(from)} – ${fmt(to)}`, rows });
     }
     if (state === 'after') {
-      const d = new Date(start.getTime() + 59 * DAY); // 3 dni po zamknięciu zgłoszeń, ta sama data jest w regulaminie
+      const d = plusDni(start, 59); // 3 dni po zamknięciu zgłoszeń, ta sama data jest w regulaminie
       data.unshift({ id: 'main', main: true, label: 'Nagroda główna', caption: 'Losowanie nagrody głównej spośród wszystkich zgłoszeń', rows: [row('m', d, 1)] });
     }
     return { status: 200, body: data };
@@ -781,18 +783,17 @@ Vue.createApp({
   computed: {
     // daty liczone względem „dziś”, żeby próbka zawsze wyglądała aktualnie
     start() {
-      const d = new Date(); d.setHours(0, 0, 0, 0);
-      return new Date(d.getTime() + (this.state === 'before' ? 3 : this.state === 'live' ? -21 : -70) * DAY);
+      return plusDni(new Date(), this.state === 'before' ? 3 : this.state === 'live' ? -21 : -70);
     },
-    end() { return new Date(this.start.getTime() + 8 * 7 * DAY - 1); },
+    end() { return new Date(plusDni(this.start, 56) - 1); },
     startLabel() { return this.start.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }); },
     endLabel() { return this.end.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }); },
     nextDrawLabel() {
       const n = Math.max(1, Math.ceil((this.now - this.start) / (7 * DAY)));
-      return new Date(this.start.getTime() + n * 7 * DAY).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' });
+      return plusDni(this.start, n * 7).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' });
     },
-    firstDrawLabel() { return new Date(this.start.getTime() + 7 * DAY).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }); },
-    mainDrawLabel() { return new Date(this.start.getTime() + 59 * DAY).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }); },
+    firstDrawLabel() { return plusDni(this.start, 7).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }); },
+    mainDrawLabel() { return plusDni(this.start, 59).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }); },
     legalDates() {
       const f = d => d.toLocaleDateString('pl-PL');
       return `Okres przyjmowania zgłoszeń: ${f(this.start)} – ${f(this.end)}.`;
