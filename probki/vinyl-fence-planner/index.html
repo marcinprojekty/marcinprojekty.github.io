@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Backyard fence planner – sample project</title>
+<meta name="description" content="Sample project: draw a vinyl fence around a backyard, see it in 3D and get an instant sample estimate.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 30V3l18 7-15 6v14z' fill='%23c94208'/%3E%3C/svg%3E">
+<link rel="preload" href="fonty/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!--
+Direction. For: a homeowner pricing a vinyl fence; one action: ask for a quote with the drawing attached.
+Idea: you pull the fence line around the yard like a mason's string and the fence stands up behind it.
+Reference: how linear.app keeps tools quiet around the work. Palette: cool white, green-black, survey-flag orange.
+Type: Barlow Condensed for figures and headings, Hanken Grotesk for reading.
+-->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <h1>Backyard fence planner</h1>
+  <p>Sample project. Prices are examples, not a real offer.</p>
+</header>
+<main>
+  <section class="stage" aria-label="Your yard">
+    <div class="view">
+      <canvas id="scene" role="img" aria-label="3D view of your fence. Drag to look around."></canvas>
+      <p id="wait">Putting up the fence…</p>
+      <div class="seg cam" role="group" aria-label="Camera">
+        <button type="button" data-view="yard" aria-pressed="true">Whole yard</button><button type="button" data-view="eye" aria-pressed="false">Stand in it</button>
+      </div>
+    </div>
+    <div class="plan">
+      <svg id="plan" role="group" aria-label="Plan from above. Drag the round handles to move corners."></svg>
+      <div class="plan-bar"><p id="hint" role="status">Drag a corner. Tap + to add one.</p><button type="button" id="drop" hidden>Remove corner</button><button type="button" id="undo" disabled>Undo</button></div>
+    </div>
+  </section>
+  <form class="panel" id="panel" autocomplete="off">
+    <fieldset><legend>Where it runs</legend><div class="seg" id="presets"></div><ol id="sides"></ol><p class="err" id="sideErr" role="alert"></p></fieldset>
+    <fieldset><legend>Style</legend><div class="styles" id="styles"></div></fieldset>
+    <div class="pair">
+      <fieldset><legend>Height</legend><div class="seg" id="heights"></div></fieldset>
+      <fieldset><legend>Colour <output id="colourName"></output></legend><div class="swatches" id="colours"></div></fieldset>
+    </div>
+    <fieldset><legend>Gates</legend><ul id="gates"></ul><div class="add" id="addGate"></div></fieldset>
+    <label class="check"><input type="checkbox" id="removeOld"> Take down and haul away the old fence</label>
+    <details><summary>Price and parts</summary><table><tbody id="lines"></tbody></table><p id="parts"></p></details>
+  </form>
+  <aside class="total">
+    <div><p id="feet"></p><p class="sum" aria-hidden="true"><span>$</span><span id="roll"></span></p><p class="tax">Sample estimate with 13% HST</p><p class="sr" role="status" id="said"></p></div>
+    <button type="button" class="go" id="ask">Request a quote</button>
+  </aside>
+</main>
+<dialog id="quote" aria-labelledby="quoteTitle">
+  <form id="contact" novalidate>
+    <h2 id="quoteTitle">Send this plan for a quote</h2>
+    <p id="quoteSum"></p>
+    <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+    <label>Anything we should know? <small>Optional</small><textarea name="note" rows="3" maxlength="600" placeholder="Slope, trees, a pool, when you want it done"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <div class="acts"><button type="button" data-close>Back to the plan</button><button class="go">See the request</button></div>
+    <p class="fine">This is a sample project, so nothing is sent or saved.</p>
+  </form>
+  <div id="done" hidden>
+    <h2 tabindex="-1">This is what the fence company would get</h2>
+    <div id="mailPlan"></div>
+    <pre id="mail"></pre>
+    <div class="acts"><button type="button" id="copy">Copy link to this plan</button><button type="button" class="go" data-close>Back to the plan</button></div>
+    <p class="fine">Nothing was sent. On a live site this goes straight to the office inbox.</p>
+  </div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
