@@ -31,10 +31,11 @@ $strefa->add_location( 'PL', 'country' );
 $strefa->save();
 foreach ( array( array( 'flat_rate', 'Paczkomat InPost 24/7', '10.56' ), array( 'flat_rate', 'Kurier DPD, 1–2 dni robocze', '13.81' ), array( 'local_pickup', 'Odbiór w pracowni na Podgórzu', '0' ) ) as $m ) {
 	$id = $strefa->add_shipping_method( $m[0] );
-	update_option( "woocommerce_{$m[0]}_{$id}_settings", array( 'title' => $m[1], 'cost' => $m[2], 'tax_status' => 'taxable' ) );
+	update_option( "woocommerce_{$m[0]}_{$id}_settings", array( 'title' => $m[1], 'cost' => $m[2], 'tax_status' => 'taxable', 'lumi_paczkomat' => false !== strpos( $m[1], 'Paczkomat' ) ? 'yes' : 'no' ) );
+	if ( false === strpos( $m[1], 'Paczkomat' ) ) { $za_pobraniem[] = "{$m[0]}:{$id}"; } // w automacie nie zapłaci się gotówką
 }
 update_option( 'woocommerce_bacs_settings', array( 'enabled' => 'yes', 'title' => 'Przelew tradycyjny', 'description' => 'Sklep przykładowy: tu byłby numer konta sprzedawcy.', 'instructions' => 'Sklep przykładowy: nie wysyłaj żadnych pieniędzy.' ) );
-update_option( 'woocommerce_cod_settings', array( 'enabled' => 'yes', 'title' => 'Płatność przy odbiorze', 'description' => 'Zapłacisz kartą lub gotówką przy odbiorze.', 'instructions' => 'Zapłacisz przy odbiorze.', 'enable_for_methods' => array(), 'enable_for_virtual' => 'no' ) );
+update_option( 'woocommerce_cod_settings', array( 'enabled' => 'yes', 'title' => 'Płatność przy odbiorze', 'description' => 'Zapłacisz kartą lub gotówką przy odbiorze.', 'instructions' => 'Zapłacisz przy odbiorze.', 'enable_for_methods' => $za_pobraniem, 'enable_for_virtual' => 'no' ) );
 
 /* koszyk i kasa jako klasyczne strony, żeby motyw i wtyczka miały nad nimi pełną kontrolę */
 wp_update_post( array( 'ID' => wc_get_page_id( 'cart' ), 'post_title' => 'Koszyk', 'post_name' => 'koszyk', 'post_content' => '[woocommerce_cart]' ) );
@@ -87,7 +88,7 @@ foreach ( $produkty as $n => $d ) {
 	$p->set_stock_quantity( $d['stock'] );
 	$p->set_low_stock_amount( 5 );
 	$p->update_meta_data( '_lumi_meta', $d['meta'] );
-	if ( $d['old'] ) { $p->update_meta_data( '_lumi_low30', $d['old'] ); }
+	if ( $d['old'] && ! $warianty ) { $p->update_meta_data( '_lumi_low30', $d['old'] ); }
 	$atr = array();
 	foreach ( array( 'Kolor' => $kolory, 'Rozmiar' => array_keys( $rozmiary ) ) as $nazwa => $opcje ) {
 		$a = new WC_Product_Attribute();
@@ -111,7 +112,10 @@ foreach ( $produkty as $n => $d ) {
 			$v->set_parent_id( $pid );
 			$v->set_attributes( array_filter( array( 'kolor' => $k, 'rozmiar' => (string) $r ), 'strlen' ) );
 			$v->set_regular_price( ( $d['old'] ?: $d['price'] ) + $dopl );
-			if ( $d['old'] ) { $v->set_sale_price( $d['price'] + $dopl ); }
+			if ( $d['old'] ) {
+				$v->set_sale_price( $d['price'] + $dopl );
+				$v->update_meta_data( '_lumi_low30', $d['old'] + $dopl );
+			}
 			$v->save();
 			$id_wg[ "w{$d['id']}" ] = $id_wg[ "w{$d['id']}" ] ?? $v->get_id();
 		}
@@ -127,6 +131,11 @@ $kupon->set_usage_limit_per_user( 1 );
 $kupon->set_description( '10%, raz na klienta' );
 $kupon->save();
 
+/* WooCommerce włącza nowe tabele zamówień dopiero przy pierwszym wejściu do panelu; zamówienia dodane wcześniej by zniknęły */
+do_action( 'woocommerce_newly_installed' );
+update_option( 'woocommerce_newly_installed', 'no' );
+if ( ! Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled() ) { throw new Exception( 'nowe tabele zamówień wyłączone' ); }
+
 /* kilka zamówień, żeby panel nie był pusty; osoby zmyślone */
 foreach ( array(
 	array( 'Anna', 'Przykładowa', 'Kraków', '30-002', 'processing', array( 9 => 2, 5 => 1 ), 'KRA01M', '-2 hours' ),
@@ -141,7 +150,7 @@ foreach ( array(
 	$s = new WC_Order_Item_Shipping();
 	$s->set_method_title( $z[6] ? 'Paczkomat InPost 24/7' : 'Kurier DPD, 1–2 dni robocze' );
 	$o->calculate_totals();
-	$s->set_total( $o->get_total() >= LUMI_PROG ? 0 : ( $z[6] ? 10.56 : 13.81 ) );
+	$s->set_total( $o->get_total() >= lumi_prog() ? 0 : ( $z[6] ? 10.56 : 13.81 ) );
 	$o->add_item( $s );
 	if ( $z[6] ) { $o->update_meta_data( '_lumi_paczkomat', $z[6] ); }
 	$o->set_payment_method( 'bacs' );
@@ -151,6 +160,9 @@ foreach ( array(
 	$o->set_status( $z[4] );
 	$o->save();
 }
+/* angielskie wpisy i szkice, które zakłada instalator */
+foreach ( get_posts( array( 'post_type' => array( 'post', 'page' ), 'post_status' => 'any', 'numberposts' => -1, 'post_name__in' => array( 'hello-world', 'sample-page', 'privacy-policy', 'refund_returns' ) ) ) as $w ) { wp_delete_post( $w->ID, true ); }
+wp_update_term( (int) get_option( 'default_category' ), 'category', array( 'name' => 'Bez kategorii', 'slug' => 'bez-kategorii' ) );
 delete_transient( '_wc_activation_redirect' );
 delete_option( 'rewrite_rules' ); // adresy zbudują się przy następnym wejściu, już z polskimi nazwami
 wp_update_term( (int) get_option( 'default_product_cat' ), 'product_cat', array( 'name' => 'Bez kategorii' ) );

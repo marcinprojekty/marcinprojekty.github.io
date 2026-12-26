@@ -4,7 +4,7 @@
   "cat": "swiece",
   "name": "Świeca sojowa „Bursztyn”",
   "img": "bursztyn",
-  "meta": "180 g, ok. 45 h palenia",
+  "meta": "180 lub 320 g, od 45 h palenia",
   "price": 59,
   "old": null,
   "rate": 4.9,
@@ -65,7 +65,7 @@
   "cat": "zapachy",
   "name": "Dyfuzor „Len i bawełna”",
   "img": "dyfuzor",
-  "meta": "100 ml, pachnie 6–8 tygodni",
+  "meta": "100 lub 200 ml, od 6 tygodni",
   "price": 79,
   "old": null,
   "rate": 4.7,
@@ -87,7 +87,7 @@
    "200 ml (+30 zł)"
   ],
   "stock": 22,
-  "desc": "Dyfuzor z patyczkami z trzciny. Zapach czystej pościeli z nutą białych kwiatów, wystarcza na 6–8 tygodni."
+  "desc": "Dyfuzor z patyczkami z trzciny. Zapach czystej pościeli z nutą białych kwiatów, 100 ml wystarcza na 6–8 tygodni."
  },
  {
   "id": 4,
@@ -147,7 +147,7 @@
   "cat": "tekstylia",
   "name": "Poduszka „Prążek”",
   "img": "poduszka",
-  "meta": "sztruks bawełniany, 45 × 45 cm",
+  "meta": "sztruks bawełniany, dwa rozmiary",
   "price": 89,
   "old": null,
   "rate": 4.8,
@@ -236,7 +236,7 @@
   "cat": "swiece",
   "name": "Świeca „Pierniczek”",
   "img": "pierniczek",
-  "meta": "edycja grudniowa, 180 g",
+  "meta": "edycja grudniowa, 180 lub 320 g",
   "price": 55,
   "old": null,
   "rate": 4.8,
