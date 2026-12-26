@@ -44,7 +44,7 @@ update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $glowna );
 $reg = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Regulamin', 'post_name' => 'regulamin', 'post_content' => '<p>To sklep przykładowy. Zamówienia nie są realizowane, a płatności nie są pobierane. W prawdziwym sklepie w tym miejscu jest regulamin dostarczony przez sprzedawcę.</p>' ) );
 update_option( 'woocommerce_terms_page_id', $reg );
-$pol = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Polityka prywatności', 'post_name' => 'polityka-prywatnosci', 'post_content' => '<p>Ten sklep działa tylko w Twojej przeglądarce. Dane wpisane w kasie nie trafiają na żaden serwer i znikają po zamknięciu karty.</p>' ) );
+$pol = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Polityka prywatności', 'post_name' => 'polityka-prywatnosci', 'post_content' => '<p>Ten sklep działa w całości w Twojej przeglądarce. Dane wpisane w kasie zostają na Twoim urządzeniu i nikt ich nie dostaje. Mimo to wpisuj dane zmyślone.</p>' ) );
 update_option( 'wp_page_for_privacy_policy', $pol );
 
 $kat = array();

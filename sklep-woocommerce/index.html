@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sklep na WordPressie i WooCommerce – projekt przykładowy</title>
+<meta name="description" content="Działający sklep na WooCommerce z własnym motywem: warianty, kupon, VAT, Paczkomaty i panel zamówień. Uruchamia się w przeglądarce. Projekt przykładowy.">
+<style>
+/* Kierunek: karta pracowni Lumi. Klient ma zrobić jedno: uruchomić sklep. Reszta to dowód, co w nim jest. */
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Hanken;src:url(fonts/hanken-grotesk-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:Hanken;src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+*{box-sizing:border-box}
+body{margin:0;font:400 17px/1.55 Hanken,"Segoe UI",sans-serif;background:#ecebe6;color:#1d1b18}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid #1d1b18;outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.pf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:10px 0;font-size:15px}
+.pf a{padding:8px 0}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,1.2rem + 4.6vw,80px);max-width:13ch}
+h2{font-size:clamp(28px,1.3rem + 1.4vw,40px)}
+.start{padding:clamp(32px,6vw,72px) 0 48px}
+.start p{max-width:56ch;font-size:19px;margin:24px 0 0}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;background:#3a4a39;color:#f4f3ee;font-weight:600;text-decoration:none;transition:background .18s,transform .16s}
+.btn:hover{background:#2c392b}.btn:active{transform:scale(.98)}
+.act a:not(.btn){padding:12px 0;font-weight:600}
+.start .nota{font-size:15px;color:#57534c;margin-top:16px}
+img{display:block;width:100%;height:auto;background:#e2dfd7}
+figure{margin:0}
+.start+figure img{padding:clamp(10px,3vw,40px);background:#cdc6b7}
+figcaption{font-size:15px;color:#57534c;margin-top:10px}
+.pary{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px;margin-top:32px}
+.co{display:grid;grid-template-columns:4fr 7fr;gap:24px 56px;padding:96px 0}
+dl{margin:0;display:grid;gap:20px}
+dt{font-weight:600}dd{margin:2px 0 0;max-width:60ch}
+footer{background:#e2dfd7;padding:40px 0;font-size:15px}
+footer p{margin:0 0 8px;max-width:80ch}
+@media (max-width:760px){.pary,.co{grid-template-columns:minmax(0,1fr)}.co{padding:64px 0}.btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="w">
+	<nav class="pf" aria-label="Portfolio"><a href="../">← Marcin – wszystkie projekty</a><a href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów podobne na Useme</a></nav>
+	<main>
+		<section class="start">
+			<h1>Sklep na WordPressie i WooCommerce</h1>
+			<p>To prawdziwy WordPress z panelem, a nie makieta. Złóż zamówienie jako klient, a potem obejrzyj je w panelu jako właściciel sklepu.</p>
+			<div class="act">
+				<a class="btn" target="_blank" rel="noopener" href="https://playground.wordpress.net/?mode=seamless&amp;blueprint-url=https://marcinprojekty.github.io/sklep-woocommerce/blueprint.json">Uruchom sklep</a>
+				<a target="_blank" rel="noopener" href="https://playground.wordpress.net/?mode=seamless&amp;blueprint-url=https://marcinprojekty.github.io/sklep-woocommerce/blueprint.json&amp;url=%2Fwp-admin%2Fadmin.php%3Fpage%3Dwc-orders">Od razu panel zamówień</a>
+			</div>
+			<p class="nota">Start trwa zwykle do minuty, bo WordPress instaluje się od zera w Twojej przeglądarce (WordPress Playground). Niczego nie popsujesz. Najwygodniej na komputerze.</p>
+		</section>
+		<figure><img src="img/sklep.jpg" width="1440" height="900" alt="Lista produktów sklepu Lumi z kategoriami, sortowaniem i cenami"><figcaption>Lista produktów: kategorie, sortowanie, promocje.</figcaption></figure>
+		<div class="pary">
+			<figure><img src="img/koszyk.jpg" width="1440" height="900" loading="lazy" alt="Koszyk z paskiem darmowej dostawy i wyborem sposobu wysyłki"><figcaption>Koszyk: ile brakuje do darmowej dostawy, trzy sposoby wysyłki, VAT w sumie. Czarny pasek u góry widzi tylko zalogowany właściciel.</figcaption></figure>
+			<figure><img src="img/panel.jpg" width="1440" height="900" loading="lazy" alt="Panel WooCommerce z listą zamówień i statusami"><figcaption>Panel: zamówienia, statusy i kwoty po polsku.</figcaption></figure>
+		</div>
+		<section class="co">
+			<h2>Co jest w środku</h2>
+			<dl>
+				<div><dt>Własny motyw</dt><dd>Napisany od zera, bez kreatora stron i gotowego szablonu. Czcionki wczytują się z serwera sklepu.</dd></div>
+				<div><dt>Produkty z wariantami</dt><dd>12 produktów, kolory i rozmiary z dopłatą, stan magazynu, promocje.</dd></div>
+				<div><dt>Najniższa cena z 30 dni</dt><dd>Właściciel wpisuje ją przy produkcie, a sklep pokazuje ją obok ceny w promocji.</dd></div>
+				<div><dt>Paczkomat w kasie</dt><dd>Bez wyboru punktu nie da się złożyć zamówienia. Wybrany kod jest w potwierdzeniu i w panelu. Lista punktów jest przykładowa, w prawdziwym sklepie zastępuje ją mapa InPost.</dd></div>
+				<div><dt>Darmowa dostawa od 199 zł</dt><dd>Próg liczy się po rabacie. Sprawdź kodem START10.</dd></div>
+				<div><dt>Czego tu nie ma</dt><dd>BLIK-a i szybkich przelewów, bo wymagają konta sprzedawcy u operatora płatności. Demo ma przelew i płatność przy odbiorze, a e-maile nie są wysyłane.</dd></div>
+			</dl>
+		</section>
+	</main>
+</div>
+<footer><div class="w"><p>Projekt przykładowy. Lumi to marka fikcyjna, zamówienia nie są realizowane, a osoby w panelu są zmyślone. Wpisuj w kasie zmyślone dane.</p><p>Kod: <a href="lumi.zip">motyw</a>, <a href="lumi-dodatki.zip">wtyczka</a>. Zdjęcia poglądowe CC0, lista źródeł w <a href="../sklep.html">makiecie sklepu</a>.</p></div></footer>
+</body>
+</html>
