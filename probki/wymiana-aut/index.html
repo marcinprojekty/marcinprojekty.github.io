@@ -359,7 +359,7 @@ details.marki .chip[aria-pressed=true]{background:var(--tusz)}
     <ul><li><kbd>←</kbd> Pomiń</li><li><kbd>→</kbd> Chcę wymienić</li><li><kbd>Backspace</kbd> Cofnij decyzję</li><li><kbd>Enter</kbd> Szczegóły auta</li></ul>
     <h2>Ekrany</h2>
     <ul><li><a href="#karty">Karty ofert</a></li><li><a href="#match">Match</a></li><li><a href="#moj">Mój pojazd i preferencje</a></li><li><a href="#start-konto">Rejestracja</a></li><li><a href="#premium">Pakiety i płatność</a></li><li><a href="#admin">Panel administratora</a></li></ul>
-    <p class="nota">Projekt przykładowy – dane i zdjęcia są przykładowe.<br>Projekt: <a href="../../" style="color:inherit">Marcin</a>, <a href="https://useme.com/pl/roles/contractor/marcin,594444/" style="color:inherit">zamów podobne na Useme</a></p>
+    <p class="nota">Projekt przykładowy – dane i zdjęcia są przykładowe.<br>Projekt: <a href="../../" style="color:inherit">Marcin</a></p>
   </aside>
 
   <div class="app" id="app">
@@ -536,7 +536,7 @@ ${wiersz('#powiadomienia','dzwonek','Powiadomienia','Matche i wiadomości')}
 ${wiersz('#admin','tarcza','Panel administratora','Podgląd dla właściciela serwisu')}
 <button class="wiersz" data-a="instaluj" id="bInst" ${matchMedia('(display-mode:standalone)').matches?'hidden':''}>${ik('pobierz')}<span class="tx"><b>Zainstaluj aplikację</b><small>Skrót na ekranie telefonu, działa jak aplikacja</small></span></button><p class="blok" id="instTxt" role="status" hidden></p>
 <button class="wiersz" data-a="reset">${ik('odnowa')}<span class="tx"><b>Zacznij demo od nowa</b><small>Przywraca karty, rozmowy i ustawienia</small></span></button>
-<p class="nota" style="margin-top:18px">Projekt przykładowy – dane i zdjęcia są przykładowe.<br>Projekt: <a href="../../" style="color:inherit">Marcin</a>, <a href="https://useme.com/pl/roles/contractor/marcin,594444/" style="color:inherit">zamów podobne na Useme</a></p></section>`,
+<p class="nota" style="margin-top:18px">Projekt przykładowy – dane i zdjęcia są przykładowe.<br>Projekt: <a href="../../" style="color:inherit">Marcin</a></p></section>`,
 
 powiadomienia:()=>{const h=`<section class="v"><h1>Powiadomienia</h1><div class="lista">${S.pow.length?S.pow.map(p=>`<a href="#czat/${p.id}"><span class="mini">${auto(A[p.id])}</span><span class="tx"><b>${p.t}</b><small>${p.k=='match'?'Wzajemne zainteresowanie, możecie pisać':'Otwórz rozmowę'}</small></span>${p.n?'<i class="kropka" aria-label="nowe"></i>':''}</a>`).join(''):'<p class="puste">Nie ma jeszcze powiadomień. Pojawią się po pierwszym Matchu.</p>'}</div></section>`;
 S.pow.forEach(p=>p.n=0);zapisz();return h},
