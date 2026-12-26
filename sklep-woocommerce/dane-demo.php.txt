@@ -1,0 +1,154 @@
+<?php
+/* Dane przykładowe sklepu demonstracyjnego. Uruchamiane raz, po włączeniu WooCommerce, motywu i wtyczki. */
+require_once '/wordpress/wp-load.php';
+require_once ABSPATH . 'wp-admin/includes/image.php';
+if ( get_option( 'lumi_dane' ) ) { return; }
+WC_Install::create_pages();
+
+foreach ( array(
+	'blogname' => 'Lumi', 'blogdescription' => 'świece i dekoracje', 'timezone_string' => 'Europe/Warsaw',
+	'date_format' => 'j F Y', 'time_format' => 'H:i', 'permalink_structure' => '/%postname%/',
+	'woocommerce_store_address' => 'ul. Przykładowa 1', 'woocommerce_store_city' => 'Kraków', 'woocommerce_store_postcode' => '30-001',
+	'woocommerce_default_country' => 'PL', 'woocommerce_currency' => 'PLN', 'woocommerce_currency_pos' => 'right_space',
+	'woocommerce_price_decimal_sep' => ',', 'woocommerce_price_thousand_sep' => ' ', 'woocommerce_price_num_decimals' => 2,
+	'woocommerce_allowed_countries' => 'specific', 'woocommerce_specific_allowed_countries' => array( 'PL' ),
+	'woocommerce_calc_taxes' => 'yes', 'woocommerce_prices_include_tax' => 'yes', 'woocommerce_tax_display_shop' => 'incl',
+	'woocommerce_tax_display_cart' => 'incl', 'woocommerce_tax_total_display' => 'single', 'woocommerce_tax_based_on' => 'base',
+	'woocommerce_enable_coupons' => 'yes', 'woocommerce_enable_reviews' => 'no', 'woocommerce_enable_guest_checkout' => 'yes',
+	'woocommerce_coming_soon' => 'no', 'woocommerce_task_list_hidden' => 'yes', 'woocommerce_show_marketplace_suggestions' => 'no',
+	'woocommerce_onboarding_profile' => array( 'skipped' => true ), 'woocommerce_allow_tracking' => 'no',
+	'woocommerce_default_catalog_orderby' => 'menu_order', 'woocommerce_hide_out_of_stock_items' => 'no',
+) as $k => $v ) { update_option( $k, $v ); }
+
+WC_Tax::_insert_tax_rate( array( 'tax_rate_country' => 'PL', 'tax_rate' => '23.0000', 'tax_rate_name' => 'VAT', 'tax_rate_priority' => 1, 'tax_rate_compound' => 0, 'tax_rate_shipping' => 1, 'tax_rate_order' => 1, 'tax_rate_class' => '' ) );
+
+/* dostawa: koszt netto, z VAT 23% daje 12,99 i 16,99 zł */
+$strefa = new WC_Shipping_Zone();
+$strefa->set_zone_name( 'Polska' );
+$strefa->add_location( 'PL', 'country' );
+$strefa->save();
+foreach ( array( array( 'flat_rate', 'Paczkomat InPost 24/7', '10.56' ), array( 'flat_rate', 'Kurier DPD, 1–2 dni robocze', '13.81' ), array( 'local_pickup', 'Odbiór w pracowni na Podgórzu', '0' ) ) as $m ) {
+	$id = $strefa->add_shipping_method( $m[0] );
+	update_option( "woocommerce_{$m[0]}_{$id}_settings", array( 'title' => $m[1], 'cost' => $m[2], 'tax_status' => 'taxable' ) );
+}
+update_option( 'woocommerce_bacs_settings', array( 'enabled' => 'yes', 'title' => 'Przelew tradycyjny', 'description' => 'Numer konta pokażemy po złożeniu zamówienia.', 'instructions' => 'Sklep przykładowy: nie wysyłaj żadnych pieniędzy.' ) );
+update_option( 'woocommerce_cod_settings', array( 'enabled' => 'yes', 'title' => 'Płatność przy odbiorze', 'description' => 'Zapłacisz kartą lub gotówką przy odbiorze.', 'instructions' => 'Zapłacisz przy odbiorze.', 'enable_for_methods' => array(), 'enable_for_virtual' => 'no' ) );
+
+/* koszyk i kasa jako klasyczne strony, żeby motyw i wtyczka miały nad nimi pełną kontrolę */
+wp_update_post( array( 'ID' => wc_get_page_id( 'cart' ), 'post_title' => 'Koszyk', 'post_name' => 'koszyk', 'post_content' => '[woocommerce_cart]' ) );
+wp_update_post( array( 'ID' => wc_get_page_id( 'checkout' ), 'post_title' => 'Zamówienie', 'post_name' => 'zamowienie', 'post_content' => '[woocommerce_checkout]' ) );
+wp_update_post( array( 'ID' => wc_get_page_id( 'myaccount' ), 'post_title' => 'Moje konto', 'post_name' => 'moje-konto' ) );
+wp_update_post( array( 'ID' => wc_get_page_id( 'shop' ), 'post_title' => 'Sklep', 'post_name' => 'sklep' ) );
+$glowna = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Strona główna', 'post_name' => 'start' ) );
+update_option( 'show_on_front', 'page' );
+update_option( 'page_on_front', $glowna );
+$reg = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Regulamin', 'post_name' => 'regulamin', 'post_content' => '<p>To sklep przykładowy. Zamówienia nie są realizowane, a płatności nie są pobierane. W prawdziwym sklepie w tym miejscu jest regulamin dostarczony przez sprzedawcę.</p>' ) );
+update_option( 'woocommerce_terms_page_id', $reg );
+$pol = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Polityka prywatności', 'post_name' => 'polityka-prywatnosci', 'post_content' => '<p>Ten sklep działa tylko w Twojej przeglądarce. Dane wpisane w kasie nie trafiają na żaden serwer i znikają po zamknięciu karty.</p>' ) );
+update_option( 'wp_page_for_privacy_policy', $pol );
+
+$kat = array();
+foreach ( array( 'swiece' => 'Świece', 'zapachy' => 'Zapachy do domu', 'ceramika' => 'Ceramika i świeczniki', 'tekstylia' => 'Tekstylia', 'zestawy' => 'Zestawy prezentowe' ) as $slug => $nazwa ) {
+	$t = wp_insert_term( $nazwa, 'product_cat', array( 'slug' => $slug ) );
+	$kat[ $slug ] = $t['term_id'];
+}
+
+/* tylko jeden rozmiar miniatury: szybszy start w przeglądarce */
+add_filter( 'intermediate_image_sizes_advanced', function ( $r ) { return array_intersect_key( $r, array( 'woocommerce_thumbnail' => 1 ) ); } );
+function lumi_obraz( $plik, $opis ) {
+	$w = wp_upload_bits( "$plik.webp", null, file_get_contents( get_theme_file_path( "img/$plik.webp" ) ) );
+	$id = wp_insert_attachment( array( 'post_mime_type' => 'image/webp', 'post_title' => $opis, 'post_status' => 'inherit' ), $w['file'] );
+	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $w['file'] ) );
+	update_post_meta( $id, '_wp_attachment_image_alt', $opis );
+	return $id;
+}
+
+$produkty = json_decode( file_get_contents( __DIR__ . '/produkty.json' ), true );
+usort( $produkty, function ( $a, $b ) { return $b['pop'] - $a['pop']; } );
+$id_wg = array();
+foreach ( $produkty as $n => $d ) {
+	$kolory   = array_column( $d['colors'], 0 );
+	$rozmiary = array();
+	foreach ( $d['sizes'] as $r ) {
+		preg_match( '/^(.*?)(?: \(\+(\d+) zł\))?$/u', $r, $m );
+		$rozmiary[ $m[1] ] = (int) ( $m[2] ?? 0 );
+	}
+	$warianty = count( $kolory ) > 1 || count( $rozmiary ) > 1;
+	$p = $warianty ? new WC_Product_Variable() : new WC_Product_Simple();
+	$p->set_name( $d['name'] );
+	$p->set_short_description( $d['desc'] );
+	$p->set_menu_order( $n );
+	$p->set_sku( sprintf( 'LUM-%03d', $d['id'] ) );
+	$p->set_category_ids( array( $kat[ $d['cat'] ] ) );
+	$p->set_image_id( lumi_obraz( $d['img'], $d['name'] ) );
+	$p->set_manage_stock( true );
+	$p->set_stock_quantity( $d['stock'] );
+	$p->set_low_stock_amount( 5 );
+	$p->update_meta_data( '_lumi_meta', $d['meta'] );
+	if ( $d['old'] ) { $p->update_meta_data( '_lumi_low30', $d['old'] ); }
+	$atr = array();
+	foreach ( array( 'Kolor' => $kolory, 'Rozmiar' => array_keys( $rozmiary ) ) as $nazwa => $opcje ) {
+		$a = new WC_Product_Attribute();
+		$a->set_name( $nazwa );
+		$a->set_options( array_map( 'strval', $opcje ) );
+		$a->set_visible( true );
+		$a->set_variation( $warianty && count( $opcje ) > 1 );
+		$atr[] = $a;
+	}
+	$p->set_attributes( $atr );
+	if ( ! $warianty ) {
+		$p->set_regular_price( $d['old'] ?: $d['price'] );
+		if ( $d['old'] ) { $p->set_sale_price( $d['price'] ); }
+	}
+	$pid = $p->save();
+	$id_wg[ $d['id'] ] = $pid;
+	if ( ! $warianty ) { continue; }
+	foreach ( count( $kolory ) > 1 ? $kolory : array( null ) as $k ) {
+		foreach ( count( $rozmiary ) > 1 ? $rozmiary : array( '' => 0 ) as $r => $dopl ) {
+			$v = new WC_Product_Variation();
+			$v->set_parent_id( $pid );
+			$v->set_attributes( array_filter( array( 'kolor' => $k, 'rozmiar' => (string) $r ), 'strlen' ) );
+			$v->set_regular_price( ( $d['old'] ?: $d['price'] ) + $dopl );
+			if ( $d['old'] ) { $v->set_sale_price( $d['price'] + $dopl ); }
+			$v->save();
+			$id_wg[ "w{$d['id']}" ] = $id_wg[ "w{$d['id']}" ] ?? $v->get_id();
+		}
+	}
+	WC_Product_Variable::sync( $pid );
+}
+
+$kupon = new WC_Coupon();
+$kupon->set_code( 'START10' );
+$kupon->set_discount_type( 'percent' );
+$kupon->set_amount( 10 );
+$kupon->set_description( '10% na pierwsze zamówienie' );
+$kupon->save();
+
+/* kilka zamówień, żeby panel nie był pusty; osoby zmyślone */
+foreach ( array(
+	array( 'Anna', 'Przykładowa', 'Kraków', '30-002', 'processing', array( 9 => 2, 5 => 1 ), 'KRA01M', '-2 hours' ),
+	array( 'Piotr', 'Testowy', 'Warszawa', '00-001', 'on-hold', array( 7 => 1, 10 => 2 ), '', '-1 day' ),
+	array( 'Maria', 'Wzorcowa', 'Kielce', '25-001', 'completed', array( 11 => 1, 10 => 1 ), 'KIE14D', '-3 days' ),
+) as $z ) {
+	$o = wc_create_order();
+	foreach ( $z[5] as $id => $ile ) { $o->add_product( wc_get_product( $id_wg[ "w$id" ] ?? $id_wg[ $id ] ), $ile ); }
+	$adres = array( 'first_name' => $z[0], 'last_name' => $z[1], 'address_1' => 'ul. Przykładowa 1', 'city' => $z[2], 'postcode' => $z[3], 'country' => 'PL' );
+	$o->set_address( $adres + array( 'email' => 'klient@example.com', 'phone' => '000 000 000' ), 'billing' );
+	$o->set_address( $adres, 'shipping' );
+	$s = new WC_Order_Item_Shipping();
+	$s->set_method_title( $z[6] ? 'Paczkomat InPost 24/7' : 'Kurier DPD, 1–2 dni robocze' );
+	$o->calculate_totals();
+	$s->set_total( $o->get_total() >= LUMI_PROG ? 0 : ( $z[6] ? 10.56 : 13.81 ) );
+	$o->add_item( $s );
+	if ( $z[6] ) { $o->update_meta_data( '_lumi_paczkomat', $z[6] ); }
+	$o->set_payment_method( 'bacs' );
+	$o->set_payment_method_title( 'Przelew tradycyjny' );
+	$o->set_date_created( strtotime( $z[7] ) );
+	$o->calculate_totals();
+	$o->set_status( $z[4] );
+	$o->save();
+}
+delete_transient( '_wc_activation_redirect' );
+flush_rewrite_rules();
+update_option( 'lumi_dane', 1 );
+echo 'dane ok';

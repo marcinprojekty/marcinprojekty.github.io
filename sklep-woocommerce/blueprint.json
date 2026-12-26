@@ -1,0 +1,18 @@
+{
+ "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+ "meta": { "title": "Lumi – sklep przykładowy na WooCommerce", "author": "marcinprojekty" },
+ "landingPage": "/",
+ "preferredVersions": { "php": "8.3", "wp": "latest" },
+ "features": { "networking": true },
+ "login": true,
+ "steps": [
+  { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }, "options": { "activate": true } },
+  { "step": "installPlugin", "pluginData": { "resource": "url", "url": "https://marcinprojekty.github.io/sklep-woocommerce/lumi-dodatki.zip" }, "options": { "activate": true } },
+  { "step": "installTheme", "themeData": { "resource": "url", "url": "https://marcinprojekty.github.io/sklep-woocommerce/lumi.zip" }, "options": { "activate": true } },
+  { "step": "setSiteLanguage", "language": "pl_PL" },
+  { "step": "mkdir", "path": "/tmp/dane" },
+  { "step": "writeFile", "path": "/tmp/dane/produkty.json", "data": { "resource": "url", "url": "https://marcinprojekty.github.io/sklep-woocommerce/produkty.json" } },
+  { "step": "writeFile", "path": "/tmp/dane/dane-demo.php", "data": { "resource": "url", "url": "https://marcinprojekty.github.io/sklep-woocommerce/dane-demo.php.txt" } },
+  { "step": "runPHP", "code": "<?php require '/tmp/dane/dane-demo.php';" }
+ ]
+}

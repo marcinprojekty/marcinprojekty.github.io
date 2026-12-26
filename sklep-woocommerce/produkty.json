@@ -1,0 +1,339 @@
+[
+ {
+  "id": 1,
+  "cat": "swiece",
+  "name": "Świeca sojowa „Bursztyn”",
+  "img": "bursztyn",
+  "meta": "180 g, ok. 45 h palenia",
+  "price": 59,
+  "old": null,
+  "rate": 4.9,
+  "rev": 128,
+  "pop": 98,
+  "isNew": false,
+  "colors": [
+   [
+    "Bursztyn",
+    "#b8642f"
+   ],
+   [
+    "Krem",
+    "#efe6d6"
+   ],
+   [
+    "Szałwia",
+    "#a7b59a"
+   ]
+  ],
+  "sizes": [
+   "180 g",
+   "320 g (+20 zł)"
+  ],
+  "stock": 14,
+  "desc": "Ręcznie lana świeca słupkowa z wosku sojowego z bawełnianym knotem. Nuty: bursztyn, wanilia, drzewo sandałowe. Czas palenia ok. 45 h (180 g)."
+ },
+ {
+  "id": 2,
+  "cat": "swiece",
+  "name": "Świeca w szkle „Las po deszczu”",
+  "img": "las-po-deszczu",
+  "meta": "250 g, ok. 55 h palenia",
+  "price": 69,
+  "old": 89,
+  "rate": 4.8,
+  "rev": 94,
+  "pop": 95,
+  "isNew": false,
+  "colors": [
+   [
+    "Mleczny",
+    "#efeadf"
+   ],
+   [
+    "Grafit",
+    "#6f6a66"
+   ]
+  ],
+  "sizes": [
+   "250 g"
+  ],
+  "stock": 6,
+  "desc": "Świeca lana prosto do szklanego słoika, który potem posłuży na przyprawy. Nuty: mech, cedr, wilgotna ziemia. Czas palenia ok. 55 h."
+ },
+ {
+  "id": 3,
+  "cat": "zapachy",
+  "name": "Dyfuzor „Len i bawełna”",
+  "img": "dyfuzor",
+  "meta": "100 ml, pachnie 6–8 tygodni",
+  "price": 79,
+  "old": null,
+  "rate": 4.7,
+  "rev": 61,
+  "pop": 88,
+  "isNew": true,
+  "colors": [
+   [
+    "Szkło przezroczyste",
+    "#d7e3e6"
+   ],
+   [
+    "Szkło bursztynowe",
+    "#c98b4a"
+   ]
+  ],
+  "sizes": [
+   "100 ml",
+   "200 ml (+30 zł)"
+  ],
+  "stock": 22,
+  "desc": "Dyfuzor z patyczkami z trzciny. Zapach czystej pościeli z nutą białych kwiatów, wystarcza na 6–8 tygodni."
+ },
+ {
+  "id": 4,
+  "cat": "ceramika",
+  "name": "Wazon „Fala”",
+  "img": "wazon-fala",
+  "meta": "kamionka toczona na kole",
+  "price": 129,
+  "old": null,
+  "rate": 4.9,
+  "rev": 43,
+  "pop": 90,
+  "isNew": true,
+  "colors": [
+   [
+    "Biel",
+    "#ecebe4"
+   ],
+   [
+    "Piasek",
+    "#d8c3a5"
+   ]
+  ],
+  "sizes": [
+   "16 cm",
+   "22 cm (+40 zł)"
+  ],
+  "stock": 5,
+  "desc": "Ręcznie toczony wazon z kamionki, szkliwiony także od środka, więc można w nim trzymać świeże kwiaty. Każdy egzemplarz jest trochę inny."
+ },
+ {
+  "id": 5,
+  "cat": "ceramika",
+  "name": "Świecznik mosiężny „Nocny”",
+  "img": "swiecznik",
+  "meta": "mosiądz, z uchwytem",
+  "price": 49,
+  "old": 65,
+  "rate": 4.6,
+  "rev": 37,
+  "pop": 70,
+  "isNew": false,
+  "colors": [
+   [
+    "Mosiądz",
+    "#b08d57"
+   ]
+  ],
+  "sizes": [
+   "Ø 12 cm"
+  ],
+  "stock": 18,
+  "desc": "Świecznik z uchwytem na świecę stołową, taki, z jakim dawniej chodziło się po domu. Mosiądz z czasem ciemnieje i nabiera patyny."
+ },
+ {
+  "id": 6,
+  "cat": "tekstylia",
+  "name": "Poduszka „Prążek”",
+  "img": "poduszka",
+  "meta": "sztruks bawełniany, 45 × 45 cm",
+  "price": 89,
+  "old": null,
+  "rate": 4.8,
+  "rev": 52,
+  "pop": 80,
+  "isNew": false,
+  "colors": [
+   [
+    "Popiel",
+    "#8f857b"
+   ],
+   [
+    "Musztarda",
+    "#c9a13b"
+   ],
+   [
+    "Krem",
+    "#e6dccb"
+   ]
+  ],
+  "sizes": [
+   "45 × 45 cm",
+   "50 × 50 cm (+10 zł)"
+  ],
+  "stock": 30,
+  "desc": "Poszewka z grubego sztruksu z wypełnieniem z włókna z recyklingu. Zamek kryty, pranie w 40°C."
+ },
+ {
+  "id": 7,
+  "cat": "tekstylia",
+  "name": "Koc z frędzlami „Wieczór”",
+  "img": "koc",
+  "meta": "bawełna z wełną, 130 × 170 cm",
+  "price": 179,
+  "old": 219,
+  "rate": 4.9,
+  "rev": 76,
+  "pop": 93,
+  "isNew": false,
+  "colors": [
+   [
+    "Oliwka",
+    "#9aa03a"
+   ],
+   [
+    "Popiel",
+    "#8d8f90"
+   ]
+  ],
+  "sizes": [
+   "130 × 170 cm"
+  ],
+  "stock": 9,
+  "desc": "Miękki koc z bawełny z domieszką wełny, z ręcznie wiązanymi frędzlami."
+ },
+ {
+  "id": 8,
+  "cat": "zestawy",
+  "name": "Zestaw prezentowy „Hygge”",
+  "img": "zestaw-hygge",
+  "meta": "3 świece, lampion, bilecik",
+  "price": 149,
+  "old": null,
+  "rate": 5,
+  "rev": 39,
+  "pop": 97,
+  "isNew": true,
+  "colors": [
+   [
+    "Ciepły",
+    "#d39b5b"
+   ],
+   [
+    "Leśny",
+    "#8fa182"
+   ]
+  ],
+  "sizes": [
+   "3 świece + bilecik"
+  ],
+  "stock": 12,
+  "desc": "Trzy świece w różnych rozmiarach i mały lampion, zapakowane w papier z recyklingu, z bilecikiem do wpisania życzeń."
+ },
+ {
+  "id": 9,
+  "cat": "swiece",
+  "name": "Świeca „Pierniczek”",
+  "img": "pierniczek",
+  "meta": "edycja grudniowa, 180 g",
+  "price": 55,
+  "old": null,
+  "rate": 4.8,
+  "rev": 210,
+  "pop": 99,
+  "isNew": true,
+  "colors": [
+   [
+    "Czerwień",
+    "#a8443a"
+   ],
+   [
+    "Cynamon",
+    "#b9733f"
+   ]
+  ],
+  "sizes": [
+   "180 g",
+   "320 g (+20 zł)"
+  ],
+  "stock": 40,
+  "desc": "Edycja świąteczna: piernik, goździki i skórka pomarańczy. Najczęściej kupowana świeca grudnia."
+ },
+ {
+  "id": 10,
+  "cat": "zapachy",
+  "name": "Podgrzewacze „Kawa z kardamonem”",
+  "img": "podgrzewacze",
+  "meta": "6 szt. w szkle, ok. 5 h każdy",
+  "price": 29,
+  "old": null,
+  "rate": 4.5,
+  "rev": 28,
+  "pop": 60,
+  "isNew": false,
+  "colors": [
+   [
+    "Kawa",
+    "#7b5a43"
+   ]
+  ],
+  "sizes": [
+   "6 szt."
+  ],
+  "stock": 50,
+  "desc": "Sześć podgrzewaczy z wosku sojowego w szklanych kubkach, które można napełnić ponownie. Jeden pali się ok. 5 h."
+ },
+ {
+  "id": 11,
+  "cat": "ceramika",
+  "name": "Miska „Pasy”",
+  "img": "miska",
+  "meta": "kamionka malowana ręcznie, Ø 18 cm",
+  "price": 69,
+  "old": null,
+  "rate": 4.7,
+  "rev": 19,
+  "pop": 55,
+  "isNew": false,
+  "colors": [
+   [
+    "Biel z kobaltem",
+    "#d9d4c4"
+   ]
+  ],
+  "sizes": [
+   "Ø 18 cm"
+  ],
+  "stock": 3,
+  "desc": "Miska z kamionki malowana pędzlem, szkliwo matowe. Na owoce, klucze albo drobiazgi."
+ },
+ {
+  "id": 12,
+  "cat": "zestawy",
+  "name": "Zestaw „Spokojny wieczór”",
+  "img": "zestaw-wieczor",
+  "meta": "świeca, dyfuzor, koc mini",
+  "price": 199,
+  "old": 239,
+  "rate": 4.9,
+  "rev": 24,
+  "pop": 85,
+  "isNew": false,
+  "colors": [
+   [
+    "Szałwia",
+    "#a7b59a"
+   ],
+   [
+    "Krem",
+    "#efe2cc"
+   ]
+  ],
+  "sizes": [
+   "świeca + dyfuzor + koc mini"
+  ],
+  "stock": 7,
+  "desc": "Świeca 320 g, dyfuzor 100 ml i miękki koc 90 × 120 cm w jednym pudełku."
+ }
+]
