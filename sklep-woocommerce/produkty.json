@@ -18,11 +18,13 @@
    ],
    [
     "Krem",
-    "#efe6d6"
+    "#efe6d6",
+    "bursztyn-krem"
    ],
    [
     "Szałwia",
-    "#a7b59a"
+    "#a7b59a",
+    "bursztyn-szalwia"
    ]
   ],
   "sizes": [
@@ -51,7 +53,8 @@
    ],
    [
     "Grafit",
-    "#6f6a66"
+    "#6f6a66",
+    "las-po-deszczu-grafit"
    ]
   ],
   "sizes": [
@@ -79,7 +82,8 @@
    ],
    [
     "Szkło bursztynowe",
-    "#c98b4a"
+    "#c98b4a",
+    "dyfuzor-bursztyn"
    ]
   ],
   "sizes": [
@@ -108,7 +112,8 @@
    ],
    [
     "Piasek",
-    "#d8c3a5"
+    "#d8c3a5",
+    "wazon-fala-piasek"
    ]
   ],
   "sizes": [
@@ -116,7 +121,10 @@
    "22 cm (+40 zł)"
   ],
   "stock": 5,
-  "desc": "Ręcznie toczony wazon z kamionki, szkliwiony także od środka, więc można w nim trzymać świeże kwiaty. Każdy egzemplarz jest trochę inny."
+  "desc": "Ręcznie toczony wazon z kamionki, szkliwiony także od środka, więc można w nim trzymać świeże kwiaty. Każdy egzemplarz jest trochę inny.",
+  "gallery": [
+   "glina"
+  ]
  },
  {
   "id": 5,
@@ -139,7 +147,7 @@
   "sizes": [
    "Ø 12 cm"
   ],
-  "stock": 18,
+  "stock": 0,
   "desc": "Świecznik z uchwytem na świecę stołową, taki, z jakim dawniej chodziło się po domu. Mosiądz z czasem ciemnieje i nabiera patyny."
  },
  {
@@ -161,11 +169,13 @@
    ],
    [
     "Musztarda",
-    "#c9a13b"
+    "#c9a13b",
+    "poduszka-musztarda"
    ],
    [
     "Krem",
-    "#e6dccb"
+    "#e6dccb",
+    "poduszka-krem"
    ]
   ],
   "sizes": [
@@ -194,7 +204,8 @@
    ],
    [
     "Popiel",
-    "#8d8f90"
+    "#8d8f90",
+    "koc-popiel"
    ]
   ],
   "sizes": [
@@ -207,7 +218,7 @@
   "id": 8,
   "cat": "zestawy",
   "name": "Zestaw prezentowy „Hygge”",
-  "img": "zestaw-hygge",
+  "img": "zestaw-hygge-cieply",
   "meta": "3 świece, lampion, bilecik",
   "price": 149,
   "old": null,
@@ -222,7 +233,8 @@
    ],
    [
     "Leśny",
-    "#8fa182"
+    "#8fa182",
+    "zestaw-hygge-lesny"
    ]
   ],
   "sizes": [
@@ -250,7 +262,8 @@
    ],
    [
     "Cynamon",
-    "#b9733f"
+    "#b9733f",
+    "pierniczek-cynamon"
    ]
   ],
   "sizes": [
@@ -306,13 +319,16 @@
    "Ø 18 cm"
   ],
   "stock": 3,
-  "desc": "Miska z kamionki malowana pędzlem, szkliwo matowe. Na owoce, klucze albo drobiazgi."
+  "desc": "Miska z kamionki malowana pędzlem, szkliwo matowe. Na owoce, klucze albo drobiazgi.",
+  "gallery": [
+   "glina"
+  ]
  },
  {
   "id": 12,
   "cat": "zestawy",
   "name": "Zestaw „Spokojny wieczór”",
-  "img": "zestaw-wieczor",
+  "img": "zestaw-wieczor-szalwia",
   "meta": "świeca, dyfuzor, koc mini",
   "price": 199,
   "old": 239,
@@ -327,7 +343,8 @@
    ],
    [
     "Krem",
-    "#efe2cc"
+    "#efe2cc",
+    "zestaw-wieczor-krem"
    ]
   ],
   "sizes": [

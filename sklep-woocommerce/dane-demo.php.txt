@@ -13,6 +13,7 @@ foreach ( array(
 	'woocommerce_price_decimal_sep' => ',', 'woocommerce_price_thousand_sep' => ' ', 'woocommerce_price_num_decimals' => 2,
 	'woocommerce_allowed_countries' => 'specific', 'woocommerce_specific_allowed_countries' => array( 'PL' ),
 	'woocommerce_weight_unit' => 'kg', 'woocommerce_dimension_unit' => 'cm',
+	'woocommerce_checkout_terms_and_conditions_checkbox_text' => 'Znam i akceptuję [terms]',
 	'woocommerce_calc_taxes' => 'yes', 'woocommerce_prices_include_tax' => 'yes', 'woocommerce_tax_display_shop' => 'incl',
 	'woocommerce_tax_display_cart' => 'incl', 'woocommerce_tax_total_display' => 'single', 'woocommerce_tax_based_on' => 'base',
 	'woocommerce_enable_coupons' => 'yes', 'woocommerce_enable_reviews' => 'no', 'woocommerce_enable_guest_checkout' => 'yes',
@@ -64,11 +65,13 @@ foreach ( array( 'swiece' => 'Świece', 'zapachy' => 'Zapachy do domu', 'ceramik
 /* tylko jeden rozmiar miniatury: szybszy start w przeglądarce */
 add_filter( 'intermediate_image_sizes_advanced', function ( $r ) { return array_intersect_key( $r, array( 'woocommerce_thumbnail' => 1 ) ); } );
 function lumi_obraz( $plik, $opis ) {
+	static $jest = array();
+	if ( isset( $jest[ $plik ] ) ) { return $jest[ $plik ]; }
 	$w = wp_upload_bits( "$plik.webp", null, file_get_contents( get_theme_file_path( "img/$plik.webp" ) ) );
 	$id = wp_insert_attachment( array( 'post_mime_type' => 'image/webp', 'post_title' => $opis, 'post_status' => 'inherit' ), $w['file'] );
 	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $w['file'] ) );
 	update_post_meta( $id, '_wp_attachment_image_alt', $opis );
-	return $id;
+	return $jest[ $plik ] = $id;
 }
 
 $produkty = json_decode( file_get_contents( __DIR__ . '/produkty.json' ), true );
@@ -76,6 +79,7 @@ usort( $produkty, function ( $a, $b ) { return $b['pop'] - $a['pop']; } );
 $id_wg = array();
 foreach ( $produkty as $n => $d ) {
 	$kolory   = array_column( $d['colors'], 0 );
+	$zdjecia  = array_column( $d['colors'], 2, 0 ); // kolor => własne zdjęcie, pierwszy kolor ma zdjęcie główne
 	$rozmiary = array();
 	foreach ( $d['sizes'] as $r ) {
 		preg_match( '/^(.*?)(?: \(\+(\d+) zł\))?$/u', $r, $m );
@@ -89,6 +93,7 @@ foreach ( $produkty as $n => $d ) {
 	$p->set_sku( sprintf( 'LUM-%03d', $d['id'] ) );
 	$p->set_category_ids( array( $kat[ $d['cat'] ] ) );
 	$p->set_image_id( lumi_obraz( $d['img'], $d['name'] ) );
+	$p->set_gallery_image_ids( array_map( function ( $g ) { return lumi_obraz( $g, 'Toczenie naczynia na kole garncarskim' ); }, $d['gallery'] ?? array() ) );
 	$p->set_manage_stock( true );
 	$p->set_stock_quantity( $d['stock'] );
 	$p->set_low_stock_amount( 5 );
@@ -104,6 +109,8 @@ foreach ( $produkty as $n => $d ) {
 		$atr[] = $a;
 	}
 	$p->set_attributes( $atr );
+	/* wybrany pierwszy wariant: cena jest od razu, a zdjęcie zmienia się po samym kolorze */
+	if ( $warianty ) { $p->set_default_attributes( array_filter( array( 'kolor' => count( $kolory ) > 1 ? $kolory[0] : '', 'rozmiar' => count( $rozmiary ) > 1 ? (string) array_key_first( $rozmiary ) : '' ) ) ); }
 	if ( ! $warianty ) {
 		$p->set_regular_price( $d['old'] ?: $d['price'] );
 		if ( $d['old'] ) { $p->set_sale_price( $d['price'] ); }
@@ -116,6 +123,7 @@ foreach ( $produkty as $n => $d ) {
 			$v = new WC_Product_Variation();
 			$v->set_parent_id( $pid );
 			$v->set_attributes( array_filter( array( 'kolor' => $k, 'rozmiar' => (string) $r ), 'strlen' ) );
+			if ( isset( $zdjecia[ $k ] ) ) { $v->set_image_id( lumi_obraz( $zdjecia[ $k ], $d['name'] . ', ' . $k ) ); }
 			$v->set_regular_price( ( $d['old'] ?: $d['price'] ) + $dopl );
 			if ( $d['old'] ) {
 				$v->set_sale_price( $d['price'] + $dopl );
