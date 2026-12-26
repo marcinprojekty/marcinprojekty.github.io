@@ -12,6 +12,7 @@ foreach ( array(
 	'woocommerce_default_country' => 'PL', 'woocommerce_currency' => 'PLN', 'woocommerce_currency_pos' => 'right_space',
 	'woocommerce_price_decimal_sep' => ',', 'woocommerce_price_thousand_sep' => ' ', 'woocommerce_price_num_decimals' => 2,
 	'woocommerce_allowed_countries' => 'specific', 'woocommerce_specific_allowed_countries' => array( 'PL' ),
+	'woocommerce_weight_unit' => 'kg', 'woocommerce_dimension_unit' => 'cm',
 	'woocommerce_calc_taxes' => 'yes', 'woocommerce_prices_include_tax' => 'yes', 'woocommerce_tax_display_shop' => 'incl',
 	'woocommerce_tax_display_cart' => 'incl', 'woocommerce_tax_total_display' => 'single', 'woocommerce_tax_based_on' => 'base',
 	'woocommerce_enable_coupons' => 'yes', 'woocommerce_enable_reviews' => 'no', 'woocommerce_enable_guest_checkout' => 'yes',
@@ -49,6 +50,10 @@ $reg = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish',
 update_option( 'woocommerce_terms_page_id', $reg );
 $pol = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Polityka prywatności', 'post_name' => 'polityka-prywatnosci', 'post_content' => '<p>Ten sklep działa w całości w Twojej przeglądarce. Dane wpisane w kasie zostają na Twoim urządzeniu i nikt ich nie dostaje. Mimo to wpisuj dane zmyślone.</p>' ) );
 update_option( 'wp_page_for_privacy_policy', $pol );
+
+/* linki w stopce i na stronie głównej prowadzą do tych adresów (lumi_strona w motywie) */
+wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Kontakt', 'post_name' => 'kontakt', 'post_content' => '<p>Masz pytanie o produkt albo zamówienie? Napisz i podaj numer zamówienia, jeśli już je masz.</p><p>E-mail: sklep@example.com<br>Telefon: 000 000 000, pn.–pt. 9:00–17:00</p><h2>Pracownia i odbiór zamówień</h2><p>Lumi, ul. Przykładowa 1, 30-001 Kraków</p><h2>Dane sprzedawcy</h2><p>To sklep przykładowy, więc dane na tej stronie są zmyślone. W prawdziwym sklepie jest tu pełna nazwa firmy, adres, NIP i numer w rejestrze.</p>' ) );
+wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Zwroty i reklamacje', 'post_name' => 'zwroty-i-reklamacje', 'post_content' => '<p>To przykładowa treść sklepu demonstracyjnego. W prawdziwym sklepie sprzedawca dostarcza własną, sprawdzoną przez prawnika.</p><h2>Zwrot w 30 dni</h2><ol><li>W ciągu 30 dni od odebrania paczki napisz na sklep@example.com, że odstępujesz od umowy. Podaj numer zamówienia, nie musisz podawać powodu.</li><li>Odeślij produkt w ciągu 14 dni od tej wiadomości na adres: Lumi, ul. Przykładowa 1, 30-001 Kraków. Koszt odesłania pokrywa kupujący.</li><li>Oddamy pieniądze w ciągu 14 dni od Twojej wiadomości, razem z kosztem najtańszej zwykłej dostawy. Możemy poczekać z wypłatą, aż dostaniemy produkt albo dowód nadania.</li></ol><h2>Reklamacja</h2><p>Produkt przyszedł uszkodzony albo ma wadę? Napisz na sklep@example.com, dołącz zdjęcie i napisz, czego oczekujesz: naprawy, wymiany, obniżenia ceny czy zwrotu pieniędzy. Odpowiemy w ciągu 14 dni.</p>' ) );
 
 $kat = array();
 foreach ( array( 'swiece' => 'Świece', 'zapachy' => 'Zapachy do domu', 'ceramika' => 'Ceramika i świeczniki', 'tekstylia' => 'Tekstylia', 'zestawy' => 'Zestawy prezentowe' ) as $slug => $nazwa ) {
