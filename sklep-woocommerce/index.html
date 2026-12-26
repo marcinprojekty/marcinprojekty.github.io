@@ -27,6 +27,10 @@ h2{font-size:clamp(28px,1.3rem + 1.4vw,40px)}
 .btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;background:#3a4a39;color:#f4f3ee;font-weight:600;text-decoration:none;transition:background .18s,transform .16s}
 .btn:hover{background:#2c392b}.btn:active{transform:scale(.98)}
 .act a:not(.btn){padding:12px 0;font-weight:600}
+.brak p{font-size:17px;margin:32px 0 0}
+.brak .act{margin-top:20px}
+button.btn{border:0;font:600 17px/1.55 Hanken,"Segoe UI",sans-serif;cursor:pointer}
+[hidden]{display:none!important}
 .start .nota{font-size:15px;color:#57534c;margin-top:16px}
 img{display:block;width:100%;height:auto;background:#e2dfd7}
 figure{margin:0}
@@ -48,11 +52,15 @@ footer p{margin:0 0 8px;max-width:80ch}
 		<section class="start">
 			<h1>Sklep na WordPressie i WooCommerce</h1>
 			<p>To prawdziwy WordPress z panelem, a nie makieta. Złóż zamówienie jako klient, a potem obejrzyj je w panelu jako właściciel sklepu.</p>
-			<div class="act">
+			<div class="act" id="start">
 				<a class="btn" target="_blank" rel="noopener" href="https://playground.wordpress.net/?mode=seamless&amp;blueprint-url=https://marcinprojekty.github.io/sklep-woocommerce/blueprint.json">Uruchom sklep</a>
 				<a target="_blank" rel="noopener" href="https://playground.wordpress.net/?mode=seamless&amp;blueprint-url=https://marcinprojekty.github.io/sklep-woocommerce/blueprint.json&amp;url=%2Fwp-admin%2Fadmin.php%3Fpage%3Dwc-orders">Od razu panel zamówień</a>
 			</div>
-			<p class="nota">Start trwa zwykle do minuty, bo WordPress instaluje się od zera w Twojej przeglądarce (WordPress Playground). Niczego nie popsujesz. Najwygodniej na komputerze.</p>
+			<div class="brak" id="brak" role="status" hidden>
+				<p><b>Ta przeglądarka nie uruchomi sklepu.</b> Tak bywa w oknach wbudowanych w aplikacje (np. Facebook, Instagram) i w trybie prywatnym. Otwórz tę stronę w zwykłym oknie Chrome, Edge, Brave lub Safari.</p>
+				<div class="act"><button class="btn" type="button" id="kopiuj">Skopiuj adres strony</button><a href="../sklep.html">Zobacz makietę sklepu, działa wszędzie</a></div>
+			</div>
+			<p class="nota" id="nota">Start trwa zwykle do minuty, bo WordPress instaluje się od zera w Twojej przeglądarce (WordPress Playground). Niczego nie popsujesz. Najwygodniej na komputerze.</p>
 		</section>
 		<figure><img src="img/sklep.jpg" width="1440" height="900" alt="Lista produktów sklepu Lumi z kategoriami, sortowaniem i cenami"><figcaption>Lista produktów: kategorie, sortowanie, promocje.</figcaption></figure>
 		<div class="pary">
@@ -73,5 +81,16 @@ footer p{margin:0 0 8px;max-width:80ch}
 	</main>
 </div>
 <footer><div class="w"><p>Projekt przykładowy. Lumi to marka fikcyjna, zamówienia nie są realizowane, a osoby w panelu są zmyślone. Wpisuj w kasie zmyślone dane.</p><p>Kod: <a href="lumi.zip">motyw</a>, <a href="lumi-dodatki.zip">wtyczka</a>. Zdjęcia poglądowe CC0, lista źródeł w <a href="../sklep.html">makiecie sklepu</a>.</p></div></footer>
+<script>
+/* Playground działa na service workerze; sprawdzamy go tutaj, zanim klient zobaczy angielski błąd */
+(async()=>{
+	try{const r=await navigator.serviceWorker.register('sw-test.js');r.unregister();}
+	catch{for(const [id,ukryj] of [['start',1],['nota',1],['brak',0]])document.getElementById(id).hidden=!!ukryj;}
+})();
+kopiuj.onclick=async()=>{
+	try{await navigator.clipboard.writeText(location.href);kopiuj.textContent='Skopiowano';}
+	catch{prompt('Skopiuj adres:',location.href);}
+};
+</script>
 </body>
 </html>
