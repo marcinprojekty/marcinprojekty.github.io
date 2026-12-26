@@ -7,11 +7,13 @@
 <meta name="theme-color" content="#F2EADC">
 <title>Pakiet grafik marketingowych: palarnia kawy (projekt przykładowy)</title>
 <style>
+@font-face{font-family:"Young Serif";src:url(../spacer-3d-ksiegarnia/fonty/young-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:400 700;src:url(../spacer-3d-ksiegarnia/fonty/instrument-sans.woff2) format("woff2");font-display:swap}
 :root{--tlo:#FBF8F3;--kafel:#F2EADC;--tusz:#231812;--szary:#6B5A4E;--akcent:#C8643B;--linia:#E8DCC6}
 *{box-sizing:border-box}
-body{margin:0;background:var(--tlo);color:var(--tusz);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--tlo);color:var(--tusz);font:16px/1.5 'Instrument Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1160px;margin:0 auto;padding:56px 24px 72px}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px}
+h1{font:400 clamp(32px,5.4vw,56px)/1.06 'Young Serif',Georgia,serif;letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance}
 .lead{color:var(--szary);max-width:62ch;margin:0;font-size:18px}
 .fakty{display:flex;flex-wrap:wrap;gap:8px 28px;list-style:none;margin:28px 0 40px;padding:18px 0;border-block:1px solid var(--linia);color:var(--szary);font-size:15px}
 .fakty b{color:var(--tusz);font-weight:600}
@@ -19,8 +21,9 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:
 .siatka li{grid-column:span 2}
 .siatka li.szeroki{grid-column:1/-1}
 .siatka li.pol{grid-column:span 3}
+.siatka li.duzy{grid-column:span 4}
 figure{margin:0}
-.kafel{display:block;border-radius:18px;overflow:hidden;background:var(--kafel);transition:transform .18s ease-out,box-shadow .18s ease-out}
+.kafel{display:block;border-radius:3px;overflow:hidden;background:var(--kafel);transition:transform .18s ease-out,box-shadow .18s ease-out}
 .kafel img{display:block;width:100%;height:auto}
 .kafel:hover,.kafel:focus-visible{transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(35,24,18,.5)}
 .kafel:focus-visible{outline:2.5px solid var(--tusz);outline-offset:3px}
@@ -31,28 +34,28 @@ figcaption a{color:var(--akcent);font-size:14px;font-weight:600;white-space:nowr
 figcaption a:hover{text-decoration:underline}
 footer{margin-top:48px;color:var(--szary);font-size:14px}
 footer a{color:inherit}
-@media (max-width:900px){.siatka{grid-template-columns:1fr 1fr;gap:24px 14px}.siatka li,.siatka li.pol{grid-column:span 1}.siatka li.szeroki{grid-column:1/-1}main{padding:36px 16px 56px}figcaption{flex-direction:column;gap:2px}}
+@media (max-width:900px){.siatka{grid-template-columns:1fr 1fr;gap:24px 14px}.siatka li,.siatka li.pol,.siatka li.duzy{grid-column:span 1}.siatka li.szeroki{grid-column:1/-1}main{padding:36px 16px 56px}figcaption{flex-direction:column;gap:2px}}
 @media (prefers-reduced-motion:reduce){.kafel{transition:none}.kafel:hover,.kafel:focus-visible{transform:none}}
 </style>
 </head>
 <body>
 <main>
   <h1>Pakiet grafik marketingowych: palarnia kawy</h1>
-  <p class="lead">Projekt przykładowy dla fikcyjnej marki „Brzask”. Pięć materiałów w jednym stylu: post, relacja, baner na stronę, karta produktu i ulotka do punktu sprzedaży. Zdjęcia produktów to moje rendery 3D z Blendera.</p>
+  <p class="lead">Projekt przykładowy dla fikcyjnej marki „Brzask”. Pięć materiałów w&nbsp;jednym stylu: post, relacja, baner na stronę, karta produktu i&nbsp;ulotka do punktu sprzedaży. Zdjęcia produktów to moje rendery 3D z&nbsp;Blendera.</p>
   <ul class="fakty">
-    <li><b>5 materiałów</b> w jednej identyfikacji</li>
-    <li><b>social, www i druk</b></li>
-    <li><b>PDF do druku</b> A4 i A5: spad 3 mm, kolory CMYK</li>
+    <li><b>5 materiałów</b> w&nbsp;jednej identyfikacji</li>
+    <li><b>social, www i&nbsp;druk</b></li>
+    <li><b>PDF do druku</b> A4 i&nbsp;A5: spad 3 mm, kolory CMYK</li>
     <li><b>produkty 3D</b> zamiast stockowych zdjęć</li>
   </ul>
   <ul class="siatka">
     <li class="szeroki"><figure><a class="kafel" href="baner-www.jpg"><img src="baner-www.jpg" width="1920" height="640" alt="Baner na stronę: kawa przelewowa od pierwszej filiżanki, french press, dripper i filiżanka na terakotowym tle" loading="lazy"></a><figcaption><div><b>Baner na stronę</b><span>1920 × 640 px</span></div></figcaption></figure></li>
-    <li class="pol"><figure><a class="kafel" href="post-kawiarka.jpg"><img src="post-kawiarka.jpg" width="1080" height="1080" alt="Post: nowa kawiarka za 189 zł" loading="lazy"></a><figcaption><div><b>Post na Instagram i Facebook</b><span>1080 × 1080 px</span></div></figcaption></figure></li>
-    <li class="pol"><figure><a class="kafel" href="story-zimowa.jpg"><img src="story-zimowa.jpg" width="1080" height="1920" alt="Relacja: zimowa mieszanka, edycja limitowana" loading="lazy" style="aspect-ratio:1;object-fit:cover;object-position:50% 35%"></a><figcaption><div><b>Relacja (story)</b><span>1080 × 1920 px</span></div></figcaption></figure></li>
-    <li class="pol"><figure><a class="kafel" href="karta-produktowa.jpg"><img src="karta-produktowa.jpg" width="1240" height="1754" alt="Karta produktu A4: dripper ceramiczny, dane techniczne i instrukcja parzenia" loading="lazy"></a><figcaption><div><b>Karta produktu A4</b><span>do katalogu i do druku</span></div><a href="karta-produktowa.pdf">PDF do druku</a></figcaption></figure></li>
-    <li class="pol"><figure><a class="kafel" href="ulotka-degustacja.jpg"><img src="ulotka-degustacja.jpg" width="1240" height="1748" alt="Ulotka A5: sobotnia degustacja kawy" loading="lazy"></a><figcaption><div><b>Ulotka A5 do punktu sprzedaży</b><span>do rozdania i na ladę</span></div><a href="ulotka-degustacja.pdf">PDF do druku</a></figcaption></figure></li>
+    <li class="duzy"><figure><a class="kafel" href="post-kawiarka.jpg"><img src="post-kawiarka.jpg" width="1080" height="1080" alt="Post: nowa kawiarka za 189 zł" loading="lazy"></a><figcaption><div><b>Post na Instagram i&nbsp;Facebook</b><span>1080 × 1080 px</span></div></figcaption></figure></li>
+    <li><figure><a class="kafel" href="story-zimowa.jpg"><img src="story-zimowa.jpg" width="1080" height="1920" alt="Relacja: zimowa mieszanka, edycja limitowana" loading="lazy"></a><figcaption><div><b>Relacja (story)</b><span>1080 × 1920 px, teksty w&nbsp;bezpiecznej strefie, pod hasłem miejsce na naklejkę z&nbsp;linkiem</span></div></figcaption></figure></li>
+    <li class="pol"><figure><a class="kafel" href="karta-produktowa.jpg"><img src="karta-produktowa.jpg" width="1240" height="1754" alt="Karta produktu A4: dripper ceramiczny, dane techniczne i instrukcja parzenia" loading="lazy"></a><figcaption><div><b>Karta produktu A4</b><span>do katalogu i&nbsp;do druku</span></div><a href="karta-produktowa.pdf">PDF do druku</a></figcaption></figure></li>
+    <li class="pol"><figure><a class="kafel" href="ulotka-degustacja.jpg"><img src="ulotka-degustacja.jpg" width="1240" height="1748" alt="Ulotka A5: sobotnia degustacja kawy" loading="lazy"></a><figcaption><div><b>Ulotka A5 do punktu sprzedaży</b><span>do rozdania i&nbsp;na ladę</span></div><a href="ulotka-degustacja.pdf">PDF do druku</a></figcaption></figure></li>
   </ul>
-  <footer>Projekt przykładowy – marka, ceny i dane są fikcyjne. Logo tej marki i cztery inne: <a href="../logotypy/">pięć logo, pięć branż</a>. Wszystkie projekty: <a href="../../">marcinprojekty.github.io</a></footer>
+  <footer>Projekt przykładowy – marka, ceny i&nbsp;dane są fikcyjne. Logo tej marki i&nbsp;cztery inne: <a href="../logotypy/">pięć logo, pięć branż</a>. Wszystkie projekty: <a href="../../">marcinprojekty.github.io</a></footer>
 </main>
 </body>
 </html>

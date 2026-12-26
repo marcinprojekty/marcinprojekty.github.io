@@ -109,6 +109,11 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 .swatches button:focus-visible { box-shadow: 0 0 0 6px var(--s-ink); }
 .swatches button[aria-pressed="true"] { outline: 2px solid var(--s-ink); outline-offset: 3px; }
 
+/* autor modelu i licencja przy samym aucie (CC BY), nie tylko w stopce */
+.autor { position: absolute; left: var(--m); right: var(--m); width: fit-content; text-wrap: balance; bottom: 8px; margin: 0; font-size: 12px; line-height: 16px; color: var(--s-ink); text-shadow: 0 1px 8px rgba(24,19,14,.7); }
+#konfigurator .autor { bottom: 46px; }
+@media (max-width: 900px) { #konfigurator .autor { bottom: 34px; } }
+
 /* Zakres */
 #zakres { padding: 120px var(--m) 96px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
 #zakres .head { grid-column: 1 / span 4; }
@@ -361,6 +366,7 @@ footer a { color: var(--dark-ink); }
         <div class="swatches" id="swatches" role="group" aria-label="Pokaż lakier"></div>
       </div>
       <p class="paint lab" aria-live="polite"><span class="n" id="paint-n">01 / 05</span><b id="paint-name">Grafit satyna</b></p>
+      <p class="autor">Model 3D auta: SDC PERFORMANCE (Sketchfab), <a href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC BY 4.0</a>, zmieniony</p>
     </div>
   </section>
 
@@ -399,6 +405,7 @@ footer a { color: var(--dark-ink); }
       <canvas id="cv-conf" tabindex="0" role="img" aria-label="Zdjęcie auta w wybranej konfiguracji. Przeciągnij albo użyj strzałek, żeby obrócić."></canvas>
       <p class="load lab" id="conf-load">Wczytuję auto…</p>
       <p class="hint lab" aria-live="polite">Przeciągnij, żeby obrócić</p>
+      <p class="autor">Model 3D auta: SDC PERFORMANCE (Sketchfab), <a href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC BY 4.0</a>, zmieniony</p>
     </div>
     <div class="panel">
       <h2 id="conf-h">Ułóż swoje.</h2>

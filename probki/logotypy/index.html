@@ -7,65 +7,69 @@
 <meta name="theme-color" content="#fbfaf7">
 <title>Pięć logo, pięć branż (projekt przykładowy)</title>
 <style>
+@font-face{font-family:"Hanken Grotesk";font-weight:300 700;src:url(../kalkulator-ogrodzenia/fonty/hanken-grotesk-latin-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C4}
+@font-face{font-family:"Hanken Grotesk";font-weight:300 700;src:url(../kalkulator-ogrodzenia/fonty/hanken-grotesk-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
 :root{--tlo:#fbfaf7;--tusz:#1d1a17;--szary:#7a7067;--linia:#ebe6df;--akcent:#C8643B}
 *{box-sizing:border-box}
-body{margin:0;background:var(--tlo);color:var(--tusz);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--tlo);color:var(--tusz);font:16px/1.5 'Hanken Grotesk',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1160px;margin:0 auto;padding:56px 24px 72px}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px}
+h1{font-size:clamp(36px,7vw,76px);font-weight:300;line-height:1;letter-spacing:-.035em;margin:0 0 20px;text-wrap:balance}
 .lead{color:var(--szary);max-width:62ch;margin:0;font-size:18px}
 .fakty{display:flex;flex-wrap:wrap;gap:8px 28px;list-style:none;margin:28px 0 36px;padding:18px 0;border-block:1px solid var(--linia);color:var(--szary);font-size:15px}
 .fakty b{color:var(--tusz);font-weight:600}
 .marka{display:grid;grid-template-columns:200px repeat(3,1fr);gap:18px;padding:0 0 26px}
 .marka h2{font-size:22px;line-height:1.2;margin:0 0 6px}
-.marka header{align-self:center;padding-bottom:44px;color:var(--szary);font-size:15px}
+.marka header{text-wrap:balance;align-self:center;padding-bottom:44px;color:var(--szary);font-size:15px}
 .marka h2{color:var(--tusz)}
 figure{margin:0;min-width:0}
-.kafel{position:relative;display:grid;place-items:center;aspect-ratio:3/2;padding:0 11% 4%;border-radius:18px;background:#fff}
+.kafel{position:relative;display:grid;place-items:center;aspect-ratio:3/2;padding:0 11% 4%;background:#fff}
 .kolor .kafel{background:var(--b)}
 .kafel img{display:block;width:100%;height:auto}
 .kafel span{position:absolute;left:16px;bottom:11px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5f574f}
 .czarny .kafel{border:1px solid var(--linia)}
 .negatyw .kafel{background:#141414}
 .negatyw .kafel span{color:#b5b0aa}
+.male{display:flex;align-items:flex-end;gap:14px;margin:18px 0 0;font-size:13px}
+.male span{display:grid;justify-items:center;gap:5px}
 figcaption{display:flex;margin-left:-10px}
 figcaption a{padding:11px 10px;color:var(--tusz);font-size:14px;line-height:22px;font-weight:600;text-underline-offset:3px;text-decoration-color:var(--akcent)}
 figcaption a:hover{color:#a34a25}
 figcaption a:focus-visible{outline:2.5px solid var(--tusz);outline-offset:-4px;border-radius:10px}
 footer{margin-top:40px;color:var(--szary);font-size:14px}
 footer a{color:inherit}
-@media (max-width:900px){main{padding:36px 16px 56px}.marka{grid-template-columns:1fr 1fr;gap:4px 12px;padding-bottom:34px}.marka header,.kolor{grid-column:1/-1}.marka header{padding-bottom:8px}.marka h2{font-size:24px;margin:0}.kolor .kafel{padding:0 14% 3%}.czarny .kafel,.negatyw .kafel{border-radius:14px;padding:0 9% 9%}.kafel span{left:13px;bottom:8px}}
+@media (max-width:900px){main{padding:36px 16px 56px}.marka{grid-template-columns:1fr 1fr;gap:4px 12px;padding-bottom:34px}.marka header,.kolor{grid-column:1/-1}.marka header{padding-bottom:12px}.marka h2{font-size:24px;margin:0}.kolor .kafel{padding:0 14% 3%}.czarny .kafel,.negatyw .kafel{padding:0 9% 9%}.kafel span{left:13px;bottom:8px}}
 </style>
 </head>
 <body>
 <main>
   <h1>Pięć logo, pięć branż</h1>
-  <p class="lead">Projekt przykładowy: znaki dla pięciu fikcyjnych firm – palarni kawy, serwisu rowerowego, kwiaciarni, biura rachunkowego i hotelu dla psów. Każde logo ma prosty znak, który działa też w małym rozmiarze, oraz wersję kolorową, czarną i negatywową.</p>
+  <p class="lead">Projekt przykładowy: znaki dla pięciu fikcyjnych firm – palarni kawy, serwisu rowerowego, kwiaciarni, biura rachunkowego i&nbsp;hotelu dla psów. Przy każdym logo jest próba samego znaku w&nbsp;32, 24 i&nbsp;16 pikselach, czyli tyle, ile ma ikona w&nbsp;karcie przeglądarki. Każde ma wersję kolorową, czarną i&nbsp;negatywową.</p>
   <ul class="fakty">
     <li><b>5 marek</b>, 5 różnych stylów</li>
     <li><b>3 wersje</b> każdego logo</li>
-    <li><b>pliki do pobrania</b>: SVG, PDF do druku i PNG z przezroczystym tłem</li>
+    <li><b>pliki do pobrania</b>: SVG, PDF do druku i&nbsp;PNG z&nbsp;przezroczystym tłem</li>
   </ul>
-  <article class="marka" style="--b:#F2EADC"><header><h2>Brzask</h2>palarnia kawy · znak „wschodzące ziarno”</header>
+  <article class="marka" style="--b:#F2EADC"><header><h2>Brzask</h2>palarnia kawy&nbsp;· znak „wschodzące ziarno”<p class="male"><span><img src="pliki/brzask-znak.svg" width="32" height="32" alt="Znak Brzask w małych rozmiarach">32</span><span><img src="pliki/brzask-znak.svg" width="24" height="24" alt="">24</span><span><img src="pliki/brzask-znak.svg" width="16" height="16" alt="">16 px</span></p></header>
     <figure class="kolor"><div class="kafel"><img src="pliki/brzask-kolor.svg" width="241" height="68" alt="Logo Brzask, wersja kolorowa"><span>kolor</span></div><figcaption><a href="pliki/brzask-kolor.svg" download aria-label="Logo Brzask, wersja kolorowa: pobierz SVG">SVG</a><a href="pliki/brzask-kolor.pdf" download aria-label="Logo Brzask, wersja kolorowa: pobierz PDF">PDF</a><a href="pliki/brzask-kolor.png" download aria-label="Logo Brzask, wersja kolorowa: pobierz PNG">PNG</a></figcaption></figure>
     <figure class="czarny"><div class="kafel"><img src="pliki/brzask-czarny.svg" width="241" height="68" alt="Logo Brzask, wersja czarna"><span>czarny</span></div><figcaption><a href="pliki/brzask-czarny.svg" download aria-label="Logo Brzask, wersja czarna: pobierz SVG">SVG</a><a href="pliki/brzask-czarny.pdf" download aria-label="Logo Brzask, wersja czarna: pobierz PDF">PDF</a><a href="pliki/brzask-czarny.png" download aria-label="Logo Brzask, wersja czarna: pobierz PNG">PNG</a></figcaption></figure>
     <figure class="negatyw"><div class="kafel"><img src="pliki/brzask-negatyw.svg" width="241" height="68" alt="Logo Brzask, wersja negatywowa"><span>negatyw</span></div><figcaption><a href="pliki/brzask-negatyw.svg" download aria-label="Logo Brzask, wersja negatywowa: pobierz SVG">SVG</a><a href="pliki/brzask-negatyw.pdf" download aria-label="Logo Brzask, wersja negatywowa: pobierz PDF">PDF</a><a href="pliki/brzask-negatyw.png" download aria-label="Logo Brzask, wersja negatywowa: pobierz PNG">PNG</a></figcaption></figure></article>
-  <article class="marka" style="--b:#E9EFF3"><header><h2>Halny</h2>serwis rowerowy · koło i grań</header>
+  <article class="marka" style="--b:#E9EFF3"><header><h2>Halny</h2>serwis rowerowy&nbsp;· zębatka i&nbsp;grań<p class="male"><span><img src="pliki/halny-znak.svg" width="32" height="32" alt="Znak Halny w małych rozmiarach">32</span><span><img src="pliki/halny-znak.svg" width="24" height="24" alt="">24</span><span><img src="pliki/halny-znak.svg" width="16" height="16" alt="">16 px</span></p></header>
     <figure class="kolor"><div class="kafel"><img src="pliki/halny-kolor.svg" width="298" height="68" alt="Logo Halny, wersja kolorowa"><span>kolor</span></div><figcaption><a href="pliki/halny-kolor.svg" download aria-label="Logo Halny, wersja kolorowa: pobierz SVG">SVG</a><a href="pliki/halny-kolor.pdf" download aria-label="Logo Halny, wersja kolorowa: pobierz PDF">PDF</a><a href="pliki/halny-kolor.png" download aria-label="Logo Halny, wersja kolorowa: pobierz PNG">PNG</a></figcaption></figure>
     <figure class="czarny"><div class="kafel"><img src="pliki/halny-czarny.svg" width="298" height="68" alt="Logo Halny, wersja czarna"><span>czarny</span></div><figcaption><a href="pliki/halny-czarny.svg" download aria-label="Logo Halny, wersja czarna: pobierz SVG">SVG</a><a href="pliki/halny-czarny.pdf" download aria-label="Logo Halny, wersja czarna: pobierz PDF">PDF</a><a href="pliki/halny-czarny.png" download aria-label="Logo Halny, wersja czarna: pobierz PNG">PNG</a></figcaption></figure>
     <figure class="negatyw"><div class="kafel"><img src="pliki/halny-negatyw.svg" width="298" height="68" alt="Logo Halny, wersja negatywowa"><span>negatyw</span></div><figcaption><a href="pliki/halny-negatyw.svg" download aria-label="Logo Halny, wersja negatywowa: pobierz SVG">SVG</a><a href="pliki/halny-negatyw.pdf" download aria-label="Logo Halny, wersja negatywowa: pobierz PDF">PDF</a><a href="pliki/halny-negatyw.png" download aria-label="Logo Halny, wersja negatywowa: pobierz PNG">PNG</a></figcaption></figure></article>
-  <article class="marka" style="--b:#EEF1E6"><header><h2>Mech</h2>pracownia florystyczna · dwa liście</header>
+  <article class="marka" style="--b:#EEF1E6"><header><h2>Mech</h2>pracownia florystyczna&nbsp;· dwa liście<p class="male"><span><img src="pliki/mech-znak.svg" width="32" height="32" alt="Znak Mech w małych rozmiarach">32</span><span><img src="pliki/mech-znak.svg" width="24" height="24" alt="">24</span><span><img src="pliki/mech-znak.svg" width="16" height="16" alt="">16 px</span></p></header>
     <figure class="kolor"><div class="kafel"><img src="pliki/mech-kolor.svg" width="328" height="80" alt="Logo Mech, wersja kolorowa"><span>kolor</span></div><figcaption><a href="pliki/mech-kolor.svg" download aria-label="Logo Mech, wersja kolorowa: pobierz SVG">SVG</a><a href="pliki/mech-kolor.pdf" download aria-label="Logo Mech, wersja kolorowa: pobierz PDF">PDF</a><a href="pliki/mech-kolor.png" download aria-label="Logo Mech, wersja kolorowa: pobierz PNG">PNG</a></figcaption></figure>
     <figure class="czarny"><div class="kafel"><img src="pliki/mech-czarny.svg" width="328" height="80" alt="Logo Mech, wersja czarna"><span>czarny</span></div><figcaption><a href="pliki/mech-czarny.svg" download aria-label="Logo Mech, wersja czarna: pobierz SVG">SVG</a><a href="pliki/mech-czarny.pdf" download aria-label="Logo Mech, wersja czarna: pobierz PDF">PDF</a><a href="pliki/mech-czarny.png" download aria-label="Logo Mech, wersja czarna: pobierz PNG">PNG</a></figcaption></figure>
     <figure class="negatyw"><div class="kafel"><img src="pliki/mech-negatyw.svg" width="328" height="80" alt="Logo Mech, wersja negatywowa"><span>negatyw</span></div><figcaption><a href="pliki/mech-negatyw.svg" download aria-label="Logo Mech, wersja negatywowa: pobierz SVG">SVG</a><a href="pliki/mech-negatyw.pdf" download aria-label="Logo Mech, wersja negatywowa: pobierz PDF">PDF</a><a href="pliki/mech-negatyw.png" download aria-label="Logo Mech, wersja negatywowa: pobierz PNG">PNG</a></figcaption></figure></article>
-  <article class="marka" style="--b:#F1F3F8"><header><h2>Kreska</h2>biuro rachunkowe · rubryki księgi</header>
+  <article class="marka" style="--b:#F1F3F8"><header><h2>Kreska</h2>biuro rachunkowe&nbsp;· rubryki księgi<p class="male"><span><img src="pliki/kreska-znak.svg" width="32" height="32" alt="Znak Kreska w małych rozmiarach">32</span><span><img src="pliki/kreska-znak.svg" width="24" height="24" alt="">24</span><span><img src="pliki/kreska-znak.svg" width="16" height="16" alt="">16 px</span></p></header>
     <figure class="kolor"><div class="kafel"><img src="pliki/kreska-kolor.svg" width="235" height="75" alt="Logo Kreska, wersja kolorowa"><span>kolor</span></div><figcaption><a href="pliki/kreska-kolor.svg" download aria-label="Logo Kreska, wersja kolorowa: pobierz SVG">SVG</a><a href="pliki/kreska-kolor.pdf" download aria-label="Logo Kreska, wersja kolorowa: pobierz PDF">PDF</a><a href="pliki/kreska-kolor.png" download aria-label="Logo Kreska, wersja kolorowa: pobierz PNG">PNG</a></figcaption></figure>
     <figure class="czarny"><div class="kafel"><img src="pliki/kreska-czarny.svg" width="235" height="75" alt="Logo Kreska, wersja czarna"><span>czarny</span></div><figcaption><a href="pliki/kreska-czarny.svg" download aria-label="Logo Kreska, wersja czarna: pobierz SVG">SVG</a><a href="pliki/kreska-czarny.pdf" download aria-label="Logo Kreska, wersja czarna: pobierz PDF">PDF</a><a href="pliki/kreska-czarny.png" download aria-label="Logo Kreska, wersja czarna: pobierz PNG">PNG</a></figcaption></figure>
     <figure class="negatyw"><div class="kafel"><img src="pliki/kreska-negatyw.svg" width="235" height="75" alt="Logo Kreska, wersja negatywowa"><span>negatyw</span></div><figcaption><a href="pliki/kreska-negatyw.svg" download aria-label="Logo Kreska, wersja negatywowa: pobierz SVG">SVG</a><a href="pliki/kreska-negatyw.pdf" download aria-label="Logo Kreska, wersja negatywowa: pobierz PDF">PDF</a><a href="pliki/kreska-negatyw.png" download aria-label="Logo Kreska, wersja negatywowa: pobierz PNG">PNG</a></figcaption></figure></article>
-  <article class="marka" style="--b:#FBF1E1"><header><h2>Ostoja</h2>hotel dla psów · dom i łapa</header>
+  <article class="marka" style="--b:#FBF1E1"><header><h2>Ostoja</h2>hotel dla psów&nbsp;· dom z&nbsp;psim pyskiem<p class="male"><span><img src="pliki/ostoja-znak.svg" width="32" height="32" alt="Znak Ostoja w małych rozmiarach">32</span><span><img src="pliki/ostoja-znak.svg" width="24" height="24" alt="">24</span><span><img src="pliki/ostoja-znak.svg" width="16" height="16" alt="">16 px</span></p></header>
     <figure class="kolor"><div class="kafel"><img src="pliki/ostoja-kolor.svg" width="231" height="73" alt="Logo Ostoja, wersja kolorowa"><span>kolor</span></div><figcaption><a href="pliki/ostoja-kolor.svg" download aria-label="Logo Ostoja, wersja kolorowa: pobierz SVG">SVG</a><a href="pliki/ostoja-kolor.pdf" download aria-label="Logo Ostoja, wersja kolorowa: pobierz PDF">PDF</a><a href="pliki/ostoja-kolor.png" download aria-label="Logo Ostoja, wersja kolorowa: pobierz PNG">PNG</a></figcaption></figure>
     <figure class="czarny"><div class="kafel"><img src="pliki/ostoja-czarny.svg" width="231" height="73" alt="Logo Ostoja, wersja czarna"><span>czarny</span></div><figcaption><a href="pliki/ostoja-czarny.svg" download aria-label="Logo Ostoja, wersja czarna: pobierz SVG">SVG</a><a href="pliki/ostoja-czarny.pdf" download aria-label="Logo Ostoja, wersja czarna: pobierz PDF">PDF</a><a href="pliki/ostoja-czarny.png" download aria-label="Logo Ostoja, wersja czarna: pobierz PNG">PNG</a></figcaption></figure>
     <figure class="negatyw"><div class="kafel"><img src="pliki/ostoja-negatyw.svg" width="231" height="73" alt="Logo Ostoja, wersja negatywowa"><span>negatyw</span></div><figcaption><a href="pliki/ostoja-negatyw.svg" download aria-label="Logo Ostoja, wersja negatywowa: pobierz SVG">SVG</a><a href="pliki/ostoja-negatyw.pdf" download aria-label="Logo Ostoja, wersja negatywowa: pobierz PDF">PDF</a><a href="pliki/ostoja-negatyw.png" download aria-label="Logo Ostoja, wersja negatywowa: pobierz PNG">PNG</a></figcaption></figure></article>
-  <footer>Projekt przykładowy – marki są fikcyjne. Logo „Brzask” w użyciu: <a href="../grafiki-palarnia/">pakiet grafik marketingowych</a>. <a href="logotypy.jpg">Cała plansza na jednym obrazku</a>. Wszystkie projekty: <a href="../../">marcinprojekty.github.io</a></footer>
+  <footer>Projekt przykładowy – marki są fikcyjne. Logo „Brzask” w&nbsp;użyciu: <a href="../grafiki-palarnia/">pakiet grafik marketingowych</a>. <a href="logotypy.jpg">Cała plansza na jednym obrazku</a>. Wszystkie projekty: <a href="../../">marcinprojekty.github.io</a></footer>
 </main>
 </body>
 </html>
