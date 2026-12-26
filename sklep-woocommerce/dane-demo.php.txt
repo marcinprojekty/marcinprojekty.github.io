@@ -17,7 +17,9 @@ foreach ( array(
 	'woocommerce_enable_coupons' => 'yes', 'woocommerce_enable_reviews' => 'no', 'woocommerce_enable_guest_checkout' => 'yes',
 	'woocommerce_coming_soon' => 'no', 'woocommerce_task_list_hidden' => 'yes', 'woocommerce_show_marketplace_suggestions' => 'no',
 	'woocommerce_onboarding_profile' => array( 'skipped' => true ), 'woocommerce_allow_tracking' => 'no',
-	'woocommerce_default_catalog_orderby' => 'menu_order', 'woocommerce_hide_out_of_stock_items' => 'no',
+	'woocommerce_default_catalog_orderby' => 'menu_order', 	'woocommerce_checkout_privacy_policy_text' => 'Dane z formularza służą tylko do realizacji zamówienia. Szczegóły: [privacy_policy].',
+	'woocommerce_registration_privacy_policy_text' => 'Dane służą do prowadzenia konta. Szczegóły: [privacy_policy].',
+	'woocommerce_permalinks' => array( 'product_base' => '/produkt', 'category_base' => 'kategoria', 'tag_base' => 'tag', 'attribute_base' => '', 'use_verbose_page_rules' => false ),
 ) as $k => $v ) { update_option( $k, $v ); }
 
 WC_Tax::_insert_tax_rate( array( 'tax_rate_country' => 'PL', 'tax_rate' => '23.0000', 'tax_rate_name' => 'VAT', 'tax_rate_priority' => 1, 'tax_rate_compound' => 0, 'tax_rate_shipping' => 1, 'tax_rate_order' => 1, 'tax_rate_class' => '' ) );
@@ -31,7 +33,7 @@ foreach ( array( array( 'flat_rate', 'Paczkomat InPost 24/7', '10.56' ), array( 
 	$id = $strefa->add_shipping_method( $m[0] );
 	update_option( "woocommerce_{$m[0]}_{$id}_settings", array( 'title' => $m[1], 'cost' => $m[2], 'tax_status' => 'taxable' ) );
 }
-update_option( 'woocommerce_bacs_settings', array( 'enabled' => 'yes', 'title' => 'Przelew tradycyjny', 'description' => 'Numer konta pokażemy po złożeniu zamówienia.', 'instructions' => 'Sklep przykładowy: nie wysyłaj żadnych pieniędzy.' ) );
+update_option( 'woocommerce_bacs_settings', array( 'enabled' => 'yes', 'title' => 'Przelew tradycyjny', 'description' => 'Sklep przykładowy: tu byłby numer konta sprzedawcy.', 'instructions' => 'Sklep przykładowy: nie wysyłaj żadnych pieniędzy.' ) );
 update_option( 'woocommerce_cod_settings', array( 'enabled' => 'yes', 'title' => 'Płatność przy odbiorze', 'description' => 'Zapłacisz kartą lub gotówką przy odbiorze.', 'instructions' => 'Zapłacisz przy odbiorze.', 'enable_for_methods' => array(), 'enable_for_virtual' => 'no' ) );
 
 /* koszyk i kasa jako klasyczne strony, żeby motyw i wtyczka miały nad nimi pełną kontrolę */
@@ -121,7 +123,8 @@ $kupon = new WC_Coupon();
 $kupon->set_code( 'START10' );
 $kupon->set_discount_type( 'percent' );
 $kupon->set_amount( 10 );
-$kupon->set_description( '10% na pierwsze zamówienie' );
+$kupon->set_usage_limit_per_user( 1 );
+$kupon->set_description( '10%, raz na klienta' );
 $kupon->save();
 
 /* kilka zamówień, żeby panel nie był pusty; osoby zmyślone */
@@ -149,6 +152,8 @@ foreach ( array(
 	$o->save();
 }
 delete_transient( '_wc_activation_redirect' );
-flush_rewrite_rules();
+delete_option( 'rewrite_rules' ); // adresy zbudują się przy następnym wejściu, już z polskimi nazwami
+wp_update_term( (int) get_option( 'default_product_cat' ), 'product_cat', array( 'name' => 'Bez kategorii' ) );
+foreach ( array( 'reduced-rate', 'zero-rate' ) as $k ) { WC_Tax::delete_tax_class_by( 'slug', $k ); }
 update_option( 'lumi_dane', 1 );
 echo 'dane ok';
