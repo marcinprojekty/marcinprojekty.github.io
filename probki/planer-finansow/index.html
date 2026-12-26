@@ -407,8 +407,10 @@ dialog[open] .jar .lv{animation:growY .7s .1s var(--ease) both}
 .enter .mrr .ln{stroke-dasharray:1;animation:draw .6s .15s ease-out both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>.pf-bar{position:relative;z-index:6;flex:none;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;height:30px;padding:0 16px;background:#1f3a5f;color:#fff;font:600 13px/30px "Segoe UI",system-ui,Arial,sans-serif;letter-spacing:0;text-align:left}.pf-bar a{color:#fff;text-decoration:none;white-space:nowrap}.pf-bar a:hover{text-decoration:underline}.pf-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}.pf-bar span{opacity:.75;font-weight:500;white-space:nowrap}@media(display-mode:standalone){.pf-bar{display:none}}.pf-bar .pf-u{margin-left:auto;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.pf-bar>span{display:none}}@media print{.pf-bar{display:none!important}}</style>
 </head>
 <body>
+<div class="pf-bar"><a href="../../">← Marcin – wszystkie projekty</a><a class="pf-u" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów podobne na Useme</a></div>
 <div class="app">
   <aside class="side" id="side" aria-label="Menu"></aside>
   <main id="main" tabindex="-1"></main>
@@ -598,7 +600,7 @@ const PAGES = {
     return hdr('Pulpit') + `<div class="mrow">${mSwitch()}</div><div class="dash">
     <section class="hero" aria-label="Ile zostało">
       <p class="hero-l">${cur ? (left < 0 ? 'Brakuje do końca miesiąca' : 'Zostało do końca miesiąca') : 'Bilans miesiąca: ' + mName(ui.m)}</p>
-      <p class="hero-n">${big(Math.abs(left))}</p>
+      <p class="hero-n">${big(cur ? Math.abs(left) : left)}</p>
       <p>${cur ? (left < 0 ? 'Zaplanowane wydatki przekraczają dochód. Sprawdź <a href="#budzet">limity w budżecie</a>.' : `Możesz wydawać ok. <b>${zl0(Math.floor(L.daily))} dziennie</b> – do końca miesiąca ${dni(L.days)}.`) : (left < 0 ? 'Wydatki i wpłaty na cele były wyższe niż przychody.' : 'Tyle zostało po wszystkich wydatkach i wpłatach na cele.')}</p>
       <div class="strip" role="img" aria-label="Codzienne wydatki w miesiącu">${daily.map((v, i) => `<i class="${i + 1 > last ? 'f' : i + 1 === last && cur ? 't' : ''}" style="--h:${(v / mx * 100).toFixed(1)}%;--i:${i}"></i>`).join('')}<u style="--s:${(safe / mx * 100).toFixed(1)}%"></u></div>
       <div class="axis"><span>1 ${MS[mi(ui.m)]}</span><span>linia: ${cur ? 'bezpieczna kwota na dzień' : 'średnia dzienna'}</span><span>${D} ${MS[mi(ui.m)]}</span></div>
@@ -751,7 +753,7 @@ const PAGES = {
     return `<div class="onb"><span class="brand">${MARK(36)} Słoik</span><h1>Budżet gotowy</h1><p class="lead">Ułożyliśmy plan dla dochodu ${zl0(s.income)}. Każdy limit zmienisz jednym ruchem.</p>
       <section class="panel plan4"><div class="rows stag">${parts.map(([n, v, i, c], j) => `<div class="row">${cic(c, i)}<span class="g"><b>${n}</b><small>${Math.round(v / s.income * 100)}% dochodu</small></span>${bar(v / s.income * 100, j)}<span class="amt">${zl0(v)}</span></div>`).join('')}
       <div class="row">${cic('cel')}<span class="g"><b>Odkładanie i zapas</b><small>${Math.round(rest / s.income * 100)}% dochodu</small></span>${bar(rest / s.income * 100, 3)}<span class="amt">${zl0(rest)}</span></div></div></section>
-      ${g ? `<p class="lead">Cel „${g.name}”: ${zl0(g.target)}. Odkładając <b style="color:var(--ink)">${zl0(Math.ceil(goalRate(g)))} miesięcznie</b>, zdążysz do ${mGen(g.due)}.</p>` : ''}
+      ${g ? `<p class="lead">Cel „${g.name}”: ${zl0(g.target)}. Odkładając <b style="color:var(--ink)">${zl0(Math.ceil(goalRate(g)))} miesięcznie</b>, zdążysz do ${mGen(g.due)}.${goalRate(g) > rest ? ' To więcej, niż zostaje po limitach: zmniejsz któryś limit albo przesuń termin celu.' : ''}</p>` : ''}
       <div class="acts"><button class="btn pri big" data-act="ofinish">Przejdź do pulpitu</button><a class="btn big" href="#start/1">Zmień odpowiedzi</a></div>${FOOT}</div>`;
   }
 };
@@ -929,16 +931,24 @@ const ACT = {
   install() { if (installEv) { installEv.prompt(); installEv = null; return; } sheet(`<div class="sheet">${shH('Zainstaluj na telefonie')}<div class="rows"><div class="row">${cic('inne', 'phone')}<span class="g" style="white-space:normal"><b style="white-space:normal">iPhone (Safari)</b><small style="white-space:normal">Udostępnij → „Do ekranu początkowego”.</small></span></div><div class="row">${cic('inne', 'phone')}<span class="g"><b style="white-space:normal">Android (Chrome)</b><small style="white-space:normal">Menu ⋮ → „Zainstaluj aplikację”.</small></span></div></div><p class="note">Aplikacja otwiera się wtedy z ikony, na pełnym ekranie, i działa także bez internetu.</p><button class="btn big" data-act="close">Rozumiem</button></div>`); },
   resetask() { sheet(`<div class="sheet">${shH('Zacząć od nowa?')}<p class="mut">Usuniemy dane zapisane w tej przeglądarce i wrócimy do pierwszego uruchomienia.</p><div class="sh-f"><button class="btn" data-act="close">Anuluj</button><button class="btn pri" data-act="reset">Zacznij od nowa</button></div></div>`); },
   reset() { S = null; persist(); dlg.close(); theme(); location.hash = '#start'; },
-  demo() { S = demoS || sample(); demoS = null; persist(); location.hash = '#pulpit'; },
+  demo(el) { if (!mayReplace(el)) return; S = demoS || sample(); demoS = null; persist(); location.replace('#pulpit'); },
   okind(el) { ob.kind = el.dataset.v; location.hash = '#start/2'; },
   oq(el) { $('#oinc').value = num(+el.dataset.v); ferr('', 'oerr'); },
   ogoal(el) { ob.goal = el.dataset.v; location.hash = '#start/4'; },
-  ofinish() { S = build(ob); persist(); location.hash = '#pulpit'; }
+  ofinish(el) { if (!mayReplace(el)) return; S = build(ob); persist(); location.replace('#pulpit'); },
+  keep() { S = load(); location.replace('#pulpit'); }
 };
+// budżet mógł powstać w drugiej karcie: kreator pyta, zanim go nadpisze
+function mayReplace(el) {
+  if (el.dataset.ok || !load()) return true;
+  sheet(`<div class="sheet">${shH('Masz już budżet')}<p class="mut">W tej przeglądarce jest zapisany budżet z transakcjami. Nowy zastąpi go w całości.</p><div class="sh-f"><button class="btn" data-act="${el.dataset.act}" data-ok="1">Zastąp nowym</button><button class="btn pri" data-act="keep">Otwórz zapisany</button></div></div>`);
+  return false;
+}
 
 const FORM = {
   tx() {
     const a = parse($('#amt').value); if (!a) return ferr('Wpisz kwotę.', 'txerr'); if (!ed.c) return ferr('Wybierz kategorię.', 'txerr');
+    if ($('#dt').value > TODAY) return ferr('Data nie może być z przyszłości.', 'txerr');
     const o = { d: $('#dt').value || TODAY, t: ed.t, c: ed.c, a, n: $('#note').value.trim(), who: ed.who }, ym = o.d.slice(0, 7); let msg, undo;
     if (ed.id) { const t = S.tx.find(x => x.id === ed.id), old = { ...t }, g = t.goal && goal(t.goal); if (g) g.saved = Math.max(0, g.saved + a - t.a); Object.assign(t, o); msg = 'Zapisano zmiany.'; undo = () => { if (g) g.saved += old.a - a; Object.assign(t, old); }; }
     else { const t = addTx(o); S.who = o.who; undo = () => delTx(t.id); const s = byCat(txM(ym))[o.c], lim = S.limits[o.c];
@@ -962,7 +972,7 @@ const FORM = {
     const b = $('#paybtn'), k = ed.pay; b.disabled = true; b.textContent = 'Łączenie z bankiem…'; ferr('');
     setTimeout(() => { S.plan = k; S.trial = false; persist(); render(); payDone(k); }, 900);
   },
-  oinc() { const v = parse($('#oinc').value); if (v < 500) return ferr('Podaj miesięczny dochód, np. 8 000.', 'oerr'); ob.income = v; location.hash = '#start/3'; }
+  oinc() { const v = parse($('#oinc').value); if (v < 1000) return ferr('Podaj miesięczny dochód, co najmniej 1 000 zł.', 'oerr'); ob.income = v; location.hash = '#start/3'; }
 };
 
 /* ---------- zdarzenia ---------- */
@@ -1012,8 +1022,13 @@ function render(enter) {
   main.innerHTML = PAGES[R0]() + (R0 === 'start' ? '' : FOOT.replace('class="foot"', 'class="foot only-m"'));
   if (S && R0 !== 'start') nav();
 }
-function go() {
+function go(e) {
   const [r = '', s = ''] = location.hash.slice(1).split('/');
+  if (S && r === 'start') { // „wstecz” z gotowego budżetu omija kreator; otwarte okno tylko się zamyka
+    if (!e) return location.replace('#pulpit');
+    if (dlg.open) { dlg.close(); return history.forward(); }
+    return history.back();
+  }
   if (!S && r !== 'start' && PAGES[r]) { S = sample(); persist(); }           // link prosto do ekranu: pokazujemy dane przykładowe
   if (!PAGES[r] || (!S && r !== 'start')) return location.replace(S ? '#pulpit' : '#start');
   const same = r === R0 && s === R1; R0 = r; R1 = s;

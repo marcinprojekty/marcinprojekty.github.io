@@ -227,7 +227,7 @@ footer a{color:var(--grafit)}
 .x:hover{background:var(--grafit);color:#fff}
 .u-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .u-plan{padding:32px;background:var(--kalka-2)}
-.u-plan svg{width:100%;height:auto;display:block}
+.u-plan svg{width:100%;height:auto;max-height:470px;display:block}
 .u-plan svg text{font-family:var(--text)}
 .rooms{width:100%;border-collapse:collapse;font-size:var(--s-small);margin-top:18px}
 .rooms td{padding:7px 0;border-bottom:1px solid #dfe3da}
@@ -263,6 +263,13 @@ h4{font-weight:600;font-size:var(--s-body);margin:24px 0 8px}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
 .form label{display:block;font-size:var(--s-small);color:var(--szary)}
 .form input,.form textarea{width:100%;border:0;border-bottom:1.5px solid var(--grafit);background:transparent;padding:8px 0;margin:2px 0 14px;font-size:var(--s-body);border-radius:0;resize:vertical}
+.err{color:#a03a30;font-size:var(--s-small);margin:-8px 0 14px}
+.err:empty{display:none}
+.form [aria-invalid=true]{border-color:#a03a30}
+.rodo{font-size:var(--s-small);color:var(--szary);margin:4px 0 14px}
+.rodo summary{cursor:pointer;color:var(--mech);padding:6px 0}
+.form .btn+.small{margin-top:10px}
+.druk{display:none}
 .btn.loading{pointer-events:none;background:var(--mech-2)}
 .btn.loading::after{content:"";width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -343,14 +350,21 @@ h4{font-weight:600;font-size:var(--s-body);margin:24px 0 8px}
 @media print{
   header.top,.pf-bar,.demo-note,.hero,section,.prices,footer,.x,.u-actions,.calc,.form,.shade,.toast,.tip{display:none!important}
   body{background:#fff}
-  .modal{position:static;display:block!important;padding:0}.m-box{max-height:none;box-shadow:none}
+  .modal{position:static;display:block!important;padding:0}.m-box{max-height:none;box-shadow:none;max-width:none}
+  @page{size:A4;margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .druk{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:10px;border-bottom:1.5px solid var(--grafit);font-size:12px;line-height:1.4}
+  .druk b{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1}.druk span{text-align:right}
+  .u-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);break-inside:avoid;margin-top:14px}
+  .u-plan,.u-info{padding:16px}.u-head{padding-right:0}
 }
 </style>
 <style id="pf-bar">.pf-bar{position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;height:30px;padding:0 20px;background:#1f3a5f;color:#fff;font:600 13px/30px "Segoe UI",system-ui,Arial,sans-serif}.pf-bar a{color:#fff;text-decoration:none}.pf-bar a:hover{text-decoration:underline}.pf-bar span{opacity:.75;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
 <script>document.documentElement.classList.add('js')</script>
+<style>.pf-bar .pf-u{margin-left:auto;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.pf-bar>span{display:none}}@media print{.pf-bar{display:none!important}}</style>
 </head>
 <body>
-<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny</span></div>
+<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny</span><a class="pf-u" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów podobne na Useme</a></div>
 <p class="demo-note"><span class="wrap" style="display:block">Projekt przykładowy – inwestycja, ceny i mieszkania są fikcyjne. <a href="index.html">Portfolio Marcina</a></span></p>
 
 <header class="top"><div class="wrap">
@@ -365,7 +379,7 @@ h4{font-weight:600;font-size:var(--s-body);margin:24px 0 8px}
 <main>
 <div class="hero"><div class="wrap">
   <div class="hero-head">
-    <h1>Mieszkania z ogrodem lub tarasem</h1>
+    <h1>Mieszkania z&nbsp;ogrodem lub tarasem</h1>
     <div>
       <p>Dwa kameralne budynki przy parku, 60 mieszkań od 32 do 83 m², 12 minut tramwajem od centrum.</p>
       <div class="hero-act"><a class="btn" href="#mieszkania">Wyszukaj mieszkanie</a></div>
@@ -418,9 +432,9 @@ h4{font-weight:600;font-size:var(--s-body);margin:24px 0 8px}
     <div class="garden-txt">
       <div data-rise style="--rd:80ms">
         <h2>Ogródek albo taras</h2>
-        <p>Każde mieszkanie na parterze ma własny ogródek z żywopłotem, a każde na czwartym piętrze – taras z widokiem na park. Na piętrach od 1 do 3 są balkony od 4 do 9 m².</p>
+        <p>Każde mieszkanie na parterze ma własny ogródek z żywopłotem, a każde na czwartym piętrze – taras z widokiem na park. Na piętrach od 1 do 3 są balkony <span id="rBalkon">5–9</span>&nbsp;m².</p>
       </div>
-      <div class="g-nums" data-rise style="--rd:160ms"><div><b class="num">28–88 m²</b>ogródki na parterze</div><div><b class="num">14–36 m²</b>tarasy na 4. piętrze</div></div>
+      <div class="g-nums" data-rise style="--rd:160ms"><div><b class="num" id="rOgrodek">29–75 m²</b>ogródki na parterze</div><div><b class="num" id="rTaras">19–35 m²</b>tarasy na 4. piętrze</div></div>
       <div class="g-act" data-rise style="--rd:240ms"><button class="btn" type="button" data-floor="0">Pokaż mieszkania z ogródkiem</button><button class="btn btn-o" type="button" data-floor="4" style="background:var(--kalka-2)">Pokaż mieszkania z tarasem</button></div>
     </div>
   </div>
@@ -464,7 +478,7 @@ h4{font-weight:600;font-size:var(--s-body);margin:24px 0 8px}
 </div></section>
 
 <section id="ceny" class="prices"><div class="wrap">
-  <div data-rise><h2>Jawność cen mieszkań</h2><p>Ceny wszystkich lokali i historia ich zmian są publiczne – zgodnie z ustawą o jawności cen. Cennik pobierzesz w CSV, a historię zmian widać w karcie każdego mieszkania.</p></div>
+  <div data-rise><h2>Jawność cen mieszkań</h2><p>Od początku sprzedaży pokazujemy cenę każdego lokalu i datę każdej zmiany – tego wymaga od deweloperów ustawa. Przy sprzedanych zostaje ostatnia cena ofertowa. Cennik pobierzesz w CSV, a historię zmian widać w karcie każdego mieszkania.</p></div>
   <div data-rise style="--rd:120ms"><button class="btn" id="csvBtn2" type="button">Pobierz cennik CSV</button><ul><li>cena brutto i cena za m² każdego lokalu</li><li>data ostatniej zmiany ceny</li><li>status: dostępne, rezerwacja, sprzedane</li></ul></div>
 </div></section>
 </main>
@@ -472,7 +486,7 @@ h4{font-weight:600;font-size:var(--s-body);margin:24px 0 8px}
 <footer><div class="wrap">
   <p class="f-name" aria-hidden="true">Zielone Tarasy</p>
   <div class="f-grid">
-    <p>„Zielone Tarasy” i „Przykład Development” są fikcyjne – to projekt przykładowy strony inwestycji. W prawdziwym wdrożeniu: WordPress z panelem do zmiany cen i statusów (np. z importu z arkusza), automatyczny raport cen dla dane.gov.pl i formularze trafiające do CRM działu sprzedaży.<br><br><a href="index.html">Portfolio Marcina</a>, <a href="mailto:marcin.projekty.www@gmail.com">marcin.projekty.www@gmail.com</a></p>
+    <p>„Zielone Tarasy” i „Przykład Development” są fikcyjne – to projekt przykładowy strony inwestycji. W prawdziwym wdrożeniu: WordPress z panelem do zmiany cen i statusów (np. z importu z arkusza), codzienne przekazywanie cen do portalu dane.gov.pl, część ogólna prospektu informacyjnego do pobrania i formularze trafiające do CRM działu sprzedaży.<br><br><a href="index.html">Portfolio Marcina</a>, <a href="https://useme.com/pl/roles/contractor/marcin,594444/">profil na Useme</a></p>
     <p class="credits">Zdjęcia: <a href="https://commons.wikimedia.org/w/index.php?curid=113499585">„Fall 2021 in Środula Park”</a>, Krzysztof Popławski, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=118277150">„Park im. Stanisława Wyspiańskiego – plac zabaw”</a>, Mach240390, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=149309031">„Ujastek Mogilski Street, tram tracks”</a>, Igor123121, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=194415729">„Garten, Gründach, Somlóistrasse 50”</a>, Globetrotter19, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=199242632">„Bielsko-Biała, ulica Krasińskiego, budowa nowego budynku mieszkalnego”</a> (kadr), Kamil Czaiński, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; wszystkie przez Wikimedia Commons.</p>
   </div>
 </div></footer>
@@ -499,13 +513,13 @@ const U=[];
   const base=11600+f*260+(b==='B'?350:0)+(t.rooms===1?700:0);
   const ppm=Math.round((base+rnd(b+f+n)*700)/10)*10;
   const r=rnd('s'+b+f+n), status=r<0.36?'sold':r<0.48?'res':'free';
-  const extra=f===0?'ogródek '+Math.round(28+rnd('g'+n)*60)+' m²':f===4?'taras '+Math.round(14+rnd('t'+n)*22)+' m²':'balkon '+(4+Math.round(rnd('b'+n+f)*5))+' m²';
+  const [kind,ext]=f===0?['ogródek',Math.round(28+rnd('g'+n)*60)]:f===4?['taras',Math.round(14+rnd('t'+n)*22)]:['balkon',4+Math.round(rnd('b'+n+f)*5)], extra=kind+' '+ext+' m²';
   const id=b+'.'+f+'.'+String(n+1).padStart(2,'0');
   const hist=[];let p=Math.round(ppm*area*(0.93+rnd('h'+id)*0.03)/1000)*1000;const d0=new Date(2025,8,15);
   hist.push([d0,p]);const ch=1+Math.floor(rnd('c'+id)*3);
   for(let i=1;i<=ch;i++){const d=new Date(2025,8+i*3+Math.floor(rnd('m'+id+i)*2),1+Math.floor(rnd('d'+id+i)*25));p=Math.round(p*(1.01+rnd('p'+id+i)*0.025)/1000)*1000;hist.push([d,p])}
   const price=hist[hist.length-1][1];
-  U.push({id,b,floor:f,n,rooms:t.rooms,area,price,ppm:Math.round(price/area),status,extra,hist,expo:['S','SW','W','E','SE','N'][(n+f)%6]});
+  U.push({id,b,floor:f,n,rooms:t.rooms,area,price,ppm:Math.round(price/area),status,kind,ext,extra,hist,expo:'południe'+(n===0?' i zachód':n===5?' i wschód':'')}); // elewacja z rysunku to południe, lokale skrajne mają też okno w ścianie bocznej
 }});
 const ST={free:'dostępne',res:'rezerwacja',sold:'sprzedane'};
 const COL=h=>({free:'#a9c96b',res:'#e0b04a',sold:'url(#'+h+')'});
@@ -530,7 +544,9 @@ function toggleFav(id,ev){
 }
 
 /* ---------- tabliczka rysunkowa (statystyki) ---------- */
-function stats(){const free=U.filter(u=>u.status==='free');const min=Math.min(...free.map(u=>u.price));
+function stats(){
+  for(const [id,k] of [['rOgrodek','ogródek'],['rTaras','taras'],['rBalkon','balkon']]){const e=U.filter(u=>u.kind===k).map(u=>u.ext);$(id).textContent=Math.min(...e)+'–'+Math.max(...e)+(k==='balkon'?'':' m²')}
+  const free=U.filter(u=>u.status==='free');const min=Math.min(...free.map(u=>u.price));
   $('stats').innerHTML=`<div class="tb"><span>Inwestycja</span><b>ul. Przykładowa 8</b></div><div class="tb"><span>Dostępne</span><b class="num">${free.length} z ${U.length}</b></div><div class="tb"><span>Metraże</span><b class="num">${Math.round(Math.min(...U.map(u=>u.area)))}–${Math.round(Math.max(...U.map(u=>u.area)))} m²</b></div><div class="tb"><span>Cena mieszkania</span><b class="num">od ${Math.round(min/1000)} tys. zł</b></div><div class="tb"><span>Oddanie kluczy</span><b>IV kw. 2027</b></div>`}
 
 /* ---------- filtry i lista ---------- */
@@ -545,8 +561,8 @@ function render(){
   const list=U.filter(match).sort((x,y)=>{const a=x[sortK],b=y[sortK];return (a<b?-1:a>b?1:0)*(sortAsc?1:-1)});
   const n=list.length;$('found').textContent='Znaleziono: '+n+' '+(n===1?'mieszkanie':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'mieszkania':'mieszkań');
   const pusto=$('fFav').checked&&$('favCnt').textContent==='0'?'Nie masz jeszcze ulubionych. Kliknij serduszko przy mieszkaniu, a znajdziesz je tutaj.':'Brak mieszkań dla tych filtrów – spróbuj poluzować kryteria.';
-  $('list').querySelector('tbody').innerHTML=n?list.map(u=>`<tr class="row" tabindex="0" data-id="${u.id}" onclick="openU('${u.id}')"><td><b>${u.id}</b><span class="mob">${pok(u.rooms)} · ${m2(u.area)} · ${u.floor===0?'parter':'piętro '+u.floor}</span><span class="ex">${u.extra}</span></td><td>${u.rooms}</td><td class="num">${m2(u.area)}</td><td>${u.floor===0?'parter':u.floor}</td><td class="num"><b>${u.status==='sold'?'—':zl(u.price)}</b><span class="mob st ${u.status}">${ST[u.status]}</span></td><td class="num">${u.status==='sold'?'—':zl(u.ppm)}</td><td><span class="st ${u.status}">${ST[u.status]}</span></td><td>${heartBtn(u)}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">'+pusto+'</td></tr>';
-  $('cards').innerHTML=n?list.map(u=>`<div class="ucard" tabindex="0" role="button" data-id="${u.id}" onclick="openU('${u.id}')"><b>${u.id}, ${u.rooms} pok., ${m2(u.area)}</b><span class="p num"><b>${u.status==='sold'?'sprzedane':zl(u.price)}</b></span><span class="m">${u.floor===0?'parter':'piętro '+u.floor}, ${u.extra}</span><span class="st ${u.status}">${ST[u.status]}</span>${heartBtn(u)}</div>`).join(''):'<div class="empty">'+pusto+'</div>';
+  $('list').querySelector('tbody').innerHTML=n?list.map(u=>`<tr class="row" tabindex="0" data-id="${u.id}" onclick="openU('${u.id}')"><td><b>${u.id}</b><span class="mob">${pok(u.rooms)} · ${m2(u.area)} · ${u.floor===0?'parter':'piętro '+u.floor}</span><span class="ex">${u.extra}</span></td><td>${u.rooms}</td><td class="num">${m2(u.area)}</td><td>${u.floor===0?'parter':u.floor}</td><td class="num"><b>${zl(u.price)}</b><span class="mob st ${u.status}">${ST[u.status]}</span></td><td class="num">${zl(u.ppm)}</td><td><span class="st ${u.status}">${ST[u.status]}</span></td><td>${heartBtn(u)}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">'+pusto+'</td></tr>';
+  $('cards').innerHTML=n?list.map(u=>`<div class="ucard" tabindex="0" role="button" data-id="${u.id}" onclick="openU('${u.id}')"><b>${u.id}, ${u.rooms} pok., ${m2(u.area)}</b><span class="p num"><b>${zl(u.price)}</b></span><span class="m">${u.floor===0?'parter':'piętro '+u.floor}, ${u.extra}</span><span class="st ${u.status}">${ST[u.status]}</span>${heartBtn(u)}</div>`).join(''):'<div class="empty">'+pusto+'</div>';
   facade(new Set(list.map(u=>u.id)));
 }
 document.querySelectorAll('#fRooms button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#fRooms button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');f.rooms=+b.dataset.v;render()});
@@ -591,7 +607,7 @@ function facadeSvg(match,hid,stacked){
           <rect class="bay" x="${ux}" y="${y+6}" width="${uw}" height="${H-12}" fill="${col[u.status]}" stroke="${ink}" stroke-width="1"/>
           <rect x="${ux+5}" y="${y+10}" width="${uw-10}" height="${H-34}" fill="#fff" opacity=".7"/>
           ${fl>0&&fl<4?`<line x1="${ux-2}" y1="${y+H-17}" x2="${ux+uw+2}" y2="${y+H-17}" stroke="${ink}" stroke-width="1"/>`:''}
-          <text x="${ux+uw/2}" y="${y+H-9}" text-anchor="middle" font-size="11" font-weight="600" fill="${ink}">${u.rooms}p</text></g>`;}
+          <text x="${ux+uw/2}" y="${y+24}" text-anchor="middle" font-size="11" font-weight="600" fill="${ink}">${u.rooms}p</text></g>`;}
     }
     for(let i=0;i<6;i++)s+=`<rect x="${x+i*(W/6)+2}" y="${G-11}" width="${W/6-4}" height="11" rx="5" fill="#e3edd2" stroke="${leaf}" stroke-width="1.2"/>`;
   });
@@ -599,7 +615,7 @@ function facadeSvg(match,hid,stacked){
   return {s,vb:`0 0 ${vw} ${vh}`};
 }
 function facade(match){
-  const big=facadeSvg(match,'hatch',narrow.matches);$('facade').setAttribute('viewBox',big.vb);$('facade').innerHTML=big.s;
+  const big=facadeSvg(null,'hatch',narrow.matches);$('facade').setAttribute('viewBox',big.vb);$('facade').innerHTML=big.s;
   const mini=facadeSvg(match,'hatch2',false);$('facadeMini').innerHTML=mini.s;
 }
 narrow.addEventListener('change',render);
@@ -607,29 +623,74 @@ setTimeout(()=>$('facade').classList.remove('intro'),RM.matches?0:2200);
 // podpowiedź nad mieszkaniem na rysunku
 const tip=$('tip');
 $('facade').addEventListener('pointerover',e=>{const g=e.target.closest('.unit');if(!g||e.pointerType==='touch')return;const u=U.find(x=>x.id===g.dataset.id);
-  tip.innerHTML=`<b>${u.id}</b> · ${pok(u.rooms)} · ${m2(u.area)}<br>${u.status==='sold'?'sprzedane':zl(u.price)+(u.status==='res'?' · rezerwacja':'')}`;tip.classList.add('on')});
+  tip.innerHTML=`<b>${u.id}</b> · ${pok(u.rooms)} · ${m2(u.area)}<br>${zl(u.price)}${u.status==='free'?'':' · '+ST[u.status]}`;tip.classList.add('on')});
 $('facade').addEventListener('pointermove',e=>{tip.style.left=Math.min(innerWidth-tip.offsetWidth-12,e.clientX+16)+'px';tip.style.top=(e.clientY+18)+'px'});
 $('facade').addEventListener('pointerout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('.unit'))tip.classList.remove('on')});
 
 /* ---------- karta lokalu ---------- */
-function roomsOf(u){
-  const k=u.area;const R=[['Pokój dzienny z aneksem',k*0.38]];
-  for(let i=1;i<u.rooms;i++)R.push([i===1?'Sypialnia':'Pokój',k*(0.32/(u.rooms-1))]);
-  R.push(['Łazienka',k*0.09],['Przedpokój',k*0.11]);if(u.rooms>=3)R.push(['WC',k*0.03]);
-  const sum=R.reduce((a,r)=>a+r[1],0);const o=R.map(r=>[r[0],Math.round(r[1]/sum*k*10)/10]);
-  o[0][1]=Math.round((k-o.slice(1).reduce((a,r)=>a+r[1],0))*10)/10;return o; // zaokrąglenia zbiera pokój dzienny, żeby suma równała się metrażowi
+// Rzut w metrach: okna i wyjście na południe (dół rysunku), wejście z klatki od północy. Salon dopełnia metraż, więc suma pomieszczeń zawsze się zgadza.
+function planOf(u){
+  const k=u.area,r=u.rooms,duzy=u.floor===4&&u.n%3===0,D=r===1?6.6:6.8,W=k/D,R=[],drzwi=[];
+  const pok=(n,x,y,w,h,okno)=>R.push({n,x,y,w,h,okno});
+  // drzwi: zawias, kierunek skrzydła zamkniętego, kierunek otwarcia; łazienka i WC otwierają się na zewnątrz
+  const dr=(x,y,dx,dy,ox,oy)=>drzwi.push([x,y,dx,dy,ox,oy]);
+  let L=0,wejscie;
+  if(r===1){
+    const g=2.1,laz=duzy?3:W-2.2;
+    pok('Pokój dzienny z aneksem',0,g,W,D-g,1);pok('Łazienka',2.2,0,laz,g);if(duzy)pok('Garderoba',2.2+laz,0,W-2.2-laz,g);pok('Przedpokój',0,0,2.2,g);
+    dr(.3,g,1,0,0,1);dr(2.2,2,0,-1,-1,0);if(duzy)dr(2.5+laz,g,1,0,0,1);wejscie=.6;Object.assign(R[R.length-1],{nx:.72,ny:1.25,nw:1.25});
+  }else if(r===2){
+    const g=2.9,laz=1.85,gar=duzy?1.6:0,P=1.85+laz+gar;L=W-P;
+    pok('Pokój dzienny z aneksem',0,0,L,D,1);pok('Sypialnia',L,g,P,D-g,1);pok('Łazienka',L+1.85,0,laz,g);if(duzy)pok('Garderoba',L+1.85+laz,0,gar,g);pok('Przedpokój',L,0,1.85,g);
+    dr(L,1.3,0,1,-1,0);dr(L+.8,g,1,0,0,1);dr(L+1.85,2.75,0,-1,-1,0);if(duzy)dr(L+P-1.2,g,1,0,0,-1);wejscie=L+.5;R[R.length-1].ny=1.25;
+  }else{
+    const s=duzy?[3.8,3.4]:r===3?[3,2.7]:[2.9,2.4,2.4],kor=1.2,g=1.9,P=s.reduce((a,b)=>a+b),gar=duzy||r===4?1.8:0,y=g+kor;L=W-P;
+    pok('Pokój dzienny z aneksem',0,0,L,D,1);
+    let x=L;s.forEach((w,i)=>{pok(i?'Pokój':'Sypialnia',x,y,w,D-y,1);dr(x+.3,y,1,0,0,1);x+=w});
+    x=L+1.4;[['WC',1.1],['Garderoba',gar],['Łazienka',P-2.5-gar]].forEach(([n,w])=>{if(!w)return;pok(n,x,0,w,g);dr(x+.12,g,1,0,0,1);x+=w});
+    R.push({n:'Przedpokój',x:L,y:g,w:P,h:kor,wneka:[1.4,g],nx:(3.42+gar+P)/2,ny:.5,nw:P-3.7-gar}); // korytarz wzdłuż pokoi i wnęka przy wejściu
+    dr(L,g+.2,0,1,-1,0);wejscie=L+.25;
+  }
+  R.forEach(p=>p.m=Math.round((p.w*p.h+(p.wneka?p.wneka[0]*p.wneka[1]:0))*10)/10);
+  R[0].m=Math.round((k-R.slice(1).reduce((a,p)=>a+p.m,0))*10)/10; // zaokrąglenia zbiera salon
+  return {W,D,L,R,drzwi,wejscie};
 }
+console.assert(U.every(u=>{const p=planOf(u),pole=p.R.reduce((a,r)=>a+r.w*r.h+(r.wneka?r.wneka[0]*r.wneka[1]:0),0);return Math.abs(pole-u.area)<.01&&p.R.filter(r=>r.okno).length===u.rooms&&p.R.every(r=>r.w>1&&r.m>1)}),'rzut: metraż albo liczba pokoi');
 function planSvg(u){
-  const R=roomsOf(u);const W=420,H=280,ink='#1f2622';let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rzut mieszkania ${u.id}"><rect x="6" y="6" width="${W-12}" height="${H-12}" fill="#fff" stroke="${ink}" stroke-width="7"/>`;
-  const lw=(W-12)*0.52;s+=`<rect x="9.5" y="9.5" width="${lw}" height="${H-19}" fill="#f1f4ec"/><text x="${9+lw/2}" y="${H/2}" text-anchor="middle" font-size="13" fill="#525c57">${R[0][0]}</text><text x="${9+lw/2}" y="${H/2+19}" text-anchor="middle" font-size="15" font-weight="600" fill="${ink}">${R[0][1].toString().replace('.',',')} m²</text>`;
-  s+=`<rect x="${9+lw}" y="9" width="3.5" height="${H-18}" fill="${ink}"/>`;
-  const rest=R.slice(1),tot=rest.reduce((a,r)=>a+r[1],0);let y=9;
-  rest.forEach((r,i)=>{const h=(H-18)*r[1]/tot;const c=/Łaz|WC/.test(r[0])?'#e4edf0':/Przedp/.test(r[0])?'#f7f8f4':'#eaf0e0';
-    s+=`<rect x="${12.5+lw}" y="${y}" width="${W-21.5-lw}" height="${h}" fill="${c}"/>`+(i<rest.length-1?`<rect x="${12+lw}" y="${y+h-1.5}" width="${W-21-lw}" height="3" fill="${ink}"/>`:'');
-    if(h>26)s+=`<text x="${12+lw+(W-21-lw)/2}" y="${y+h/2}" text-anchor="middle" font-size="12" fill="#525c57">${r[0]}</text><text x="${12+lw+(W-21-lw)/2}" y="${y+h/2+15}" text-anchor="middle" font-size="13" font-weight="600" fill="${ink}">${r[1].toString().replace('.',',')} m²</text>`;
-    y+=h;});
-  s+=`<rect x="40" y="${H-9}" width="70" height="6" fill="#fff" stroke="${ink}" stroke-width="1"/><line x1="40" y1="${H-6}" x2="110" y2="${H-6}" stroke="${ink}" stroke-width="1"/><rect x="${W-120}" y="3" width="70" height="6" fill="#fff" stroke="${ink}" stroke-width="1"/><line x1="${W-120}" y1="6" x2="${W-50}" y2="6" stroke="${ink}" stroke-width="1"/><path d="M${9+lw-40} ${H-9} a34 34 0 0 1 34 -34" fill="none" stroke="#8a948e" stroke-width="1.2" stroke-dasharray="3 2"/><g transform="translate(${W-30} ${H-44})"><circle r="13" fill="#fff" stroke="${ink}" stroke-width="1"/><path d="M0 -10 L5 6 L0 3 L-5 6 Z" fill="${ink}"/><text y="-17" text-anchor="middle" font-size="11" fill="${ink}">N</text></g></svg>`;
-  return s+`<table class="rooms">${R.map(r=>`<tr><td>${r[0]}</td><td>${r[1].toFixed(1).replace('.',',')} m²</td></tr>`).join('')}<tr><td>Razem</td><td>${m2(u.area)}</td></tr></table>`;
+  const {W,D,L,R,drzwi,wejscie}=planOf(u),ink='#1f2622',lustro=u.n%2===1,q=v=>+v.toFixed(3),lh=Math.max(.45,W*.045);
+  const X=(x,w=0)=>q(lustro?W-x-w:x);
+  const box=(x,y,w,h,a)=>`<rect x="${X(x,w)}" y="${q(y)}" width="${q(w)}" height="${q(h)}" ${a}/>`;
+  const napis=(x,y,t,max,b)=>b&&max/t.length<.15?'':`<text x="${q(x)}" y="${q(y)}" text-anchor="middle" font-size="${q(Math.min(Math.max(.34,W*.036),max/(t.length*.54)))}" ${b?`font-weight="600" fill="${ink}"`:'fill="#525c57"'}>${t}</text>`;
+  const m=x=>x.toFixed(1).replace('.',',')+' m²';
+  const kol=n=>/Łaz|WC/.test(n)?'#e4edf0':/Przedp|Gard/.test(n)?'#f7f8f4':/dzienny/.test(n)?'#f1f4ec':'#eaf0e0';
+  // na zewnątrz: balkon przy salonie, taras i ogródek na szerokość lokalu; głęboki ogródek jest urwany linią przerywaną
+  const zw=u.kind==='balkon'?Math.min(W,u.ext/1.5):W,zg=u.ext/zw,ucięty=zg>4.2,zh=ucięty?3.2:zg;
+  let s=box(0,D,zw,zh,`fill="${u.kind==='ogródek'?'#dfe9cc':'#fff'}" stroke="${ink}" stroke-width=".05" ${ucięty?'stroke-dasharray=".2 .14"':''}`);
+  s+=napis(X(0,zw)+zw/2,D+zh/2+.12,`${u.kind} ${u.ext} m²${ucięty?' (fragment)':''}`,zw-.4);
+  R.forEach(p=>{
+    const sc=`fill="${kol(p.n)}" stroke="${ink}" stroke-width=".1"`;
+    if(p.wneka){const [a,b]=p.wneka,x1=X(p.x),x2=X(p.x+a),x3=X(p.x+p.w);s+=`<path d="M${x1} 0H${x2}V${b}H${x3}V${q(b+p.h)}H${x1}Z" ${sc}/>`}
+    else s+=box(p.x,p.y,p.w,p.h,sc);
+  });
+  // aneks: blat pod ścianą, zlew i płyta
+  const [bx,by,bw,bh]=u.rooms===1?[W-.6,3.1,.6,2.4]:[0,0,Math.min(2.4,L-.3),.6];
+  s+=box(bx,by,bw,bh,`fill="#fff" stroke="${ink}" stroke-width=".04"`)+[.3,.7].map((t,i)=>{const cx=X(bw>bh?bx+bw*t:bx+bw/2),cy=q(bw>bh?by+bh/2:by+bh*t);return i?`<circle cx="${cx}" cy="${cy}" r=".17" fill="none" stroke="${ink}" stroke-width=".04"/>`:`<rect x="${q(cx-.18)}" y="${q(cy-.18)}" width=".36" height=".36" rx=".06" fill="none" stroke="${ink}" stroke-width=".04"/>`}).join('');
+  s+=`<rect width="${q(W)}" height="${D}" fill="none" stroke="${ink}" stroke-width=".24"/>`;
+  const okno=(x,y,w,h)=>box(x,y,w,h,`fill="#fff" stroke="${ink}" stroke-width=".04"`)+box(w>h?x:x+w/2-.01,w>h?y+h/2-.01:y,w>h?w:.02,w>h?.02:h,`fill="${ink}"`);
+  const drzwiT=(x,w)=>box(x,D-.12,w,.24,'fill="#fff"')+box(x,D-.1,w*.55,.09,`fill="#fff" stroke="${ink}" stroke-width=".04"`)+box(x+w*.45,D+.01,w*.55,.09,`fill="#fff" stroke="${ink}" stroke-width=".04"`); // przesuwne wyjście z salonu na zewnątrz
+  R.filter(p=>p.okno).forEach((p,i)=>{const w=Math.min(p.w-.8,i?1.6:2);s+=i?okno(p.x+(p.w-w)/2,D-.12,w,.24):drzwiT(p.x+(p.w-w)/2,w)});
+  if(u.n===0||u.n===5)s+=okno(-.12,3.6,.24,1.5); // lokal skrajny: okno boczne w salonie
+  drzwi.concat([[wejscie,0,1,0,0,1]]).forEach(([x,y,dx,dy,ox,oy],i,t)=>{
+    const l=i===t.length-1?.9:.8,z=lustro?-1:1,a=X(x),bx=q(a+dx*z*l),by=q(y+dy*l),ex=q(a+ox*z*l),ey=q(y+oy*l);
+    s+=`<path d="M${a} ${q(y)}L${bx} ${by}" stroke="#f7f8f4" stroke-width="${l===.9?.28:.14}"/><path d="M${bx} ${by}A${l} ${l} 0 0 ${dx*z*oy-dy*ox*z>0?1:0} ${ex} ${ey}L${a} ${q(y)}" fill="none" stroke="#6b756f" stroke-width=".04"/>`});
+  R.forEach(p=>{ // nx, ny, nw: miejsce na podpis z dala od skrzydeł drzwi
+    const cx=X(p.x+(p.nx??p.w/2)),cy=p.y+(p.ny??p.h/2+(p.okno?.2:-.1)),max=p.nw??Math.min(p.w,3.4)-.25;
+    const [a,b]=p.n.split(' z ');
+    s+=napis(cx,cy-(b?lh:0),a,max)+(b?napis(cx,cy,'z '+b,max):'')+napis(cx,cy+lh,m(p.m),max,1);
+  });
+  const wx=X(wejscie+.45),nx=lustro===(wejscie<W/2)?.45:W-.45;
+  s+=`<path d="M${q(wx-.16)} -.5h.32l-.16 .26z" fill="${ink}"/><text x="${q(wx+(lustro?-.3:.3))}" y="-.3" text-anchor="${lustro?'end':'start'}" font-size=".32" fill="#525c57">wejście</text><path d="M${q(nx)} -.92l.17 .56-.17-.1-.17 .1z" fill="${ink}"/><text x="${q(nx+.26)}" y="-.42" font-size=".32" fill="${ink}">N</text>`;
+  return `<svg viewBox="-.3 -1.05 ${q(W+.6)} ${q(D+zh+1.25)}" role="img" aria-label="Rzut mieszkania ${u.id}: ${R.map(p=>p.n+' '+m(p.m)).join(', ')}, ${u.extra}">${s}</svg><table class="rooms">${R.map(r=>`<tr><td>${r.n}</td><td>${m(r.m)}</td></tr>`).join('')}<tr><td>Razem</td><td>${m2(u.area)}</td></tr></table>`;
 }
 function histSvg(u){
   const h=u.hist,W=420,H=110,P=10;const ps=h.map(x=>x[1]),mn=Math.min(...ps)*0.985,mx=Math.max(...ps)*1.01;
@@ -647,12 +708,12 @@ function openU(id,keep){
   if(!keep&&!wasOpen)lastFocus=document.activeElement;
   const fav=favs.includes(u.id);
   tip.classList.remove('on');
-  $('mBox').innerHTML=`<button type="button" class="x" onclick="closeU()" aria-label="Zamknij kartę">×</button><div class="u-grid">
+  $('mBox').innerHTML=`<button type="button" class="x" onclick="closeU()" aria-label="Zamknij kartę">×</button><div class="druk"><b>Zielone Tarasy</b><span>Przykład Development, ul. Przykładowa 8<br>Karta mieszkania, stan na ${fd(new Date())}. Projekt przykładowy, dane fikcyjne.</span></div><div class="u-grid">
    <div class="u-plan">${planSvg(u)}</div>
    <div class="u-info">
     <div class="u-head"><span class="st ${u.status}">${ST[u.status]}</span><h3>Mieszkanie ${u.id}</h3><div class="sub">Budynek ${u.b}, ${u.floor===0?'parter':'piętro '+u.floor}, ${pok(u.rooms)}</div></div>
-    ${u.status==='sold'?'<div class="price">Sprzedane</div>':`<div class="price">${zl(u.price)}</div><div class="ppm">${zl(u.ppm)} za m², cena brutto</div>`}
-    <div class="facts"><div>Metraż<b>${m2(u.area)}</b></div><div>Ogród / balkon<b>${u.extra}</b></div><div>Ekspozycja<b>${u.expo}</b></div><div>Miejsce postojowe<b>+ 45 000 zł</b></div></div>
+    <div class="price">${zl(u.price)}</div><div class="ppm">${zl(u.ppm)} za m², ${u.status==='sold'?'ostatnia cena ofertowa brutto':'cena brutto'}</div>
+    <div class="facts"><div>Metraż<b>${m2(u.area)}</b></div><div>${u.kind[0].toUpperCase()+u.kind.slice(1)}<b>${u.ext} m²</b></div><div>Ekspozycja<b>${u.expo}</b></div><div>Miejsce postojowe<b>+ 45 000 zł</b></div></div>
     <div class="hist"><h4>Historia ceny (jawność cen)</h4>${histSvg(u)}<table>${u.hist.map((x,i)=>`<tr><td>${fd(x[0])}</td><td>${zl(x[1])}${i?` <span class="chg">(+${((x[1]/u.hist[i-1][1]-1)*100).toFixed(1).replace('.',',')}%)</span>`:' <span class="chg">(cena początkowa)</span>'}</td></tr>`).join('')}</table></div>
     ${u.status==='sold'?'':`<div class="calc"><h4>Szacunkowa rata kredytu</h4><div class="r">
       <div><label for="rOwn">Wkład własny: <b id="lOwn">${loan.own}%</b></label><input id="rOwn" type="range" min="10" max="50" step="5" value="${loan.own}" oninput="loan.own=+this.value;upd('${u.id}')"></div>
@@ -663,7 +724,9 @@ function openU(id,keep){
       <button type="button" class="btn btn-o" onclick="toggleFav('${u.id}',event)" aria-pressed="${fav}">${HEART.replace('heart-ico','heart-ico'+(fav?' on':''))}${fav?'W ulubionych':'Do ulubionych'}</button>
       <button type="button" class="btn btn-o" onclick="window.print()">Karta PDF</button>
     </div>
-    <div class="form" id="form"><label for="qN">Imię i nazwisko</label><input id="qN" autocomplete="name"><label for="qC">Telefon lub e-mail</label><input id="qC"><label for="qM">Wiadomość, np. termin prezentacji</label><textarea id="qM" rows="2"></textarea><button type="button" class="btn" id="qSend" onclick="sendQ()">Wyślij zapytanie</button></div>
+    <div class="form" id="form"><label for="qN">Imię i nazwisko</label><input id="qN" autocomplete="name" aria-describedby="eN" oninput="blad(this,'eN','')"><p class="err" id="eN"></p><label for="qC">Telefon lub e-mail</label><input id="qC" aria-describedby="eC" oninput="blad(this,'eC','')"><p class="err" id="eC"></p><label for="qM">Wiadomość, np. termin prezentacji</label><textarea id="qM" rows="2"></textarea>
+      <p class="small">Administratorem danych jest Przykład Development. Użyjemy ich tylko do odpowiedzi na to zapytanie.</p>
+      <details class="rodo"><summary>Szczegóły o danych osobowych</summary><p>Kontakt w sprawie danych: Przykład Development, ul. Przykładowa 8. Podstawa: działania na Twoją prośbę przed zawarciem umowy (art. 6 ust. 1 lit. b RODO). Dane widzi dział sprzedaży i firma, która utrzymuje stronę. Usuwamy je 12 miesięcy po ostatnim kontakcie, chyba że podpiszemy umowę. Możesz zobaczyć swoje dane, poprawić je, usunąć, przenieść albo ograniczyć ich użycie, a także złożyć skargę do Prezesa UODO. Podanie danych jest dobrowolne, ale bez kontaktu nie odpowiemy. To przykładowa treść dla fikcyjnej firmy.</p></details><button type="button" class="btn" id="qSend" onclick="sendQ()">Wyślij zapytanie</button><p class="small">Wersja pokazowa – nic nie zostanie wysłane.</p></div>
     <div class="ok" id="qOk" role="status"><b>Zapytanie o lokal ${u.id} wysłane</b>Dziękujemy! W prawdziwym wdrożeniu trafiłoby teraz do działu sprzedaży, a doradca oddzwoniłby w ciągu jednego dnia roboczego.</div>
    </div></div>`;
   $('modal').classList.add('on');$('shade').classList.add('on');
@@ -679,7 +742,13 @@ function upd(id){const u=U.find(x=>x.id===id);$('lOwn').textContent=loan.own+'%'
   const to=rata(u),from=rataShown??to,el=$('lRata');rataShown=to;cancelAnimationFrame(rataRaf);
   if(RM.matches){el.textContent=zl(to)+' / mies.';return}
   const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/260),e=1-Math.pow(1-k,3);el.textContent=zl(from+(to-from)*e)+' / mies.';if(k<1)rataRaf=requestAnimationFrame(step)};rataRaf=requestAnimationFrame(step);}
-function sendQ(){if($('qN').value.trim().length<3||$('qC').value.trim().length<5){toast('Uzupełnij imię i kontakt');return}
+const kontaktOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||/^(\+?48)?\d{9}$/.test(v.replace(/[\s()-]/g,''));
+console.assert(['anna@example.pl','500 600 700','+48 12 345 67 89'].every(kontaktOk)&&!['abcde','anna@x','12345678','500 600 700 1'].some(kontaktOk),'kontaktOk');
+const blad=(pole,opis,t)=>{$(opis).textContent=t;pole.setAttribute('aria-invalid',!!t)};
+function sendQ(){
+  const bledy=[['qN','eN',$('qN').value.trim().length<3&&'Podaj imię i nazwisko.'],['qC','eC',!kontaktOk($('qC').value.trim())&&'Podaj 9 cyfr telefonu albo pełny adres e-mail.']];
+  bledy.forEach(([p,e,t])=>blad($(p),e,t||''));
+  const zly=bledy.find(b=>b[2]);if(zly){$(zly[0]).focus();return}
   const b=$('qSend');b.classList.add('loading');b.textContent='Wysyłam';
   setTimeout(()=>{$('form').classList.remove('on');$('qOk').classList.add('on')},RM.matches?0:650)}
 function closeU(){if(!$('modal').classList.contains('on'))return;try{history.replaceState(null,'',location.pathname)}catch(e){}$('modal').classList.remove('on');$('shade').classList.remove('on');rataShown=null;if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
@@ -687,7 +756,7 @@ $('shade').onclick=closeU;$('modal').addEventListener('click',e=>{if(e.target.id
 
 /* ---------- cennik CSV ---------- */
 function csv(){
-  const rows=[['Lokal','Budynek','Piętro','Pokoje','Metraż m2','Cena brutto zł','Cena za m2 zł','Status','Data ostatniej zmiany ceny']].concat(U.map(u=>[u.id,u.b,u.floor,u.rooms,u.area.toString().replace('.',','),u.status==='sold'?'':u.price,u.status==='sold'?'':u.ppm,ST[u.status],u.hist[u.hist.length-1][0].toLocaleDateString('pl-PL')]));
+  const rows=[['Lokal','Budynek','Piętro','Pokoje','Metraż m2','Cena brutto zł','Cena za m2 zł','Status','Data ostatniej zmiany ceny']].concat(U.map(u=>[u.id,u.b,u.floor,u.rooms,u.area.toString().replace('.',','),u.price,u.ppm,ST[u.status],u.hist[u.hist.length-1][0].toLocaleDateString('pl-PL')]));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.join(';')).join('\r\n')],{type:'text/csv'}));a.download='cennik-zielone-tarasy.csv';a.click();toast('Pobrano cennik CSV');
 }
 $('csvBtn').onclick=csv;$('csvBtn2').onclick=csv;

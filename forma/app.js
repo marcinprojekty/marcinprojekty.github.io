@@ -210,7 +210,7 @@
     stamp();
     if (!persist()) return;
     syncSoon();
-    if (msg) toast(msg);
+    if (msg) toast(DEMO ? `${msg} (w demo do odświeżenia strony)` : msg);
   }
   function parseCSV(text) {
     const rows = [];
@@ -537,7 +537,7 @@
     if (route2 === "ustawienia") $(".sidebar .foot a").setAttribute("aria-current", "page");
   }
   function renderTop() {
-    if (DEMO) $("#fresh").innerHTML = '<span class="demo-pill">Przykład</span> zmyślone dane, nic się nie zapisuje';
+    if (DEMO) $("#fresh").innerHTML = '<span class="demo-pill">Przykład</span> zmyślone dane, zmiany znikają po odświeżeniu';
     const ss = sessionsSorted();
     const last = ss[0];
     const d = S.days[today()];
@@ -661,7 +661,7 @@
     main.classList.toggle("fit", r === "pulpit" || !VIEWS[r]);
     const noSync = !DEMO && !NATIVE && r !== "ustawienia" && !syncCfg()?.code && (matchMedia("(display-mode: standalone)").matches || navigator.standalone);
     try {
-      main.innerHTML = (DEMO ? '<div class="demo-bar"><span class="demo-pill">Przykład</span><span class="grow">To zmyślone dane, nic się nie zapisuje.</span></div>' : "") + (noSync ? '<div class="demo-bar"><span class="grow">Ten telefon nie jest połączony z komputerem. Wpisz kod z komputera albo zeskanuj QR (nie twórz nowego kodu).</span><a class="btn small primary" href="#/ustawienia">Połącz</a></div>' : "") + view(arg);
+      main.innerHTML = (DEMO ? '<div class="demo-bar"><span class="demo-pill">Przykład</span><span class="grow">To zmyślone dane. Możesz je zmieniać, ale po odświeżeniu strony wraca stan początkowy.</span></div>' : "") + (noSync ? '<div class="demo-bar"><span class="grow">Ten telefon nie jest połączony z komputerem. Wpisz kod z komputera albo zeskanuj QR (nie twórz nowego kodu).</span><a class="btn small primary" href="#/ustawienia">Połącz</a></div>' : "") + view(arg);
     } catch (e) {
       console.error(e);
       pending.length = 0;
@@ -1591,7 +1591,7 @@
       <div class="actions">${healthBtn()}<button class="btn primary" data-act="log">Wpis dnia</button></div></div>
     <div class="grid">
       <section class="card c8"><div class="card-head"><h2>Waga</h2><div class="right" id="lgW90"></div></div>
-        ${E.series.length ? `<div class="seg" role="group" aria-label="Zakres wykresu" style="max-width:100%;overflow-x:auto;margin-bottom:12px;align-self:flex-start">${W_RANGES.map(([v, l]) => `<button type="button" data-wr="${v}" aria-pressed="${wRange === v}">${l}</button>`).join("")}</div><div class="chart" id="chW90"></div>` : `<div class="empty">Brak pomiarów. Codzienne ważenie rano da najdokładniejszy trend.</div>`}</section>
+        ${E.series.length ? `<div class="seg" role="group" aria-label="Zakres wykresu" style="max-width:100%;margin-bottom:12px;align-self:flex-start">${W_RANGES.map(([v, l]) => `<button type="button" data-wr="${v}" aria-pressed="${wRange === v}">${l}</button>`).join("")}</div><div class="chart" id="chW90"></div>` : `<div class="empty">Brak pomiarów. Codzienne ważenie rano da najdokładniejszy trend.</div>`}</section>
       <section class="card c4"><div class="card-head"><h2>Spalanie i cel</h2><div class="right">${E.method === "dane" ? "z twoich danych" : "ze wzoru"}</div></div>
         <div class="kpi num">${f0.format(E.value)}<span class="unit">kcal / dzień</span></div>
         <ul class="list" style="margin-top:12px">
@@ -1916,7 +1916,7 @@
         return n ? ` <button class="btn small primary" data-copen="${esc(sh)}">Otwórz wszystkie (${n})</button>` : "";
       })()}</div></div>
         ${info ? `<div class="faint" style="font-size:12px;margin:-4px 0 8px">${esc(info.ship)}</div>` : ""}
-        <table class="rows"><thead><tr><th style="width:28px"></th><th>Pozycja</th><th class="hide-phone">Dawka</th><th class="num">Zapas</th><th class="num">Cena</th><th class="num"></th></tr></thead><tbody>
+        <table class="rows cart"><thead><tr><th style="width:28px"></th><th>Pozycja</th><th class="hide-phone">Dawka</th><th class="num">Zapas</th><th class="num">Cena</th><th class="num"></th></tr></thead><tbody>
         ${list.map((x) => `<tr${x.on ? "" : ' style="opacity:.5"'}><td>${x.price != null ? `<label class="check" style="padding:0"><input type="checkbox" data-cart="${esc(x.item)}" ${x.on ? "checked" : ""} aria-label="W koszyku: ${esc(x.item)}"><span class="box">${ic("tick", "")}</span></label>` : ""}</td>
           <td>${name(x)}</td>
           <td class="muted hide-phone">${x.kind === "supp" && x.supps?.[0] ? `biorę ${fmtNum(x.supps[0].dose)} ${esc(x.supps[0].unit)}` : esc(x.dose)}<span class="sub">${esc(x.pack)}</span></td>
@@ -1925,10 +1925,10 @@
           <td class="num">${act(x, skipBtn(x))}</td></tr>`).join("")}
         </tbody></table></section>`;
     }).join("") : `<section class="card c12"><div class="empty">Nic nie trzeba teraz kupować. Gdy coś zacznie się kończyć, samo pojawi się tutaj.</div></section>`}
-    ${stock.length ? fold("stock", "Masz zapas", `${stock.length} ${plural(stock.length, "pozycja", "pozycje", "pozycji")}`, `<table class="rows"><thead><tr><th>Pozycja</th><th class="hide-phone">Sklep</th><th class="num">Starczy na</th><th class="num"></th></tr></thead><tbody>
+    ${stock.length ? fold("stock", "Masz zapas", `${stock.length} ${plural(stock.length, "pozycja", "pozycje", "pozycji")}`, `<table class="rows cart have"><thead><tr><th>Pozycja</th><th class="hide-phone">Sklep</th><th class="num">Starczy na</th><th class="num"></th></tr></thead><tbody>
         ${stock.map((x) => `<tr><td>${esc(x.item)}${tag(x)}<span class="sub">${esc(x.product)}</span></td><td class="muted hide-phone">${esc(x.shop)}</td><td class="num">${cartLeft(x)}</td><td class="num">${act(x, skipBtn(x))}</td></tr>`).join("")}
         </tbody></table>`) : ""}
-    ${skip.length ? fold("skip", "Nie biorę", `${skip.length} ${plural(skip.length, "pozycja", "pozycje", "pozycji")}`, `<table class="rows"><tbody>
+    ${skip.length ? fold("skip", "Nie biorę", `${skip.length} ${plural(skip.length, "pozycja", "pozycje", "pozycji")}`, `<table class="rows cart skip"><tbody>
         ${skip.map((x) => `<tr><td>${esc(x.item)}<span class="sub">${esc(x.product)}</span></td><td class="muted">${x.gone ? "usunięty z Suplementów; dodaj go tam, jeśli wrócisz" : x.kind === "supp" ? "wyłączony w Suplementach" : "schowany"}</td><td class="num">${x.gone ? "" : `<button class="btn small" data-cunskip="${esc(x.item)}">Przywróć</button>`}</td></tr>`).join("")}
         </tbody></table>`) : ""}
     </div>`;
@@ -2131,7 +2131,7 @@
   async function processFiles(files) {
     const list = [...files];
     if (!list.length) return;
-    if (route().r !== "wrzuc") location.replace("#/wrzuc");
+    if (route().r !== "wrzuc") location.hash = "#/wrzuc";
     for (const f of list) {
       const it = { id: uid(), name: f.name || "plik", kind: "busy", msg: "czytam…" };
       inbox.unshift(it);
@@ -2551,15 +2551,24 @@
     for (const [n, k] of LOGF) f[n].value = e[k] ?? "";
     f.note.value = e.note ?? "";
   }
+  // literówka w wadze zmienia cel kalorii, więc skok ponad 3 kg wymaga potwierdzenia
+  function weightOk(date, w) {
+    if (!w || w === S.days[date]?.w) return true;
+    const ds = Object.keys(S.days).filter((d) => d !== date && S.days[d].w).sort();
+    const ref = ds.filter((d) => d < date).at(-1) || ds[0];
+    if (!ref || Math.abs(w - S.days[ref].w) <= 3) return true;
+    return confirm(`Waga ${f1.format(w)} kg różni się o ${f1.format(Math.abs(w - S.days[ref].w))} kg od pomiaru z ${dLong(ref, false)} (${f1.format(S.days[ref].w)} kg). Od wagi zależy cel kalorii. Zapisać mimo to?`);
+  }
   $("#logForm").date.addEventListener("change", (ev) => logFill($("#logForm"), S.days[ev.target.value] || {}));
   $("#logForm").addEventListener("submit", (ev) => {
     ev.preventDefault();
     const d = $("#logDialog");
     const val = ev.submitter?.value || "save";
-    d.close(val);
-    if (val !== "save") return;
     const f = $("#logForm");
     const num = (v) => v === "" ? void 0 : parseFloat(String(v).replace(",", "."));
+    if (val === "save" && !weightOk(f.date.value, num(f.w.value))) return f.w.focus();
+    d.close(val);
+    if (val !== "save") return;
     const e = Object.fromEntries(LOGF.map(([n, k]) => [k, num(f[n].value)]));
     e.note = f.note.value.trim() || void 0;
     Object.keys(e).forEach((k) => e[k] === void 0 && delete e[k]);
@@ -2760,7 +2769,7 @@
     }
     const go = ev.target.closest("[data-go]");
     if (go && !ev.target.closest("a,button,input,label,select,textarea,[data-act],[data-check]")) {
-      location.replace(go.dataset.go);
+      location.hash = go.dataset.go;
       return;
     }
     const t = ev.target.closest("[data-act],[data-theme],[data-buy],[data-edit-supp],[data-edit-prod],[data-finish],[data-bought],[data-wr],[data-edit-lab],[data-sf],[data-rd],[data-ck],[data-addstep],[data-delstep],[data-addorder],[data-cbuy],[data-cskip],[data-cunskip],[data-dstep],[data-cpick],[data-ostock],[data-odone],[data-inbdrop],[data-inbjson],[data-ob],[data-method],[data-cin],[data-cout],[data-copen],[data-mus],[data-bodymode],[data-cal],[data-cday],[data-sr],[data-log],tr[data-href]");
@@ -2789,7 +2798,7 @@
       return;
     }
     if (t.dataset.href) {
-      location.replace(t.dataset.href);
+      location.hash = t.dataset.href;
       return;
     }
     if (t.dataset.sr != null) {
@@ -3329,12 +3338,15 @@
     }
     sw = null;
   });
-  addEventListener("hashchange", () => render());
+  addEventListener("hashchange", () => {
+    $$("dialog[open]").forEach((d) => d.close());
+    render();
+  });
   document.addEventListener("click", (ev) => {
     const a = ev.target.closest('a[href^="#"]');
     if (!a || ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     ev.preventDefault();
-    if (a.getAttribute("href") !== location.hash) location.replace(a.getAttribute("href"));
+    if (a.getAttribute("href") !== location.hash) location.hash = a.getAttribute("href");
     else render();
   });
   let rz, rzW = innerWidth;
@@ -3717,7 +3729,7 @@ ${body}`;
       S.live = { start: Date.now(), ex: [], restEnd: null, restTotal: 0 };
       persist();
     }
-    if (route().r !== "teraz") location.replace("#/teraz");
+    if (route().r !== "teraz") location.hash = "#/teraz";
     else rerender();
   }
   function liveAddEx(names, top) {
@@ -4639,7 +4651,7 @@ ${body}`;
   const foldTxt = (t) => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
   function paletteItems() {
     const go = (r) => () => {
-      location.replace("#/" + r);
+      location.hash = "#/" + r;
     };
     const ex = exercises();
     const exList = Array.isArray(ex) ? ex : [...ex?.values?.() || []];
@@ -4651,19 +4663,19 @@ ${body}`;
       { t: "Atlas ćwiczeń", k: "Zakładka", run: () => {
         bodyMode = "atlas";
         bodySel = null;
-        location.replace("#/cialo");
+        location.hash = "#/cialo";
         render();
       } },
       ...Object.entries(window.MUSCLES || {}).map(([m, l]) => ({ t: `Ćwiczenia: ${l}`, k: "Atlas", run: () => {
         bodyMode = "atlas";
         bodySel = m;
-        location.replace("#/cialo");
+        location.hash = "#/cialo";
         render();
       } })),
       { t: "Wczytaj eksport treningów (CSV)", k: "Akcja", run: () => $("#fileCsv").click() },
       ...DEMO ? [] : [{ t: "Skopiuj raport dla Claude", k: "Akcja", run: () => {
         navigator.clipboard.writeText(buildReport(repDays)).then(() => toast("Skopiowano raport. Wklej go do nowej rozmowy."), () => {
-          location.replace("#/raport");
+          location.hash = "#/raport";
         });
       } }],
       { t: "Pobierz kopię danych (JSON)", k: "Akcja", run: () => download(`forma-kopia-${today()}.json`, JSON.stringify(S, null, 1), "application/json") },
@@ -4759,7 +4771,7 @@ ${body}`;
       if (!m) return;
       const n = +m[1];
       ev.preventDefault();
-      location.replace("#/" + (n === 0 ? "ustawienia" : NAV[n - 1]?.[0] || "pulpit"));
+      location.hash = "#/" + (n === 0 ? "ustawienia" : NAV[n - 1]?.[0] || "pulpit");
     }
   });
   S = DEMO ? demoState() : load();
@@ -4833,7 +4845,7 @@ ${body}`;
     }
     NATIVE.onNav((r) => {
       if (r === "log") openLog();
-      else if (VIEWS[r]) location.replace("#/" + r);
+      else if (VIEWS[r]) location.hash = "#/" + r;
     });
     const remind = () => {
       for (const x of runningOut()) {

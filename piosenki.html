@@ -331,9 +331,10 @@ footer { padding: clamp(96px, 11vw, 160px) 0 40px; }
 </style>
 <style id="pf-bar">.pf-bar{position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;height:32px;padding:0 20px;background:#1f3a5f;color:#fff;font:500 14px/32px var(--font, system-ui),Arial,sans-serif}.pf-bar a{color:#fff;text-decoration:none;white-space:nowrap}.pf-bar a:hover{text-decoration:underline}.pf-bar span{opacity:.8;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
 <script>document.documentElement.classList.add('js');</script>
+<style>.pf-bar .pf-u{margin-left:auto;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.pf-bar>span{display:none}}@media print{.pf-bar{display:none!important}}</style>
 </head>
 <body>
-<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt przykładowy, marka fikcyjna</span></div>
+<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt przykładowy, marka fikcyjna</span><a class="pf-u" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów podobne na Useme</a></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="disc" viewBox="0 0 200 200">
@@ -402,7 +403,7 @@ footer { padding: clamp(96px, 11vw, 160px) 0 40px; }
     <div class="wrap">
       <div class="samples-intro"><div data-in>
         <h2 id="hProbki">Posłuchaj próbek</h2>
-        <p>Pięć stylów i pięć historii z prawdziwych okazji. Naciśnij odtwarzanie, a nuty zapalą się w rytm melodii.</p>
+        <p>Pięć stylów i pięć przykładowych historii. Naciśnij odtwarzanie, a nuty zapalą się w rytm melodii.</p>
         <p class="note">W wersji demo próbki są generowanymi melodiami, a teksty przykładowe. Docelowo w tym miejscu będą prawdziwe nagrania.</p>
       </div></div>
       <ul class="slips" id="samples" data-in></ul>
@@ -469,7 +470,7 @@ footer { padding: clamp(96px, 11vw, 160px) 0 40px; }
               <dt>Czas realizacji</dt><dd id="tagTime">Standard – 5 dni</dd>
             </dl>
             <span class="err" id="err" role="alert"></span>
-            <button class="btn" type="submit" id="submitBtn">Przejdź do płatności</button>
+            <button class="btn" type="submit" id="submitBtn">Zamawiam z obowiązkiem zapłaty</button>
           </aside>
         </div>
       </form>
@@ -692,7 +693,7 @@ $('order').addEventListener('submit', e => {
   sending = true; btn.classList.add('busy'); btn.setAttribute('aria-busy', 'true'); btn.innerHTML = '<span class="mini-rec" aria-hidden="true"></span>Zapisujemy zamówienie…';
   setTimeout(() => {
     sending = false; btn.classList.remove('busy'); btn.removeAttribute('aria-busy'); btn.textContent = label;
-    $('mTitle').textContent = 'Zamówienie przyjęte, zaczynamy pisać';
+    $('mTitle').textContent = 'Zamówienie przyjęte, czekamy na wpłatę';
     $('mSleeve').textContent = 'Dla: ' + who;
     $('modalText').textContent = `Piosenka „${$('occasion').value}” dla: ${who}, styl: ${s.name}. Kwota: ${total} zł. Potwierdzenie wyślemy na ${email}.`;
     $('plan').innerHTML = express

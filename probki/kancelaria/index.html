@@ -429,7 +429,7 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
   .w{padding:0;max-width:none}
   .js [data-r]{opacity:1;transform:none}
   .sek{break-inside:avoid;padding-block:8mm;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);column-gap:8mm}
-  .sek>h2{margin:0;font-size:1.375rem}.sek>:not(h2){grid-column:2}
+  .sek>h2{margin:0;font-size:1.375rem}.sek>:not(h2){grid-column:2;min-width:0}
   .kz-idea{grid-template-columns:1fr 1fr;break-after:page;margin-bottom:0}
   .kz-idea>.znak{font-size:11rem}
   .kafle{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -437,7 +437,7 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
   .kafle .logo{font-size:.6875rem}
   .fav{gap:.6rem}.fav img:first-child{width:44px;height:44px}
   .proby div{break-inside:avoid}
-  .kolory{grid-template-columns:repeat(5,1fr)}
+  .kolory{grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem}.kolory li{padding:.4rem .3rem .6rem;font-size:7.5pt}.kolory strong{font-size:10pt}
   .wizytowki{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .kafle figure,.kroj,.wizytowki,.mail,.fot{break-inside:avoid}
   .rys{font-size:10rem}
@@ -789,6 +789,7 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
     <aside class="dane">
       <h2>Kancelaria</h2>
       <p class="tel"><a href="tel:+48120001200">12 000 12 00</a></p>
+      <p><a href="mailto:kontakt@korsak.example">kontakt@korsak.example</a></p>
       <p>ul. Krużgankowa 12/3<br>Kraków</p>
       <h2>Godziny</h2>
       <dl><dt>poniedziałek–piątek</dt><dd>9.00–17.00</dd><dt>sobota, niedziela</dt><dd>nieczynne</dd></dl>
@@ -823,10 +824,10 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
       <li><h2>Jakie dane są przetwarzane i w jakim celu</h2><p>Imię i nazwisko, adres e-mail, numer telefonu (jeśli go podasz) i to, co napiszesz w opisie sprawy. Służą tylko do odpowiedzi na wiadomość i umówienia rozmowy.</p></li>
       <li><h2>Podstawa przetwarzania</h2><p>Twoja zgoda (art. 6 ust. 1 lit. a RODO), a jeśli pytasz o współpracę, także przygotowanie do zawarcia umowy (art. 6 ust. 1 lit. b RODO).</p></li>
       <li><h2>Jak długo dane są przechowywane</h2><p>Do końca korespondencji, najdłużej 12 miesięcy od ostatniej wiadomości. Jeśli zostaniesz klientem, akta sprawy przechowuję 10 lat od końca roku, w którym się zakończyła.</p></li>
-      <li><h2>Komu dane mogą być przekazywane</h2><p>Firmie, która utrzymuje stronę i pocztę kancelarii, na podstawie umowy powierzenia. Treść sprawy chroni tajemnica zawodowa radcy prawnego.</p></li>
+      <li><h2>Komu dane mogą być przekazywane</h2><p>Firmie, która utrzymuje stronę i pocztę kancelarii, na podstawie umowy powierzenia. Treść sprawy chroni tajemnica zawodowa radcy prawnego.</p><p>Kroje pisma strona pobiera z serwerów Google, dlatego Google widzi adres IP osoby, która ją otwiera.</p></li>
       <li><h2>Prawa osób, których dane dotyczą</h2><p>Możesz zobaczyć swoje dane, poprawić je, usunąć, przenieść albo ograniczyć ich przetwarzanie, a zgodę wycofać w każdej chwili. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.</p></li>
       <li><h2>Pliki cookies</h2><p>Strona nie zapisuje plików cookies. Szkic wiadomości trzyma tylko Twoja przeglądarka i usuwa go po wysłaniu formularza.</p></li>
-      <li><h2>Kontakt w sprawach danych osobowych</h2><p>Zadzwoń: 12 000 12 00 albo napisz na adres kancelarii.</p></li>
+      <li><h2>Kontakt w sprawach danych osobowych</h2><p>Zadzwoń: 12 000 12 00 albo napisz: <a href="mailto:kontakt@korsak.example">kontakt@korsak.example</a>.</p></li>
     </ol>
   </div>
 </div>
@@ -1019,7 +1020,7 @@ body:not([data-v=start]) .zaproszenie{margin-top:0}
         <li><a href="#ksiega-znaku">Księga znaku</a></li>
       </ul>
     </nav>
-    <address><a href="tel:+48120001200" style="display:inline-flex;align-items:center;min-height:44px">12 000 12 00</a><br>ul. Krużgankowa 12/3, Kraków<br>poniedziałek–piątek 9.00–17.00</address>
+    <address><a href="tel:+48120001200" style="display:inline-flex;align-items:center;min-height:44px">12 000 12 00</a><br><a href="mailto:kontakt@korsak.example" style="display:inline-flex;align-items:center;min-height:44px">kontakt@korsak.example</a><br>ul. Krużgankowa 12/3, Kraków<br>poniedziałek–piątek 9.00–17.00</address>
     <div class="drobne">
       <p>Projekt przykładowy – wersja pokazowa, dane są przykładowe. Kancelaria i treści są fikcyjne.</p>
       <p>Układ przygotowany do odtworzenia w WordPressie (Kadence): każda sekcja to osobny blok, blog w edytorze.</p>

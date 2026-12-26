@@ -29,10 +29,10 @@ export function data(s) {
 // ---------- kwoty ----------
 export function grosze(s) {
   let x = String(s).replace(/[\s ]|zł|PLN/gi, '');
-  if (x.includes(',')) x = x.replace(/\./g, '').replace(',', '.');
-  const v = Number(x);
-  if (x === '' || !Number.isFinite(v)) throw new Error('Nieprawidłowa kwota: ' + s);
-  return Math.round(v * 100);
+  if (/^[+-]?[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(x)) x = x.replace(/\./g, ''); // 150.000 to tysiące, 150.00 to grosze
+  x = x.replace(',', '.');
+  if (!/^[+-]?(\d+(\.\d{0,2})?|\.\d{1,2})$/.test(x)) throw new Error(`Nieprawidłowa kwota: ${s}. Wpisz np. 12 500 albo 12 500,00.`);
+  return Math.round(Number(x) * 100);
 }
 const suma = a => a.reduce((s, o) => s + o.kwota, 0);
 const norm = s => String(s || '').toUpperCase().replace(/[\s\-_/.]/g, '');
@@ -136,6 +136,38 @@ export const planowane = s => [
 ];
 
 // ---------- dopasowanie transakcji bankowej do płatności planowanej ----------
+// Zgodna kwota, rachunek i termin to za mało: sam łączy się tylko przelew z numerem umowy/faktury albo od tego kontrahenta.
+// Resztę zwraca propozycje() i decyduje użytkownik.
+const slowa = s => ` ${String(s || '').toUpperCase().replace(/Ł/g, 'L').normalize('NFD').replace(/\p{M}/gu, '').replace(/[^A-Z0-9]+/g, ' ').trim()} `;
+const zawiera = (tekst, fraza) => slowa(fraza).trim() !== '' && slowa(tekst).includes(slowa(fraza));
+// numery dokumentów w tekście; „PL/DE”, „rata 36/48” i „12/2026” nimi nie są
+const numery = s => (String(s || '').match(/[\p{L}\d]+(?:\/[\p{L}\d]+)+/gu) || []).filter(x => /\d/.test(x) && !/^\d+\/\d+$/.test(x));
+const pasuje = (o, p) => p.konto === o.konto && p.kwota === o.kwota && Math.abs(roznicaDni(o.data, p.data)) <= OKNO_DNI && !o.odrzucone?.includes(p.id);
+const najblizsza = (o, lista) => lista.sort((a, b) => Math.abs(roznicaDni(o.data, a.data)) - Math.abs(roznicaDni(o.data, b.data)))[0];
+function pewna(o, kand) {
+  const nr = p => p.klucz ? [p.klucz] : numery(p.opis);
+  const poNumerze = kand.filter(p => nr(p).some(n => zawiera(o.tytul, n)));
+  if (poNumerze.length) return najblizsza(o, poNumerze);
+  // ten sam kontrahent, ale w tytule inny numer dokumentu – to inna płatność
+  const poNazwie = kand.filter(p => zawiera(`${o.kontrahent} ${o.tytul}`, p.kontrahent) && !(nr(p).length && numery(o.tytul).length));
+  return poNazwie.length === 1 ? poNazwie[0] : null;
+}
+const wolne = s => {
+  const zajete = new Set(s.operacje.map(o => o.powiazanie).filter(Boolean));
+  return planowane(s).filter(p => !zajete.has(p.id));
+};
+
+// Przelewy, które zgadzają się z planem tylko kwotą, rachunkiem i terminem: [[przelew, pozycja planu]]
+export function propozycje(s) {
+  const plan = wolne(s), out = [];
+  for (const o of s.operacje) {
+    if (o.status !== 'wykonana' || o.powiazanie) continue;
+    const p = najblizsza(o, plan.filter(x => pasuje(o, x)));
+    if (p) { out.push([o, p]); plan.splice(plan.indexOf(p), 1); }
+  }
+  return out;
+}
+
 export function dopasuj(s) {
   const plan = planowane(s), ids = new Set(plan.map(p => p.id));
   for (const o of s.operacje) if (o.powiazanie && !ids.has(o.powiazanie)) delete o.powiazanie; // usunięta umowa/wpis
@@ -143,13 +175,8 @@ export function dopasuj(s) {
   const nowe = [];
   const wyk = s.operacje.filter(o => o.status === 'wykonana' && !o.powiazanie).sort((a, b) => a.data.localeCompare(b.data));
   for (const o of wyk) {
-    const tytul = norm(o.tytul + o.kontrahent);
-    const kand = plan.filter(p => !zajete.has(p.id) && p.konto === o.konto && p.kwota === o.kwota &&
-      Math.abs(roznicaDni(o.data, p.data)) <= OKNO_DNI);
-    if (!kand.length) continue;
-    const ocena = p => (p.klucz && tytul.includes(norm(p.klucz)) ? 0 : 100) + Math.abs(roznicaDni(o.data, p.data));
-    kand.sort((a, b) => ocena(a) - ocena(b));
-    o.powiazanie = kand[0].id; zajete.add(kand[0].id); nowe.push([o, kand[0]]);
+    const p = pewna(o, plan.filter(x => !zajete.has(x.id) && pasuje(o, x)));
+    if (p) { o.powiazanie = p.id; zajete.add(p.id); nowe.push([o, p]); }
   }
   return nowe;
 }
@@ -182,14 +209,17 @@ export function importuj(s, wynik, kontoId, plik = '') {
 
 // ---------- prognoza ----------
 // Okno: tydzień zamknięty + bieżący + 12 kolejnych (13 tygodni od dziś). Saldo dnia d:
-//  przed dziś – historia z wyciągów; od dziś – saldo dziś + otwarte pozycje planowane (zaległe liczone dziś).
+//  przed dziś – historia z wyciągów; od dziś – saldo dziś + otwarte pozycje planowane.
+//  Zaległa płatność liczy się na dziś, zaległy wpływ nie liczy się wcale (zalegleWplywy), bo nie wiadomo, kiedy przyjdzie.
 // Pozycja planowana powiązana z transakcją jest już w saldzie, więc w prognozie jej nie ma.
 export function prognoza(s, { bezPowiazan = false } = {}) {
   const dzis = DZIS, start = plusDni(poniedzialek(dzis), -7), koniec = plusDni(poniedzialek(dzis), TYGODNIE * 7 - 1);
   const wyk = s.operacje.filter(o => o.status === 'wykonana');
-  const powiazane = new Set(bezPowiazan ? [] : wyk.map(o => o.powiazanie).filter(Boolean));
+  const powiazane = new Set(wyk.map(o => o.powiazanie).filter(Boolean));
   const plan = planowane(s);
-  const otwarte = plan.filter(p => !powiazane.has(p.id))
+  const zalegleWplywy = plan.filter(p => !powiazane.has(p.id) && p.kwota > 0 && p.data < dzis).map(p => ({ ...p, zalegla: true, efekt: p.data }));
+  const pominiete = new Set(zalegleWplywy.map(p => p.id));
+  const otwarte = plan.filter(p => (bezPowiazan || !powiazane.has(p.id)) && !pominiete.has(p.id))
     .map(p => ({ ...p, zalegla: p.data < dzis, efekt: p.data < dzis ? dzis : p.data }))
     .filter(p => p.efekt <= koniec);
   const otwarcie = s.konta.reduce((a, k) => a + k.saldoOtwarcia, 0);
@@ -215,7 +245,7 @@ export function prognoza(s, { bezPowiazan = false } = {}) {
   const przyszle = dni.filter(d => d.data >= dzis);
   const min = przyszle.reduce((m, d) => d.saldo < m.saldo ? d : m, przyszle[0]);
   const ponizej = przyszle.find(d => d.saldo < s.prog);
-  return { dzis, start, koniec, saldoDzis, dni, tygodnie, otwarte, min, ponizej, saldoKoniec: dni[dni.length - 1].saldo };
+  return { dzis, start, koniec, saldoDzis, dni, tygodnie, otwarte, zalegleWplywy, sumaZaleglych: suma(zalegleWplywy), min, ponizej, saldoKoniec: dni[dni.length - 1].saldo };
 }
 
 // ---------- eksport CSV (Excel: średnik, przecinek dziesiętny, BOM) ----------

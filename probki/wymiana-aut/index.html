@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#15232D">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -358,7 +359,7 @@ details.marki .chip[aria-pressed=true]{background:var(--tusz)}
     <ul><li><kbd>←</kbd> Pomiń</li><li><kbd>→</kbd> Chcę wymienić</li><li><kbd>Backspace</kbd> Cofnij decyzję</li><li><kbd>Enter</kbd> Szczegóły auta</li></ul>
     <h2>Ekrany</h2>
     <ul><li><a href="#karty">Karty ofert</a></li><li><a href="#match">Match</a></li><li><a href="#moj">Mój pojazd i preferencje</a></li><li><a href="#start-konto">Rejestracja</a></li><li><a href="#premium">Pakiety i płatność</a></li><li><a href="#admin">Panel administratora</a></li></ul>
-    <p class="nota">Projekt przykładowy – dane i zdjęcia są przykładowe.<br>Projekt: Marcin</p>
+    <p class="nota">Projekt przykładowy – dane i zdjęcia są przykładowe.<br>Projekt: <a href="../../" style="color:inherit">Marcin</a>, <a href="https://useme.com/pl/roles/contractor/marcin,594444/" style="color:inherit">zamów podobne na Useme</a></p>
   </aside>
 
   <div class="app" id="app">
@@ -533,9 +534,9 @@ ${S.konto?'':wiersz('#start-konto','profil','Załóż konto','E-mail i telefon z
 ${wiersz('#premium','gwiazda','Pakiety',S.premium.wyr||S.premium.bez?'Aktywne: '+Object.keys(S.premium).map(k=>PAKIETY[k][0].toLowerCase()).join(', '):'Wyróżnienie oferty, przesunięcia bez limitu')}
 ${wiersz('#powiadomienia','dzwonek','Powiadomienia','Matche i wiadomości')}
 ${wiersz('#admin','tarcza','Panel administratora','Podgląd dla właściciela serwisu')}
-<button class="wiersz" data-a="instaluj" id="bInst" ${instal?'':'hidden'}>${ik('pobierz')}<span class="tx"><b>Zainstaluj aplikację</b><small>Skrót na ekranie telefonu, działa jak aplikacja</small></span></button>
+<button class="wiersz" data-a="instaluj" id="bInst" ${matchMedia('(display-mode:standalone)').matches?'hidden':''}>${ik('pobierz')}<span class="tx"><b>Zainstaluj aplikację</b><small>Skrót na ekranie telefonu, działa jak aplikacja</small></span></button><p class="blok" id="instTxt" role="status" hidden></p>
 <button class="wiersz" data-a="reset">${ik('odnowa')}<span class="tx"><b>Zacznij demo od nowa</b><small>Przywraca karty, rozmowy i ustawienia</small></span></button>
-<p class="nota" style="margin-top:18px">Projekt przykładowy – dane i zdjęcia są przykładowe.<br>Projekt: Marcin</p></section>`,
+<p class="nota" style="margin-top:18px">Projekt przykładowy – dane i zdjęcia są przykładowe.<br>Projekt: <a href="../../" style="color:inherit">Marcin</a>, <a href="https://useme.com/pl/roles/contractor/marcin,594444/" style="color:inherit">zamów podobne na Useme</a></p></section>`,
 
 powiadomienia:()=>{const h=`<section class="v"><h1>Powiadomienia</h1><div class="lista">${S.pow.length?S.pow.map(p=>`<a href="#czat/${p.id}"><span class="mini">${auto(A[p.id])}</span><span class="tx"><b>${p.t}</b><small>${p.k=='match'?'Wzajemne zainteresowanie, możecie pisać':'Otwórz rozmowę'}</small></span>${p.n?'<i class="kropka" aria-label="nowe"></i>':''}</a>`).join(''):'<p class="puste">Nie ma jeszcze powiadomień. Pojawią się po pierwszym Matchu.</p>'}</div></section>`;
 S.pow.forEach(p=>p.n=0);zapisz();return h},
@@ -563,7 +564,7 @@ premium:a=>a=='gotowe'?`<section class="v-start"><div class="fajka"><svg width="
 
 admin:a=>{const D=S.adm,z=a||'oferty',dni=[...Array(7)].map((_,i)=>new Date(Date.now()-(6-i)*864e5).toLocaleDateString('pl-PL',{weekday:'short'}).replace('.','')),sl=[22,31,27,35,29,41,D.st.ma];
 return `<section class="v"><div class="pas"><a class="okr" href="#profil" aria-label="Wróć do profilu">${ik('wstecz')}</a><h1>Panel administratora</h1></div>
-<div class="staty"><div><span>Nowe oferty dziś</span><b>${D.st.of}</b><small>+3 względem wczoraj</small></div><div><span>Matche dziś</span><b>${D.st.ma}</b><small>+8 względem wczoraj</small></div><div><span>Przychód dziś</span><b>${zl(D.st.pr)}</b><small>pakiety i wyróżnienia</small></div><div><span>Otwarte zgłoszenia</span><b>${D.zg.length}</b><small style="color:var(--tusz2)">${D.of.length} ofert czeka na moderację</small></div></div>
+<div class="staty"><div><span>Nowe oferty dziś</span><b>${D.st.of}</b><small>+3 względem wczoraj</small></div><div><span>Matche dziś</span><b>${D.st.ma}</b><small>+8 względem wczoraj</small></div><div><span>Przychód dziś</span><b>${zl(D.st.pr)}</b><small>pakiety i wyróżnienia</small></div><div><span>Otwarte zgłoszenia</span><b>${D.zg.length}</b><small style="color:var(--tusz2)">oferty do moderacji: ${D.of.length}</small></div></div>
 <div class="tydz"><p>Matche w ostatnich 7 dniach</p><ol class="slupki">${sl.map((v,i)=>`<li>${v}<i style="height:${v}px"></i>${dni[i]}</li>`).join('')}</ol></div>
 <div class="seg adm-tab">${[['oferty','Oferty'],['uzytkownicy','Użytkownicy'],['zgloszenia','Zgłoszenia']].map(x=>`<a href="#admin/${x[0]}" ${x[0]==z?'aria-current="true"':''}>${x[1]}</a>`).join('')}</div>
 <div class="adm-siatka">
@@ -596,9 +597,9 @@ function autoOdp(id){const c=A[id],cz=S.czaty[id];odpowiedz(id,()=>{const i=cz.i
 
 /* ---------- mój pojazd ---------- */
 let szkic=null;
-const mojaHTML=(m,przycisk)=>`<div class="scena">${tablica(m.miasto)}${S.premium.wyr&&przycisk?'<span class="typ zloty">Wyróżniona</span>':`<span class="typ">${TYPY[m.typ].n}</span>`}${auto(m)}</div><div class="kt"><div class="kt1"><h2>${m.marka} ${m.model}</h2><b class="cena">${zl(m.wart||0)}</b></div>${dane(m)}${przycisk?'<a class="btn dr cal" href="#moj/dodaj/1">Zmień auto</a>':''}</div>`;
+const mojaHTML=(m,przycisk)=>`<div class="scena">${tablica(m.miasto)}${S.premium.wyr&&przycisk?'<span class="typ zloty">Wyróżniona</span>':`<span class="typ">${m.typ?TYPY[m.typ].n:'Wybierz nadwozie'}</span>`}${auto(m.typ?m:{...m,typ:'hatchback'})}</div><div class="kt"><div class="kt1"><h2>${m.marka} ${m.model}</h2><b class="cena">${zl(m.wart||0)}</b></div>${dane(m)}${przycisk?'<a class="btn dr cal" href="#moj/dodaj/1">Zmień auto</a>':''}</div>`;
 function vMoj(){const m=S.moje,P=S.pref,marki=[...new Set(AUTA.map(c=>c.marka))].sort((a,b)=>a.localeCompare(b,'pl'));
-return `<section class="v"><h1>Mój pojazd</h1><div class="moja">${mojaHTML(m,1)}</div>
+return `<section class="v"><h1>Mój pojazd</h1><div class="moja">${mojaHTML(m,1)}</div>${m.mod?`<p class="blok" style="margin-top:12px">${m.mod=='czeka'?'<b>Oferta czeka na sprawdzenie.</b> W wersji pokazowej zatwierdzisz ją w <a href="#admin/oferty">panelu administratora</a>.':'<b>Oferta odrzucona przez administratora.</b> Popraw dane auta i wyślij ją jeszcze raz.'}</p>`:''}
 <h2 class="nag">Na co chcesz wymienić</h2><div class="chipy" role="group" aria-label="Typ nadwozia">${Object.keys(TYPY).map(t=>`<button class="chip" data-a="ptyp" data-v="${t}" aria-pressed="${P.typy.includes(t)}">${TYPY[t].n}</button>`).join('')}</div>
 <details class="marki"><summary><span>Marki: <b id="markiTxt">${P.marki.join(', ')||'dowolne'}</b></span></summary><div class="chipy" role="group" aria-label="Marki">${marki.map(t=>`<button class="chip" data-a="pmarka" data-v="${t}" aria-pressed="${P.marki.includes(t)}">${t}</button>`).join('')}</div></details>
 <h2 class="nag">Wartość auta, którego szukasz</h2>
@@ -625,10 +626,10 @@ const pola=k==1?`<h1>Jakie masz auto?</h1><form data-f="krok" data-k="1" novalid
 :`<h1>Wygląd i wartość</h1><div class="moja" id="podglad" style="margin-bottom:16px">${mojaHTML(z)}</div><form data-f="krok" data-k="3" novalidate>
 <p class="pole" id="lTyp">Typ nadwozia</p><div class="kafle" role="group" aria-labelledby="lTyp">${Object.keys(TYPY).map(t=>`<button type="button" data-a="styp" data-v="${t}" aria-pressed="${t==z.typ}">${auto({...z,typ:t,marka:'',model:''})}${TYPY[t].n}</button>`).join('')}</div>
 <p class="pole" id="lKol">Lakier</p><div class="farby" role="group" aria-labelledby="lKol">${KOLORY.map(x=>`<button type="button" data-a="skolor" data-v="${x[0]}" aria-label="${x[1]}" aria-pressed="${x[0]==z.kolor}" style="background:${x[0]}"></button>`).join('')}</div>
-<label class="pole">Wartość auta w zł<input name="wart" data-w="wart" type="number" inputmode="numeric" min="1000" step="500" value="${z.wart}"><small>W pełnej wersji dodasz tu zdjęcia z telefonu. W wersji pokazowej po zmianie auta zobaczysz rysunek z wybranym nadwoziem i lakierem.</small></label>`;
+<label class="pole">Wartość auta w zł<input name="wart" data-w="wart" type="number" inputmode="numeric" min="1000" max="${MAXW}" step="500" value="${z.wart}"><small>W pełnej wersji dodasz tu zdjęcia z telefonu. W wersji pokazowej po zmianie auta zobaczysz rysunek z wybranym nadwoziem i lakierem.</small></label>`;
 return `<section class="v"><div class="pas"><a class="okr" href="${k>1?'#moj/dodaj/'+(k-1):'#moj'}" aria-label="Wstecz">${ik('wstecz')}</a><div class="postep" role="img" aria-label="Krok ${k} z 3">${[1,2,3].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div><span class="krokn">Krok ${k} z 3</span></div>
-${pola}<p class="blad" role="alert"></p><button class="btn gl cal">${k<3?'Dalej':'Opublikuj ofertę'}</button></form></section>`}
-const VIN=/^[A-HJ-NPR-Z0-9]{17}$/; // VIN nie zawiera liter I, O, Q
+${pola}<p class="blad" role="alert"></p><button class="btn gl cal">${k<3?'Dalej':'Wyślij do sprawdzenia'}</button></form></section>`}
+const MAXW=1e6,VIN=/^[A-HJ-NPR-Z0-9]{17}$/; // VIN nie zawiera liter I, O, Q
 
 /* ---------- talia: przeciąganie ---------- */
 const PROG=96;
@@ -668,13 +669,13 @@ const AKC={
   inna(b){kontr=+b.dataset.i;odswiezWiad($('#wiad').dataset.id);const p=$('#wiad form input');p&&p.focus()},
   kto:b=>jeden(b),
   akcept(b){const id=b.dataset.id,cz=S.czaty[id];cz.w[b.dataset.i].st='ok';cz.w.push({o:'ja',t:'Akceptuję propozycję.',g:teraz()});zapisz();odswiezWiad(id,1);toast('Wymiana uzgodniona');odpowiedz(id,()=>cz.w.push({o:'on',t:'Świetnie, to jesteśmy umówieni. Odezwę się w sprawie terminu oględzin.',g:teraz()}))},
-  zatw(b){const o=S.adm.of.splice(b.dataset.i,1)[0];zapisz();rysuj(0);toast('Zatwierdzono: '+o.n)},
-  odrzuc(b){const o=S.adm.of.splice(b.dataset.i,1)[0];zapisz();rysuj(0);toast('Odrzucono: '+o.n)},
+  zatw(b){const o=S.adm.of.splice(b.dataset.i,1)[0];if(o.ja)S.moje.mod='';zapisz();rysuj(0);toast('Zatwierdzono: '+o.n)},
+  odrzuc(b){const o=S.adm.of.splice(b.dataset.i,1)[0];if(o.ja)S.moje.mod='nie';zapisz();rysuj(0);toast('Odrzucono: '+o.n)},
   weryf(b){const u=S.adm.uz[b.dataset.i];u.e=u.t=1;zapisz();rysuj(0);toast(u.n+': konto zweryfikowane')},
   blok(b){const u=S.adm.uz[b.dataset.i];u.b=!u.b;zapisz();rysuj(0);toast(u.n+(u.b?': konto zablokowane':': konto odblokowane'))},
   zamknij(b){S.adm.zg.splice(b.dataset.i,1);zapisz();rysuj(0);toast('Zgłoszenie rozpatrzone')},
   reset(){S=START();zapisz();szkic=null;panelId=null;toast('Demo zaczyna się od nowa');location.hash='karty';rysuj()},
-  instaluj(){instal&&instal.prompt()}
+  instaluj(){if(instal)return instal.prompt();const p=$('#instTxt');p.hidden=!p.hidden;p.innerHTML=p.hidden?'':'<b>iPhone (Safari):</b> Udostępnij, potem „Do ekranu początkowego”.<br><b>Android (Chrome):</b> menu ⋮, potem „Zainstaluj aplikację”.'}
 };
 const zId=(id,k)=>{location.hash=zdecyduj(A[id],k)?'match/'+id:'karty'};
 function przel(b,l){const v=b.dataset.v,i=l.indexOf(v);i<0?l.push(v):l.splice(i,1);b.setAttribute('aria-pressed',i<0);prefZmiana()}
@@ -696,19 +697,24 @@ function ustS(k,v){S.pref[k]=v;$(`[data-w=${k}]`).value=v;wyp(k,zl(v))}
 document.addEventListener('input',e=>{const k=e.target.dataset.w;if(!WEJ[k])return;WEJ[k](e.target.value);if(k in S.pref||k=='miasto')prefZmiana()});
 
 const FORM={
-  konto(f){const e=f.email.value.trim(),t=f.tel.value.replace(/\D/g,'');
+  konto(f){const e=f.email.value.trim(),t=f.tel.value.replace(/\D/g,'').replace(/^(00)?48(?=\d{9}$)/,''); // +48 i 0048 też są poprawne
     if(!/^\S+@\S+\.\S{2,}$/.test(e))return blad(f,'Wpisz poprawny adres e-mail.',f.email);
     if(t.length!=9)return blad(f,'Numer telefonu powinien mieć 9 cyfr.',f.tel);
     location.hash='start-konto/kod'},
   kod(f){if(!/^\d{6}$/.test(f.kod.value.trim()))return blad(f,'Kod ma 6 cyfr.',f.kod);S.konto=1;zapisz();location.hash='start-konto/gotowe'}, // danych z formularza nigdzie nie zapisujemy
   krok(f){const k=+f.dataset.k,z=szkic;
-    if(k==1){z.marka=f.marka.value;z.model=f.model.value;z.rok=+f.rok.value}
+    if(k==1){if(z.marka!=f.marka.value||z.model!=f.model.value)z.km=z.vin=z.typ=z.wart=''; // inne auto: dane poprzedniego nie mogą zostać
+      z.marka=f.marka.value;z.model=f.model.value;z.rok=+f.rok.value}
     if(k==2){const km=+f.km.value,v=f.vin.value.trim().toUpperCase();
       if(!f.km.value||km<0||km>999999)return blad(f,'Podaj przebieg w kilometrach.',f.km);
       if(!VIN.test(v))return blad(f,`VIN ma 17 znaków: cyfry i litery bez I, O, Q. Wpisano ${v.length}.`,f.vin);
       z.km=km;z.vin=v;z.paliwo=f.paliwo.value;z.skrzynia=f.skrzynia.value}
-    if(k==3){if(!(z.wart>=1000))return blad(f,'Podaj wartość auta, co najmniej 1 000 zł.',f.wart);
-      S.moje=z;szkic=null;zapisz();toast('Oferta opublikowana');location.hash='moj';return}
+    if(k==3){if(!z.vin)return void(location.hash='moj/dodaj/2');
+      if(!z.typ)return blad(f,'Wybierz typ nadwozia.',$('.kafle button',f));
+      if(!(z.wart>=1000&&z.wart<=MAXW))return blad(f,'Podaj wartość auta od 1 000 do 1 000 000 zł.',f.wart);
+      z.mod='czeka';S.moje=z;szkic=null;const O=S.adm.of,i=O.findIndex(o=>o.ja),o={n:`${z.marka} ${z.model} ${z.rok}`,m:z.miasto,w:z.wart,u:'Ty',f:'',ja:1};
+      if(i<0){O.unshift(o);S.adm.st.of++}else O[i]=o;
+      zapisz();toast('Oferta czeka na sprawdzenie');location.hash='moj';return}
     location.hash='moj/dodaj/'+(k+1)},
   plac(f){if(metoda=='blik'&&!/^\d{6}$/.test(f.blik.value.trim()))return blad(f,'Kod BLIK ma 6 cyfr.',f.blik);
     const b=$('#bPlac'),p=PAKIETY[kupiony];b.disabled=true;b.textContent='Przetwarzanie…';

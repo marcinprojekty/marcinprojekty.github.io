@@ -157,8 +157,6 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .check.all{font-weight:600;padding:12px 14px;background:var(--surface)}
 .consents > div{padding:0 14px}
 .check .err{margin-top:4px}
-.captcha{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--surface);font-size:var(--s-small);color:var(--muted)}
-.captcha-logo{flex:none;width:40px;height:40px;background:#e4e9f5;display:grid;place-items:center;color:#3c5bab;font-weight:700}
 .submit-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}
 .submit-row .btn{min-width:250px}
 .spinner{width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
@@ -338,8 +336,11 @@ td.num{font-variant-numeric:tabular-nums}
 }
 </style>
 <script>document.documentElement.classList.add('js');</script>
+<style id="pf-bar">.pf-bar{position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;height:30px;padding:0 var(--m);background:#1f3a5f;color:#fff;font:600 13px/30px "Segoe UI",system-ui,Arial,sans-serif}.pf-bar a{color:#fff;text-decoration:none}.pf-bar a:hover{text-decoration:underline}.pf-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}.pf-bar span{opacity:.75;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.header{top:30px}.header.solid{top:0}.hero{min-height:calc(100vh - 30px);min-height:calc(100svh - 30px)}</style>
+<style>.pf-bar .pf-u{margin-left:auto;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.pf-bar>span{display:none}}@media print{.pf-bar{display:none!important}}</style>
 </head>
 <body>
+<div class="pf-bar"><a href="../../">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny</span><a class="pf-u" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów podobne na Useme</a></div>
 <div id="app" v-cloak>
   <a class="skip" href="#zgloszenie">Przejdź do formularza</a>
 
@@ -416,7 +417,7 @@ td.num{font-variant-numeric:tabular-nums}
 
       <div class="legal">
         <div class="wrap">
-          <p>Loteria promocyjna „Rześka Wygrana” – organizator: Przykładowa Agencja Promocyjna sp. z o.o. (dane fikcyjne). Loteria urządzana na podstawie zezwolenia Dyrektora Izby Administracji Skarbowej. {{ legalDates }} Udział mogą wziąć osoby pełnoletnie. Wartość puli nagród: 185 000 zł brutto. Szczegóły w <a href="#" @click.prevent="openDoc('rules')">regulaminie</a>.</p>
+          <p>Loteria promocyjna „Rześka Wygrana” – organizator: Przykładowa Agencja Promocyjna sp. z o.o. (dane fikcyjne). Loteria urządzana na podstawie zezwolenia Dyrektora Izby Administracji Skarbowej. {{ legalDates }} Udział mogą wziąć osoby pełnoletnie. Wartość puli nagród: 98 000 zł. Szczegóły w <a href="#" @click.prevent="openDoc('rules')">regulaminie</a>.</p>
         </div>
       </div>
     </section>
@@ -442,7 +443,7 @@ td.num{font-variant-numeric:tabular-nums}
             <div class="txt"><h3>5 bonów po 200 zł</h3><p>Nagrody III stopnia na zakupy w sklepach biorących udział w akcji.</p></div>
           </div>
         </div>
-        <p class="pool">Pula nagród: 185 000 zł brutto. Szczegóły i lista sklepów w regulaminie.</p>
+        <p class="pool">Pula nagród: 98 000 zł. Szczegóły i lista sklepów w regulaminie.</p>
       </div>
     </section>
 
@@ -568,12 +569,6 @@ td.num{font-variant-numeric:tabular-nums}
                   </div>
                 </fieldset>
 
-                <div class="field full">
-                  <div class="captcha" role="note" aria-label="Miejsce na reCAPTCHA">
-                    <span class="captcha-logo" aria-hidden="true">rC</span>
-                    <span><strong style="color:var(--ink)">Miejsce na Google reCAPTCHA v3.</strong> W wersji produkcyjnej token pobieramy przy wysyłce (<code>grecaptcha.execute</code>) i dołączamy do żądania; weryfikacja po stronie Państwa API.</span>
-                  </div>
-                </div>
               </div>
 
               <div class="submit-row">
@@ -653,7 +648,7 @@ td.num{font-variant-numeric:tabular-nums}
       <div class="fmeta">
         <p>© 2026 Rześka – marka fikcyjna, projekt przykładowy.</p>
         <p>Zdjęcia: cytryna – Ivar Leidus, CC BY-SA 4.0; rower – Bart Everson, CC BY 2.0; jezioro – Accuruss, CC BY-SA 3.0 (Wikimedia Commons); lemoniada – Tim Sullivan, CC0 (StockSnap); mięta – Tawhid Sadman, CC0 (WordPress Photo Directory).</p>
-        <p class="sign">Projekt przykładowy – Marcin</p>
+        <p class="sign">Projekt przykładowy – Marcin, <a href="https://useme.com/pl/roles/contractor/marcin,594444/">profil na Useme</a></p>
       </div>
     </div>
   </footer>
@@ -672,7 +667,7 @@ td.num{font-variant-numeric:tabular-nums}
         <li><h3>Kto może wziąć udział</h3><p>Każda osoba, która ukończyła 18 lat i mieszka w Polsce. Udziału nie biorą pracownicy organizatora ani ich najbliższa rodzina.</p></li>
         <li><h3>Jak się zgłosić</h3><p>Kup co najmniej dwa napoje Rześka na jednym paragonie lub jednej fakturze. W formularzu podaj e-mail, telefon i numer dowodu zakupu, dodaj jego zdjęcie lub skan (JPG, PNG albo PDF, maks. 10 MB) i zaznacz dwie wymagane zgody. Zgody na informacje o promocjach są dobrowolne i nie wpływają na losowanie.</p></li>
         <li><h3>Ile razy można się zgłosić</h3><p>Każdy dowód zakupu można zgłosić raz, ale dowodów może być dowolnie dużo. Każdy to osobna szansa.</p></li>
-        <li><h3>Nagrody</h3><p>Nagroda główna: 50 000 zł. Nagrody II stopnia: 2 rowery miejskie w każdym tygodniu, razem 16. Nagrody III stopnia: 5 bonów po 200 zł w każdym tygodniu, razem 40. Wartość puli to 185 000 zł brutto, razem z pieniędzmi na podatek od nagród, który odprowadza organizator.</p></li>
+        <li><h3>Nagrody</h3><p>Nagroda główna: 50 000 zł. Nagrody II stopnia: 2 rowery miejskie po 2500 zł w każdym tygodniu, razem 16. Nagrody III stopnia: 5 bonów po 200 zł w każdym tygodniu, razem 40. Wartość puli to 98 000 zł. Podatek od nagród pokrywa dodatkowo organizator.</p></li>
         <li><h3>Losowania</h3><p>Nagrody II i III stopnia losujemy co tydzień spośród zgłoszeń z poprzedniego tygodnia, pierwszy raz {{ firstDrawLabel }}. Nagrodę główną losujemy {{ mainDrawLabel }} spośród wszystkich zgłoszeń.</p></li>
         <li><h3>Odbiór nagrody</h3><p>O wygranej piszemy na e-mail z formularza. Laureat w ciągu 7 dni podaje imię, nazwisko i adres, a przy odbiorze pokazuje oryginał dowodu zakupu, dlatego trzeba go zachować do końca loterii.</p></li>
         <li><h3>Sklepy</h3><p>Delikatesy Pod Cytryną, Markety Łąka, Spiżarnia za Rogiem i stacje paliw Trasa w całej Polsce.</p></li>
@@ -711,6 +706,7 @@ td.num{font-variant-numeric:tabular-nums}
       </div>
       <label class="check"><input type="checkbox" v-model="mock.fail500"><span>Symuluj awarię API (HTTP 500)</span></label>
       <p>Błąd pola z API (HTTP 422): wpisz numer <code>BLAD-123</code>. Ponowne zgłoszenie tego samego numeru zwraca „już zgłoszony”.</p>
+      <p>Ochrona przed robotami: miejsce na Google reCAPTCHA v3. Token (<code>grecaptcha.execute</code>) dołącza się przy wysyłce, a sprawdza go serwer.</p>
     </div>
   </aside>
 </div>

@@ -101,9 +101,10 @@
   }
 </style>
 <style id="pf-bar">.pf-bar{position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;height:30px;padding:0 12px;background:#1f3a5f;color:#fff;font:600 13px/30px "Segoe UI",system-ui,Arial,sans-serif}.pf-bar a{color:#fff;text-decoration:none}.pf-bar a:hover{text-decoration:underline}.pf-bar span{opacity:.75;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<style>.pf-bar .pf-u{margin-left:auto;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.pf-bar>span{display:none}}@media print{.pf-bar{display:none!important}}</style>
 </head>
 <body>
-<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny</span></div>
+<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny</span><a class="pf-u" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów podobne na Useme</a></div>
 <div class="app">
   <header class="head"><h1 id="name">Kot Mruczek</h1><p class="sub" id="age">Wiek: 0 dni</p></header>
   <div class="stage"><canvas id="c" width="800" height="600"></canvas><span class="badge">DEMO</span><span class="mood" id="mood" aria-live="polite">Zadowolony</span></div>
@@ -166,7 +167,7 @@ function mood() {
 function updateUI() {
   NEEDS.forEach(n => { $('b-' + n.key).style.width = S[n.key] + '%'; $('v-' + n.key).textContent = Math.round(S[n.key]); $('n-' + n.key).classList.toggle('low', S[n.key] < 25); });
   const md = mood(); if ($('mood').textContent !== md) $('mood').textContent = md;
-  $('age').textContent = 'Wiek: ' + Math.floor((Date.now() - S.born) / 86400000) + ' dni';
+  const wiek = Math.floor((Date.now() - S.born) / 86400000); $('age').textContent = 'Wiek: ' + wiek + (wiek === 1 ? ' dzień' : ' dni');
   $('sleep').textContent = S.mode === 'sleep' ? 'Obudź' : 'Połóż spać';
   $('feed').disabled = $('play').disabled = S.mode === 'sleep';
 }
@@ -177,7 +178,7 @@ $('feed').onclick = () => { if (S.food > 95) return say('Mruczek nie jest głodn
 $('sleep').onclick = () => { if (S.mode === 'sleep') { S.mode = 'idle'; say('Mruczek się przeciąga.'); } else { S.mode = 'sleep'; ball = null; say('Dobranoc, Mruczku.'); } save(); };
 $('play').onclick = () => { if (S.energy < 10) return say('Mruczek jest za bardzo zmęczony.'); S.mode = 'play'; ball = { x: 150 + Math.random()*500, y: 470, vx: (Math.random() - .5) * 400, vy: -300 }; say('Łap kłębek!'); };
 $('heal').onclick = () => { if (S.health > 90) return say('Mruczek jest zdrowy.'); S.health = clamp(S.health + 40); say('Weterynarz pomógł. Zdrowie +40.'); save(); };
-$('reset').onclick = () => { S = fresh(); bowl = 0; ball = null; save(); say('Nowy kot!'); };
+$('reset').onclick = () => { if (!confirm('Zacząć od nowa? Obecny kot i jego wiek znikną.')) return; S = fresh(); bowl = 0; ball = null; save(); say('Nowy kot!'); };
 
 // ===== Rysowanie kota (proceduralnie, bez grafik) =====
 const cv = $('c'), ctx = cv.getContext('2d');

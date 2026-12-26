@@ -14,7 +14,7 @@
 :root{--paper:#F2F4EC;--card:#fff;--ink:#15303A;--mut:#52676E;--line:#D8DED0;--soft:#E8ECE1;--sun:#F6C02D;--sun2:#EDB416;--sund:#C29208;--red:#C8402F;--blue:#2A6FB0;--green:#2E7D4F;--ok:#DFF0E4;--wait:#FCEFC4;--no:#F8E1DC;--fd:'Bricolage Grotesque',system-ui,sans-serif;--f:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;--e:cubic-bezier(.3,.7,.2,1)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--f);padding-bottom:calc(68px + env(safe-area-inset-bottom));overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--f);overflow-wrap:break-word;padding-bottom:calc(68px + env(safe-area-inset-bottom));overflow-x:hidden}
 h1,h2,h3{font-family:var(--fd);line-height:1.1;margin:0;letter-spacing:-.015em;font-weight:700}
 h1{font-size:clamp(30px,8.4vw,54px)}h2{font-size:22px}h3{font-size:18px}
 p{margin:0}a{color:inherit}
@@ -343,8 +343,10 @@ li:last-child>.th{border:0}.th:hover{background:#FAFBF7}.th[aria-current]{backgr
 @media(max-width:899px){.msgs-l.has .th-wrap{display:none}.msgs-l:not(.has) .chat{display:none}.msgs-l.has{margin:0 -16px}.pg.chatpg{padding:0 16px}.pg.chatpg>h1{display:none}.msgs-l:not(.has)~*{display:none}.pg.chatpg.list{padding:20px 16px 10px}.pg.chatpg.list>h1{display:block}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 </style>
+<style>.pf-bar{position:relative;z-index:6;flex:none;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;height:30px;padding:0 16px;background:#1f3a5f;color:#fff;font:600 13px/30px "Segoe UI",system-ui,Arial,sans-serif;letter-spacing:0;text-align:left}.pf-bar a{color:#fff;text-decoration:none;white-space:nowrap}.pf-bar a:hover{text-decoration:underline}.pf-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}.pf-bar span{opacity:.75;font-weight:500;white-space:nowrap}@media(display-mode:standalone){.pf-bar{display:none}}.pf-bar .pf-u{margin-left:auto;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.pf-bar>span{display:none}}@media print{.pf-bar{display:none!important}}</style>
 </head>
 <body>
+<div class="pf-bar"><a href="../../">← Marcin – wszystkie projekty</a><a class="pf-u" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów podobne na Useme</a></div>
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="top"><div class="wrap top-in" id="top"></div></header>
 <main id="tresc" tabindex="-1"></main>
@@ -375,7 +377,7 @@ function fmtRange(a,b){if(!a)return'Termin do ustalenia';const[ya,ma,da]=p3(a);i
 const nDays=(a,b)=>Math.round((new Date(b)-new Date(a))/DAY)+1;
 const fmtDate=iso=>{const d=new Date(iso);return`${d.getDate()} ${MS[d.getMonth()]} ${d.getFullYear()}`};
 const fmtTime=ts=>{const d=new Date(ts),t=new Date();return d.toDateString()===t.toDateString()?d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}):`${d.getDate()} ${MS[d.getMonth()]}`};
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>new Date().toLocaleDateString('sv-SE'); // czas lokalny, nie UTC
 
 const IC={search:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/>',plus:'<path d="M12 5v14M5 12h14"/>',chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',filter:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>',back:'<path d="M15 5l-7 7 7 7"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',flag:'<path d="M5 21V4h12l-2.5 4L17 12H5"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',send:'<path d="M4 12l16-8-6 16-3-6z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',out:'<path d="M10 4H5v16h5M14 8l4 4-4 4M9 12h9"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
@@ -527,8 +529,9 @@ function km(t){const o=CITY[t.from];if(!o)return 0;const R=Math.PI/180,a=Math.si
 const BMAX=10000;
 const F={q:'',m1:0,m2:0,max:BMAX,styles:[],sort:'termin'};
 function match(t,f=F){const m1=p3(t.start)[1],m2=p3(t.end)[1];
-  return(!f.q||norm(t.dest+' '+t.country+' '+t.title).includes(rdzen(norm(f.q))))&&(!f.m1||(p3(t.start)[0]===2027&&m1<=f.m2&&m2>=f.m1))&&(f.max>=BMAX||total(t)<=f.max)&&(!f.styles.length||f.styles.includes(t.style))}
+  return(!f.q||norm(t.dest+' '+t.country+' '+t.title).includes(rdzen(norm(f.q))))&&(!f.m1||(m2<m1?m1<=f.m2||m2>=f.m1:m1<=f.m2&&m2>=f.m1))&&(f.max>=BMAX||total(t)<=f.max)&&(!f.styles.length||f.styles.includes(t.style))}
 const SORT={termin:(a,b)=>a.start.localeCompare(b.start),budzet:(a,b)=>total(a)-total(b),nowe:(a,b)=>b.created.localeCompare(a.created),miejsca:(a,b)=>free(b)-free(a)};
+const past=t=>t.start<today(); // podróże, które już ruszyły, zawsze na końcu listy
 const nF=()=>(F.m1?1:0)+(F.max<BMAX?1:0)+F.styles.length;
 const styleChips=()=>Object.entries(ST).map(([k,s])=>`<button class="chip" data-a="fstyle" data-k="${k}" aria-pressed="false">${blaze(s.c)}${s.n}</button>`).join('');
 function vStart(r){
@@ -541,7 +544,7 @@ function vStart(r){
    <div class="layout">
     <aside class="filters" id="filters" aria-label="Filtry">
      <div class="f-head"><h2>Filtry</h2><button class="lnk" data-a="fclose" aria-label="Zamknij filtry">${ic('x')}</button></div>
-     <div class="f-sec"><span class="lab">Kiedy w 2027 roku <span class="mut sm" id="mlab" style="font-weight:400"></span></span><div class="months">${MS.map((m,i)=>`<button data-a="fmonth" data-m="${i+1}" aria-pressed="false">${m}</button>`).join('')}</div><p class="note" style="margin-top:8px">Stuknij miesiąc. Zakres: wybierz pierwszy, potem ostatni.</p></div>
+     <div class="f-sec"><span class="lab">Kiedy <span class="mut sm" id="mlab" style="font-weight:400"></span></span><div class="months">${MS.map((m,i)=>`<button data-a="fmonth" data-m="${i+1}" aria-pressed="false">${m}</button>`).join('')}</div><p class="note" style="margin-top:8px">Stuknij miesiąc. Zakres: wybierz pierwszy, potem ostatni.</p></div>
      <div class="f-sec"><label class="lab" for="bud">Budżet na osobę <b id="blab"></b></label><input id="bud" type="range" data-i="bud" min="500" max="${BMAX}" step="250" value="${F.max}"></div>
      <div class="f-sec"><span class="lab">Styl podróży</span><div class="chips">${styleChips()}</div></div>
      <div class="f-desk"><button class="lnk" data-a="fclear">Wyczyść filtry</button></div>
@@ -552,7 +555,7 @@ function vStart(r){
       <label class="sort"><span class="vh">Sortuj</span><select data-i="sort" aria-label="Sortowanie">${[['termin','Najbliższy termin'],['budzet','Najniższy budżet'],['nowe','Najnowsze'],['miejsca','Najwięcej miejsc']].map(([v,l])=>`<option value="${v}"${F.sort===v?' selected':''}>${l}</option>`).join('')}</select></label></div>
      <div id="list" class="grid"></div>
     </section></div></div>`}
-function updStart(first){const L=$('#list');if(!L)return;const list=visible().filter(t=>match(t)).sort(SORT[F.sort]),n=list.length;
+function updStart(first){const L=$('#list');if(!L)return;const list=visible().filter(t=>match(t)).sort((a,b)=>past(a)-past(b)||SORT[F.sort](a,b)),n=list.length;
   const txt=`${n} ${pl(n,'podróż','podróże','podróży')}`;$('#count').textContent=txt;$('#fshow').textContent=n?`Pokaż ${txt}`:'Brak wyników';
   L.className='grid'+(first?' in':'');L.innerHTML=n?list.map(t=>card(t)).join(''):emptyHTML();
   $$('[data-a=fstyle]').forEach(b=>b.setAttribute('aria-pressed',F.styles.includes(b.dataset.k)));
@@ -589,7 +592,7 @@ function vPodroz(r){const t=trip(r.arg);if(!t)return`<div class="wrap pg"><h1>Ni
   ${t.hidden?'<p class="banner">To ogłoszenie jest ukryte przez moderację i nie widać go na liście.</p>':''}
   <div class="detail"><div class="d-main">
    ${foto(t,'d-foto')}<header class="d-head"><span class="tag">${blaze(s.c)}${s.n}</span><h1>${esc(t.dest)}</h1><p class="ctry">${esc(t.country)}</p><p class="sub">${esc(t.title)}</p>
-    <dl class="facts"><div><dt>Termin</dt><dd>${fmtRange(t.start,t.end).replace(/ 20\d\d$/,'')}<small>${p3(t.start)[0]}, ${nDays(t.start,t.end)} dni</small></dd></div><div><dt>Budżet</dt><dd>${zl(sum)}<small>na osobę</small></dd></div><div><dt>Ekipa</dt><dd>${t.members.length} z ${t.seats}<small>${f>0?`${f} ${pl(f,'wolne','wolne','wolnych')}`:'komplet'}</small></dd></div></dl></header>
+    <dl class="facts"><div><dt>Termin</dt><dd>${fmtRange(t.start,t.end).replace(/ 20\d\d$/,'')}<small>${p3(t.start)[0]}, ${nDays(t.start,t.end)} ${pl(nDays(t.start,t.end),'dzień','dni','dni')}</small></dd></div><div><dt>Budżet</dt><dd>${zl(sum)}<small>na osobę</small></dd></div><div><dt>Ekipa</dt><dd>${t.members.length} z ${t.seats}<small>${f>0?`${f} ${pl(f,'wolne','wolne','wolnych')}`:'komplet'}</small></dd></div></dl></header>
    <section class="sec"><h2>O wyjeździe</h2><p class="txt">${esc(t.desc)}</p></section>
    ${t.plan.length?`<section class="sec"><h2>Plan</h2><ol class="plan">${t.plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></section>`:''}
    <section class="sec"><h2>Budżet na osobę</h2><div class="costs">${t.costs.map((c,i)=>c?`<div class="cost"><span><b>${COSTS[i]}</b>${t.cn[i]?`<small>${esc(t.cn[i])}</small>`:''}</span><span class="amt">${zl(c)}</span><span class="bar2"><i style="width:${c/mx*100}%"></i></span></div>`:'').join('')}<div class="cost sum"><b>Razem, orientacyjnie</b><span class="amt">${zl(sum)}</span></div></div><p class="note" style="margin-top:8px">Kwoty szacuje organizator. Każdy płaci za siebie – serwis nie pośredniczy w płatnościach.</p></section>
@@ -612,7 +615,7 @@ function vDodaj(r){if(needLogin(r.name==='edytuj'?'edytuj/'+r.arg:'dodaj'))retur
   if(doneId){const t=trip(doneId),was=doneId;doneId=0;D=null;if(t)return`<div class="wrap"><div class="done-page done">${mark}<h2>${id?'Zmiany zapisane':'Ogłoszenie opublikowane'}</h2><p>${id?'Ogłoszenie jest już zaktualizowane na liście.':'Twoja podróż jest już na liście. Gdy ktoś się zgłosi, zobaczysz to w zakładce Moje.'}</p>${card(t,true)}<a class="btn main" href="#podroz/${was}">Zobacz ogłoszenie</a><a class="btn quiet" href="#moje/ogloszenia">Moje ogłoszenia</a></div></div>`}
   if(!D||D.id!==id){const t=id&&trip(id);if(id&&(!t||t.org!==ME)){go('#moje/ogloszenia');return''}
     D=t?{...t,costs:[...t.costs],plan:t.plan.join('\n')}:{id:null,org:ME,members:[ME],dest:'',country:'',from:me().city,start:'',end:'',costs:['','','',''],style:'',seats:3,title:'',desc:'',plan:''};step=1}
-  if(r.q.krok)step=Math.min(3,Math.max(1,+r.q.krok));
+  step=Math.min(3,Math.max(1,+r.q.krok||1));for(const n of[2,1])if(n<step&&!checkStep(n))step=n;
   const v=k=>esc(D[k]),names=['Dokąd i kiedy','Budżet i styl','Opis'];
   const F1=`<div class="fld"><label for="d-dest">Dokąd jedziesz?</label><input class="inp" id="d-dest" data-d="dest" list="dl-dest" value="${v('dest')}" placeholder="Np. Tatry, Lizbona, Swanetia" autocomplete="off"><datalist id="dl-dest">${PLACES.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join('')}</datalist></div>
    <div class="two"><div class="fld"><label for="d-country">Kraj</label><input class="inp" id="d-country" data-d="country" list="dl-c" value="${v('country')}" autocomplete="off"><datalist id="dl-c">${[...new Set(PLACES.map(p=>p[1]))].map(c=>`<option value="${c}">`).join('')}</datalist></div>
@@ -631,8 +634,9 @@ function vDodaj(r){if(needLogin(r.name==='edytuj'?'edytuj/'+r.arg:'dodaj'))retur
   <div class="form-l"><form data-f="trip" novalidate>${[F1,F2,F3][step-1]}
    <div class="act-bar">${step>1?'<button type="button" class="btn quiet" data-a="dback">Wstecz</button>':''}<button class="btn main">${step<3?'Dalej':id?'Zapisz zmiany':'Opublikuj ogłoszenie'}</button></div></form>
    <div class="prev"><p class="lab">Podgląd karty na liście</p><div id="prev">${card(D,true)}</div></div></div></div>`}
+const krok=n=>`#${D.id?'edytuj/'+D.id:'dodaj'}?krok=${n}`; // kroki w adresie, żeby „wstecz” wracało do poprzedniego
 function checkStep(n,f){const bad=[];const need=(k,msg,ok)=>{if(!ok){bad.push(k);if(f&&n===step){const el=$('#d-'+k,f)||$('#'+k,f);if(el)el.matches('input,textarea')?fail(el,msg):(()=>{const p=document.createElement('p');p.className='err';p.setAttribute('role','alert');p.textContent=msg;el.appendChild(p)})()}}};
-  if(n===1){need('dest','Wpisz, dokąd jedziesz.',D.dest.trim().length>1);need('country','Podaj kraj.',D.country.trim().length>1);need('from','Podaj miasto wyjazdu.',D.from.trim().length>1);need('start','Wybierz datę wyjazdu.',!!D.start);need('end',D.end?'Powrót nie może być przed wyjazdem.':'Wybierz datę powrotu.',!!D.end&&D.end>=D.start)}
+  if(n===1){need('dest','Wpisz, dokąd jedziesz.',D.dest.trim().length>1);need('country','Podaj kraj.',D.country.trim().length>1);need('from','Podaj miasto wyjazdu.',D.from.trim().length>1);need('start',D.start?'Ta data już minęła.':'Wybierz datę wyjazdu.',D.start>=today()||!!D.id&&D.start===trip(D.id).start);need('end',D.end?'Powrót nie może być przed wyjazdem.':'Wybierz datę powrotu.',!!D.end&&D.end>=D.start)}
   if(n===2){need('sumf','Podaj przynajmniej jedną kwotę.',total(D)>0);need('stylef','Wybierz styl podróży.',!!D.style)}
   if(n===3){need('title','Tytuł powinien mieć co najmniej 5 znaków.',D.title.trim().length>=5);need('desc','Napisz co najmniej 30 znaków opisu.',D.desc.trim().length>=30)}
   return!bad.length}
@@ -746,7 +750,7 @@ const ACT={
   report(b){if(needLogin())return;const isT=!!b.dataset.id;dlg(`<form data-f="report" data-kind="${isT?'trip':'user'}" data-target="${esc(isT?b.dataset.id:b.dataset.u)}"><h2>${isT?'Zgłoś ogłoszenie':'Zgłoś profil'}</h2><p>Zgłoszenie trafi do moderacji. Organizator nie dowie się, kto je wysłał.</p>${['Wygląda na reklamę albo ofertę komercyjną','Podejrzana prośba o pieniądze','Nieprawdziwe informacje','Obraźliwe treści'].map((x,i)=>`<label class="radio"><input type="radio" name="why" value="${x}"${i?'':' checked'}>${x}</label>`).join('')}<div class="row"><button type="button" class="btn quiet" data-a="close">Anuluj</button><button class="btn main">Wyślij zgłoszenie</button></div></form>`)},
   dstyle(b){D.style=b.dataset.k;$$('[data-a=dstyle]').forEach(x=>x.setAttribute('aria-pressed',x===b));clean($('#stylef'));prev()},
   dseat(b){D.seats=Math.min(8,Math.max(Math.max(2,(D.members||[]).length),D.seats+ +b.dataset.n));$('#d-seats').textContent=D.seats;prev()},
-  dback(){step--;render()},
+  dback(){location.replace(krok(step-1))},
   del(b){const t=trip(b.dataset.id);dlg(`<h2>Usunąć ogłoszenie?</h2><p>„${esc(t.dest)}: ${esc(t.title)}” zniknie z listy razem ze zgłoszeniami chętnych. Tego nie da się cofnąć.</p><div class="row"><button class="btn quiet" data-a="close">Zostaw</button><button class="btn danger" data-a="del2" data-id="${t.id}">${ic('trash')}Usuń ogłoszenie</button></div>`)},
   del2(b){delTrip(+b.dataset.id);D0.close();toast('Ogłoszenie usunięte');route().name==='podroz'?go('#start'):render(true)},
   accept(b){const a=S.apps.find(a=>a.id===b.dataset.id),t=trip(a.tripId);if(free(t)<1)return toast('Ekipa jest już w komplecie');a.status='zaakceptowane';t.members.push(a.userId);save();toast(`${user(a.userId).name} jedzie z Wami`);render(true)},
@@ -770,8 +774,8 @@ const FORM={
     autoReply(th,'Cześć, dzięki za zgłoszenie! Przeczytam Twój profil i odezwę się najpóźniej jutro.')},
   report(f){S.reports.push({id:'r'+Date.now(),kind:f.dataset.kind,target:f.dataset.kind==='trip'?+f.dataset.target:f.dataset.target,by:ME,reason:f.why.value,date:new Date().toISOString(),open:true});save();D0.close();toast('Zgłoszenie przekazane moderacji')},
   trip(f){clean(f);if(!checkStep(step,f)){const b=$('[aria-invalid]',f)||$('.err',f);b?.scrollIntoView({block:'center'});b?.focus?.();return}
-    if(step<3){step++;return render()}
-    for(const n of[1,2])if(!checkStep(n)){step=n;render();return toast('Uzupełnij brakujące pola')}
+    if(step<3)return go(krok(step+1));
+    for(const n of[1,2])if(!checkStep(n)){go(krok(n));return toast('Uzupełnij brakujące pola')}
     const g=PLACES.find(p=>norm(p[0])===norm(D.dest))||PLACES.find(p=>norm(D.dest).includes(norm(p[0])))||PLACES.find(p=>norm(p[1])===norm(D.country));
     const t={...D,dest:D.dest.trim(),country:D.country.trim(),from:D.from.trim(),title:D.title.trim(),desc:D.desc.trim(),costs:D.costs.map(c=>Math.max(0,+c||0)),plan:D.plan.split('\n').map(s=>s.trim()).filter(Boolean),lat:g?g[2]:null,lon:g?g[3]:null};
     if(D.id){Object.assign(trip(D.id),t)}else{Object.assign(t,{id:Math.max(0,...S.trips.map(x=>x.id))+1,org:ME,members:[ME],cn:[],created:new Date().toISOString(),hidden:false});S.trips.push(t)}
@@ -792,7 +796,7 @@ const INP={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&ACT[b.dataset.a]){if(b.tagName!=='A')e.preventDefault();ACT[b.dataset.a](b)}});
 document.addEventListener('submit',e=>{e.preventDefault();FORM[e.target.dataset.f]?.(e.target)});
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset.i)return INP[el.dataset.i]?.(el);
-  if(el.dataset.d&&D){const k=el.dataset.d;if(k[0]==='c'&&k.length===2)D.costs[+k[1]]=el.value;else D[k]=el.value;
+  if(el.dataset.d&&D){const k=el.dataset.d;if(k[0]==='c'&&k.length===2)D.costs[+k[1]]=el.value===''?'':String(Math.max(0,+el.value));else D[k]=el.value;
     if(k==='dest'){const g=PLACES.find(p=>norm(p[0])===norm(el.value));if(g&&!D.country){D.country=g[1];$('#d-country').value=g[1]}}
     if(k==='start'){const en=$('#d-end');en.min=el.value;if(!D.end||D.end<el.value){D.end=el.value;en.value=el.value}}
     if(el.hasAttribute('aria-invalid'))clean(el.closest('.fld'));if(/^c\d$/.test(k))clean($('#sumf'));prev()}});

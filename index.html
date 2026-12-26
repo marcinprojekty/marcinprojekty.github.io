@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marcin – projekty: strony, aplikacje webowe, Excel</title>
 <meta name="description" content="Działające projekty przykładowe: strona pracowni aut z animacją 3D, konfiguratory 3D, panel gotówki firmy, zamawianie części online, strony z rezerwacją, generator ofert PDF, Arkusze Google i projekty UI w Figmie.">
-<meta property="og:title" content="Marcin – projekty">
+<meta property="og:title" content="Marcin – strony, aplikacje i arkusze">
 <meta property="og:description" content="Działające dema: strony firmowe, aplikacje, konfiguratory 3D, generator ofert PDF i raporty w Excelu.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marcinprojekty.github.io/">
@@ -13,10 +13,11 @@
 <meta property="og:image:width" content="960">
 <meta property="og:image:height" content="600">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
   :root {
     --bg: #f5f6f8; --surface: #ffffff; --ink: #18212b; --muted: #5d6875;
-    --line: #e1e5ea; --accent: #e2681c; --accent-ink: #ffffff; --navy: #1f3a5f; --chip: #eef1f5;
+    --line: #e1e5ea; --accent: #c2540f; --accent-ink: #ffffff; --navy: #1f3a5f; --chip: #eef1f5;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -32,15 +33,16 @@
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
   header.top { padding: 22px 0 8px; }
+  @media (max-width: 380px) { header.top .btn { display: none; } }
   @media (max-width: 520px) { header.top .btn { padding: 8px 14px; font-size: 14px; } }
   header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; }
-  .mono { width: 38px; height: 38px; border-radius: 10px; background: var(--navy); color: var(--bg); display: grid; place-items: center; font-weight: 800; font-size: 19px; }
+  .mono { width: 38px; height: 38px; display: block; }
     .btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 700; text-decoration: none; border-radius: 999px; padding: 11px 18px; border: 2px solid transparent; }
   .btn.primary { background: var(--accent); color: var(--accent-ink); }
   .btn.ghost { border-color: var(--line); background: var(--surface); }
 
-  .hero { padding: 36px 0 28px; }
+  .hero { padding: 36px 0 0; }
   .show { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0 0; }
   .show a { color: inherit; text-decoration: none; font-weight: 600; font-size: 15px; line-height: 1.3; }
   .show a:first-child { grid-column: 1 / -1; font-size: 17px; }
@@ -50,13 +52,14 @@
   .show a:active img { transform: scale(.99); }
   @media (min-width: 900px) {
     .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 48px; align-items: start; }
-    .show { margin: 0; }
+    .hero-top { grid-template-rows: auto 1fr; row-gap: 8px; }
+    .show { margin: 0; grid-column: 2; grid-row: 1 / 3; }
     .hero .hero-top h1 { font-size: 42px; max-width: none; }
   }
   .hero h1 { font-size: clamp(30px, 5.2vw, 50px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -0.01em; max-width: 19ch; text-wrap: balance; }
   .hero p { font-size: 18px; color: var(--muted); margin: 0 0 22px; max-width: 60ch; }
   .hero .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .note { margin-top: 18px; font-size: 14px; color: var(--muted); }
+  .hero .note { margin: 0; font-size: 14px; color: var(--muted); }
 
   .skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
   .skills li { background: var(--chip); border-radius: 999px; padding: 5px 12px; font-size: 14px; }
@@ -78,10 +81,23 @@
   .card .links { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
   .card .links a { font-size: 14px; padding: 8px 14px; }
 
-  .jump { margin: 28px 0 22px; }
-  .jump ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
-  .jump a { font-weight: 700; font-size: 16px; text-decoration: none; border-bottom: 2px solid var(--line); padding-bottom: 2px; }
-  .jump a:hover { border-color: var(--accent); }
+  .branze { margin: 26px 0 0 !important; max-width: none !important; font-size: 16px !important; line-height: 1.3; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .branze b { color: var(--ink); width: 100%; }
+  .branze a { color: var(--ink); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 10px 15px; }
+  .branze a:hover { border-color: var(--accent); }
+  .more { margin-top: 18px; }
+  .more summary { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 20px; border: 2px solid var(--line); border-radius: 999px; background: var(--surface); font-weight: 700; cursor: pointer; list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: ""; width: 8px; height: 8px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .more[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  .more summary:hover { border-color: var(--accent); }
+  .more .zwin, .more[open] summary span { display: none; }
+  .more[open] summary .zwin { display: inline; }
+  .more .grid { margin-top: 18px; }
+  .jump { margin: 22px 0 14px; }
+  .jump ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .jump a { display: block; padding: 10px 0; font-weight: 700; font-size: 16px; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .jump a:hover { text-decoration-color: var(--accent); }
 
   section.cat { padding: 40px 0 18px; scroll-margin-top: 12px; }
   .cat-head { display: flex; align-items: baseline; gap: 14px; border-top: 2px solid var(--ink); padding-top: 14px; margin-bottom: 4px; }
@@ -114,7 +130,7 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><span class="mono">M</span>Marcin – projekty</a>
+    <a class="brand" href="./"><svg class="mono" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#12161b"/><g transform="translate(256 256) scale(1.2) translate(-256 -256)"><path d="M132 372V140h58v232zM322 372V140h58v232z" fill="#f4f1ec"/><path d="M190 140h2l64 104 64-104h2v98l-46 74h-40l-46-74z" fill="#f08a45"/></g></svg>Marcin – projekty</a>
     <a class="btn ghost" href="https://useme.com/pl/roles/contractor/marcin,594444/">Profil na Useme</a>
   </div>
 </header>
@@ -124,75 +140,63 @@
     <div class="hero-top">
     <div>
     <h1>Strony, aplikacje webowe i&nbsp;arkusze, które oszczędzają czas</h1>
-    <p>Tworzę narzędzia dla małych firm: konfiguratory, generatory ofert, strony, raporty w&nbsp;Excelu i&nbsp;automatyzacje. Projekty poniżej działają – można je klikać i&nbsp;zmieniać dane, także na telefonie.</p>
+    <p>Dla małych firm: rezerwacje online, sklepy, konfiguratory z&nbsp;ceną, generatory ofert i&nbsp;raporty. Dema możesz otworzyć i&nbsp;przeklikać, także na telefonie.</p>
     <div class="actions">
       <a class="btn primary" href="#najlepsze">Zobacz projekty</a>
-      <a class="btn ghost" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów przez Useme</a>
+      <a class="btn ghost" href="https://useme.com/pl/roles/contractor/marcin,594444/">Napisz na Useme</a>
     </div>
     </div>
     <div class="show">
-      <a href="obroty/"><img src="img-obroty.jpg" alt="" width="960" height="600" fetchpriority="high">Strona pracowni przeróbek aut</a>
-      <a href="prognoza-gotowki/"><img src="img-prognoza-gotowki.jpg" alt="" width="960" height="600">Panel gotówki firmy</a>
-      <a href="probki/grzadki-3d/"><img src="img-grzadki-3d.jpg" alt="" width="960" height="600">Konfigurator grządek w&nbsp;3D</a>
+      <a href="obroty/"><img src="img-obroty.jpg" alt="" width="960" height="600" fetchpriority="high">Pracownia tuningu z konfiguratorem auta</a>
+      <a href="sklep.html"><img src="img-sklep.png" alt="" width="960" height="600">Sklep internetowy z kasą</a>
+      <a href="rezerwacje.html"><img src="img-rezerwacje.png" alt="" width="960" height="600">Salon z rezerwacją online</a>
     </div>
+    <p class="branze"><b>Zobacz przykład dla:</b> <a href="rezerwacje.html">salonu i usług</a> <a href="willa.html">noclegów</a> <a href="sklep.html">sklepu</a> <a href="pizzeria.html">gastronomii</a> <a href="czesci-do-plugow/">producenta</a> <a href="deweloper.html">dewelopera</a> <a href="prognoza-gotowki/">finansów firmy</a></p>
     </div>
-    <ul class="skills" aria-label="Technologie">
-      <li>JavaScript</li><li>HTML / CSS</li><li>three.js (3D)</li><li>WordPress</li><li>WooCommerce</li><li>Excel i Arkusze Google</li><li>Power BI</li><li>Apps Script</li><li>PDF</li><li>SEO</li><li>Figma</li><li>Grafika i logo</li><li>UI / UX</li>
-    </ul>
     <nav class="jump" aria-label="Kategorie projektów"><ul>
       <li><a href="#najlepsze">Najlepsze projekty</a></li>
       <li><a href="#strony">Strony internetowe</a></li>
-      <li><a href="#aplikacje">Aplikacje webowe</a></li>
+      <li><a href="#aplikacje">Aplikacje webowe i mobilne</a></li>
       <li><a href="#konfiguratory">Konfiguratory, kalkulatory i 3D</a></li>
       <li><a href="#arkusze">Arkusze, raporty i e-maile</a></li>
       <li><a href="#grafika">Grafika i logo</a></li>
       <li><a href="#ui">Projekty UI – Figma i prototypy</a></li>
     </ul></nav>
-    <p class="note">Wszystkie projekty poniżej to projekty przykładowe z fikcyjnymi danymi i nazwami firm – pokazują, jak działa gotowe rozwiązanie.</p>
+    <p class="note">To projekty przykładowe: firmy, dane i ceny są zmyślone.</p>
   </section>
 
   <section id="najlepsze" class="cat" aria-labelledby="najlepsze-h">
     <div class="cat-head"><span class="num">01</span><h2 id="najlepsze-h">Najlepsze projekty</h2><span class="count">5</span></div>
-    <p class="lead">Od tych warto zacząć: 3D w przeglądarce, aplikacje dla firm i zamawianie części z rysunku.</p>
+    <p class="lead">Od tych warto zacząć: panel finansów, zamawianie z rysunku, wybór mieszkania i konfigurator z ceną.</p>
     <div class="grid top">
-
-      <article class="card big">
-        <a class="shot" href="obroty/"><img src="img-obroty.jpg" alt="Strona pracowni przeróbek aut Obroty: auto sportowe w ciemnym studiu fotograficznym, które obraca się i zmienia lakier przy przewijaniu" loading="lazy" width="960" height="600"></a>
-        <div class="body">
-          <h3>Pracownia przeróbek aut: studio w przewijaniu</h3>
-          <p>Strona pracowni tuningu aut sportowych. Auto obraca się w studiu fotograficznym przy przewijaniu i zmienia lakier, silnik rozkłada się na części z podpisami, a konfigurator ze zdjęć pokazuje wybrany lakier, felgi i zaciski z każdej strony. Wybór trafia prosto do formularza zamówienia.</p>
-          <ul class="tags"><li>animacja przy przewijaniu</li><li>render 3D</li><li>konfigurator</li></ul>
-          <div class="links"><a class="btn primary" href="obroty/">Otwórz demo</a></div>
-        </div>
-      </article>
 
       <article class="card big">
         <a class="shot" href="prognoza-gotowki/"><img src="img-prognoza-gotowki.jpg" alt="Panel gotówki firmy: saldo łączne i dwóch rachunków, alert progu, wykres prognozy na 13 tygodni i harmonogram rat" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Panel gotówki i prognoza na 13 tygodni</h3>
-          <p>Salda dwóch rachunków firmowych, najbliższe płatności i alert, gdy prognoza spada poniżej progu. Import wyciągów CSV i MT940 z kontrolą salda, rejestr leasingów i kredytów z ratami w prognozie, a rata zapłacona przelewem liczy się tylko raz. Widok tygodniowy i dzienny, role właściciel i administracja, eksport CSV.</p>
+          <p>Pokazuje, kiedy na koncie zabraknie pieniędzy. Import wyciągów CSV i MT940, raty leasingów i kredytów w prognozie, alert poniżej progu i eksport CSV.</p>
           <ul class="tags"><li>aplikacja webowa</li><li>finanse firmy</li><li>import wyciągów</li></ul>
           <div class="links"><a class="btn primary" href="prognoza-gotowki/">Otwórz demo</a></div>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card big">
         <a class="shot" href="czesci-do-plugow/"><img src="img-czesci-zamienne.jpg" alt="Sklep z częściami do pługów: rysunek pługa z klikanymi częściami, lista części z cenami i zamówienie" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Zamawianie części zamiennych online</h3>
-          <p>Klient wybiera markę pługa, klika część na rysunku i od razu widzi pasujące zamienniki z ceną. Komplet części na sezon liczony na liczbę korpusów, kalkulator oszczędności na hektar, konfigurator agregatu z ceną, ceny dla dealera i wersja niemiecka. Zamówienie trafia do działu części bez dzwonienia.</p>
+          <p>Klient klika część na rysunku pługa i od razu widzi pasujące zamienniki z ceną. Do tego komplet na sezon, ceny dla dealera i wersja niemiecka.</p>
           <ul class="tags"><li>katalog części</li><li>B2B</li><li>kalkulator</li><li>PL / DE</li></ul>
           <div class="links"><a class="btn primary" href="czesci-do-plugow/">Otwórz demo</a></div>
         </div>
       </article>
 
       <article class="card">
-        <a class="shot" href="forma/"><img src="img-forma.jpg" alt="Pulpit aplikacji treningowej Forma: bilans kalorii i makroskładniki na dziś, waga z trendem i ostatni trening" loading="lazy" width="960" height="600"></a>
+        <a class="shot" href="deweloper.html"><img src="img-deweloper.png" alt="Strona inwestycji Zielone Tarasy z interaktywnym budynkiem i wyszukiwarką mieszkań" loading="lazy" width="960" height="600"></a>
         <div class="body">
-          <h3>Forma – aplikacja treningowa (demo)</h3>
-          <p>Trening, dieta i suplementy w jednej aplikacji, która działa też na telefonie. Plan treningowy z 14 metod, rekordy i siła względem masy ciała, mapa mięśni z atlasem ćwiczeń. Dieta z adaptacyjnym TDEE liczonym z wagi i kalorii, zapasy suplementów i koszyk z tym, co się kończy.</p>
-          <ul class="tags"><li>aplikacja webowa (PWA)</li><li>wykresy</li><li>JavaScript</li></ul>
-          <div class="links"><a class="btn primary" href="forma/">Zobacz demo</a></div>
+          <h3>Strona inwestycji deweloperskiej</h3>
+          <p>Kupujący klika mieszkanie na rysunku budynku albo szuka po filtrach. Karta lokalu ma rzut, historię cen i kalkulator raty, a cennik można pobrać w CSV.</p>
+          <ul class="tags"><li>nieruchomości</li><li>wyszukiwarka</li><li>jawność cen</li></ul>
+          <div class="links"><a class="btn primary" href="deweloper.html">Otwórz demo</a></div>
         </div>
       </article>
 
@@ -200,27 +204,9 @@
         <a class="shot" href="probki/grzadki-3d/"><img src="img-grzadki-3d.jpg" alt="Konfigurator 3D drewnianej grządki podwyższonej z wyborem wymiarów, drewna i ceną" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Konfigurator 3D grządek na wymiar</h3>
-          <p>Grządka zbudowana z pojedynczych desek zmienia się od razu po wyborze wymiaru, drewna, koloru i dodatków, a cena przelicza się na bieżąco. Wybrany wariant trafia do zapytania, oferta zapisuje się jako PDF, a właściciel ma prosty panel cen i zapytań.</p>
+          <p>Klient wybiera wymiary, drewno i dodatki, widzi grządkę w 3D i od razu zna cenę. Wybór trafia do zapytania, a oferta zapisuje się jako PDF.</p>
           <ul class="tags"><li>3D w przeglądarce</li><li>konfigurator</li><li>wycena na żywo</li></ul>
           <div class="links"><a class="btn primary" href="probki/grzadki-3d/">Otwórz demo</a></div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="strony" class="cat" aria-labelledby="strony-h">
-    <div class="cat-head"><span class="num">02</span><h2 id="strony-h">Strony internetowe</h2><span class="count">12</span></div>
-    <p class="lead">Strony firmowe i sprzedażowe z rezerwacją, wyszukiwarką, kalkulatorem albo formularzem zamówienia.</p>
-    <div class="grid">
-
-      <article class="card">
-        <a class="shot" href="probki/wix-studio-demo/"><img src="img-wix-studio-demo.jpg" alt="Strona serwisu rowerowego w Wix Studio: wersja przed i po porządkach" loading="lazy" width="960" height="600"></a>
-        <div class="body">
-          <h3>Wix Studio: porządki na stronie (projekt przykładowy)</h3>
-          <p>Ta sama strona przed i po: siatka i równe odstępy, jeden zestaw fontów, spójne nagłówki i przyciski, karty usług do ponownego użycia i osobne układy na komputer, tablet i telefon. Zrobione w edytorze Wix Studio.</p>
-          <ul class="tags"><li>Wix Studio</li><li>responsywność</li><li>porządki w układzie</li></ul>
-          <div class="links"><a class="btn primary" href="probki/wix-studio-demo/">Przed i po</a> <a class="btn ghost" href="https://marcinprojektywww.wixstudio.com/cogwell-demo">Strona na żywo</a></div>
         </div>
       </article>
 
@@ -228,9 +214,37 @@
         <a class="shot" href="willa.html"><img src="img-willa.jpg" alt="Strona luksusowej willi na wynajem: dom na skale o zachodzie słońca i wielka nazwa Kuća Skale" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Strona premium – willa na wynajem</h3>
-          <p>Luksusowa strona obiektu: film na cały ekran, animacje przy przewijaniu, poziomy pokaz „jednego dnia”, karta pokoi i kalkulator tygodnia z ceną i godziną zachodu słońca. Zapytanie o termin jednym kliknięciem.</p>
+          <p>Film na cały ekran, „jeden dzień w domu” w zdjęciach, karta pokoi i kalkulator tygodnia z ceną. Zapytanie o termin prosto ze strony.</p>
           <ul class="tags"><li>strona premium</li><li>animacje</li><li>hotele i wille</li></ul>
           <div class="links"><a class="btn primary" href="willa.html">Otwórz demo</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="cta">
+      <div>
+        <h2>Potrzebujesz czegoś podobnego?</h2>
+        <p>Napisz, czego szukasz. Odpowiem z wyceną i terminem, a umowę i fakturę załatwiamy przez Useme.</p>
+      </div>
+      <a class="btn primary" href="https://useme.com/pl/roles/contractor/marcin,594444/">Napisz na Useme</a>
+    </div>
+  </section>
+
+  <section id="strony" class="cat" aria-labelledby="strony-h">
+    <div class="cat-head"><span class="num">02</span><h2 id="strony-h">Strony internetowe</h2><span class="count">11</span></div>
+    <p class="lead">Strony firmowe i sprzedażowe z rezerwacją, wyszukiwarką, kalkulatorem albo formularzem zamówienia.</p>
+    <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="obroty/"><img src="img-obroty.jpg" alt="Strona pracowni przeróbek aut Obroty: auto sportowe w ciemnym studiu fotograficznym, które obraca się i zmienia lakier przy przewijaniu" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Strona pracowni tuningu z konfiguratorem auta</h3>
+          <p>Auto obraca się przy przewijaniu i zmienia lakier, a silnik rozkłada się na podpisane części. Klient wybiera lakier, felgi i zaciski, a wybór trafia do formularza zamówienia.</p>
+          <ul class="tags"><li>animacja przy przewijaniu</li><li>render 3D</li><li>konfigurator</li></ul>
+          <div class="links"><a class="btn primary" href="obroty/">Otwórz demo</a></div>
         </div>
       </article>
 
@@ -238,7 +252,7 @@
         <a class="shot" href="sklep.html"><img src="img-sklep.png" alt="Sklep internetowy Lumi – świece i dekoracje, lista produktów z filtrami" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Sklep internetowy z kasą</h3>
-          <p>Filtry, wyszukiwarka i sortowanie, karta produktu z kolorami i wariantami, koszyk z kodem rabatowym i progiem darmowej dostawy. Kasa w 4 krokach: dane z walidacją, Paczkomat InPost z wyszukiwarką, płatność BLIK i potwierdzenie zamówienia.</p>
+          <p>Filtry, wyszukiwarka, warianty produktów, kod rabatowy i próg darmowej dostawy. Kasa z Paczkomatem InPost i BLIK-iem. To działająca makieta, płatności są symulowane.</p>
           <ul class="tags"><li>e-commerce</li><li>koszyk i kasa</li><li>mobile first</li></ul>
           <div class="links"><a class="btn primary" href="sklep.html">Otwórz demo</a></div>
         </div>
@@ -248,29 +262,9 @@
         <a class="shot" href="rezerwacje.html"><img src="img-rezerwacje.png" alt="Strona salonu Studio Aura z rezerwacją online i kalendarzem wolnych terminów" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Strona z rezerwacją online</h3>
-          <p>Salon kosmetyczny: cennik z czasem zabiegów, wybór specjalistki, kalendarz wolnych godzin, zadatek BLIK, plik „Dodaj do kalendarza” i odwołanie wizyty. Do tego grafik salonu dla właścicielki z obłożeniem i przychodem dnia.</p>
+          <p>Klientka wybiera zabieg, specjalistkę i wolną godzinę, wpłaca zadatek i dodaje wizytę do kalendarza. Właścicielka widzi grafik, obłożenie i przychód dnia.</p>
           <ul class="tags"><li>rezerwacje</li><li>kalendarz</li><li>panel właściciela</li></ul>
           <div class="links"><a class="btn primary" href="rezerwacje.html">Otwórz demo</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="shot" href="deweloper.html"><img src="img-deweloper.png" alt="Strona inwestycji Zielone Tarasy z interaktywnym budynkiem i wyszukiwarką mieszkań" loading="lazy" width="960" height="600"></a>
-        <div class="body">
-          <h3>Strona inwestycji deweloperskiej</h3>
-          <p>Interaktywny budynek z kolorami statusów, wyszukiwarka mieszkań z filtrami i sortowaniem, karta lokalu z rzutem i metrażem pomieszczeń, historia cen (jawność cen), kalkulator raty kredytu, ulubione i cennik do pobrania w CSV.</p>
-          <ul class="tags"><li>nieruchomości</li><li>wyszukiwarka</li><li>jawność cen</li></ul>
-          <div class="links"><a class="btn primary" href="deweloper.html">Otwórz demo</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="shot" href="probki/tekst-seo-mieszkania/"><img src="img-tekst-seo-mieszkania.jpg" alt="Tekst SEO na stronę inwestycji mieszkaniowej z zaznaczonymi frazami i notatkami redakcyjnymi" loading="lazy" width="960" height="600"></a>
-        <div class="body">
-          <h3>Tekst SEO na stronę inwestycji mieszkaniowej</h3>
-          <p>Ok. 5 tys. zzs na landing page osiedla: frazy lokalne w meta title, H1 i pierwszym zdaniu, struktura H2–H3 pod pytania kupującego, FAQ i dwa CTA. Przełącznik pokazuje, gdzie stoją frazy, a obok są liczby: długość tekstu, meta title i description.</p>
-          <ul class="tags"><li>copywriting</li><li>SEO</li><li>nieruchomości</li></ul>
-          <div class="links"><a class="btn primary" href="probki/tekst-seo-mieszkania/">Otwórz tekst</a></div>
         </div>
       </article>
 
@@ -285,10 +279,35 @@
       </article>
 
       <article class="card">
+        <a class="shot" href="pizzeria.html"><img src="img-pizzeria.jpg" alt="Strona wizytówka pizzerii z menu i godzinami otwarcia" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Strona firmowa – pizzeria</h3>
+          <p>Wizytówka lokalnej firmy: menu w zakładkach, strefy dowozu i godziny otwarcia. Stan pieca zmienia się z godziną – po zamknięciu zdjęcie ognia gaśnie – a przycisk „Zadzwoń” jest zawsze pod ręką w telefonie.</p>
+          <ul class="tags"><li>strona firmowa</li><li>mobile first</li><li>HTML / CSS</li></ul>
+          <div class="links"><a class="btn primary" href="pizzeria.html">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="probki/tekst-seo-mieszkania/"><img src="img-tekst-seo-mieszkania.jpg" alt="Tekst SEO na stronę inwestycji mieszkaniowej z zaznaczonymi frazami i notatkami redakcyjnymi" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Tekst SEO na stronę inwestycji mieszkaniowej</h3>
+          <p>Tekst na stronę osiedla z frazami lokalnymi, nagłówkami pod pytania kupujących i FAQ. Przełącznik pokazuje, gdzie stoją frazy, a obok są liczby znaków.</p>
+          <ul class="tags"><li>copywriting</li><li>SEO</li><li>nieruchomości</li></ul>
+          <div class="links"><a class="btn primary" href="probki/tekst-seo-mieszkania/">Otwórz tekst</a></div>
+        </div>
+      </article>
+
+    </div>
+    <details class="more">
+      <summary><span>Pokaż jeszcze 5 projektów</span><span class="zwin">Zwiń</span></summary>
+      <div class="grid">
+
+      <article class="card">
         <a class="shot" href="maszyny.html"><img src="img-maszyny.png" alt="Strona dla producentów maszyn rolniczych z kalkulatorem doboru do ciągnika" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Katalog i kalkulator dla producenta maszyn</h3>
-          <p>Kalkulator „Dobierz maszynę do ciągnika” (moc, rodzaj pracy, gleba), karta maszyny w trzech językach z kartą PDF i zapytaniem ofertowym oraz katalog online z filtrami.</p>
+          <p>Kalkulator „Dobierz maszynę do ciągnika” (moc, rodzaj pracy, gleba), karta maszyny w trzech językach z kartą do zapisania jako PDF i zapytaniem ofertowym oraz katalog online z filtrami.</p>
           <ul class="tags"><li>katalog PL / EN / DE</li><li>kalkulator</li><li>B2B</li></ul>
           <div class="links"><a class="btn primary" href="maszyny.html">Otwórz demo</a></div>
         </div>
@@ -301,16 +320,6 @@
           <p>Lista szkoleń z terminami, cenami i liczbą wolnych miejsc, strona szkolenia z programem, sylwetki prowadzących i zapis w kilku krokach z kodem rabatowym, BLIK-iem lub przelewem. Panel biura pokazuje obłożenie, uczestników i płatności.</p>
           <ul class="tags"><li>zapisy online</li><li>płatności</li><li>panel biura</li></ul>
           <div class="links"><a class="btn primary" href="probki/akademia-szkolen/">Otwórz demo</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="shot" href="pizzeria.html"><img src="img-pizzeria.jpg" alt="Strona wizytówka pizzerii z menu i godzinami otwarcia" loading="lazy" width="960" height="600"></a>
-        <div class="body">
-          <h3>Strona firmowa – pizzeria</h3>
-          <p>Wizytówka lokalnej firmy: menu w zakładkach, strefy dowozu i godziny otwarcia. Stan pieca zmienia się z godziną – po zamknięciu zdjęcie ognia gaśnie – a przycisk „Zadzwoń” jest zawsze pod ręką w telefonie.</p>
-          <ul class="tags"><li>strona firmowa</li><li>mobile first</li><li>HTML / CSS</li></ul>
-          <div class="links"><a class="btn primary" href="pizzeria.html">Otwórz demo</a></div>
         </div>
       </article>
 
@@ -334,13 +343,34 @@
         </div>
       </article>
 
-    </div>
+      <article class="card">
+        <a class="shot" href="probki/wix-studio-demo/"><img src="img-wix-studio-demo.jpg" alt="Strona serwisu rowerowego w Wix Studio: wersja przed i po porządkach" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Wix Studio: porządki na stronie (projekt przykładowy)</h3>
+          <p>Ta sama strona przed i po: siatka i równe odstępy, jeden zestaw fontów, spójne nagłówki i przyciski, karty usług do ponownego użycia i osobne układy na komputer, tablet i telefon. Zrobione w edytorze Wix Studio.</p>
+          <ul class="tags"><li>Wix Studio</li><li>responsywność</li><li>porządki w układzie</li></ul>
+          <div class="links"><a class="btn primary" href="probki/wix-studio-demo/">Przed i po</a> <a class="btn ghost" href="https://marcinprojektywww.wixstudio.com/cogwell-demo">Strona na żywo</a></div>
+        </div>
+      </article>
+
+      </div>
+    </details>
   </section>
 
   <section id="aplikacje" class="cat" aria-labelledby="aplikacje-h">
-    <div class="cat-head"><span class="num">03</span><h2 id="aplikacje-h">Aplikacje webowe</h2><span class="count">8</span></div>
+    <div class="cat-head"><span class="num">03</span><h2 id="aplikacje-h">Aplikacje webowe i mobilne</h2><span class="count">9</span></div>
     <p class="lead">Narzędzia, które działają w przeglądarce i na telefonie – z panelem właściciela, płatnościami i zapisem danych.</p>
     <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="generator-ofert.html"><img src="img-generator-ofert.jpg" alt="Generator ofert PDF z wyborem spółki i tabelą pozycji" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Generator ofert PDF</h3>
+          <p>Wybór spółki wystawiającej (logo i dane zmieniają się automatycznie), pozycje z różnymi stawkami VAT, sumy netto/brutto i kwota słownie. Gotowa oferta w PDF jednym kliknięciem.</p>
+          <ul class="tags"><li>JavaScript</li><li>PDF</li><li>formularze</li></ul>
+          <div class="links"><a class="btn primary" href="generator-ofert.html">Otwórz demo</a></div>
+        </div>
+      </article>
 
       <article class="card">
         <a class="shot" href="probki/wymiana-aut/"><img src="img-wymiana-aut.jpg" alt="Aplikacja Przesiadka do wymiany aut: karty samochodów przesuwane palcem i dopasowanie" loading="lazy" width="960" height="600"></a>
@@ -353,12 +383,27 @@
       </article>
 
       <article class="card">
-        <a class="shot" href="probki/analiza-ogloszen/"><img src="img-analiza-ogloszen.jpg" alt="Aplikacja Baczny: sprawdzanie ogłoszenia auta lub mieszkania z werdyktem i listą flag" loading="lazy" width="960" height="600"></a>
+        <a class="shot" href="forma/"><img src="img-forma.jpg" alt="Pulpit aplikacji treningowej Forma: bilans kalorii i makroskładniki na dziś, waga z trendem i ostatni trening" loading="lazy" width="960" height="600"></a>
         <div class="body">
-          <h3>Sprawdzanie ogłoszeń przed zaliczką</h3>
-          <p>Użytkownik wkleja link do ogłoszenia auta albo mieszkania i dostaje werdykt, listę flag i pytania do sprzedającego. Zgody z zapisem daty, płatny pełny raport w PDF, darmowa checklista i „Moje raporty” z automatycznym usunięciem po 7 dniach.</p>
-          <ul class="tags"><li>aplikacja webowa</li><li>raport PDF</li><li>płatności</li></ul>
-          <div class="links"><a class="btn primary" href="probki/analiza-ogloszen/">Otwórz demo</a></div>
+          <h3>Forma – aplikacja treningowa (demo)</h3>
+          <p>Trening, dieta i suplementy w jednej aplikacji, także na telefonie. Plan z 14 metod, rekordy, mapa mięśni i dieta, która dopasowuje kalorie do wagi.</p>
+          <ul class="tags"><li>aplikacja webowa (PWA)</li><li>wykresy</li><li>JavaScript</li></ul>
+          <div class="links"><a class="btn primary" href="forma/">Zobacz demo</a></div>
+        </div>
+      </article>
+
+    </div>
+    <details class="more">
+      <summary><span>Pokaż jeszcze 6 projektów</span><span class="zwin">Zwiń</span></summary>
+      <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="probki/wyroznienia/"><img src="img-wyroznienia.jpg" alt="Sprzedaż wyróżnień postów w grupie ogłoszeń: kalendarz wolnych terminów i płatność" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Sprzedaż wyróżnień postów</h3>
+          <p>Cała ścieżka zakupu: link do posta, wybór czasu i dnia startu (kalendarz pokazuje tylko wolne miejsca), BLIK albo karta i potwierdzenie. Rezerwacja trzyma termin 15 minut. Panel właściciela z listą „dziś przypnij / odepnij”, zamówieniami i cennikiem.</p>
+          <ul class="tags"><li>płatności</li><li>rezerwacja terminu</li><li>panel właściciela</li></ul>
+          <div class="links"><a class="btn primary" href="probki/wyroznienia/">Otwórz demo</a></div>
         </div>
       </article>
 
@@ -373,32 +418,22 @@
       </article>
 
       <article class="card">
+        <a class="shot" href="probki/analiza-ogloszen/"><img src="img-analiza-ogloszen.jpg" alt="Aplikacja Baczny: sprawdzanie ogłoszenia auta lub mieszkania z werdyktem i listą flag" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Sprawdzanie ogłoszeń przed zaliczką</h3>
+          <p>Użytkownik wkleja link do ogłoszenia auta albo mieszkania i dostaje werdykt, listę flag i pytania do sprzedającego. Zgody z zapisem daty, płatny pełny raport w PDF, darmowa checklista i „Moje raporty” z automatycznym usunięciem po 7 dniach.</p>
+          <ul class="tags"><li>aplikacja webowa</li><li>raport PDF</li><li>płatności</li></ul>
+          <div class="links"><a class="btn primary" href="probki/analiza-ogloszen/">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
         <a class="shot" href="probki/towarzysze-podrozy/"><img src="img-towarzysze-podrozy.jpg" alt="Portal Po drodze z ogłoszeniami podróży, wyszukiwarką i filtrami" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Portal ogłoszeń – towarzysze podróży</h3>
           <p>Ogłoszenia z wyszukiwarką i filtrami (kierunek, termin, budżet, styl podróży), strona podróży ze zgłoszeniem chęci dołączenia, dodawanie ogłoszenia w trzech krokach, wiadomości, oceny organizatorów oraz panel użytkownika i administratora.</p>
           <ul class="tags"><li>portal</li><li>wyszukiwarka i filtry</li><li>panel admina</li></ul>
           <div class="links"><a class="btn primary" href="probki/towarzysze-podrozy/">Otwórz demo</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="shot" href="probki/wyroznienia/"><img src="img-wyroznienia.jpg" alt="Sprzedaż wyróżnień postów w grupie ogłoszeń: kalendarz wolnych terminów i płatność" loading="lazy" width="960" height="600"></a>
-        <div class="body">
-          <h3>Sprzedaż wyróżnień postów</h3>
-          <p>Cała ścieżka zakupu: link do posta, wybór czasu i dnia startu (kalendarz pokazuje tylko wolne miejsca), BLIK albo karta i potwierdzenie. Rezerwacja trzyma termin 15 minut. Panel właściciela z listą „dziś przypnij / odepnij”, zamówieniami i cennikiem.</p>
-          <ul class="tags"><li>płatności</li><li>rezerwacja terminu</li><li>panel właściciela</li></ul>
-          <div class="links"><a class="btn primary" href="probki/wyroznienia/">Otwórz demo</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="shot" href="generator-ofert.html"><img src="img-generator-ofert.jpg" alt="Generator ofert PDF z wyborem spółki i tabelą pozycji" loading="lazy" width="960" height="600"></a>
-        <div class="body">
-          <h3>Generator ofert PDF</h3>
-          <p>Wybór spółki wystawiającej (logo i dane zmieniają się automatycznie), pozycje z różnymi stawkami VAT, sumy netto/brutto i kwota słownie. Gotowa oferta w PDF jednym kliknięciem.</p>
-          <ul class="tags"><li>JavaScript</li><li>PDF</li><li>formularze</li></ul>
-          <div class="links"><a class="btn primary" href="generator-ofert.html">Otwórz demo</a></div>
         </div>
       </article>
 
@@ -422,7 +457,8 @@
         </div>
       </article>
 
-    </div>
+      </div>
+    </details>
   </section>
 
   <section id="konfiguratory" class="cat" aria-labelledby="konfiguratory-h">
@@ -431,22 +467,12 @@
     <div class="grid">
 
       <article class="card">
-        <a class="shot" href="probki/spacer-3d-ksiegarnia/"><img src="img-spacer-3d-ksiegarnia.jpg" alt="Wnętrze fikcyjnej księgarni Boczne Światło: regał na całą ścianę, stół z nowościami i lada" loading="lazy" width="960" height="600"></a>
+        <a class="shot" href="probki/kalkulator-ogrodzenia/"><img src="img-ogrodzenia.jpg" alt="Kalkulator ogrodzenia betonowego: brama i płyty w perspektywie, wybór długości, wysokości, wzoru i koloru oraz cena" loading="lazy" width="960" height="600"></a>
         <div class="body">
-          <h3>Spacer 3D po wnętrzu</h3>
-          <p>Fikcyjna księgarnia do obejrzenia od środka, zanim powstanie. Klient przechodzi między pięcioma punktami, rozgląda się dookoła i&nbsp;czyta opisy na miejscu. Działa z linku, na telefonie i komputerze.</p>
-          <ul class="tags"><li>Blender</li><li>WebGL</li><li>Wnętrza</li></ul>
-          <div class="links"><a class="btn primary" href="probki/spacer-3d-ksiegarnia/">Otwórz spacer</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="shot" href="konfigurator-3d.html"><img src="img-konfigurator-3d.jpg" alt="Konfigurator 3D zestawu automatów z modułami" loading="lazy" width="960" height="600"></a>
-        <div class="body">
-          <h3>Konfigurator 3D produktu</h3>
-          <p>Klient składa zestaw z modułów (terminal, skrytki, szuflady, roleta), zmienia ich liczbę i kolory, obraca model myszą lub palcem. Wymiary liczą się na bieżąco, a konfigurację można zapisać jako obraz PNG i plik JSON.</p>
-          <ul class="tags"><li>three.js</li><li>WebGL</li><li>JavaScript</li></ul>
-          <div class="links"><a class="btn primary" href="konfigurator-3d.html">Otwórz demo</a></div>
+          <h3>Kalkulator ogrodzenia z zapytaniem</h3>
+          <p>Klient podaje długość i wysokość, wybiera wzór i kolor płyt, dodaje bramę lub furtkę i od razu widzi swoje ogrodzenie z orientacyjną ceną netto lub brutto. Zapytanie wysyła jednym kliknięciem, a firma dostaje maila z kompletem danych.</p>
+          <ul class="tags"><li>kalkulator</li><li>wycena na żywo</li><li>formularz</li></ul>
+          <div class="links"><a class="btn primary" href="probki/kalkulator-ogrodzenia/">Otwórz demo</a></div>
         </div>
       </article>
 
@@ -461,14 +487,19 @@
       </article>
 
       <article class="card">
-        <a class="shot" href="probki/kalkulator-ogrodzenia/"><img src="img-ogrodzenia.jpg" alt="Kalkulator ogrodzenia betonowego: brama i płyty w perspektywie, wybór długości, wysokości, wzoru i koloru oraz cena" loading="lazy" width="960" height="600"></a>
+        <a class="shot" href="probki/spacer-3d-ksiegarnia/"><img src="img-spacer-3d-ksiegarnia.jpg" alt="Wnętrze fikcyjnej księgarni Boczne Światło: regał na całą ścianę, stół z nowościami i lada" loading="lazy" width="960" height="600"></a>
         <div class="body">
-          <h3>Kalkulator ogrodzenia z zapytaniem</h3>
-          <p>Klient podaje długość i wysokość, wybiera wzór i kolor płyt, dodaje bramę lub furtkę i od razu widzi swoje ogrodzenie z orientacyjną ceną netto lub brutto. Zapytanie wysyła jednym kliknięciem, a firma dostaje maila z kompletem danych.</p>
-          <ul class="tags"><li>kalkulator</li><li>wycena na żywo</li><li>formularz</li></ul>
-          <div class="links"><a class="btn primary" href="probki/kalkulator-ogrodzenia/">Otwórz demo</a></div>
+          <h3>Spacer 3D po wnętrzu</h3>
+          <p>Fikcyjna księgarnia do obejrzenia od środka, zanim powstanie. Klient przechodzi między pięcioma punktami, rozgląda się dookoła i&nbsp;czyta opisy na miejscu. Działa z linku, na telefonie i komputerze.</p>
+          <ul class="tags"><li>Blender</li><li>WebGL</li><li>Wnętrza</li></ul>
+          <div class="links"><a class="btn primary" href="probki/spacer-3d-ksiegarnia/">Otwórz spacer</a></div>
         </div>
       </article>
+
+    </div>
+    <details class="more">
+      <summary><span>Pokaż jeszcze 3 projekty</span><span class="zwin">Zwiń</span></summary>
+      <div class="grid">
 
       <article class="card">
         <a class="shot" href="probki/konfigurator-segmentow/"><img src="img-konfigurator-segmentow.jpg" alt="Konfigurator ławki miejskiej z donicami: ławka w bryle z wymiarami, segmenty i cena" loading="lazy" width="960" height="600"></a>
@@ -477,6 +508,16 @@
           <p>Klient składa ławkę miejską z siedzisk i donic: ustawia głębokość i wymiary segmentów, a skosy między nimi dopasowują się same. Ławka w bryle z wymiarami, cena liczona na bieżąco i komplet danych przekazywany do koszyka sklepu.</p>
           <ul class="tags"><li>konfigurator</li><li>rysunek z wymiarami</li><li>koszyk</li></ul>
           <div class="links"><a class="btn primary" href="probki/konfigurator-segmentow/">Otwórz demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="konfigurator-3d.html"><img src="img-konfigurator-3d.jpg" alt="Konfigurator 3D zestawu automatów z modułami" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Konfigurator 3D produktu</h3>
+          <p>Klient składa zestaw z modułów (terminal, skrytki, szuflady, roleta), zmienia ich liczbę i kolory, obraca model myszą lub palcem. Wymiary liczą się na bieżąco, a konfigurację można zapisać jako obraz PNG i plik JSON.</p>
+          <ul class="tags"><li>three.js</li><li>WebGL</li><li>JavaScript</li></ul>
+          <div class="links"><a class="btn primary" href="konfigurator-3d.html">Otwórz demo</a></div>
         </div>
       </article>
 
@@ -490,7 +531,8 @@
         </div>
       </article>
 
-    </div>
+      </div>
+    </details>
   </section>
 
   <section id="arkusze" class="cat" aria-labelledby="arkusze-h">
@@ -509,6 +551,16 @@
       </article>
 
       <article class="card">
+        <a class="shot" href="raport-dzienny-sklepow.xlsx"><img src="img-raport.jpg" alt="Raport dzienny sklepów w Excelu: pulpit ze sprzedażą, ROAS, wykresami i porównaniem z planem" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Raport dzienny sklepów (Excel)</h3>
+          <p>Arkusz dla właściciela kilku sklepów: dzienne wydatki na Meta Ads i sprzedaż z WooCommerce, automatyczne ROAS, CPA i udział reklam w sprzedaży oraz koszty z wyciągu. Na początku pulpit z pięcioma liczbami, wykresami i porównaniem z planem.</p>
+          <ul class="tags"><li>Excel</li><li>formuły</li><li>raporty</li></ul>
+          <div class="links"><a class="btn primary" href="raport-dzienny-sklepow.xlsx" download>Pobierz plik .xlsx</a></div>
+        </div>
+      </article>
+
+      <article class="card">
         <a class="shot" href="przypomnienia.html"><img src="img-przypomnienia.jpg" alt="Arkusz Google z przypomnieniami o płatnościach i wezwaniem do zapłaty w PDF" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Przypomnienia o płatnościach (Arkusze Google)</h3>
@@ -518,6 +570,11 @@
         </div>
       </article>
 
+    </div>
+    <details class="more">
+      <summary><span>Pokaż jeszcze 3 projekty</span><span class="zwin">Zwiń</span></summary>
+      <div class="grid">
+
       <article class="card">
         <a class="shot" href="kilometrowka.html"><img src="img-kilometrowka.jpg" alt="Kilometrówka w Arkuszu Google: przejazdy, stan licznika i PDF ewidencji przebiegu pojazdu" loading="lazy" width="960" height="600"></a>
         <div class="body">
@@ -525,16 +582,6 @@
           <p>Ewidencja przebiegu pojazdu do VAT i zwrot za km dla pracownika. Skrypt w Apps Script liczy stan licznika, sprawdza wymagane pola, robi PDF za miesiąc i przypomina o zamknięciu okresu. Gotowy produkt z wersją darmową.</p>
           <ul class="tags"><li>Apps Script</li><li>Arkusze Google</li><li>PDF</li><li>VAT</li></ul>
           <div class="links"><a class="btn primary" href="kilometrowka.html">Zobacz produkt</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="shot" href="raport-dzienny-sklepow.xlsx"><img src="img-raport.jpg" alt="Raport dzienny sklepów w Excelu: pulpit ze sprzedażą, ROAS, wykresami i porównaniem z planem" loading="lazy" width="960" height="600"></a>
-        <div class="body">
-          <h3>Raport dzienny sklepów (Excel)</h3>
-          <p>Arkusz dla właściciela kilku sklepów: dzienne wydatki na Meta Ads i sprzedaż z WooCommerce, automatyczne ROAS, CPA i udział reklam w sprzedaży oraz koszty z wyciągu. Na początku pulpit z pięcioma liczbami, wykresami i porównaniem z planem.</p>
-          <ul class="tags"><li>Excel</li><li>formuły</li><li>raporty</li></ul>
-          <div class="links"><a class="btn primary" href="raport-dzienny-sklepow.xlsx" download>Pobierz plik .xlsx</a></div>
         </div>
       </article>
 
@@ -552,13 +599,14 @@
         <a class="shot" href="stopki/"><img src="img-stopki.jpg" alt="Dwie animowane stopki mailowe dla fikcyjnych firm pokazane w treści maila" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Animowane stopki mailowe</h3>
-          <p>Dwie stopki dla fikcyjnych firm: kancelarii i sklepu internetowego. Delikatna animacja zdjęcia, logo i baneru promocji, a telefon, mail i strona to klikalne linki w prostej tabeli. Tak zbudowana stopka wyświetla się w Gmailu, Outlooku i Apple Mail.</p>
+          <p>Dwie stopki dla fikcyjnych firm: kancelarii i sklepu internetowego. Delikatna animacja obwódki zdjęcia, logo i baneru promocji, a telefon, mail i strona to klikalne linki w prostej tabeli. Tak zbudowana stopka wyświetla się w Gmailu, Outlooku i Apple Mail.</p>
           <ul class="tags"><li>stopka e-mail</li><li>animacja</li><li>Outlook / Gmail</li></ul>
           <div class="links"><a class="btn primary" href="stopki/">Zobacz stopki</a></div>
         </div>
       </article>
 
-    </div>
+      </div>
+    </details>
   </section>
 
   <section id="grafika" class="cat" aria-labelledby="grafika-h">
@@ -587,22 +635,27 @@
       </article>
 
       <article class="card">
-        <a class="shot" href="probki/mapa-do-ksiazki/"><img src="img-mapa-do-ksiazki.jpg" alt="Mapa marszu z Krakowa do Kielc w 1914 roku, po lewej w kolorze, po prawej w samej czerni" loading="lazy" width="960" height="600"></a>
-        <div class="body">
-          <h3>Mapa historyczna do książki</h3>
-          <p>Strona 165 × 235 mm: granica z 1914 roku, trasa marszu z datami, miejscowości, legenda i&nbsp;podziałka. Ta sama mapa w&nbsp;kolorze i&nbsp;w&nbsp;samej czerni, obie jako PDF do druku. Granice i dane ze źródeł opisanych na stronie.</p>
-          <ul class="tags"><li>Mapa</li><li>Druk</li><li>PDF</li></ul>
-          <div class="links"><a class="btn primary" href="probki/mapa-do-ksiazki/">Otwórz projekt</a></div>
-        </div>
-      </article>
-
-      <article class="card">
         <a class="shot" href="probki/grafiki-palarnia/"><img src="img-grafiki-palarnia.jpg" alt="Relacja, post i ulotka fikcyjnej palarni kawy Brzask w jednym stylu" loading="lazy" width="960" height="600"></a>
         <div class="body">
           <h3>Pakiet grafik marketingowych</h3>
           <p>Pięć materiałów w jednej identyfikacji dla fikcyjnej palarni kawy: post, relacja, baner na stronę, karta produktu A4 i ulotka A5 do punktu sprzedaży. Produkty to rendery 3D z Blendera, a karta i ulotka mają PDF gotowy do druku.</p>
           <ul class="tags"><li>Social media</li><li>Druk</li><li>Karta produktu</li></ul>
           <div class="links"><a class="btn primary" href="probki/grafiki-palarnia/">Otwórz projekt</a></div>
+        </div>
+      </article>
+
+    </div>
+    <details class="more">
+      <summary><span>Pokaż jeszcze 2 projekty</span><span class="zwin">Zwiń</span></summary>
+      <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="probki/mapa-do-ksiazki/"><img src="img-mapa-do-ksiazki.jpg" alt="Mapa marszu z Krakowa do Kielc w 1914 roku, po lewej w kolorze, po prawej w samej czerni" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <h3>Mapa historyczna do książki</h3>
+          <p>Strona 165 × 235 mm: granica z 1914 roku, trasa marszu z datami, miejscowości, legenda i&nbsp;podziałka. Ta sama mapa w&nbsp;kolorze i&nbsp;w&nbsp;samej czerni, obie jako PDF do druku. Granice i dane ze źródeł opisanych na stronie.</p>
+          <ul class="tags"><li>Mapa</li><li>Druk</li><li>PDF</li></ul>
+          <div class="links"><a class="btn primary" href="probki/mapa-do-ksiazki/">Otwórz projekt</a></div>
         </div>
       </article>
 
@@ -616,7 +669,8 @@
         </div>
       </article>
 
-    </div>
+      </div>
+    </details>
   </section>
 
   <section id="ui" class="cat" aria-labelledby="ui-h">
@@ -656,6 +710,9 @@
       <div><span class="n">KROK 3</span><b>Testy i poprawki</b><span>Każdą zmianę sprawdzam na komputerze i telefonie. Poprawki w ramach zakresu – do skutku.</span></div>
       <div><span class="n">KROK 4</span><b>Pliki i instrukcja</b><span>Dostajesz komplet plików i pisemną instrukcję ze zrzutami ekranu.</span></div>
     </div>
+    <ul class="skills" aria-label="Technologie">
+      <li>JavaScript</li><li>HTML / CSS</li><li>three.js (3D)</li><li>WordPress</li><li>WooCommerce</li><li>Excel i Arkusze Google</li><li>Power BI</li><li>Apps Script</li><li>PDF</li><li>SEO</li><li>Figma</li><li>Grafika i logo</li><li>UI / UX</li>
+    </ul>
   </section>
 
   <section>
@@ -664,7 +721,7 @@
         <h2>Masz podobny projekt?</h2>
         <p>Napisz na Useme – opisz, czego potrzebujesz, a odpowiem z wyceną i terminem. Chętnie przygotuję też krótką próbkę pod Twoje zlecenie.</p>
       </div>
-      <a class="btn primary" href="https://useme.com/pl/roles/contractor/marcin,594444/">Napisz przez Useme</a>
+      <a class="btn primary" href="https://useme.com/pl/roles/contractor/marcin,594444/">Napisz na Useme</a>
     </div>
   </section>
 </main>

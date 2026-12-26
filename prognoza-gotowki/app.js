@@ -40,7 +40,11 @@ async function stanPelny() {
 }
 async function wczytaj() {
   try { s = JSON.parse(localStorage.getItem(KLUCZ)); } catch { s = null; }
-  if (!s || s.wersja !== 1) { s = await stanPelny(); zapisz(); }
+  if (s?.wersja === 1) { // wersja 1 łączyła przelewy z planem po samej kwocie – łączymy od nowa
+    for (const o of s.operacje) delete o.powiazanie;
+    s.wersja = 2; L.dopasuj(s); zapisz();
+  }
+  if (!s || s.wersja !== 2) { s = await stanPelny(); zapisz(); }
 }
 const wlasciciel = () => s.rola === 'wlasciciel';
 const konto = id => s.konta.find(k => k.id === id);
@@ -130,9 +134,10 @@ function scenariusz(pr) {
 function vPanel() {
   const pr = L.prognoza(s);
   const nad = pr.otwarte.filter(p => p.kwota < 0 && p.efekt <= L.plusDni(pr.dzis, 14)).sort((a, b) => a.efekt.localeCompare(b.efekt));
+  const zal = pr.zalegleWplywy.length ? ` Bez zaległych wpływów: ${zl(pr.sumaZaleglych)}.` : '';
   const alert = pr.ponizej
-    ? `<section class="alert zly" role="alert">${ikona('<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}<div><b>Prognoza spada poniżej progu ${zl(s.prog)} – ${dzienTyg(pr.ponizej.data)} ${dPL(pr.ponizej.data)}</b><small>Najniższe saldo ${zl(pr.min.saldo)} w dniu ${dPL(pr.min.data)}. Brakuje ${zl(s.prog - pr.min.saldo)}.</small></div><button class="btn sm" data-tydzien="${L.poniedzialek(pr.ponizej.data)}">Zobacz tydzień</button></section>`
-    : `<section class="alert ok">${ikona('<path d="m5 12 4 4 10-10"/>')}<div><b>Przez 13 tygodni saldo nie spada poniżej progu ${zl(s.prog)}</b><small>Najniższe: ${zl(pr.min.saldo)} (${dPL(pr.min.data)}).</small></div></section>`;
+    ? `<section class="alert zly" role="alert">${ikona('<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}<div><b>Prognoza spada poniżej progu ${zl(s.prog)} – ${dzienTyg(pr.ponizej.data)} ${dPL(pr.ponizej.data)}</b><small>Najniższe saldo ${zl(pr.min.saldo)} w dniu ${dPL(pr.min.data)}. Brakuje ${zl(s.prog - pr.min.saldo)}.${zal}</small></div><button class="btn sm" data-tydzien="${L.poniedzialek(pr.ponizej.data)}">Zobacz tydzień</button></section>`
+    : `<section class="alert ok">${ikona('<path d="m5 12 4 4 10-10"/>')}<div><b>Przez 13 tygodni saldo nie spada poniżej progu ${zl(s.prog)}</b><small>Najniższe: ${zl(pr.min.saldo)} (${dPL(pr.min.data)}).${zal}</small></div></section>`;
   const kartaKonta = k => {
     const w = k.wyciag;
     return `<div class="kpi"><span class="lbl" title="${esc(k.opis)}"><i class="bank b-${k.id}"></i>${esc(k.nazwa)} <small>·· ${k.nr.slice(-4)}</small></span>
@@ -151,13 +156,14 @@ function vPanel() {
   <div class="grid2">
     <section class="card"><div class="card-h"><h2>Najbliższe płatności</h2><small>14 dni</small></div>
       ${nad.length ? `<ul class="lista">${nad.map(p => wierszPlan(p)).join('')}</ul>` : '<p class="pusto">Brak płatności w najbliższych 14 dniach.</p>'}
+      ${pr.zalegleWplywy.length ? `<div class="card-h"><h2>Zaległe wpływy</h2><small>nieliczone w prognozie</small></div><ul class="lista">${pr.zalegleWplywy.map(p => wierszPlan(p)).join('')}</ul>` : ''}
       <div class="akcje"><button class="btn sm ghost" data-akcja="dodaj-plan">+ Planowana płatność lub wpływ</button></div></section>
     ${scenariusz(pr)}
   </div>`;
 }
 
 const typBadge = p => p.zrodlo === 'rata' ? `<span class="tag t-${s.zobowiazania.find(z => z.id === p.zob)?.typ}">${TYPY[s.zobowiazania.find(z => z.id === p.zob)?.typ]}</span>` : '';
-const wierszPlan = p => `<li><span class="d">${dzienTyg(p.efekt)}<b>${dKr(p.efekt)}</b></span><div class="o"><b>${esc(p.opis)}</b><small>${typBadge(p)}${esc(p.kontrahent)} · ${esc(konto(p.konto).nazwa)}${p.zalegla ? ` · <span class="zal">zaległa od ${dKr(p.data)}</span>` : ''}</small></div><span class="k ${p.kwota < 0 ? 'neg' : 'pos'}">${zlZnak(p.kwota)}</span></li>`;
+const wierszPlan = p => `<li><span class="d">${dzienTyg(p.efekt)}<b>${dKr(p.efekt)}</b></span><div class="o"><b>${esc(p.opis)}</b><small>${typBadge(p)}${esc(p.kontrahent)} · ${esc(konto(p.konto).nazwa)}${p.zalegla ? ` · <span class="zal">${p.kwota > 0 ? 'zaległy wpływ' : 'zaległa'} od ${dKr(p.data)}</span>` : ''}</small></div><span class="k ${p.kwota < 0 ? 'neg' : 'pos'}">${zlZnak(p.kwota)}</span></li>`;
 
 // ---------- widok: prognoza ----------
 function vPrognoza() {
@@ -169,7 +175,7 @@ function vPrognoza() {
   const tabela = `<div class="tbl" role="table" aria-label="Prognoza tygodniowa">
     <div class="tr th" role="row"><span role="columnheader">Tydzień</span><span role="columnheader">Wpływy</span><span role="columnheader">Wydatki</span><span role="columnheader">Saldo na koniec</span></div>
     ${pr.tygodnie.map(w => `<button class="tr ${w.stan}${w.saldo < s.prog ? ' pod' : ''}" role="row" data-tydzien="${w.od}" aria-label="Szczegóły dzienne tygodnia ${dPL(w.od)}">
-      <span role="cell" class="tyg"><b>${dKr(w.od)}–${dKr(w.do)}</b><small>${w.stan === 'zamkniety' ? 'zamknięty' : w.stan === 'biezacy' ? '<em>bieżący</em>' : ''}${w.zalegle ? ` · ${w.zalegle} zaległa` : ''}</small></span>
+      <span role="cell" class="tyg"><b>${dKr(w.od)}–${dKr(w.do)}</b><small>${w.stan === 'zamkniety' ? 'zamknięty' : w.stan === 'biezacy' ? '<em>bieżący</em>' : ''}${w.zalegle ? ` · zaległe płatności: ${w.zalegle}` : ''}${w.stan === 'biezacy' && pr.zalegleWplywy.length ? ` · <span class="zal">poza saldem ${zl(pr.sumaZaleglych)}</span>` : ''}</small></span>
       <span role="cell" class="pos">${kom(w.wykWplywy, w.planWplywy, w.stan)}</span>
       <span role="cell" class="neg">${kom(w.wykWydatki, w.planWydatki, w.stan)}</span>
       <span role="cell" class="sal"><span class="v">${zl(w.saldo)}</span>${w.saldo < s.prog ? '<small class="zal">poniżej progu</small>' : ''}</span></button>`).join('')}
@@ -186,7 +192,7 @@ function vPrognoza() {
     ${porownaj ? `<p class="note">Czerwona linia: co pokazałaby prognoza, gdyby płatność opłacona przelewem nadal wisiała w planie. Różnica na koniec okresu: <b>${zl(Math.abs(roznica))}</b> – tyle wpływów i płatności byłoby policzone dwa razy.</p>` : ''}
     <section class="card"><div class="card-h"><h2>${tydzienDni ? 'Saldo dzień po dniu – wybrany tydzień' : 'Saldo łączne – 13 tygodni'}</h2><small><i class="lg wyk"></i>wykonanie <i class="lg plan"></i>prognoza <i class="lg prog"></i>próg${porownaj ? ' <i class="lg bez"></i>bez powiązania' : ''}</small></div><div class="wykres" data-porownaj="1"></div></section>
     <section class="card flush">${trybProg === 'tyg' ? tabela : dzienne}</section>
-    <p class="note">Tydzień zamknięty i bieżący: wykonanie z wyciągów obok planu. Kolejne tygodnie: plan. Zaległe pozycje (termin minął, brak przelewu) prognoza liczy na dziś. Kliknij tydzień, by zobaczyć dni.</p>`;
+    <p class="note">Tydzień zamknięty i bieżący: wykonanie z wyciągów obok planu. Kolejne tygodnie: plan. Zaległą płatność (termin minął, brak przelewu) prognoza liczy na dziś. Zaległego wpływu nie liczy, dopóki nie przyjdzie przelew. Kliknij tydzień, by zobaczyć dni.</p>`;
 }
 
 // ---------- widok: operacje ----------
@@ -194,16 +200,22 @@ function opisPowiazania(id) {
   const p = L.planowane(s).find(x => x.id === id);
   return p ? `${p.zrodlo === 'rata' ? 'rata' : 'plan'}: ${esc(p.opis)} (termin ${dKr(p.data)})` : '';
 }
+// ta sama kwota, rachunek i zbliżony termin, ale bez numeru i kontrahenta – decyduje użytkownik
+function propozycja(o) {
+  const p = L.propozycje(s).find(([x]) => x === o)?.[1];
+  return p ? `<div class="prop"><span>Ta sama kwota co w planie: <b>${esc(p.opis)}</b> (termin ${dKr(p.data)}). Czy to ta płatność? Do potwierdzenia plan liczy się osobno.</span>
+    <button class="btn sm" data-tak="${o.id}" data-plan="${p.id}">Tak, połącz</button><button class="btn sm ghost" data-nie="${o.id}" data-plan="${p.id}">Nie, to inna</button></div>` : '';
+}
 const wierszOp = o => `<li class="wyk"><span class="d">${dzienTyg(o.data)}<b>${dKr(o.data)}</b></span><div class="o"><b>${esc(o.tytul || o.opis)}</b><small>${esc(o.kontrahent)} · ${esc(konto(o.konto).nazwa)} · <span class="st">wykonana</span></small>
-  ${o.powiazanie ? `<small class="pow">${ikona('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>')}Powiązana – ${opisPowiazania(o.powiazanie)} · liczona raz</small>` : ''}</div>
+  ${o.powiazanie ? `<small class="pow">${ikona('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>')}Powiązana – ${opisPowiazania(o.powiazanie)} · liczona raz</small><button class="lnk" data-nie="${o.id}" data-plan="${o.powiazanie}">Rozłącz</button>` : ''}${propozycja(o)}</div>
   <span class="k ${o.kwota < 0 ? 'neg' : 'pos'}">${zlZnak(o.kwota)}</span></li>`;
 
 function vOperacje() {
   const pr = L.prognoza(s);
-  const wyk = s.operacje.filter(o => o.status === 'wykonana');
+  const wyk = s.operacje.filter(o => o.status === 'wykonana'), prop = new Set(L.propozycje(s).map(([o]) => o));
   let lista = [
-    ...wyk.map(o => ({ data: o.data, html: wierszOp(o), typ: o.powiazanie ? ['wykonane', 'powiazane'] : ['wykonane'] })),
-    ...pr.otwarte.map(p => ({ data: p.efekt, html: wierszPlan(p).replace('</li>', p.zrodlo === 'reczna' ? `<button class="x" data-usun="${p.id}" aria-label="Usuń wpis">×</button></li>` : '</li>'), typ: p.zalegla ? ['planowane', 'zalegle'] : ['planowane'] })),
+    ...wyk.map(o => ({ data: o.data, html: wierszOp(o), typ: ['wykonane', o.powiazanie ? 'powiazane' : prop.has(o) ? 'potwierdz' : ''] })),
+    ...[...pr.otwarte, ...pr.zalegleWplywy].map(p => ({ data: p.efekt, html: wierszPlan(p).replace('</li>', p.zrodlo === 'reczna' ? `<button class="x" data-usun="${p.id}" aria-label="Usuń wpis">×</button></li>` : '</li>'), typ: p.zalegla ? ['planowane', 'zalegle'] : ['planowane'] })),
   ];
   const wszystkie = lista, ile = f => f === 'wszystkie' ? wszystkie.length : wszystkie.filter(x => x.typ.includes(f)).length;
   if (filtr !== 'wszystkie') lista = lista.filter(x => x.typ.includes(filtr));
@@ -215,10 +227,10 @@ function vOperacje() {
     </div>
     <section class="drop" id="drop"><b>Przeciągnij tutaj plik wyciągu</b><small>CSV albo MT940 (.sta). Rachunek rozpoznawany po numerze, duplikaty pomijane, saldo porównywane z wyciągiem.</small>
       <span class="akcje">Przykładowe pliki: <a href="${PLIKI[0].plik}" download>Erste CSV</a> · <a href="${PLIKI[1].plik}" download>Pekao MT940</a></span></section>
-    <div class="chips" role="group" aria-label="Filtr">${[['wszystkie', 'Wszystkie'], ['wykonane', 'Wykonane'], ['planowane', 'Planowane'], ['powiazane', 'Powiązane z planem'], ['zalegle', 'Zaległe']]
+    <div class="chips" role="group" aria-label="Filtr">${[['wszystkie', 'Wszystkie'], ['wykonane', 'Wykonane'], ['planowane', 'Planowane'], ['powiazane', 'Powiązane z planem'], ['potwierdz', 'Do potwierdzenia'], ['zalegle', 'Zaległe']]
       .map(([k, n]) => `<button class="chip${filtr === k ? ' on' : ''}" data-filtr="${k}" aria-pressed="${filtr === k}">${n} <span>${ile(k)}</span></button>`).join('')}</div>
     <section class="card flush"><ul class="lista duza">${lista.map(x => x.html).join('') || '<p class="pusto">Brak pozycji.</p>'}</ul></section>
-    <p class="note">Jeden rejestr operacji: wykonane z wyciągów, planowane z ręcznych wpisów i z harmonogramu rat. Przelew, który pasuje kwotą, rachunkiem, terminem (±${L.OKNO_DNI} dni) i numerem umowy w tytule, zamyka pozycję planowaną – w saldzie i prognozie liczy się tylko raz.</p>`;
+    <p class="note">Jeden rejestr operacji: wykonane z wyciągów, planowane z ręcznych wpisów i z harmonogramu rat. Przelew, który pasuje kwotą, rachunkiem, terminem (±${L.OKNO_DNI} dni) oraz numerem umowy lub faktury albo kontrahentem, zamyka pozycję planowaną – w saldzie i prognozie liczy się tylko raz. Gdy zgadza się sama kwota, program pyta.</p>`;
 }
 
 // ---------- widok: zobowiązania ----------
@@ -254,7 +266,7 @@ async function importTekstu(tekst, nazwa) {
       <ul class="wynik"><li>Format: <b>${w.format}</b>${w.rachunek ? ` · rachunek ·· ${esc(w.rachunek.replace(/\s/g, '').slice(-4))}` : ''}</li>
       <li>Nowe operacje: <b>${r.dodane}</b>${r.duplikaty ? ` · pominięte duplikaty: <b>${r.duplikaty}</b>` : ''}</li>
       ${r.saldoWyciag == null ? '<li>Plik nie zawiera salda – kontrola salda niemożliwa.</li>' : `<li class="${r.zgodne ? 'zg' : 'nzg'}">Saldo z wyciągu ${zl(r.saldoWyciag)} · w aplikacji ${zl(r.saldoApp)} · <b>${r.zgodne ? '✓ zgodne' : '✗ różnica ' + zl(r.saldoApp - r.saldoWyciag)}</b></li>`}
-      <li>Powiązane z planem: <b>${r.nowePowiazania.length}</b>${r.nowePowiazania.length ? `<ul>${r.nowePowiazania.map(([o, p]) => `<li>${dKr(o.data)} ${zl(o.kwota)} → ${esc(p.opis)}</li>`).join('')}</ul>` : ''}</li></ul>
+      <li>Powiązane z planem: <b>${r.nowePowiazania.length}</b>${r.nowePowiazania.length ? `<ul>${r.nowePowiazania.map(([o, p]) => `<li>${dKr(o.data)} ${zl(o.kwota)} → ${esc(p.opis)}</li>`).join('')}</ul>` : ''}</li>${L.propozycje(s).length ? `<li>Do potwierdzenia w Operacjach: <b>${L.propozycje(s).length}</b> (zgadza się sama kwota)</li>` : ''}</ul>
       <div class="dlg-a"><button class="btn" value="ok">Gotowe</button></div>`);
   };
   if (auto) return wykonaj(auto.id);
@@ -283,7 +295,7 @@ function oknoPlan() {
     if (powt) for (let i = 1; ; i++) { const d = powt === 'tydz' ? L.plusDni(d0, 7 * i) : L.plusMiesiace(d0, i, +d0.slice(8)); if (d > koniec) break; daty.push(d); }
     for (const d of daty) s.operacje.push({ id: L.noweId('P'), status: 'planowana', zrodlo: 'reczna', konto: f.get('konto'), data: d,
       kwota: g * +f.get('kier'), opis: f.get('opis').trim(), kontrahent: f.get('kontr').trim() });
-    L.dopasuj(s); zapisz(); render(); toast(`Dodano ${daty.length > 1 ? odm(daty.length, 'pozycję', 'pozycje', 'pozycji') : 'pozycję'} do prognozy`);
+    L.dopasuj(s); zapisz(); render(); toast(`Dodano ${daty.length > 1 ? odm(daty.length, 'pozycję', 'pozycje', 'pozycji') : 'pozycję'} do prognozy${L.propozycje(s).length ? ' · w Operacjach czeka przelew do potwierdzenia' : ''}`);
   });
 }
 
@@ -354,7 +366,7 @@ const AKCJE = {
 };
 
 document.addEventListener('click', async e => {
-  const b = e.target.closest('[data-akcja],[data-idz],[data-tryb],[data-tydzien],[data-filtr],[data-usun],[data-usun-zob],#rola button');
+  const b = e.target.closest('[data-akcja],[data-idz],[data-tryb],[data-tydzien],[data-filtr],[data-usun],[data-usun-zob],[data-tak],[data-nie],#rola button');
   if (!b) return;
   try {
     if (b.dataset.akcja) await AKCJE[b.dataset.akcja](b);
@@ -363,6 +375,13 @@ document.addEventListener('click', async e => {
     else if (b.dataset.tydzien) { tydzienDni = b.dataset.tydzien; trybProg = 'dni'; if (widok !== 'prognoza') return idz('prognoza'); render(); $('.wykres').scrollIntoView({ block: 'nearest' }); }
     else if (b.dataset.filtr) { filtr = b.dataset.filtr; render(); }
     else if (b.dataset.usun) { s.operacje = s.operacje.filter(o => o.id !== b.dataset.usun); L.dopasuj(s); zapisz(); render(); toast('Usunięto pozycję'); }
+    else if (b.dataset.tak || b.dataset.nie) {
+      const o = s.operacje.find(x => x.id === (b.dataset.tak || b.dataset.nie));
+      if (b.dataset.tak) o.powiazanie = b.dataset.plan;
+      else { delete o.powiazanie; (o.odrzucone ||= []).push(b.dataset.plan); L.dopasuj(s); }
+      zapisz(); render(); toast(b.dataset.tak ? 'Połączono – liczy się raz' : 'Przelew i pozycja planu liczą się osobno');
+      $('#widok').focus({ preventScroll: true });
+    }
     else if (b.dataset.usunZob) { const z = s.zobowiazania.find(x => x.id === b.dataset.usunZob); if (confirm(`Usunąć umowę „${z.nazwa}” razem z harmonogramem?`)) { s.zobowiazania = s.zobowiazania.filter(x => x !== z); L.dopasuj(s); zapisz(); render(); } }
     else if (b.dataset.rola) { s.rola = b.dataset.rola; zapisz(); render(); toast(`Zalogowano jako: ${wlasciciel() ? 'Właściciel' : 'Administracja'}${wlasciciel() ? '' : ' – bez zmiany progu i usuwania umów'}`); }
   } catch (err) { toast('Błąd: ' + esc(err.message)); }

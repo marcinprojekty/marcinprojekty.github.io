@@ -116,6 +116,8 @@ aside.filters h3{font:600 var(--s-small) var(--sans);letter-spacing:0;margin:0 0
 .p .meta em{font-style:normal;color:var(--ink);font-weight:600}
 .pr{font-size:16px;font-weight:600;margin:8px 0 12px;font-variant-numeric:tabular-nums}
 .pr s{font-weight:400;color:var(--muted);margin-left:8px}
+.low30{font-size:var(--s-small);color:var(--muted);margin:-8px 0 12px}
+.pd .low30{margin:0}
 .p .add{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:0;padding:10px 16px;font-weight:600;font-size:16px;min-height:44px;transition:background .18s,color .18s,transform .16s var(--ease)}
 .p .add:hover{background:var(--ink);color:var(--paper)}
 .p .add:active{transform:scale(.97)}
@@ -151,7 +153,8 @@ footer{padding:160px 0 32px}
 .foot{display:grid;grid-template-columns:1fr auto 1fr;gap:16px 24px;align-items:baseline;font-size:16px}
 .foot nav{display:flex;gap:24px;flex-wrap:wrap}
 .foot nav a{text-decoration:none}
-.foot nav a:hover{text-decoration:underline}
+.foot nav a:hover,.foot nav .rm:hover{text-decoration:underline}
+.foot nav .rm{font-size:16px;color:var(--ink);text-decoration:none;padding:0;margin:0}
 .foot .r{text-align:right;color:var(--muted)}
 .foot .r a{color:var(--ink)}
 .about-demo{max-width:70ch;margin:0 0 40px;font-size:16px;color:var(--muted)}
@@ -264,7 +267,8 @@ footer{padding:160px 0 32px}
 .ch .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .ch .row span{display:flex;align-items:center;gap:10px}
 .ch b{font-weight:600}
-.ch input[type=radio]{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.ch .row>b{white-space:nowrap}
+.ch input[type=radio]{accent-color:var(--accent);width:18px;height:18px;margin:0;flex:none}
 .ch .sub{font-size:var(--s-small);color:var(--muted);margin:4px 0 0 28px}
 .lockers{margin:14px 0 0 28px}
 .lockers input{width:100%;background:var(--paper);border:0;padding:11px 12px;margin-bottom:8px}
@@ -280,6 +284,19 @@ footer{padding:160px 0 32px}
 .done-box h3{font-size:clamp(36px,4vw,52px);margin-bottom:14px}
 .done-box p{margin:0 0 14px;max-width:46ch}
 .done-box .when{font:400 var(--s-lead)/1.35 var(--serif)}
+.mail{margin-top:32px}
+.mail h4{font-size:24px;margin-bottom:14px}
+.mail-in{background:var(--bg);padding:20px;font-size:16px;overflow-wrap:anywhere}
+.mail-in p{margin:0 0 12px}
+.mail-in .sum{align-items:flex-start}
+.mail-in .sum span:last-child{white-space:nowrap}
+.mail-in .sum.tot{margin:12px 0 16px}
+.mail-in .top{color:var(--muted);font-size:var(--s-small);margin-bottom:18px}
+.doc{width:min(680px,calc(100vw - 32px));max-height:min(760px,calc(100dvh - 32px));padding:0;border:0;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.doc[open]{display:flex;flex-direction:column}
+.doc::backdrop{background:rgba(29,27,24,.5)}
+.doc-b{overflow:auto;overscroll-behavior:contain;padding:0 24px 28px;font-size:16px}
+.doc-b h4{font-size:21px;margin:22px 0 6px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140px);background:var(--ink);color:var(--paper);padding:13px 20px;font-weight:500;font-size:16px;z-index:70;transition:transform .28s var(--ease);max-width:calc(100% - 32px);text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.2)}
 .toast.on{transform:translate(-50%,0)}
 .flyer{position:fixed;z-index:80;pointer-events:none;object-fit:cover;margin:0}
@@ -341,11 +358,12 @@ footer{padding:160px 0 32px}
   .js .rise{opacity:1;transform:none}
 }
 </style>
-<style id="pf-bar">.pf-bar{position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;height:30px;padding:0 var(--m);background:#1f3a5f;color:#fff;font:600 13px/30px "Segoe UI",system-ui,Arial,sans-serif}.pf-bar a{color:#fff;text-decoration:none}.pf-bar a:hover{text-decoration:underline}.pf-bar span{opacity:.75;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<style id="pf-bar">.pf-bar{position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;height:30px;padding:0 var(--m);background:#1f3a5f;color:#fff;font:600 13px/30px "Segoe UI",system-ui,Arial,sans-serif}.pf-bar a{color:#fff;text-decoration:none;white-space:nowrap}.pf-bar a:hover{text-decoration:underline}.pf-bar span{opacity:.75;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
 <script>document.documentElement.classList.add('js')</script>
+<style>.pf-bar .pf-u{margin-left:auto;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.pf-bar>span{display:none}}@media print{.pf-bar{display:none!important}}</style>
 </head>
 <body>
-<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny</span></div>
+<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>działająca makieta</span><a class="pf-u" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów podobne na Useme</a></div>
 <div class="ship-bar" id="shipBar">Darmowa dostawa od 199 zł, wysyłka w 24 h, 30 dni na zwrot</div>
 <header>
   <div class="head">
@@ -463,7 +481,7 @@ footer{padding:160px 0 32px}
 
 <main class="co" id="coView">
   <div class="wrap">
-    <ol class="steps" id="steps"><li>Dane</li><li>Dostawa</li><li>Płatność</li><li>Gotowe</li></ol>
+    <ol class="steps" id="steps"><li>Dostawa</li><li>Dane</li><li>Płatność</li><li>Gotowe</li></ol>
     <div class="co-grid">
       <div class="panel paper" id="coPanel"></div>
       <div class="receipt paper" id="coSum"></div>
@@ -473,11 +491,11 @@ footer{padding:160px 0 32px}
 
 <footer>
   <div class="wrap">
-    <p class="about-demo">Sklep demonstracyjny przygotowany jako projekt przykładowy: filtry i wyszukiwarka, karta produktu z wariantami, koszyk z kodem rabatowym i progiem darmowej dostawy, wybór paczkomatu i płatność BLIK. Lumi to marka fikcyjna, a zamówienia nie są realizowane. W prawdziwym wdrożeniu: WooCommerce, Shoper lub Shopify z prawdziwymi płatnościami.</p>
+    <p class="about-demo">Sklep demonstracyjny przygotowany jako projekt przykładowy: filtry i wyszukiwarka, karta produktu z wariantami, koszyk z kodem rabatowym i progiem darmowej dostawy, wybór paczkomatu i płatność BLIK. Lumi to marka fikcyjna, a zamówienia nie są realizowane. To działająca makieta, a nie sklep na WooCommerce: koszyk i kasa liczą się w przeglądarce, a płatność i e-mail są tylko pokazane.</p>
     <div class="foot">
       <span>Lumi, świece i dekoracje</span>
-      <nav aria-label="Stopka"><a href="#dostawa" onclick="goShop()">Dostawa i płatności</a><a href="#dostawa" onclick="goShop()">Zwroty</a><a href="#pracownia" onclick="goShop()">Pracownia</a></nav>
-      <span class="r">2026 · <a href="./">Portfolio Marcina</a> · <a href="mailto:marcin.projekty.www@gmail.com">marcin.projekty.www@gmail.com</a></span>
+      <nav aria-label="Stopka"><a href="#dostawa" onclick="goShop()">Dostawa i płatności</a><a href="#dostawa" onclick="goShop()">Zwroty</a><a href="#pracownia" onclick="goShop()">Pracownia</a><button type="button" class="rm" onclick="openDoc('regulamin')">Regulamin</button><button type="button" class="rm" onclick="openDoc('polityka')">Polityka prywatności</button></nav>
+      <span class="r">2026 · <a href="./">Portfolio Marcina</a> · <a href="https://useme.com/pl/roles/contractor/marcin,594444/">profil na Useme</a></span>
     </div>
     <p class="credits">Zdjęcia poglądowe (do podmiany na zdjęcia produktów klienta), wszystkie CC0: <a href="https://www.rawpixel.com/image/5963709/free-public-domain-cc0-photo">zapalanie świec</a>, <a href="https://www.rawpixel.com/image/11515828/homemade-soy-candle-wooden-table">świeca sojowa w szkle</a>, <a href="https://www.rawpixel.com/image/5922081/photo-image-flower-public-domain-white">dyfuzor</a> i <a href="https://www.rawpixel.com/image/5922007/photo-image-flower-public-domain-white">dyfuzory</a>, <a href="https://www.rawpixel.com/image/11800244/jarlet">wazon (LACMA)</a>, <a href="https://www.rawpixel.com/image/3305601/free-photo-image-candle-white-holder">świecznik</a>, <a href="https://www.rawpixel.com/image/3302335/free-photo-image-blanket-apparel-bath-towel">koce</a>, <a href="https://www.rawpixel.com/image/5914635/image-aesthetic-light-public-domain">świeca czerwona</a>, <a href="https://www.rawpixel.com/image/5924095/photo-image-background-public-domain-black">świece bursztynowe</a>, <a href="https://www.rawpixel.com/image/13972859/various-stages-the-process-candle-making-and-machinery-used-engraving">rycina</a>, <a href="https://www.rawpixel.com/image/10064508/candle-mold-c-1936-holger-hansen">forma do świec, Holger Hansen</a>, <a href="https://www.rawpixel.com/image/3305530/free-photo-image-pottery-public-domain-cc0">koło garncarskie</a>, <a href="https://www.rawpixel.com/image/6027644/photo-image-background-light-public-domain">rząd świec</a>, via rawpixel; <a href="https://wordpress.org/photos/photo/5986b00306/">poduszka</a> i <a href="https://wordpress.org/photos/photo/49167d5c54/">podgrzewacze, Bigul Malayi</a>, via WordPress Photo Directory; <a href="https://stocksnap.io/photo/christmas-gift-7CJTQN01V0">prezenty, WDnet Studio</a>, via StockSnap; <a href="https://www.rijksmuseum.nl/en/collection/BK-2000-58">miska, Rijksmuseum</a>.</p>
   </div>
@@ -490,6 +508,10 @@ footer{padding:160px 0 32px}
   <div class="d-foot" id="dFoot"></div>
 </aside>
 <div class="modal" id="modal"><div class="m-box paper" id="mBox" role="dialog" aria-modal="true" aria-label="Karta produktu"></div></div>
+<dialog class="doc" id="doc" aria-labelledby="docH">
+  <div class="d-head"><h3 id="docH"></h3><button type="button" class="x" onclick="$('doc').close()" aria-label="Zamknij">×</button></div>
+  <div class="doc-b" id="docB" tabindex="0"></div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -534,7 +556,13 @@ const P = [
    colors:[['Szałwia','#a7b59a'],['Krem','#efe2cc']],sizes:['świeca + dyfuzor + koc mini'],stock:7,
    desc:'Świeca 320 g, dyfuzor 100 ml i miękki koc 90 × 120 cm w jednym pudełku.'}
 ];
-const REVIEWS=[['Ania z Krakowa',5,'Pachnie obłędnie, pali się równo i długo. Wrócę po kolejne.'],['Paweł',5,'Kupiłem na prezent: ładnie zapakowane, wysyłka następnego dnia.'],['Magda',4,'Bardzo ładny produkt, zapach mógłby być odrobinę intensywniejszy.']];
+const REVIEWS={
+  swiece:[['Ania z Krakowa',5,'Pali się równo i długo, a zapach czuć w całym pokoju.'],['Paweł',5,'Kupiłem na prezent: ładnie zapakowana, wysyłka następnego dnia.'],['Magda',4,'Bardzo ładna świeca, zapach mógłby być odrobinę mocniejszy.']],
+  zapachy:[['Ola',5,'Zapach jest delikatny i nie męczy, stoi w przedpokoju od miesiąca.'],['Marek',4,'Pachnie ładnie, w dużym salonie przydałyby się dwa.'],['Basia',5,'Szkło wygląda porządnie, na pewno wykorzystam je ponownie.']],
+  ceramika:[['Kasia',5,'Ciężka, solidna rzecz. Na żywo ładniejsza niż na zdjęciu.'],['Tomek',5,'Doszło całe, każda sztuka owinięta osobno.'],['Ewa',4,'Odcień trochę cieplejszy, niż myślałam, ale zostaje.']],
+  tekstylia:[['Iza',5,'Miękkie i grube, po praniu nic się nie zmieniło.'],['Piotr',5,'Kolor zgodny z opisem, szwy równe.'],['Hania',4,'Bardzo przyjemny materiał, przez pierwsze dni trochę pyli.']],
+  zestawy:[['Julia',5,'Gotowy prezent, nie trzeba było nic dopakowywać.'],['Adam',5,'Mama zachwycona, pudełko też zostawiła.'],['Monika',4,'Ładny zestaw, chętnie wybrałabym zapachy sama.']]
+};
 const LOCKERS=[['KRA01M','Kraków, ul. Długa 12','Żabka, 24/7'],['KRA45N','Kraków, ul. Wielicka 28','przy Biedronce'],['WAW12A','Warszawa, ul. Puławska 145','stacja Orlen, 24/7'],['WAW88M','Warszawa, al. Jana Pawła II 43','parking'],['POZ03B','Poznań, ul. Głogowska 92','Lidl, 24/7'],['WRO21C','Wrocław, ul. Legnicka 58','Galeria, poziom -1'],['GDA07K','Gdańsk, ul. Grunwaldzka 211','Żabka'],['KIE14D','Kielce, ul. Warszawska 26','24/7'],['LOD30E','Łódź, ul. Piotrkowska 160','Rossmann']];
 const FREE=199, zl=n=>n.toFixed(2).replace('.',',')+' zł';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -544,6 +572,8 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 let cart=store.get('lumi_cart',[]), code=store.get('lumi_code',null);
 let fCat='all', lastFocus=null, lastTotal=null;
 const $=id=>document.getElementById(id);
+/* „swieca” ma znaleźć „świeca” */
+const norm=t=>t.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const rate=r=>r.toFixed(1).replace('.',',');
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
 function unit(item){const p=P.find(x=>x.id===item.id);return p.price+(/\+(\d+)/.test(item.size)?+item.size.match(/\+(\d+)/)[1]:0)}
@@ -559,18 +589,20 @@ function renderCats(){
   $('cats').innerHTML=[['all','Wszystkie produkty'],...Object.entries(CATS)].map(([k,v])=>`<button type="button" data-c="${k}" class="${fCat===k?'on':''}" aria-pressed="${fCat===k}">${v}<span>${n(k)}</span></button>`).join('');
   $('cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{fCat=b.dataset.c;renderCats();renderGrid()});
 }
+/* w demo cena przed obniżką się nie zmieniała, więc najniższa z 30 dni to ta sama kwota i od niej liczy się procent */
+const low30=p=>p.old?`<div class="low30">Najniższa cena z 30 dni przed obniżką: ${zl(p.old)}</div>`:'';
 function card(p,i){
   const tag=p.old?`<em>−${Math.round((1-p.price/p.old)*100)}%</em>, `:p.isNew?'<em>Nowość</em>, ':'';
   return `<article class="p" style="--i:${i||0}"><button type="button" class="img" onclick="openP(${p.id})" aria-label="Szczegóły: ${p.name}"><img src="${IMG(p.img)}" alt="" loading="lazy" width="800" height="1000"></button><div class="in">
     <button type="button" class="nm" onclick="openP(${p.id})">${p.name}</button><div class="meta">${tag}${p.meta}</div>
-    <div class="pr">${zl(p.price)}${p.old?`<s aria-label="cena przed obniżką">${zl(p.old)}</s>`:''}</div>
+    <div class="pr">${zl(p.price)}${p.old?`<s aria-label="cena przed obniżką">${zl(p.old)}</s>`:''}</div>${low30(p)}
     <button type="button" class="add" onclick="quickAdd(${p.id},this)">Do koszyka</button></div></article>`;
 }
 function plural(n){return n===1?'produkt':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'produkty':'produktów'}
 function renderGrid(){
-  const q=$('q').value.trim().toLowerCase(), mn=+$('pmin').value||0, mx=+$('pmax').value||1e9;
+  const q=$('q').value.trim(), mn=+$('pmin').value||0, mx=+$('pmax').value||1e9;
   let list=P.filter(p=>(fCat==='all'||p.cat===fCat)&&p.price>=mn&&p.price<=mx&&(!$('fSale').checked||p.old)&&(!$('fNew').checked||p.isNew)
-    &&(!q||(p.name+' '+p.desc+' '+p.meta+' '+CATS[p.cat]).toLowerCase().includes(q)));
+    &&(!q||norm(p.name+' '+p.desc+' '+p.meta+' '+CATS[p.cat]).includes(norm(q))));
   const s=$('sort').value;
   list.sort((a,b)=>s==='asc'?a.price-b.price:s==='desc'?b.price-a.price:s==='new'?(b.isNew-a.isNew)||(b.pop-a.pop):s==='rate'?b.rate-a.rate:b.pop-a.pop);
   $('found').textContent=list.length+' '+plural(list.length);
@@ -601,13 +633,13 @@ function drawP(){
   const others=P.filter(x=>x.id!==p.id&&(x.cat===p.cat||x.cat==='zestawy')).slice(0,4);
   const tabC={opis:`<p>${p.desc}</p><p>Zrobione w Polsce. Opakowanie z papieru z recyklingu.</p>`,
     wysylka:'<p>Paczkomat InPost 12,99 zł, kurier 16,99 zł, odbiór w pracowni 0 zł. Zamówienia do 14:00 wysyłamy tego samego dnia. Darmowa dostawa od 199 zł. Zwrot w ciągu 30 dni.</p>',
-    opinie:REVIEWS.map(r=>`<div class="rev"><b>${r[0]}</b>, ocena ${r[1]}/5<div>${r[2]}</div></div>`).join('')};
+    opinie:REVIEWS[p.cat].map(r=>`<div class="rev"><b>${r[0]}</b>, ocena ${r[1]}/5<div>${r[2]}</div></div>`).join('')};
   $('mBox').innerHTML=`<button class="x" onclick="closeAll()" aria-label="Zamknij kartę produktu">×</button>
   <div class="pd"><div class="gal"><img src="${IMG(p.img)}" alt="${p.name}" width="800" height="1000"></div><div>
     <div class="cat">${CATS[p.cat]}</div>
     <h2>${p.name}</h2><div class="rate">Ocena ${rate(p.rate)} na 5, ${p.rev} opinii</div>
-    <div class="pr">${zl(price)}${p.old?`<s>${zl(p.old)}</s>`:''}</div>
-    <div class="opt-l">Kolor: <span>${p.colors[sel.color][0]}</span></div>
+    <div class="pr">${zl(price)}${p.old?`<s aria-label="cena przed obniżką">${zl(p.old)}</s>`:''}</div>${low30(p)}
+    <div class="opt-l">Kolor: <span>${p.colors[sel.color][0]}${sel.color?' (zdjęcie jest poglądowe i pokazuje inny kolor)':''}</span></div>
     <div class="opts">${p.colors.map((c,i)=>`<button type="button" class="swatch ${i===sel.color?'on':''}" style="background:${c[1]}" title="${c[0]}" aria-label="${c[0]}" aria-pressed="${i===sel.color}" onclick="sel.color=${i};drawP()"></button>`).join('')}</div>
     <div class="opt-l">Wariant</div>
     <div class="opts">${p.sizes.map((s,i)=>`<button type="button" class="${i===sel.size?'on':''}" aria-pressed="${i===sel.size}" onclick="sel.size=${i};drawP()">${s}</button>`).join('')}</div>
@@ -645,7 +677,7 @@ function addCart(id,color,size,qty){
   if(ex)ex.qty+=qty;else cart.push({id,color,size,qty});
   save();return true;
 }
-function save(){store.set('lumi_cart',cart);store.set('lumi_code',code);renderCount();if($('drawer').classList.contains('on'))renderCart();if($('coView').classList.contains('on')){if(cart.length||co.step===4)renderSum();else goShop()}}
+function save(){store.set('lumi_cart',cart);store.set('lumi_code',code);renderCount();if($('drawer').classList.contains('on'))renderCart();if($('coView').classList.contains('on')&&co.step<4){if(!cart.length)goShop();else if(co.step===1)renderCo();else renderSum()}} // krok 1 pokazuje ceny dostaw, więc rysuje się cały
 function totals(){
   const sub=cart.reduce((s,i)=>s+unit(i)*i.qty,0);
   const disc=code==='START10'?Math.round(sub*10)/100:0;
@@ -688,75 +720,113 @@ $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeAll()});
 
 /* ---------- kasa ---------- */
 const SHIP={inpost:{n:'Paczkomat InPost 24/7',price:12.99,sub:'Dostawa zwykle następnego dnia roboczego'},kurier:{n:'Kurier DPD',price:16.99,sub:'Dostawa pod drzwi w 1–2 dni robocze'},odbior:{n:'Odbiór w pracowni w Krakowie',price:0,sub:'Gotowe do odbioru po SMS-ie, zwykle w 2 h'}};
-const PAY={blik:{n:'BLIK',sub:'Wpisz 6-cyfrowy kod z aplikacji banku'},p24:{n:'Szybki przelew',sub:'Wybór banku na następnym kroku'},card:{n:'Karta płatnicza',sub:'Visa, Mastercard, Apple Pay, Google Pay'}};
-let co={step:1,data:{},ship:null,locker:null,pay:'blik',blik:''};
-function goShop(){if(!$('coView').classList.contains('on'))return;$('coView').classList.remove('on');$('shopView').style.display='';window.scrollTo(0,0)}
-function startCheckout(){if(!cart.length)return;closeAll(true);lastFocus=null;co.step=1;$('shopView').style.display='none';$('coView').classList.add('on');renderCo();window.scrollTo(0,0)}
+const PAY={blik:{n:'BLIK',sub:'Wpisz 6-cyfrowy kod z aplikacji banku'},p24:{n:'Szybki przelew',sub:'Płacisz na stronie swojego banku'},card:{n:'Karta płatnicza',sub:'Visa, Mastercard, Apple Pay, Google Pay'}};
+const newCo=()=>({step:1,data:{},ship:null,locker:null,pay:'blik',blik:'',order:null});
+/* krok kasy jest w adresie (#kasa/dane), więc działa „Wstecz” w przeglądarce, a odświeżenie nie gubi wpisanych danych */
+const STEPS=['dostawa','dane','platnosc','gotowe'];
+let co=newCo();try{co={...co,...JSON.parse(sessionStorage.getItem('lumi_co'))}}catch(e){}
+function saveCo(){try{sessionStorage.setItem('lumi_co',JSON.stringify({...co,blik:''}))}catch(e){}}
+const inCo=()=>location.hash.startsWith('#kasa/');
+const shipOk=()=>!!co.ship&&(co.ship!=='inpost'||!!co.locker);
+/* najdalszy krok, na który pozwalają zebrane dane */
+const maxStep=()=>!cart.length?(co.order?4:0):!shipOk()?1:Object.keys(badData(co.data)).length?2:3;
+function hideCo(){$('coView').classList.remove('on');$('shopView').style.display=''}
+function goShop(){if(inCo())history.pushState(null,'',location.pathname+location.search);if(!$('coView').classList.contains('on'))return;hideCo();window.scrollTo(0,0)}
+function goStep(n,replace){co.step=n;history[replace?'replaceState':'pushState'](null,'','#kasa/'+STEPS[n-1]);showCo()}
+function showCo(){$('shopView').style.display='none';$('coView').classList.add('on');renderCo();window.scrollTo(0,0)}
+function route(){
+  if(!inCo()){if($('coView').classList.contains('on'))hideCo();return}
+  closeAll(true);
+  const want=STEPS.indexOf(location.hash.slice(6))+1||1,max=maxStep(),n=max===4?(want===4?4:0):Math.min(want,max);
+  if(!n){history.replaceState(null,'',location.pathname+location.search);hideCo();return}
+  if($('coView').classList.contains('on')&&co.step===2&&$('fName'))readData();
+  if(n!==want)goStep(n,true);else{co.step=n;showCo()}
+}
+window.addEventListener('popstate',route);
+$('coPanel').addEventListener('input',()=>{if(co.step===2)readData()});
+function startCheckout(){if(!cart.length)return;closeAll(true);lastFocus=null;co.order=null;goStep(1)}
 function renderSteps(){[...$('steps').children].forEach((s,i)=>{s.className=i+1===co.step?'on':i+1<co.step?'done':'';s.toggleAttribute('aria-current',i+1===co.step)})}
+const lines=o=>o.cart.map(i=>{const p=P.find(x=>x.id===i.id);return `<div class="sum line"><span>${i.qty} × ${p.name}<br><span class="muted">${i.color}, ${i.size.replace(/ \(\+\d+ zł\)/,'')}</span></span><span style="white-space:nowrap">${zl(unit(i)*i.qty)}</span></div>`}).join('');
+const sums=(t,label)=>`<div class="sum"><span>Produkty</span><span>${zl(t.sub)}</span></div>${t.disc?`<div class="sum disc"><span>Rabat START10</span><span>−${zl(t.disc)}</span></div>`:''}
+  <div class="sum"><span>Dostawa</span><span>${t.ship===null?'do wyboru w tym kroku':zl(t.ship)}</span></div><div class="sum tot"><span>${label}</span><span>${zl(t.total)}</span></div>`;
 function renderSum(){
-  const t=totals();
-  $('coSum').innerHTML=`<h3>Twoje zamówienie</h3>`+cart.map(i=>{const p=P.find(x=>x.id===i.id);return `<div class="sum line"><span>${i.qty} × ${p.name}<br><span class="muted">${i.color}, ${i.size.replace(/ \(\+\d+ zł\)/,'')}</span></span><span style="white-space:nowrap">${zl(unit(i)*i.qty)}</span></div>`}).join('')+
-  `<hr><div class="sum"><span>Produkty</span><span>${zl(t.sub)}</span></div>${t.disc?`<div class="sum disc"><span>Rabat START10</span><span>−${zl(t.disc)}</span></div>`:''}
-  <div class="sum"><span>Dostawa</span><span>${t.ship===null?'wybierz w kroku Dostawa':t.ship===0?'0,00 zł':zl(t.ship)}</span></div><div class="sum tot"><span>Do zapłaty</span><span>${zl(t.total)}</span></div>
+  const o=co.step===4?co.order:{cart,t:totals()};
+  $('coSum').innerHTML=`<h3>Twoje zamówienie</h3>${lines(o)}<hr>${sums(o.t,co.step===4?'Zapłacono':'Do zapłaty')}
   ${co.step<4?'<button type="button" class="btn btn-line btn-block" onclick="goShop()">Wróć do sklepu</button>':''}`;
-  const pay=$('payBtn');if(pay&&!pay.classList.contains('busy'))pay.textContent='Zamawiam i płacę '+zl(t.total);
+  const pay=$('payBtn');if(pay&&!pay.classList.contains('busy'))pay.textContent='Zamawiam i płacę '+zl(o.t.total);
 }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
 function fld(id,l,type,ph,v,ac){return `<div class="fld"><label for="${id}">${l}</label><input id="${id}" type="${type}" placeholder="${ph||''}" value="${esc(v||'')}" autocomplete="${ac||'off'}" aria-describedby="${id}E"><div class="e" id="${id}E"></div></div>`}
+const needAdr=inv=>co.ship==='kurier'||inv; // paczkomat i odbiór nie potrzebują adresu, chyba że na fakturę
 function renderCo(){
-  renderSteps();renderSum();const d=co.data;let h='';
+  saveCo();renderSteps();renderSum();const d=co.data;let h='';
   if(co.step===1){
-    h=`<h3>Dane do zamówienia</h3><div class="f2">${fld('fName','Imię i nazwisko','text','Anna Kowalska',d.name,'name')}${fld('fMail','E-mail','email','anna@example.com',d.mail,'email')}</div>
-    <div class="f2">${fld('fPhone','Telefon (do SMS od kuriera)','tel','500 600 700',d.phone,'tel')}${fld('fZip','Kod pocztowy','text','00-000',d.zip,'postal-code')}</div>
-    ${fld('fStreet','Ulica i numer','text','ul. Lipowa 5/2',d.street,'street-address')}${fld('fCity','Miasto','text','Kraków',d.city,'address-level2')}
-    <label class="chk"><input type="checkbox" id="fInv" ${d.inv?'checked':''} aria-controls="invBox" aria-expanded="${!!d.inv}" onchange="$('invBox').hidden=!this.checked;this.setAttribute('aria-expanded',this.checked)"> Chcę fakturę na firmę</label>
-    <div class="f2" id="invBox" ${d.inv?'':'hidden'}>${fld('fNip','NIP','text','10 cyfr',d.nip)}${fld('fFirm','Nazwa firmy','text','Kawiarnia Lipowa sp. z o.o.',d.firm,'organization')}</div>
-    <div class="nav-btns"><span></span><button type="button" class="btn btn-main" onclick="step1()">Dalej: dostawa</button></div>`;
+    const t=totals(),gratis=t.sub-t.disc>=FREE;
+    h=`<h3>Sposób dostawy</h3>`+Object.entries(SHIP).map(([k,s])=>{const free=gratis&&k!=='odbior';
+      return `<label class="ch ${co.ship===k?'on':''}"><div class="row"><span><input type="radio" name="ship" value="${k}" ${co.ship===k?'checked':''} onchange="co.ship='${k}';redraw(this)"><b>${s.n}</b></span><b>${s.price===0||free?'0,00 zł':zl(s.price)}</b></div><div class="sub">${s.sub}${free?', gratis od 199 zł':''}</div>
+      ${k==='inpost'&&co.ship==='inpost'?`<div class="lockers"><input id="lkQ" placeholder="Wpisz miasto lub kod paczkomatu, np. Kraków" aria-label="Szukaj paczkomatu" oninput="drawLockers()" value="${esc(co.lkq||'')}"><div id="lkList"></div></div>`:''}</label>`}).join('')+
+    `<div class="e" id="shipE" aria-live="polite" style="font-size:16px"></div><div class="nav-btns"><span></span><button type="button" class="btn btn-main" onclick="stepShip()">Dalej: dane</button></div>`;
   }
   if(co.step===2){
-    h=`<h3>Sposób dostawy</h3>`+Object.entries(SHIP).map(([k,s])=>{const t=totals();const free=t.sub-t.disc>=FREE&&k!=='odbior';
-      return `<label class="ch ${co.ship===k?'on':''}"><div class="row"><span><input type="radio" name="ship" ${co.ship===k?'checked':''} onchange="co.ship='${k}';renderCo()"><b>${s.n}</b></span><b>${s.price===0||free?'0,00 zł':zl(s.price)}</b></div><div class="sub">${s.sub}${free?', gratis od 199 zł':''}</div>
-      ${k==='inpost'&&co.ship==='inpost'?`<div class="lockers"><input id="lkQ" placeholder="Wpisz miasto lub kod paczkomatu, np. Kraków" aria-label="Szukaj paczkomatu" oninput="drawLockers()" value="${co.lkq||''}"><div id="lkList"></div></div>`:''}</label>`}).join('')+
-    `<div class="e" id="shipE" aria-live="polite" style="font-size:16px"></div><div class="nav-btns"><button type="button" class="btn btn-line" onclick="co.step=1;renderCo()">Wstecz</button><button type="button" class="btn btn-main" onclick="step2()">Dalej: płatność</button></div>`;
+    h=`<h3>Dane do zamówienia</h3><div class="f2">${fld('fName','Imię i nazwisko','text','Anna Kowalska',d.name,'name')}${fld('fMail','E-mail','email','anna@example.com',d.mail,'email')}</div>
+    ${fld('fPhone',co.ship==='kurier'?'Telefon (do SMS od kuriera)':'Telefon (do SMS o odbiorze)','tel','500 600 700',d.phone,'tel')}
+    <label class="chk"><input type="checkbox" id="fInv" ${d.inv?'checked':''} aria-controls="invBox adrBox" onchange="$('invBox').hidden=!this.checked;$('adrBox').hidden=!needAdr(this.checked)"> Chcę fakturę na firmę</label>
+    <div class="f2" id="invBox" ${d.inv?'':'hidden'}>${fld('fNip','NIP','text','np. 1234563218',d.nip)}${fld('fFirm','Nazwa firmy','text','Kawiarnia Lipowa sp. z o.o.',d.firm,'organization')}</div>
+    <div id="adrBox" ${needAdr(d.inv)?'':'hidden'}>${fld('fStreet','Ulica i numer','text','ul. Lipowa 5/2',d.street,'street-address')}
+    <div class="f2">${fld('fZip','Kod pocztowy','text','00-000',d.zip,'postal-code')}${fld('fCity','Miasto','text','Kraków',d.city,'address-level2')}</div></div>
+    <div class="nav-btns"><button type="button" class="btn btn-line" onclick="readData();goStep(1)">Wstecz</button><button type="button" class="btn btn-main" onclick="stepData()">Dalej: płatność</button></div>`;
   }
   if(co.step===3){
-    h=`<h3>Płatność</h3>`+Object.entries(PAY).map(([k,s])=>`<label class="ch ${co.pay===k?'on':''}"><div class="row"><span><input type="radio" name="pay" ${co.pay===k?'checked':''} onchange="co.pay='${k}';renderCo()"><b>${s.n}</b></span></div><div class="sub">${s.sub}</div>
-      ${k==='blik'&&co.pay==='blik'?`<div class="blik"><input id="blikIn" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="Kod BLIK" aria-describedby="blikE blikH" value="${co.blik}" oninput="this.value=this.value.replace(/\\D/g,'');co.blik=this.value"><div class="e" id="blikE" aria-live="polite"></div><div class="muted" id="blikH" style="font-size:14px">W demo zadziała dowolne 6 cyfr.</div></div>`:''}</label>`).join('')+
-    `<label class="chk" style="margin-top:14px"><input type="checkbox" id="fTerms"> Akceptuję regulamin sklepu i politykę prywatności</label><div class="e" id="termsE" aria-live="polite"></div>
-    <div class="nav-btns"><button type="button" class="btn btn-line" onclick="co.step=2;renderCo()">Wstecz</button><button type="button" class="btn btn-main" id="payBtn" onclick="step3()">Zamawiam i płacę ${zl(totals().total)}</button></div>`;
+    h=`<h3>Płatność</h3>`+Object.entries(PAY).map(([k,s])=>`<label class="ch ${co.pay===k?'on':''}"><div class="row"><span><input type="radio" name="pay" value="${k}" ${co.pay===k?'checked':''} onchange="co.pay='${k}';redraw(this)"><b>${s.n}</b></span></div><div class="sub">${s.sub}${k!=='blik'&&co.pay===k?'. W demo strona operatora płatności jest pominięta.':''}</div>
+      ${k==='blik'&&co.pay==='blik'?`<div class="blik"><input id="blikIn" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="Kod BLIK" aria-describedby="blikE blikH" value="${esc(co.blik)}" oninput="this.value=this.value.replace(/\\D/g,'');co.blik=this.value"><div class="e" id="blikE" aria-live="polite"></div><div class="muted" id="blikH" style="font-size:14px">W demo zadziała dowolne 6 cyfr.</div></div>`:''}</label>`).join('')+
+    `<div class="chk" style="margin-top:14px"><input type="checkbox" id="fTerms" aria-labelledby="termsL" aria-describedby="termsE"><span id="termsL"><label for="fTerms">Akceptuję</label> <button type="button" class="rm" style="font-size:16px;color:inherit" onclick="openDoc('regulamin')">regulamin sklepu</button> i <button type="button" class="rm" style="font-size:16px;color:inherit" onclick="openDoc('polityka')">politykę prywatności</button></span></div><div class="e" id="termsE" aria-live="polite"></div>
+    <div class="nav-btns"><button type="button" class="btn btn-line" onclick="goStep(2)">Wstecz</button><button type="button" class="btn btn-main" id="payBtn" onclick="stepPay()">Zamawiam i płacę ${zl(totals().total)}</button></div>`;
   }
   if(co.step===4){
-    const nr='LU-'+(20261100+Math.floor(Math.random()*900));
-    const where=co.ship==='inpost'?`do paczkomatu <b>${co.locker[0]}</b> (${co.locker[1]})`:co.ship==='kurier'?`kurierem na adres ${d.street}, ${d.zip} ${d.city}`:'do odbioru w pracowni na Podgórzu';
-    const now=new Date(), today=now.getHours()<14&&now.getDay()%6!==0;
-    const when=co.ship==='odbior'?'Napiszemy SMS-a, gdy paczka będzie gotowa do odbioru, zwykle w ciągu 2 godzin.':today?'Paczka wyjedzie z pracowni jeszcze dziś.':'Paczka wyjedzie z pracowni w najbliższy dzień roboczy.';
+    const o=co.order;
     h=`<div class="done-box"><figure><img src="media/sklep/zapalanie.webp" alt="Dłoń zapala zapałką białe świece" width="1024" height="633"></figure><div>
-      <h3>Dziękujemy, ${d.name.split(' ')[0]}</h3><p class="when">${when}</p><p>Zamówienie <b>${nr}</b> jest opłacone. Wyślemy je ${where}. Potwierdzenie${d.inv?` i faktura dla firmy <b>${esc(d.firm)}</b> (NIP ${d.nip}) trafiły`:' trafiło'} na <b>${d.mail}</b>.</p>
-      <p class="muted" style="font-size:16px">To sklep demonstracyjny: zamówienie nie zostanie zrealizowane, a płatność nie została pobrana.</p><button type="button" class="btn btn-main" onclick="co={step:1,data:{},ship:null,locker:null,pay:'blik',blik:''};goShop()">Wróć do sklepu</button></div></div>`;
+      <h3>Dziękujemy, ${esc(d.name.split(' ')[0])}</h3><p class="when">${o.when}</p><p>Zamówienie <b>${o.nr}</b> jest opłacone. ${o.where}. Potwierdzenie wysyłamy na <b>${esc(d.mail)}</b>.</p>
+      <p class="muted" style="font-size:16px">To sklep demonstracyjny: zamówienie nie zostanie zrealizowane, a płatność nie została pobrana.</p><button type="button" class="btn btn-main" onclick="goShop()">Wróć do sklepu</button></div></div>${mail(o,d)}`;
   }
-  $('coPanel').innerHTML=h; if(co.step===2&&co.ship==='inpost')drawLockers();
-  if(co.step===4){cart=[];code=null;store.set('lumi_cart',cart);store.set('lumi_code',code);renderCount()} // podsumowanie obok zostaje
+  $('coPanel').innerHTML=h; if(co.step===1&&co.ship==='inpost')drawLockers();
   if(co.step===4&&!reduce){[...$('coPanel').querySelectorAll('.done-box img, .done-box h3, .done-box p, .done-box .btn')].forEach((el,i)=>el.animate([{opacity:0,transform:i===0?'scale(1.08)':'translateY(18px)'},{opacity:1,transform:'none'}],{duration:i===0?900:500,delay:i*90,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}
 }
+/* po wyborze dostawy lub płatności panel rysuje się od nowa, a klawiatura zostaje na wybranej opcji */
+function redraw(el){const n=el.name,v=el.value;renderCo();$('coPanel').querySelector(`[name=${n}][value=${v}]`).focus({preventScroll:true})}
+function mail(o,d){
+  return `<section class="mail" aria-labelledby="mailH"><h4 id="mailH">Taki e-mail dostałby klient</h4><div class="mail-in">
+    <div class="top">Do: ${esc(d.mail)}<br>Temat: Lumi, potwierdzenie zamówienia ${o.nr}</div>
+    <p>Dzień dobry,</p><p>dziękujemy za zamówienie. Płatność (${o.pay}) dotarła, zabieramy się za pakowanie.</p>
+    ${lines(o)}<hr style="border:0;height:2px;background:var(--surface-2);margin:14px 0">${sums(o.t,'Zapłacono')}
+    <p>${o.where}. ${o.when}</p>${d.inv?`<p>Fakturę dla firmy ${esc(d.firm)} (NIP ${esc(d.nip)}, ${esc(d.street)}, ${esc(d.zip)} ${esc(d.city)}) wyślemy osobnym e-mailem.</p>`:''}
+    <p>Na zwrot masz 30 dni.</p><p style="margin:0">Pracownia Lumi</p></div><p class="muted" style="font-size:14px;margin-top:8px">Podgląd. W demo żaden e-mail nie jest wysyłany.</p></section>`;
+}
 function drawLockers(){
-  const qEl=$('lkQ'); if(!qEl)return; co.lkq=qEl.value; const q=qEl.value.trim().toLowerCase();
-  const list=LOCKERS.filter(l=>!q||(l[0]+' '+l[1]).toLowerCase().includes(q)).slice(0,4);
-  $('lkList').innerHTML=list.length?list.map(l=>`<button type="button" class="lk ${co.locker&&co.locker[0]===l[0]?'on':''}" aria-pressed="${!!(co.locker&&co.locker[0]===l[0])}" onclick="event.preventDefault();co.locker=${JSON.stringify(l).replace(/"/g,'&quot;')};drawLockers()"><span><b>${l[0]}</b>${l[1]}</span><span class="muted">${l[2]}</span></button>`).join(''):'<div class="muted" style="font-size:16px">Brak paczkomatów dla tej frazy w demo. Spróbuj „Kraków”, „Warszawa” lub „Kielce”.</div>';
+  const qEl=$('lkQ'); if(!qEl)return; co.lkq=qEl.value; const q=norm(qEl.value.trim());saveCo();
+  const list=LOCKERS.filter(l=>!q||norm(l[0]+' '+l[1]).includes(q)).slice(0,4);
+  $('lkList').innerHTML=list.length?list.map(l=>`<button type="button" class="lk ${co.locker&&co.locker[0]===l[0]?'on':''}" aria-pressed="${!!(co.locker&&co.locker[0]===l[0])}" onclick="event.preventDefault();co.locker=${JSON.stringify(l).replace(/"/g,'&quot;')};drawLockers();$('lkList').querySelector('.on').focus()"><span><b>${l[0]}</b>${l[1]}</span><span class="muted">${l[2]}</span></button>`).join(''):'<div class="muted" style="font-size:16px">Brak paczkomatów dla tej frazy w demo. Spróbuj „Kraków”, „Warszawa” lub „Kielce”.</div>';
 }
-function step1(){
-  const v={name:$('fName').value.trim(),mail:$('fMail').value.trim(),phone:$('fPhone').value.trim(),zip:$('fZip').value.trim(),street:$('fStreet').value.trim(),city:$('fCity').value.trim(),inv:$('fInv').checked,nip:$('fNip').value.replace(/\D/g,''),firm:$('fFirm').value.trim()};
-  const rules={fName:[v.name.split(' ').length>=2,'Podaj imię i nazwisko'],fMail:[/^\S+@\S+\.\S+$/.test(v.mail),'Sprawdź adres e-mail'],fPhone:[v.phone.replace(/\D/g,'').length>=9,'Podaj 9-cyfrowy numer'],
-    fZip:[/^\d{2}-\d{3}$/.test(v.zip),'Format: 00-000'],fStreet:[v.street.length>3,'Podaj ulicę i numer'],fCity:[v.city.length>1,'Podaj miasto'],
-    ...(v.inv&&{fNip:[v.nip.length===10,'NIP ma 10 cyfr'],fFirm:[v.firm.length>1,'Podaj nazwę firmy']})};
-  let ok=true,first=null;Object.entries(rules).forEach(([id,[good,msg]])=>{$(id).classList.toggle('bad',!good);$(id).setAttribute('aria-invalid',!good);$(id+'E').textContent=good?'':msg;if(!good){ok=false;first=first||id}});
-  co.data=v;if(ok){co.step=2;renderCo();window.scrollTo(0,0)}else $(first).focus();
+/* cyfra kontrolna NIP */
+const nipOk=n=>/^\d{10}$/.test(n)&&[6,5,7,2,3,4,5,6,7].reduce((s,w,i)=>s+w*n[i],0)%11===+n[9];
+function readData(){const v=i=>$(i).value.trim();
+  co.data={name:v('fName'),mail:v('fMail'),phone:v('fPhone'),zip:v('fZip'),street:v('fStreet'),city:v('fCity'),inv:$('fInv').checked,nip:v('fNip').replace(/\D/g,''),firm:v('fFirm')};saveCo()}
+/* zwraca tylko błędne pola: {id: komunikat} */
+function badData(v){
+  const s=k=>v[k]||'',rules={fName:[s('name').split(/\s+/).length>=2,'Podaj imię i nazwisko'],fMail:[/^\S+@\S+\.\S+$/.test(s('mail')),'Sprawdź adres e-mail'],fPhone:[/^(48)?\d{9}$/.test(s('phone').replace(/\D/g,'')),'Podaj 9-cyfrowy numer'],
+    ...(v.inv&&{fNip:[nipOk(s('nip')),s('nip').length===10?'Sprawdź NIP, cyfra kontrolna się nie zgadza':'NIP ma 10 cyfr'],fFirm:[s('firm').length>1,'Podaj nazwę firmy']}),
+    ...(needAdr(v.inv)&&{fStreet:[s('street').length>3,'Podaj ulicę i numer'],fZip:[/^\d{2}-\d{3}$/.test(s('zip')),'Format: 00-000'],fCity:[s('city').length>1,'Podaj miasto']})};
+  return Object.fromEntries(Object.entries(rules).filter(([,x])=>!x[0]).map(([k,x])=>[k,x[1]]));
 }
-function step2(){
-  if(!co.ship){$('shipE').textContent='Wybierz sposób dostawy.';return}
-  if(co.ship==='inpost'&&!co.locker){$('shipE').textContent='Wybierz paczkomat z listy.';return}
-  co.step=3;renderCo();window.scrollTo(0,0)
+function stepShip(){
+  if(!shipOk()){$('shipE').textContent=co.ship?'Wybierz paczkomat z listy.':'Wybierz sposób dostawy.';return}
+  goStep(2);
 }
-function step3(){
+function stepData(){
+  readData();const bad=badData(co.data),ids=['fName','fMail','fPhone','fNip','fFirm','fStreet','fZip','fCity'];
+  ids.forEach(id=>{$(id).classList.toggle('bad',!!bad[id]);$(id).setAttribute('aria-invalid',!!bad[id]);$(id+'E').textContent=bad[id]||''});
+  const first=ids.find(id=>bad[id]);if(first)$(first).focus();else goStep(3);
+}
+function stepPay(){
   let ok=true;
   if(co.pay==='blik'&&!/^\d{6}$/.test(co.blik)){$('blikE').textContent='Kod BLIK ma 6 cyfr.';ok=false}else if($('blikE'))$('blikE').textContent='';
   if(!$('fTerms').checked){$('termsE').textContent='Zaznacz akceptację regulaminu.';ok=false}else $('termsE').textContent='';
@@ -765,9 +835,34 @@ function step3(){
   const b=$('payBtn');b.classList.add('busy');b.setAttribute('aria-busy','true');
   const say=t=>{b.innerHTML=`<span class="dot" aria-hidden="true"></span>${t}`};
   say(co.pay==='blik'?'Wysyłam kod BLIK do banku…':'Łączę z bankiem…');
-  setTimeout(()=>say(co.pay==='blik'?'Czekam na potwierdzenie w aplikacji…':'Potwierdzam płatność…'),reduce?150:700);
-  setTimeout(()=>{co.step=4;renderCo();window.scrollTo(0,0)},reduce?300:1500);
+  setTimeout(()=>{if(b.isConnected)say(co.pay==='blik'?'Czekam na potwierdzenie w aplikacji…':'Potwierdzam płatność…')},reduce?150:700);
+  setTimeout(()=>{if(b.isConnected&&cart.length)finish()},reduce?300:1500); // „Wstecz” w trakcie płatności przerywa zamówienie
 }
+function finish(){
+  const d=co.data,now=new Date(),today=now.getHours()<14&&now.getDay()%6!==0;
+  co.order={nr:'LU-'+(20261100+Math.floor(Math.random()*900)),cart,t:totals(),pay:PAY[co.pay].n,
+    where:co.ship==='inpost'?`Dostawa do paczkomatu ${co.locker[0]}, ${co.locker[1]}`:co.ship==='kurier'?`Dostawa kurierem na adres ${esc(d.street)}, ${esc(d.zip)} ${esc(d.city)}`:'Odbiór w pracowni na Podgórzu',
+    when:co.ship==='odbior'?'Napiszemy SMS-a, gdy paczka będzie gotowa do odbioru, zwykle w ciągu 2 godzin.':today?'Paczka wyjedzie z pracowni jeszcze dziś.':'Paczka wyjedzie z pracowni w najbliższy dzień roboczy.'};
+  cart=[];code=null;co.blik='';co.step=4;save();goStep(4,true);
+}
+
+/* ---------- regulamin i polityka (przykładowe) ---------- */
+const DOCS={
+  regulamin:['Regulamin sklepu',`<p>Przykładowy tekst do makiety. Lumi to marka fikcyjna, a zamówienia nie są realizowane. Regulamin prawdziwego sklepu powinien sprawdzić prawnik.</p>
+    <h4>Zamówienie</h4><p>Zamówienie składasz przez koszyk i kasę. Potwierdzenie z numerem i pełną kwotą przychodzi e-mailem.</p>
+    <h4>Ceny i rabaty</h4><p>Ceny są w złotych i zawierają VAT. Kod START10 obniża wartość produktów o 10%. Koszt dostawy widać przed zapłatą.</p>
+    <h4>Dostawa</h4><p>Paczkomat InPost ${zl(SHIP.inpost.price)}, kurier DPD ${zl(SHIP.kurier.price)}, odbiór w pracowni 0,00 zł. Od ${FREE} zł po rabacie dostawa jest gratis.</p>
+    <h4>Płatność</h4><p>BLIK, szybki przelew albo karta. Zamówienie pakujemy po otrzymaniu płatności.</p>
+    <h4>Zwroty i reklamacje</h4><p>Na zwrot masz 30 dni i nie musisz podawać przyczyny. Uszkodzony produkt zgłoś e-mailem ze zdjęciem i numerem zamówienia.</p>`],
+  polityka:['Polityka prywatności',`<p>Przykładowy tekst do makiety. Ta strona niczego nie wysyła: koszyk i dane z kasy zostają w Twojej przeglądarce, a dane z kasy znikają po zamknięciu karty.</p>
+    <p>Poniżej opis, jaki mógłby mieć prawdziwy sklep.</p>
+    <h4>Jakie dane zbieramy</h4><p>Imię i nazwisko, e-mail i telefon. Adres tylko przy dostawie kurierem albo fakturze, a do faktury także nazwę firmy i NIP.</p>
+    <h4>Po co</h4><p>Żeby zrealizować zamówienie, wystawić fakturę i odpowiedzieć na zwrot lub reklamację.</p>
+    <h4>Kto jeszcze je widzi</h4><p>Firma kurierska, operator płatności i firma, która utrzymuje sklep. Każda dostaje tylko to, czego potrzebuje.</p>
+    <h4>Twoje prawa</h4><p>Możesz poprosić o wgląd w swoje dane, ich poprawienie albo usunięcie.</p>`]
+};
+function openDoc(k){$('docH').textContent=DOCS[k][0];$('docB').innerHTML=DOCS[k][1];$('doc').showModal();$('docB').scrollTop=0}
+$('doc').addEventListener('click',e=>{if(e.target.id==='doc')$('doc').close()});
 
 /* ---------- wejścia sekcji ---------- */
 if('IntersectionObserver' in window&&!reduce){
@@ -776,7 +871,7 @@ if('IntersectionObserver' in window&&!reduce){
 }else document.querySelectorAll('.rise').forEach(el=>el.classList.add('in'));
 
 /* ---------- start ---------- */
-renderCats();renderGrid();renderCount();
+renderCats();renderGrid();renderCount();route();
 </script>
 </body>
 </html>

@@ -24,7 +24,7 @@ export const ZOBOWIAZANIA = [
 export function stanPoczatkowy() {
   n = 0;
   return {
-    wersja: 1, prog: 18000000, ewidencjaOd: '2026-12-01', rola: 'wlasciciel',
+    wersja: 2, prog: 18000000, ewidencjaOd: '2026-12-01', rola: 'wlasciciel',
     konta: [
       { id: 'erste', nazwa: 'Erste', opis: 'Rachunek główny PLN', nr: 'PL27 0000 0000 0000 0000 0000 1001', saldoOtwarcia: 21248015 },
       { id: 'pekao', nazwa: 'Pekao', opis: 'Rachunek płacowy PLN', nr: 'PL83 0000 0000 0000 0000 0000 2002', saldoOtwarcia: 8893040 },

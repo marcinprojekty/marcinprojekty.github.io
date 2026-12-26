@@ -140,6 +140,8 @@ legend{font:700 1.02rem/1.2 var(--fd);margin-bottom:10px;padding:0}
 .karta-in b{display:block;font-weight:650;line-height:1.25}
 .karta-in small{display:block;color:var(--kora);font-size:.84rem;line-height:1.3}
 .karta-in em{font-style:normal;font-size:.86rem;font-weight:600;color:var(--kora);white-space:nowrap;font-variant-numeric:tabular-nums}
+.karta input:disabled{cursor:not-allowed}
+.karta input:disabled+.karta-in{opacity:.7;border-style:dashed}
 .karta input:checked+.karta-in{border-color:var(--ziemia);box-shadow:inset 0 0 0 1.5px var(--ziemia)}
 .probka{width:34px;height:34px;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(0,0,0,.08)),repeating-linear-gradient(90deg,rgba(60,35,10,.16) 0 1px,transparent 1px 7px),var(--k);box-shadow:inset 0 0 0 1px rgba(33,26,20,.25)}
 .znak{width:24px;height:24px;border-radius:6px;border:1.5px solid var(--linia-m);display:grid;place-items:center}
@@ -385,8 +387,10 @@ legend{font:700 1.02rem/1.2 var(--fd);margin-bottom:10px;padding:0}
   .k-spec div,.k-tab th,.k-tab td{padding-block:6px}
 }
 </style>
+<style>.pf-bar{position:relative;z-index:6;flex:none;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;height:30px;padding:0 16px;background:#1f3a5f;color:#fff;font:600 13px/30px "Segoe UI",system-ui,Arial,sans-serif;letter-spacing:0;text-align:left}.pf-bar a{color:#fff;text-decoration:none;white-space:nowrap}.pf-bar a:hover{text-decoration:underline}.pf-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}.pf-bar span{opacity:.75;font-weight:500;white-space:nowrap}@media(display-mode:standalone){.pf-bar{display:none}}.pf-bar .pf-u{margin-left:auto;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.pf-bar>span{display:none}}@media print{.pf-bar{display:none!important}}</style>
 </head>
 <body>
+<div class="pf-bar"><a href="../../">← Marcin – wszystkie projekty</a><a class="pf-u" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów podobne na Useme</a></div>
 <a class="skok" href="#konfigurator">Przejdź do konfiguratora</a>
 
 <div id="strona">
@@ -525,7 +529,7 @@ legend{font:700 1.02rem/1.2 var(--fd);margin-bottom:10px;padding:0}
       <details><summary>Czy impregnowane drewno jest bezpieczne dla warzyw?</summary><p>Sosnę impregnujemy ciśnieniowo środkiem bez chromu i arsenu, dopuszczonym do kontaktu z glebą. Jeśli wolisz drewno bez impregnatu, wybierz modrzew albo dąb – chronią je własna żywica i garbniki.</p></details>
       <details><summary>Ile lat wytrzyma grządka?</summary><p>Sosna impregnowana 8–10 lat, modrzew 12–15 lat, dąb ponad 20 lat. Olej warto odświeżyć co dwa sezony – zajmuje to kwadrans.</p></details>
       <details><summary>Czy mogę połączyć kilka grządek?</summary><p>Tak. Moduły o tej samej szerokości i wysokości ustawiasz jeden za drugim albo w literę L. Komplet łączników dokładamy do zamówienia na życzenie.</p></details>
-      <details><summary>Czy grządka na kółkach uniesie mokrą ziemię?</summary><p>Komplet kółek ma nośność 400 kg. Konfigurator pokazuje wagę grządki z ziemią i ostrzega, kiedy wybrany wymiar ją przekracza.</p></details>
+      <details><summary>Czy grządka na kółkach uniesie mokrą ziemię?</summary><p>Komplet kółek ma nośność 400 kg. Konfigurator liczy wagę grządki z ziemią i nie pozwala dodać kółek do wymiaru, który tę nośność przekracza.</p></details>
       <details><summary>Jak wygląda dostawa i montaż?</summary><p>Wysyłamy płaską paczkę w ciągu 7–10 dni roboczych. Deski mają nawiercone otwory, wkręty są w komplecie, a do skręcenia wystarczy wkrętarka i około 30 minut.</p></details>
     </div>
   </div>
@@ -547,7 +551,7 @@ legend{font:700 1.02rem/1.2 var(--fd);margin-bottom:10px;padding:0}
             <div class="pole"><label for="f-imie">Imię i nazwisko</label><input id="f-imie" name="imie" autocomplete="name" required aria-describedby="e-imie"><p class="blad" id="e-imie" hidden>Wpisz imię i nazwisko.</p></div>
             <div class="pole"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email"><p class="blad" id="e-email" hidden>Wpisz poprawny adres e-mail, na który wyślemy ofertę.</p></div>
             <div class="pole"><label for="f-tel">Telefon <span>(opcjonalnie)</span></label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel"></div>
-            <div class="pole"><label for="f-kod">Kod pocztowy <span>(do wyceny dostawy)</span></label><input id="f-kod" name="kod" inputmode="numeric" autocomplete="postal-code" placeholder="00-000" maxlength="6"></div>
+            <div class="pole"><label for="f-kod">Kod pocztowy <span>(do wyceny dostawy)</span></label><input id="f-kod" name="kod" inputmode="numeric" autocomplete="postal-code" placeholder="00-000" maxlength="6" aria-describedby="e-kod"><p class="blad" id="e-kod" hidden>Wpisz kod w postaci 00-000 albo zostaw puste pole.</p></div>
             <div class="pole cale"><label for="f-uwagi">Wiadomość <span>(opcjonalnie)</span></label><textarea id="f-uwagi" name="uwagi" rows="3"></textarea></div>
             <div class="cale">
               <button class="btn glowny" type="submit">Wyślij zapytanie</button>
@@ -679,6 +683,8 @@ function wycena(c, cn) {
   const poj = Math.round((c.l - 5.6) * (c.w - 5.6) * (c.h - 4.5) / 5000) * 5;
   return {poz, suma: poz.reduce((s, p) => s + p.kw, 0), metry, rz, poj, waga, wagaZ: Math.round((waga + poj * 1.2) / 10) * 10};
 }
+const NOSNOSC = 400;                            // kg na komplet kółek
+const wagaNaKolkach = c => wycena({...c, kolka: true}, CENNIK0).wagaZ;
 console.assert(wycena({l: 120, w: 60, h: 45, drewno: 'sosna', kolor: 'natur'}, CENNIK0).suma === 324, 'wycena: 120×60×45 sosna = 324 zł');
 
 const dzienTemu = n => new Date(Date.now() - n * 864e5).toISOString();
@@ -726,6 +732,7 @@ function rysujOpcje() {
   const chipy = (g, tyt, sub) => `<fieldset><legend>${tyt}</legend><div class="chipy">${dost(g).map(v => `<label class="chip"><input type="radio" name="${g}" value="${v}"${zazn(g, v)}><span>${v} cm${sub ? `<small>${sub(v)}</small>` : ''}</span></label>`).join('')}</div></fieldset>`;
   const dod = dost('dodatek');
   $('#opcje').innerHTML = chipy('l', 'Długość') + chipy('w', 'Szerokość') + chipy('h', 'Wysokość', v => rzedy(v / 15)) +
+    '<p class="drobne">Potrzebujesz innego wymiaru? Wpisz go w wiadomości do zapytania.</p>' +
     `<fieldset><legend>Drewno</legend><div class="karty">${dost('drewno').map(k => `<label class="karta"><input type="radio" name="drewno" value="${k}"${zazn('drewno', k)}><span class="karta-in"><i class="probka" style="--k:${DREWNO[k].kol}"></i><span><b>${DREWNO[k].n}</b><small>${DREWNO[k].opis}</small></span><em data-delta="drewno:${k}"></em></span></label>`).join('')}</div></fieldset>` +
     `<fieldset><legend>Kolor</legend><div class="chipy kolory">${dost('kolor').map(k => `<label class="chip"><input type="radio" name="kolor" value="${k}"${zazn('kolor', k)}><span><i class="probka" data-probka="${k}"></i>${KOLOR[k].n}</span></label>`).join('')}</div></fieldset>` +
     (dod.length ? `<fieldset><legend>Dodatki</legend><div class="karty">${dod.map(k => `<label class="karta"><input type="checkbox" name="${k}"${c[k] ? ' checked' : ''}><span class="karta-in"><i class="znak">${PTAK}</i><span><b>${DODATEK[k].n}</b><small>${DODATEK[k].opis}</small></span><em data-delta="${k}"></em></span></label>`).join('')}</div><p class="uwaga" id="uwaga-kolka" role="status" hidden></p></fieldset>` : '');
@@ -747,7 +754,9 @@ function liczba(el, na) {           // krótkie przeliczenie kwoty zamiast skoku
 }
 
 function odswiez() {
-  const c = stan.cfg, cn = stan.cennik, w = wycena(c, cn);
+  const c = stan.cfg, cn = stan.cennik, naKolkach = wagaNaKolkach(c), zaCiezka = naKolkach > NOSNOSC, zdjete = zaCiezka && c.kolka;
+  if (zdjete) c.kolka = false;                  // kółek ponad nośność nie da się zamówić, więc nie trafią też do oferty
+  const w = wycena(c, cn);
   liczba($('#cena-suma'), w.suma);
   $('#cena-lista').innerHTML = w.poz.map(p => `<tr><th scope="row">${p.n}<small>${p.o}</small></th><td>${p.kw ? zl(p.kw) : 'w cenie'}</td></tr>`).join('') +
     `<tr class="razem"><th scope="row">Razem brutto<small>w tym 23% VAT</small></th><td>${zl(w.suma)}</td></tr>`;
@@ -755,7 +764,13 @@ function odswiez() {
   const roznica = (el, inny) => { const d = wycena(inny, cn).suma - w.suma; el.textContent = d ? (d > 0 ? '+' : '−') + zl(Math.abs(d)) : ''; };
   $$('[data-delta]').forEach(el => { const [g, k] = el.dataset.delta.split(':'); if (k) roznica(el, {...c, drewno: k}); else el.textContent = '+' + zl(wycena({...c, [g]: true}, cn).suma - wycena({...c, [g]: false}, cn).suma); });
   $$('[data-probka]').forEach(el => el.style.setProperty('--k', barwa({...c, kolor: el.dataset.probka})));
-  const u = $('#uwaga-kolka'); if (u) { u.hidden = !(c.kolka && w.wagaZ > 400); u.textContent = `Z mokrą ziemią ta grządka waży około ${w.wagaZ} kg, a komplet kółek ma nośność 400 kg. Wybierz mniejszy wymiar albo zrezygnuj z kółek.`; }
+  const k = $('#opcje [name=kolka]');
+  if (k) {
+    k.disabled = zaCiezka; k.checked = c.kolka;
+    k.parentElement.querySelector('small').textContent = zaCiezka ? `Nie do tego wymiaru: z mokrą ziemią ok. ${naKolkach} kg, a kółka unoszą ${NOSNOSC} kg.` : DODATEK.kolka.opis;
+    const u = $('#uwaga-kolka'); u.hidden = !zdjete;
+    u.textContent = `Usunęliśmy kółka z tego wariantu. Z mokrą ziemią grządka waży około ${naKolkach} kg, a komplet kółek unosi ${NOSNOSC} kg.`;
+  }
   $('#wariant-out').innerHTML = `<p class="w-tyt">Grządka ${wymiar(c)}</p><dl>
     <div><dt>Drewno</dt><dd>${DREWNO[c.drewno].n}</dd></div><div><dt>Wykończenie</dt><dd>${KOLOR[c.kolor].p}</dd></div>
     <div><dt>Dodatki</dt><dd>${[c.kolka && 'kółka', c.oslona && 'osłona przed ślimakami'].filter(Boolean).join(', ') || 'brak'}</dd></div>
@@ -795,9 +810,10 @@ $('#formularz').addEventListener('submit', e => {
   const sprawdz = (pole, ok) => { const i = f.elements[pole]; i.setAttribute('aria-invalid', !ok); $('#e-' + pole).hidden = ok; if (!ok) zle.push(i); };
   sprawdz('imie', d.imie.trim().length >= 3);
   sprawdz('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim()));
+  sprawdz('kod', !d.kod.trim() || /^\d{2}-?\d{3}$/.test(d.kod.trim()));
   if (zle.length) return zle[0].focus();
   const z = {nr: 'RZ/' + new Date().getFullYear() + '/' + String(stan.licznik++).padStart(4, '0'), data: new Date().toISOString(),
-    imie: d.imie.trim(), email: d.email.trim(), tel: d.tel.trim(), kod: d.kod.trim(), uwagi: d.uwagi.trim(),
+    imie: d.imie.trim(), email: d.email.trim(), tel: d.tel.trim(), kod: d.kod.trim().replace(/^(\d{2})(\d{3})$/, '$1-$2'), uwagi: d.uwagi.trim(),
     cfg: {...stan.cfg}, status: 'nowe', wyc: wycena(stan.cfg, stan.cennik)};
   stan.zapytania.unshift(z); stan.ostatnie = z.nr; zapisz(); f.reset();
   location.hash = '#gotowe';

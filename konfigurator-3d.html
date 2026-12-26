@@ -129,9 +129,10 @@
   @media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 </style>
 <style id="pf-bar">.pf-bar{position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;height:30px;padding:0 12px;background:#1f3a5f;color:#fff;font:600 13px/30px "Segoe UI",system-ui,Arial,sans-serif}.pf-bar a{color:#fff;text-decoration:none}.pf-bar a:hover{text-decoration:underline}.pf-bar span{opacity:.75;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style><style>.app{height:calc(100vh - 30px)}@media (max-width:820px){.app{height:auto}}</style>
+<style>.pf-bar .pf-u{margin-left:auto;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.pf-bar>span{display:none}}@media print{.pf-bar{display:none!important}}</style>
 </head>
 <body>
-<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny</span></div>
+<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny</span><a class="pf-u" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów podobne na Useme</a></div>
 <div class="app">
   <div id="view"><span class="badge">DEMO – projekt przykładowy</span><span class="hint">Przeciągnij, aby obrócić · kółko / dwa palce, aby przybliżyć · kliknij moduł, aby go wybrać</span><div class="dims" id="dims" role="group" aria-label="Rzut z przodu: szerokości modułów"></div></div>
   <aside>
@@ -182,7 +183,7 @@ const TYPES = {
 };
 const BODY_COLORS = { 'Grafit':'#3b4249', 'Biały':'#e9ecef', 'Niebieski':'#1f4f8f', 'Czerwony':'#a8322b' };
 const FRONT_COLORS = { 'Pomarańczowy':'#e2681c', 'Szary':'#9aa3ad', 'Zielony':'#2f8f5b', 'Żółty':'#e8b923' };
-const H = 2.0, D = 0.8, GAP = 0.02;
+const H = 2.0, D = 0.8, GAP = 0.02, HEIGHT = H + 0.08; // HEIGHT: korpus z cokołem
 let state = { body:'#3b4249', front:'#e2681c', modules:[
   { id:1, type:'terminal' }, { id:2, type:'lockers', rows:6, cols:2 }, { id:3, type:'drawers', count:6 }, { id:4, type:'shutter' } ] };
 let selected = 2, nextId = 5;
@@ -350,7 +351,7 @@ function renderPanel() {
   }
   const width = totalWidth();
   const comp = state.modules.reduce((s, x) => s + compartments(x), 0);
-  document.getElementById('sum').innerHTML = `<div><span>Liczba modułów</span><b>${state.modules.length}</b></div><div><span>Szerokość zestawu</span><b>${(width*100).toFixed(0)} cm</b></div><div><span>Wysokość</span><b>${((H+0.08)*100).toFixed(0)} cm</b></div><div><span>Liczba skrytek / szuflad</span><b>${comp}</b></div>`;
+  document.getElementById('sum').innerHTML = `<div><span>Liczba modułów</span><b>${state.modules.length}</b></div><div><span>Szerokość zestawu</span><b>${(width*100).toFixed(0)} cm</b></div><div><span>Wysokość × głębokość, cm</span><b>${state.modules.length ? `${cm(HEIGHT)} × ${cm(D)}` : '–'}</b></div><div><span>Skrytki, szuflady, rolety</span><b>${comp}</b></div>`;
   swatches('bodySw', BODY_COLORS, 'body'); swatches('frontSw', FRONT_COLORS, 'front');
   renderDims(width);
 }
@@ -388,7 +389,8 @@ document.getElementById('opts').addEventListener('input', e => {
 function download(name, url) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
 document.getElementById('shot').addEventListener('click', () => download('konfiguracja.png', renderer.domElement.toDataURL('image/png')));
 document.getElementById('json').addEventListener('click', () => {
-  const data = { kolorObudowy: state.body, kolorFrontow: state.front, moduly: state.modules.map(m => ({ typ: TYPES[m.type].name, ...(m.rows ? { rzedy:m.rows, kolumny:m.cols } : {}), ...(m.count ? { szuflady:m.count } : {}) })) };
+  const color = (list, hex) => ({ nazwa: Object.keys(list).find(n => list[n] === hex), hex });
+  const data = { wymiaryCm: { szerokosc: +cm(totalWidth()), wysokosc: +cm(HEIGHT), glebokosc: +cm(D) }, kolorObudowy: color(BODY_COLORS, state.body), kolorFrontow: color(FRONT_COLORS, state.front), moduly: state.modules.map((m, i) => ({ nr: i+1, typ: TYPES[m.type].name, szerokoscCm: +cm(TYPES[m.type].w), ...(m.rows ? { rzedy:m.rows, kolumny:m.cols } : {}), ...(m.count ? { szuflady:m.count } : {}) })) };
   download('konfiguracja.json', URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type:'application/json' })));
 });
 

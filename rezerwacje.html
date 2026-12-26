@@ -270,6 +270,7 @@ p{margin:0}
 .where img{width:100%;aspect-ratio:1400/547;object-fit:cover}
 .addr{font:400 var(--t-head)/1.12 var(--serif);letter-spacing:-.02em;margin:0 0 56px}
 .addr a{text-decoration:none}
+.call{margin:-32px 0 56px}
 .addr a:hover{text-decoration:underline}
 .where h3{font:400 var(--t-lead)/1.2 var(--serif);margin-bottom:12px}
 #hours{width:100%;border-collapse:collapse}
@@ -341,7 +342,9 @@ p{margin:0}
   body.has-mini{padding-bottom:64px}
 }
 @media (max-width:560px){
-  .pf-bar span{display:none}
+  .pf-bar{font-size:13px}
+  .pf-bar a{white-space:nowrap}
+  .pf-bar .tail{display:none}
   .f2{grid-template-columns:minmax(0,1fr)}
   .cal{gap:4px}
   .day b{font-size:19px}
@@ -369,10 +372,11 @@ p{margin:0}
   .js [data-r]{opacity:1;transform:none}
 }
 </style>
+<style>.pf-bar .pf-u{margin-left:auto;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.pf-bar>span{display:none}}@media print{.pf-bar{display:none!important}}</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
-<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny – salon i rezerwacje są fikcyjne, nic nie zostanie zarezerwowane</span></div>
+<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny<span class="tail"> – salon i rezerwacje są fikcyjne, nic nie zostanie zarezerwowane</span></span><a class="pf-u" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów podobne na Useme</a></div>
 <header class="bar"><div class="frame bar-in">
   <a class="word" href="#top">studio aura</a>
   <nav aria-label="Sekcje"><a href="#cennik">Cennik</a><a href="#zespol">Zespół</a><a href="#grafik">Grafik salonu</a><a href="#kontakt">Kontakt</a></nav>
@@ -462,13 +466,14 @@ p{margin:0}
   <div class="where">
     <div data-r>
       <p class="addr"><a href="https://www.openstreetmap.org/search?query=Krak%C3%B3w" rel="noopener">ul. Przykładowa 12<br>Kraków</a></p>
+      <p class="call"><a class="btn" href="tel:123456789">Zadzwoń: 123 456 789</a></p>
       <h3>Godziny otwarcia</h3>
       <table id="hours"></table>
     </div>
     <div>
       <figure data-r><img src="media/rezerwacje/krakow-luk.webp" width="1400" height="547" alt="Kamienny łuk nad witryną krakowskiej kamienicy" loading="lazy"><figcaption class="cap">Kraków, łuk kamienicy przy ul. Długiej</figcaption></figure>
       <div class="faq" data-r><h3>Najczęstsze pytania</h3>
-      <details><summary>Jak odwołać wizytę?</summary><p>Link do zmiany terminu jest w SMS-ie i mailu z potwierdzeniem. Do 24 h przed wizytą odwołanie jest bezpłatne, a zadatek wraca na konto.</p></details>
+      <details><summary>Jak przełożyć albo odwołać wizytę?</summary><p>Link do zmiany terminu jest w SMS-ie i mailu z potwierdzeniem. Do 24 h przed wizytą odwołanie jest bezpłatne, a zadatek wraca na konto. Przy zmianie terminu zadatek przechodzi na nową wizytę.</p></details>
       <details><summary>Czy mogę zapłacić na miejscu?</summary><p>Tak. Zadatek 30% płacisz przy rezerwacji (BLIK), resztę na miejscu kartą lub gotówką.</p></details>
       <details><summary>Czy jest parking?</summary><p>Tak, trzy miejsca dla klientek przed wejściem.</p></details>
       <details><summary>Czy można kupić voucher?</summary><p>Tak. Voucher na dowolną kwotę wyślemy mailem w PDF.</p></details>
@@ -483,7 +488,7 @@ p{margin:0}
   <p class="name" aria-hidden="true">studio aura</p>
   <div class="foot-row">
     <p>Fikcyjny gabinet – projekt przykładowy strony z rezerwacjami online.</p>
-    <nav aria-label="Stopka"><a href="./">Portfolio Marcina</a><a href="mailto:marcin.projekty.www@gmail.com">marcin.projekty.www@gmail.com</a></nav>
+    <nav aria-label="Stopka"><a href="./">Portfolio Marcina</a><a href="https://useme.com/pl/roles/contractor/marcin,594444/">Marcin na Useme</a></nav>
     <p class="r">W prawdziwym wdrożeniu: zadatek przez Przelewy24 lub Tpay, SMS-y przez SMSAPI.</p>
   </div>
   <p class="credits">Zdjęcia: „Woman applying serum on her face closeup”, Shixart1985, <a href="https://commons.wikimedia.org/w/index.php?curid=194185169">CC BY 2.0</a>; „Beauty Skincare”, Authentic Stock, <a href="https://stocksnap.io/photo/beauty-skincare-LRSAT4NCLS">CC0, StockSnap</a>; „Kraków – ul. Długa 8 – detal”, Aneta Lazurek, <a href="https://commons.wikimedia.org/w/index.php?curid=21759240">CC BY-SA 3.0</a> (kadr); „People Woman”, Larm Rmah, <a href="https://stocksnap.io/">CC0, StockSnap</a>; „People Woman”, Tiko Giorgadze, <a href="https://stocksnap.io/">CC0, StockSnap</a>; kamienie do masażu (<a href="https://www.rawpixel.com/image/5962683/free-public-domain-cc0-photo">rawpixel, CC0</a>) i eukaliptus (<a href="https://www.rawpixel.com/image/3301456/free-photo-image-acanthaceae-annonaceae-blossom">rawpixel, CC0</a>). Zdjęcia pokazują nastrój zabiegów, nie wnętrze ani zespół salonu.</p>
@@ -561,9 +566,9 @@ function busyBlocks(date,staffId){
 }
 function freeSlots(date,staffId,min){
   const hrs=hoursOn(date); if(!hrs)return [];
-  const busy=busyBlocks(date,staffId), now=new Date(), res=[];
+  const busy=busyBlocks(date,staffId).filter(x=>!(b.move&&x.isNew)), now=new Date(), res=[]; // przy zmianie terminu własna wizyta nie blokuje godzin
   for(let t=hrs[0]*60;t+min<=hrs[1]*60;t+=30){
-    const clash=busy.some(b=>t<b.to&&t+min>b.from);
+    const clash=busy.some(b=>t<b.to&&t+min>b.from)||(b.move&&t===mine.start&&staffId===mine.staff&&ymd(date)===mine.date);
     const past=ymd(date)===ymd(now)&&t<=now.getHours()*60+now.getMinutes()+60;
     res.push({t,free:!clash&&!past});
   }
@@ -587,7 +592,7 @@ function renderTeam(){
 }
 
 /* ---------- rezerwacja ---------- */
-const fresh0=()=>({step:1,cat:'twarz',svc:null,staff:null,date:null,start:null,week:0,data:{},blik:'',pref:null});
+const fresh0=()=>({step:1,cat:'twarz',svc:null,staff:null,date:null,start:null,week:0,data:{},blik:'',pref:null,move:false});
 let b=fresh0();
 let shown={};
 const STEPS=['Zabieg','Specjalistka','Termin','Dane i zadatek','Gotowe'];
@@ -598,7 +603,7 @@ function bookWith(pid){const first=S.find(s=>s.staff.includes(pid));b={...fresh0
 function svcObj(){return S.find(s=>s.id===b.svc)}
 function renderSteps(){
   $('steps').innerHTML=STEPS.map((n,i)=>{const k=i+1,cls=k===b.step?'on':k<b.step?'past':'';
-    const inner=k<b.step&&b.step<5?`<button type="button" onclick="go(${k})">${n}</button>`:n;
+    const inner=k<b.step&&b.step<5&&!b.move?`<button type="button" onclick="go(${k})">${n}</button>`:n;
     return `<li class="${cls}"${k===b.step?' aria-current="step"':''}>${inner}</li>`}).join('');
 }
 function setPic(){document.querySelectorAll('#sidePic img').forEach(i=>i.classList.toggle('on',i.dataset.cat===b.cat))}
@@ -611,7 +616,7 @@ function buildSum(){
     <div class="half"><dt>Czas</dt><dd id="v_min"></dd></div>
     <div><dt>Termin</dt><dd id="v_when"></dd></div>
   </dl>
-  <div class="money"><div><span>Cena</span><b class="roll" id="vPrice"></b></div><div class="tot"><span>Zadatek teraz</span><b class="roll" id="vDep"></b></div></div>
+  <div class="money"><div><span>Cena</span><b class="roll" id="vPrice"></b></div><div class="tot"><span id="vDepL"></span><b class="roll" id="vDep"></b></div></div>
   <p class="rest" id="vRest"></p></div>
   <div class="stamp" id="vStamp" hidden>Zadatek opłacony</div>`;
 }
@@ -620,13 +625,13 @@ function renderSum(){
   const done=b.step===5&&mine;
   if(done){s=S.find(x=>x.n===mine.svc)||{n:mine.svc,min:mine.min,p:0};const m=STAFF.find(x=>x.id===mine.staff);staffTxt=m?m.n:'';when=fmtDate(pd(mine.date))+', '+hm(mine.start)}
   $('vEmpty').hidden=!!s;$('vFull').hidden=!s;$('vStamp').hidden=!done;
-  $('vState').textContent=done?'zarezerwowano':s?'krok '+b.step+' z 4':'';
+  $('vState').textContent=done?'zarezerwowano':b.move?'zmiana terminu':s?'krok '+b.step+' z 4':'';
   const vals={svc:s?s.n:'',staff:staffTxt||'do wyboru',min:s?s.min+' min':'',when:when||'do wyboru'};
   for(const k in vals){const el=$('v_'+k);if(!el)continue;if(el.textContent!==vals[k]){el.textContent=vals[k];el.classList.remove('fresh');void el.offsetWidth;if(shown.init)el.classList.add('fresh')}el.classList.toggle('wait',vals[k]==='do wyboru')}
-  if(s){const dep=Math.round(s.p*0.3);roll($('vPrice'),money(s.p));roll($('vDep'),money(dep));$('vRest').textContent=done?'Resztę ('+money(s.p-dep)+') płacisz w gabinecie.':'Resztę ('+money(s.p-dep)+') płacisz w gabinecie po zabiegu.'}
+  if(s){const dep=Math.round(s.p*0.3);roll($('vPrice'),money(s.p));roll($('vDep'),money(dep));$('vDepL').textContent=done||b.move?'Zadatek opłacony':'Zadatek teraz';$('vRest').textContent=done?'Resztę ('+money(s.p-dep)+') płacisz w gabinecie.':'Resztę ('+money(s.p-dep)+') płacisz w gabinecie po zabiegu.'}
   // pasek na telefonie
   const mini=$('mini'), on=!!s&&b.step<5;mini.classList.toggle('on',on);document.body.classList.toggle('has-mini',on);
-  if(s){$('miniTxt').textContent=s.n+(when?' · '+when:'');roll($('miniPrice'),money(s.p))}
+  if(s){$('miniTxt').textContent=(when?when+' · ':'')+s.n;roll($('miniPrice'),money(s.p))}
   shown.init=true;
 }
 function fly(from){
@@ -677,9 +682,10 @@ function renderBk(anim){
       slots=`<p class="hint">${DNF[d.getDay()]}, ${d.getDate()} ${MN[d.getMonth()]} – godziny uwzględniają czas zabiegu (${s.min} min).</p>`+parts.map(([n,a,z])=>{const g=ts.filter(t=>t>=a&&t<z);return g.length?`<div class="part"><p>${n}</p><div class="slots">`+g.map(t=>`<button type="button" class="slot ${b.start===t?'on':''}" aria-pressed="${b.start===t}" onclick="pickSlot(${t},${map[t]})">${hm(t)}</button>`).join('')+`</div></div>`:''}).join('');}
     else slots=`<p class="hint">W tych dniach nie ma wolnych godzin – sprawdź kolejne dwa tygodnie.</p>`;
     const m1=new Date(first);m1.setDate(first.getDate()+13);
-    h=`<h3>Wybierz termin</h3><div class="cal-head"><button type="button" onclick="b.week=Math.max(0,b.week-1);b.date=null;b.start=null;renderBk()" ${b.week===0?'disabled':''} aria-label="Wcześniejsze dni">‹</button><b>${first.getDate()} ${MN[first.getMonth()]} – ${m1.getDate()} ${MN[m1.getMonth()]}</b><button type="button" onclick="b.week=Math.min(3,b.week+1);b.date=null;b.start=null;renderBk()" ${b.week===3?'disabled':''} aria-label="Późniejsze dni">›</button></div>
+    const old=b.move?pd(mine.date):null;
+    h=`<h3>${old?'Wybierz nowy termin':'Wybierz termin'}</h3>`+(old?`<p class="pref">Teraz: ${mine.svc}, ${STAFF.find(x=>x.id===mine.staff).n}, ${fmtDate(old)}, ${hm(mine.start)}. Zadatek przechodzi na nowy termin.</p>`:'')+`<div class="cal-head"><button type="button" onclick="b.week=Math.max(0,b.week-1);b.date=null;b.start=null;renderBk()" ${b.week===0?'disabled':''} aria-label="Wcześniejsze dni">‹</button><b>${first.getDate()} ${MN[first.getMonth()]} – ${m1.getDate()} ${MN[m1.getMonth()]}</b><button type="button" onclick="b.week=Math.min(3,b.week+1);b.date=null;b.start=null;renderBk()" ${b.week===3?'disabled':''} aria-label="Późniejsze dni">›</button></div>
       <div class="cal">${days}</div>${slots}
-      <div class="nav"><button type="button" class="link" onclick="go(${s.staff.length>1?2:1})">Wstecz</button><button type="button" class="btn btn-main" ${b.start==null?'disabled':''} onclick="go(4)">Dalej: dane i zadatek</button></div>`;
+      <div class="nav">`+(old?`<button type="button" class="link" onclick="endMove()">Zostaw obecny</button><button type="button" class="btn btn-main" ${b.start==null?'disabled':''} onclick="saveMove()">Zapisz termin</button>`:`<button type="button" class="link" onclick="go(${s.staff.length>1?2:1})">Wstecz</button><button type="button" class="btn btn-main" ${b.start==null?'disabled':''} onclick="go(4)">Dalej: dane i zadatek</button>`)+`</div>`;
   }
   if(b.step===4){
     const d=b.data, dep=Math.round(s.p*0.3);
@@ -695,11 +701,11 @@ function renderBk(anim){
   }
   if(b.step===5){
     const st=STAFF.find(x=>x.id===mine.staff), d=pd(mine.date);
-    h=`<div class="done"><h3>Do zobaczenia, ${mine.name.split(' ')[0]}.</h3>
+    h=`<div class="done"><h3>${mine.moved?'Termin zmieniony':'Do zobaczenia'}, ${mine.name.split(' ')[0]}.</h3>
       <div class="ticket"><p class="d">${DNF[d.getDay()]}, ${d.getDate()} ${MN[d.getMonth()]}</p><p class="h">${hm(mine.start)}</p><p>${mine.svc}, ${st.n}<br>ul. Przykładowa 12, Kraków</p></div>
-      <p class="note">Potwierdzenie wysłaliśmy SMS-em i na ${mine.mail}.${mine.sms?' Dzień wcześniej przypomnimy o wizycie.':''} To wersja pokazowa – rezerwacja nie trafiła do prawdziwego gabinetu.</p>
+      <p class="note">Potwierdzenie${mine.moved?' z nowym terminem':''} wysłaliśmy SMS-em i na ${mine.mail}.${mine.sms?' Dzień wcześniej przypomnimy o wizycie.':''} To wersja pokazowa – rezerwacja nie trafiła do prawdziwego gabinetu.</p>
       <div class="acts"><button type="button" class="btn btn-main" onclick="ics()">Dodaj do kalendarza</button><a class="btn" href="#grafik" onclick="showMineInAdmin();return false">Zobacz w grafiku salonu</a></div>
-      <div id="cancelBox">${CANCEL}</div></div>`;
+      <div id="cancelBox">${changeBox()}</div></div>`;
   }
   const p=$('bkPanel');p.innerHTML=`<div class="${anim&&!RM.matches?'panel-in':''}">${h}</div>`;
 }
@@ -718,17 +724,30 @@ function confirmBk(){
   function finish(){
     paying=false;
     mine={svc:s.n,min:s.min,date:b.date,start:b.start,staff:b.staff==='any'?b.assigned:b.staff,name:v.name,mail:v.mail,sms};
-    store.set('aura_booking',mine);b.step=5;renderBk(true);renderAdmDays(mine.date);renderAdmin();toast('Zarezerwowano. Zadatek opłacony.');
+    store.set('aura_booking',mine);b.step=5;renderBk(true);renderAdmDays(mine.date);renderAdmin();scrollToWizard();
   }
 }
 /* zasada ze strony: zadatek wraca przy odwołaniu co najmniej 24 h przed wizytą */
 function refundable(){const d=pd(mine.date);d.setMinutes(mine.start);return d-Date.now()>=864e5}
-const CANCEL='<div class="acts"><button type="button" class="link" onclick="askCancel()">Odwołaj wizytę</button></div>';
+const changeBox=()=>refundable()
+  ?'<div class="acts"><button type="button" class="link" onclick="startMove()">Zmień termin</button><button type="button" class="link" onclick="askCancel()">Odwołaj wizytę</button></div>'
+  :'<p class="note">Do wizyty zostało mniej niż 24 h. Termin zmienisz tylko telefonicznie: <a href="tel:123456789">123 456 789</a>.</p><div class="acts"><button type="button" class="link" onclick="askCancel()">Odwołaj wizytę</button></div>';
+function startMove(){
+  const s=S.find(x=>x.n===mine.svc);
+  b={...fresh0(),move:true,step:3,cat:s.cat,svc:s.id,staff:mine.staff,date:mine.date,week:Math.floor(Math.round((pd(mine.date)-startOfDay(new Date()))/864e5)/14)};
+  renderBk(true);scrollToWizard();const day=document.querySelector('#bkPanel .day.on');day&&day.focus({preventScroll:true});
+}
+function endMove(){b={...fresh0(),step:5};renderBk(true);scrollToWizard()}
+function saveMove(){
+  if(!refundable())return endMove(); // karta mogła leżeć otwarta, aż minął termin zmiany
+  mine={...mine,date:b.date,start:b.start,moved:true};
+  store.set('aura_booking',mine);endMove();renderAdmDays(mine.date);renderAdmin();
+}
 function askCancel(){
   const s=S.find(x=>x.n===mine.svc), dep=s?' '+money(Math.round(s.p*0.3)):'', d=pd(mine.date);
   $('cancelBox').innerHTML=`<div class="ask" role="group" aria-labelledby="askH"><p id="askH"><b>Na pewno odwołać wizytę ${relDate(d)}, ${hm(mine.start)}?</b></p>
     <p>${refundable()?`Do wizyty zostało ponad 24 h, więc zadatek${dep} wróci na konto.`:`Do wizyty zostało mniej niż 24 h, więc zadatek${dep} nie wróci na konto.`}</p>
-    <div class="acts"><button type="button" class="btn" onclick="$('cancelBox').innerHTML=CANCEL">Zostaw wizytę</button><button type="button" class="link" onclick="cancelMine()">Tak, odwołaj</button></div></div>`;
+    <div class="acts"><button type="button" class="btn" onclick="$('cancelBox').innerHTML=changeBox()">Zostaw wizytę</button><button type="button" class="link" onclick="cancelMine()">Tak, odwołaj</button></div></div>`;
   $('cancelBox').querySelector('.btn').focus();
 }
 function cancelMine(){const back=refundable();mine=null;store.set('aura_booking',null);b=fresh0();renderBk(true);renderAdmin();toast(back?'Wizyta odwołana, zadatek wraca na konto.':'Wizyta odwołana. Zadatek nie wraca, bo zostało mniej niż 24 h.')}
@@ -765,8 +784,8 @@ function showMineInAdmin(){renderAdmDays(mine.date);renderAdmin();
 $('admDay').addEventListener('change',renderAdmin);
 
 /* ---------- godziny ---------- */
-const order=[1,2,3,4,5,6,0];
-$('hours').innerHTML='<caption class="sr">Godziny otwarcia</caption>'+order.map(i=>`<tr class="${new Date().getDay()===i?'today':''}"><td>${DNF[i]}</td><td>${HOURS[i]?HOURS[i][0]+':00–'+HOURS[i][1]+':00':'zamknięte'}</td></tr>`).join('')+'<tr><td>święta i Wigilia</td><td>zamknięte</td></tr>';
+const order=[1,2,3,4,5,6,0], hol=holiday(new Date());
+$('hours').innerHTML='<caption class="sr">Godziny otwarcia</caption>'+order.map(i=>`<tr class="${!hol&&new Date().getDay()===i?'today':''}"><td>${DNF[i]}</td><td>${HOURS[i]?HOURS[i][0]+':00–'+HOURS[i][1]+':00':'zamknięte'}</td></tr>`).join('')+`<tr class="${hol?'today':''}"><td>święta i Wigilia</td><td>zamknięte</td></tr>`;
 
 /* start */
 if(mine&&(pd(mine.date)<startOfDay(new Date())||!hoursOn(pd(mine.date)))){mine=null;store.set('aura_booking',null)}

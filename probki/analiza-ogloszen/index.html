@@ -79,6 +79,19 @@ label.et{display:block;font-weight:650;margin:18px 0 6px}
 .pole[aria-invalid=true]{border-color:var(--ry)}
 .pole::placeholder{color:#8792A0}
 .pod{font-size:14px;color:var(--szary);margin-top:6px}
+.pf{background:var(--tusz);color:#fff;font-size:14px}
+.pf a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.pf a:hover{text-decoration:underline;text-underline-offset:3px}
+.zgoda .tekst{display:inline;min-height:0;padding:0;font:inherit;font-weight:600;color:var(--kob-c)}
+.okno{width:min(600px,calc(100% - 24px));max-height:min(720px,calc(100dvh - 24px));margin:auto;padding:0;border:0;border-radius:14px;background:#fff;color:var(--tusz);overscroll-behavior:contain}
+.okno::backdrop{background:rgba(16,26,38,.55)}
+.okno[open]{animation:wej .2s var(--e)}
+.okno>div{padding:0 22px 24px}
+.okno-gora{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 8px;background:#fff}
+.okno-x{display:grid;place-items:center;width:44px;height:44px;margin-right:-12px;border:0;border-radius:10px;background:none;color:var(--tusz);cursor:pointer}
+.okno-x:hover{background:#E1E7EC}
+.okno h3{margin:18px 0 4px;font-size:16px}
+.okno p{font-size:15.5px;line-height:1.5}
 .blad{color:var(--ry);font-size:14.5px;font-weight:600;margin-top:10px}
 .blad:empty{display:none}
 .karta{background:var(--karta);border:1px solid var(--linia);border-radius:14px;padding:18px}
@@ -324,7 +337,7 @@ label.et{display:block;font-weight:650;margin:18px 0 6px}
   .dol{position:static;margin:28px 0 0;padding:0;background:none;border:0}
 }
 @media print{
-  .gora,.wstecz,.btn,.plat-karta,.zamek,#toast,.stopka,.bok .tekst{display:none!important}
+  .pf,.gora,.wstecz,.btn,.plat-karta,.zamek,#toast,.stopka,.bok .tekst{display:none!important}
   body{background:#fff}
   .ekran{padding:0}
 }
@@ -336,6 +349,7 @@ label.et{display:block;font-weight:650;margin:18px 0 6px}
 </head>
 <body>
 
+<div class="pf"><div class="w"><a href="../../">← Marcin – wszystkie projekty</a></div></div>
 <header class="gora"><div class="w">
   <a class="logo" href="#start" aria-label="Baczny – strona główna">
     <svg width="40" height="14" viewBox="0 0 40 14" aria-hidden="true"><circle cx="6" cy="7" r="6" fill="#1E8A4E"/><path d="M20 1.6l6.2 10.9H13.8z" fill="#F4B41A" stroke="#F4B41A" stroke-width="1.6" stroke-linejoin="round"/><path d="M31.5 1h5L40 4.5v5L36.5 13h-5L28 9.5v-5z" fill="#C8321F"/></svg>
@@ -392,7 +406,7 @@ label.et{display:block;font-weight:650;margin:18px 0 6px}
       <div><dt>Aplikacja: Next.js (React)</dt><dd>Jedna szybka strona na telefon i komputer – od wklejenia linku do raportu bez przeładowań.</dd></div>
       <div><dt>Dwa przebiegi AI: OpenAI i Claude</dt><dd>OpenAI analizuje ogłoszenie, a Claude sprawdza wynik: potwierdza, łagodzi albo odrzuca flagi i dodaje pominięte.</dd></div>
       <div><dt>Płatność: Stripe (BLIK i karta)</dt><dd>Pełny raport odblokowuje się od razu po potwierdzeniu płatności. Dane karty nie trafiają na serwer aplikacji.</dd></div>
-      <div><dt>Dane: Supabase, usuwane po 7 dniach</dt><dd>Raporty, zdjęcia i zapis zgody (data, adres IP) znikają automatycznie po 7 dniach albo wcześniej – jednym kliknięciem.</dd></div>
+      <div><dt>Dane: Supabase, raporty usuwane po 7 dniach</dt><dd>Raporty i zdjęcia znikają automatycznie po 7 dniach albo wcześniej – jednym kliknięciem. Zapis zgody (data, adres IP) zostaje dłużej jako dowód.</dd></div>
     </dl>
   </div>
 
@@ -405,13 +419,13 @@ label.et{display:block;font-weight:650;margin:18px 0 6px}
   <h1 tabindex="-1">Dwie zgody przed analizą</h1>
   <div class="karta zrodlo"><p id="zrodlo-opis"></p><a class="tekst" href="#start">Zmień</a></div>
   <form id="f-zgody">
-    <label class="zgoda"><input type="checkbox" id="zg1"><span>Akceptuję regulamin i politykę prywatności serwisu Baczny.</span></label>
+    <label class="zgoda"><input type="checkbox" id="zg1"><span>Akceptuję <button type="button" class="tekst" data-okno="d-regulamin">regulamin</button> serwisu Baczny i znam <button type="button" class="tekst" data-okno="d-polityka">politykę prywatności</button>.</span></label>
     <label class="zgoda"><input type="checkbox" id="zg2"><span>Wiem, że raport tworzy sztuczna inteligencja (AI) i ma charakter informacyjny – nie jest ekspertyzą ani poradą prawną.</span></label>
-    <details class="szczeg"><summary>Co zapisujemy i na jak długo?</summary><p>Link lub zdjęcia ogłoszenia, wynik analizy oraz zapis zgody: datę, godzinę i adres IP. Wszystko jest usuwane automatycznie po 7 dniach; raport możesz też usunąć wcześniej w „Moich raportach”.</p></details>
+    <details class="szczeg"><summary>Co zapisujemy i na jak długo?</summary><p>Link lub zdjęcia ogłoszenia i wynik analizy usuwamy automatycznie po 7 dniach; raport możesz też usunąć wcześniej w „Moich raportach”. Zapis zgody (data, godzina, adres IP, wersja regulaminu) zostaje dłużej, bez treści ogłoszenia, na wypadek reklamacji.</p></details>
     <div class="zapis" id="zapis" hidden aria-live="polite">
       <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>Zapis zgody</h3>
       <dl><dt>Data i godzina</dt><dd id="zapis-czas"></dd><dt>Adres IP</dt><dd>83.24.•••.••• (przykładowy)</dd><dt>Regulamin</dt><dd>wersja 1.0 (przykładowa)</dd></dl>
-      <p class="pod">W wersji docelowej ten zapis trafia do bazy razem z raportem.</p>
+      <p class="pod">W wersji docelowej ten zapis trafia do bazy osobno i zostaje po usunięciu raportu.</p>
     </div>
     <div class="dol">
       <button class="btn glowny" id="b-analiza" disabled>Rozpocznij analizę</button>
@@ -454,10 +468,29 @@ label.et{display:block;font-weight:650;margin:18px 0 6px}
 <!-- RAPORTY -->
 <section class="ekran" id="raporty"><div class="w waski">
   <h1 tabindex="-1">Moje raporty</h1>
-  <p class="lead">Każdy raport – razem ze zdjęciami i zapisem zgody – jest usuwany automatycznie po 7 dniach od utworzenia.</p>
+  <p class="lead">Każdy raport – razem ze zdjęciami – jest usuwany automatycznie po 7 dniach od utworzenia. Zapis zgody zostaje dłużej jako dowód.</p>
   <div id="rap-lista" style="margin-top:22px"></div>
 </div></section>
 </main>
+
+<!-- REGULAMIN I POLITYKA -->
+<dialog class="okno" id="d-regulamin" aria-labelledby="d-reg-t"><div>
+  <div class="okno-gora"><h2 id="d-reg-t">Regulamin</h2><form method="dialog"><button class="okno-x" aria-label="Zamknij regulamin"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button></form></div>
+  <p class="maly">Wersja 1.0, treść przykładowa. Baczny to serwis pokazowy – prawdziwy regulamin sprawdza prawnik.</p>
+  <h3>Co robi serwis</h3><p>Czyta ogłoszenie z linku albo ze zdjęć i pokazuje, na co uważać przed wpłatą. Raport tworzy sztuczna inteligencja (AI). Może się mylić i nie zastępuje oględzin, rzeczoznawcy ani prawnika.</p>
+  <h3>Cena</h3><p>Werdykt, dwie flagi i checklista są za darmo. Pełny raport kosztuje 19 zł brutto. Płacisz raz, za jeden raport.</p>
+  <h3>Odstąpienie od umowy</h3><p>Konsument ma 14 dni na odstąpienie od umowy zawartej przez internet. Pełny raport to treść cyfrowa: jeśli zgodzisz się dostać go od razu, po dostarczeniu tracisz to prawo (art. 38 ust. 1 pkt 13 ustawy o prawach konsumenta). O tę zgodę pytamy osobno, przed płatnością, a jej potwierdzenie jest w raporcie PDF.</p>
+  <h3>Reklamacje</h3><p>Jeśli raport się nie otworzy albo opisuje inne ogłoszenie, zgłoś to. Odpowiadamy w ciągu 14 dni.</p>
+</div></dialog>
+<dialog class="okno" id="d-polityka" aria-labelledby="d-pol-t"><div>
+  <div class="okno-gora"><h2 id="d-pol-t">Polityka prywatności</h2><form method="dialog"><button class="okno-x" aria-label="Zamknij politykę prywatności"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button></form></div>
+  <p class="maly">Wersja 1.0, treść przykładowa. W wersji pokazowej link, zdjęcia i zgody nie opuszczają Twojej przeglądarki.</p>
+  <h3>Kto odpowiada za dane</h3><p>Właściciel serwisu Baczny (firma przykładowa). Tu byłyby jego adres i e-mail.</p>
+  <h3>Jakie dane i po co</h3><p>Link lub zdjęcia ogłoszenia i wynik analizy – żeby przygotować raport (art. 6 ust. 1 lit. b RODO). Data i godzina zgód, adres IP i wersja regulaminu – żeby móc wykazać, na co się zgodzono (art. 6 ust. 1 lit. f RODO).</p>
+  <h3>Jak długo</h3><p>Raport ze zdjęciami usuwamy po 7 dniach albo wcześniej, gdy go skasujesz. Zapis zgody zostaje dłużej, bez treści ogłoszenia: na czas, w którym można zgłosić reklamację lub roszczenie. Dokładny okres ustala właściciel serwisu z prawnikiem.</p>
+  <h3>Kto jeszcze widzi dane</h3><p>OpenAI i Anthropic (analiza), Supabase (baza danych) i Stripe (płatność). Krój pisma i narzędzie do PDF pobieramy z serwerów Google i jsDelivr, które widzą przy tym adres IP. Część dostawców może przetwarzać dane poza Europejskim Obszarem Gospodarczym.</p>
+  <h3>Twoje prawa</h3><p>Możesz zobaczyć swoje dane, poprawić je, usunąć, przenieść, ograniczyć ich użycie albo wnieść sprzeciw. Możesz też złożyć skargę do Prezesa UODO.</p>
+</div></dialog>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -605,6 +638,9 @@ function toast(t,akcja,fn){
   el.classList.add('pokaz');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('pokaz'),akcja?6000:3200);
 }
 
+$$('[data-okno]').forEach(b=>b.onclick=()=>$('#'+b.dataset.okno).showModal());
+$$('.okno').forEach(o=>o.onclick=e=>{if(e.target===o)o.close()}); // klik w tło
+
 /* typ ogłoszeń */
 function ustawTyp(t,zZapisem=true){
   P.typ=t;if(zZapisem)zapisz();
@@ -676,7 +712,7 @@ function rysujAnalize(){
   const r=S.wToku||biezacy(), s=SCEN[r.scen], n1=s.flagi.filter(f=>f[1]!=='dodana').length+1;
   const zl=s.flagi.find(f=>f[1]==='zlag'), dod=s.flagi.find(f=>f[1]==='dodana');
   const et=[['1. Analiza (OpenAI)',['Odczytanie treści ogłoszenia i zdjęć','Dane z ogłoszenia: '+TYP[s.typ].dane,'Porównanie z typowymi schematami oszustw','Wstępna lista: '+odm(n1,'flaga','flagi','flag')]],
-    ['2. Weryfikacja drugim modelem (Claude)',['Sprawdzenie każdej flagi z treścią ogłoszenia',`Odrzucona flaga<small>„${s.odrz[0]}” – ${s.odrz[1]}</small>`,zl&&`Złagodzona flaga<small>„${zl[2]}”</small>`,`Dodana flaga<small>„${dod[2]}”</small>`,'Ustalenie werdyktu'].filter(Boolean)]];
+    ['2. Weryfikacja drugim modelem (Claude)',['Sprawdzenie każdej flagi z treścią ogłoszenia',`Odrzucona flaga<small>„${s.odrz[0]}” – ${s.odrz[1]}</small>`,zl&&`Złagodzona flaga<small>${zl[2]}</small>`,`Dodana flaga<small>${dod[2]}</small>`,'Ustalenie werdyktu'].filter(Boolean)]];
   $('#etapy').innerHTML=et.map((e,i)=>`<div class="etap${i?' czeka':''}"><h2>${e[0]}<small></small></h2><ol>${e[1].map(k=>`<li><span class="kr"></span><span>${k}</span></li>`).join('')}</ol></div>`).join('');
   const kroki=$$('#etapy li'), stop=Q.has('krok')&&!S.krokByl?+Q.get('krok'):-1;S.krokByl=true; // ?krok=N zatrzymuje pokaz na N-tym kroku (do linkowania), tylko raz
   let i=0;
@@ -727,7 +763,7 @@ function rysujWynik(){
       <p><b>2. Weryfikacja (Claude):</b> ${bilans(s)}</p>
       <p class="odrz">Odrzucona: <s>${s.odrz[0]}</s> – ${s.odrz[1]}.</p>
       <p class="maly">W prototypie to przykład. W wersji docelowej oba przebiegi wykonują prawdziwe modele.</p></div></div>
-    <div class="karta"><h3>Zapis zgody</h3><dl class="dane"><dt>Raport</dt><dd>${r.id}</dd><dt>Zgody</dt><dd>${kiedy(r.zgoda,true)}</dd><dt>Adres IP</dt><dd>${IP}</dd><dt>Usunięcie</dt><dd>automatycznie ${zaIle(r)}</dd></dl></div>
+    <div class="karta"><h3>Zapis zgody</h3><dl class="dane"><dt>Raport</dt><dd>${r.id}</dd><dt>Zgody</dt><dd>${kiedy(r.zgoda,true)}</dd><dt>Adres IP</dt><dd>${IP}</dd>${P.odbl[r.id]>1?`<dt>Raport od razu</dt><dd>zgoda: ${kiedy(P.odbl[r.id],true)}</dd>`:''}<dt>Usunięcie</dt><dd>raport automatycznie ${zaIle(r)}, zapis zgody później</dd></dl></div>
     <a class="tekst" href="#checklista">Darmowa checklista: ${T.lista.toLowerCase()}</a>
   </aside></div>`;
   if(pelny)$('#b-pdf').onclick=pobierzPdf;
@@ -752,25 +788,28 @@ function rysujPlatnosc(){
       <div id="m-karta"${karta?'':' hidden'}><p class="et" style="font-weight:650;margin:20px 0 6px">Karta testowa</p>
         <div class="kartat"><span class="pl" aria-hidden="true"></span><p><b>•••• •••• •••• 4242</b><span class="maly">ważna do 12/29</span></p></div>
         <p class="pod">W wersji docelowej pola karty wyświetla Stripe, więc dane karty nie trafiają na serwer aplikacji.</p></div>
+      <label class="zgoda" style="margin-top:10px"><input type="checkbox" id="natych" aria-describedby="plat-blad"><span>Chcę dostać raport od razu, przed upływem 14 dni na odstąpienie od umowy. Wiem, że po dostarczeniu raportu stracę prawo odstąpienia.</span></label>
       <p class="blad" id="plat-blad" role="alert"></p>
       <div class="dol"><button class="btn glowny" id="b-zaplac">Zapłać 19 zł</button>
         <p class="pod">Wersja pokazowa – płatność jest symulowana, nic nie zostanie pobrane.</p></div>
     </form>`;
   $$('[name=met]',el).forEach(i=>i.onchange=()=>{$('#m-blik').hidden=i.value!=='blik';$('#m-karta').hidden=i.value!=='karta';$('#plat-blad').textContent=''});
   $('#blik').oninput=e=>{const c=e.target.value.replace(/\D/g,'').slice(0,6);e.target.value=c.length>3?c.slice(0,3)+' '+c.slice(3):c;$('#plat-blad').textContent='';e.target.removeAttribute('aria-invalid')};
+  $('#natych').onchange=()=>{$('#plat-blad').textContent=''};
   $('#f-plat').onsubmit=e=>{
     e.preventDefault();
     if($('[name=met]:checked').value==='blik'&&$('#blik').value.replace(/\D/g,'').length!==6){$('#plat-blad').textContent='Kod BLIK ma 6 cyfr.';$('#blik').setAttribute('aria-invalid','true');return $('#blik').focus()}
-    const b=$('#b-zaplac');b.disabled=true;b.textContent='Potwierdzanie płatności…';
+    if(!$('#natych').checked){$('#plat-blad').textContent='Zaznacz zgodę na dostarczenie raportu od razu.';$('#natych').focus();return $('#plat-blad').scrollIntoView({block:'center'})}
+    const zgodaNatych=Date.now(), b=$('#b-zaplac');b.disabled=true;b.textContent='Potwierdzanie płatności…';
     setTimeout(()=>{
       if(r.tymcz||r.wzor){if(r.tymcz){r.id=nowyId();delete r.tymcz;P.raporty.push(r);P.biez=r.id;S.biez=null}}
-      P.odbl[r.id]=true;zapisz();sukces();
+      P.odbl[r.id]=zgodaNatych;zapisz();sukces();
     },900);
   };
   function sukces(juz){
     const rr=biezacy();
     el.innerHTML=`<div class="sukces">${znak('ok',76)}<h1 tabindex="-1">${juz?'Raport jest odblokowany':'Zapłacono – raport odblokowany'}</h1>
-      <p class="lead">${juz?'Ten raport ma już pełną wersję.':'Płatność 19 zł była symulowana, nic nie zostało pobrane.'} Raport ${rr.id} czeka w „Moich raportach” do automatycznego usunięcia.</p>
+      <p class="lead">${juz?'Ten raport ma już pełną wersję.':'Płatność 19 zł była symulowana, nic nie zostało pobrane.'} Raport ${rr.id} czeka w „Moich raportach” do automatycznego usunięcia.${juz?'':' Potwierdzenie zgody na dostarczenie od razu jest w pliku PDF.'}</p>
       <div class="akcje"><a class="btn glowny" href="#wynik">Otwórz pełny raport</a><button class="btn drugi" type="button" id="b-pdf2">Pobierz raport PDF</button></div></div>`;
     $('#b-pdf2').onclick=pobierzPdf;$('h1',el).focus({preventScroll:true});
   }
@@ -886,7 +925,7 @@ async function zrobPdf(r){
   pisz('Odrzucona flaga: „'+s.odrz[0]+'” – '+s.odrz[1]+'.',{c:'#465367'});
   // zgoda i zastrzeżenia
   sekcja('Zapis zgody');
-  [['Data i godzina zgód',kiedy(r.zgoda,true)],['Adres IP','83.24.xxx.xxx (przykładowy)'],['Zakres','regulamin i polityka prywatności (wersja 1.0, przykładowa); świadomość, że raport tworzy AI i ma charakter informacyjny'],['Usunięcie danych','automatycznie po 7 dniach: '+kiedy(r.utw+TTL)]]
+  [['Data i godzina zgód',kiedy(r.zgoda,true)],['Adres IP','83.24.xxx.xxx (przykładowy)'],...(P.odbl[r.id]>1?[['Raport od razu','zgoda na dostarczenie przed upływem 14 dni i przyjęcie do wiadomości utraty prawa odstąpienia: '+kiedy(P.odbl[r.id],true)]]:[]),['Zakres','regulamin i polityka prywatności (wersja 1.0, przykładowa); świadomość, że raport tworzy AI i ma charakter informacyjny'],['Usunięcie danych','raport automatycznie po 7 dniach: '+kiedy(r.utw+TTL)+'; zapis zgody zostaje dłużej jako dowód']]
     .forEach(([a,b])=>{const h=wys(b,10,SZ-44);miejsce(h);font(10,false,SZARY);d.text(a,L,y,{baseline:'top'});pisz(b,{x:L+44,po:1.5})});
   sekcja('Ważne');
   pisz(NOTA_AI+' Decyzję o zakupie lub wpłacie podejmujesz samodzielnie.');

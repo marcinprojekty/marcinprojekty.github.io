@@ -172,8 +172,13 @@
   .pgroup li small { grid-column: 1; font-size: var(--step-small); color: var(--muted); max-width: 36ch; line-height: 1.4; }
   .calc { grid-column: 5 / span 8; margin-top: 88px; background: var(--surface); padding: 44px 48px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
   .calc h3 { grid-column: 1 / -1; font-size: var(--step-card); }
-  .calc label { display: grid; gap: 8px; font-weight: 600; }
-  .calc select { font: 400 var(--step-body)/1.3 var(--text); color: var(--ink); background: var(--bg); border: 0; border-radius: 0; padding: 14px 16px; min-height: 52px; cursor: pointer; }
+  .calc { scroll-margin-top: 24px; }
+  .calc[hidden] { display: none; }
+  .calc label { display: grid; gap: 8px; align-content: start; font-weight: 600; }
+  .calc small { font-size: var(--step-small); font-weight: 400; color: var(--muted); }
+  .calc select, .calc input { width: 100%; font: 400 var(--step-body)/1.3 var(--text); color: var(--ink); background: var(--bg); border: 0; border-radius: 0; padding: 14px 16px; min-height: 52px; }
+  .calc select { cursor: pointer; }
+  .calc__sent { grid-column: 1 / -1; display: grid; gap: 10px; overflow-wrap: anywhere; }
   .calc__out { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 8px 48px; align-items: end; }
   .calc__total { font: 800 var(--step-big)/0.86 var(--display); }
   .calc__facts { display: grid; gap: 6px; padding-bottom: 6px; }
@@ -323,16 +328,17 @@
   }
 </style>
 <style id="pf-bar">.pf-bar{position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;height:30px;padding:0 var(--m);background:#1f3a5f;color:#fff;font:600 13px/30px "Segoe UI",system-ui,Arial,sans-serif}.pf-bar a{color:#fff;text-decoration:none}.pf-bar a:hover{text-decoration:underline}.pf-bar span{opacity:.75;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<style>.pf-bar .pf-u{margin-left:auto;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.pf-bar>span{display:none}}@media print{.pf-bar{display:none!important}}</style>
 </head>
 <body>
-<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny</span></div>
+<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny</span><a class="pf-u" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów podobne na Useme</a></div>
 
 <header class="hero" id="top">
   <figure class="hero__picture" data-open><video id="film" muted loop playsinline preload="none" width="1168" height="784" aria-label="Biały dom z łukami na skale o zachodzie słońca, w oknach pali się światło"></video></figure>
   <div class="hero__bar">
     <a class="wordmark" href="#top">Kuća Skale</a>
     <nav class="hero__nav" aria-label="Główne"><a href="#pokoje">Pokoje</a><a href="#dzien">Dzień</a><a href="#ceny">Ceny</a><a href="#dojazd">Dojazd</a></nav>
-    <a class="button hero__cta" href="#ceny">Sprawdź termin</a>
+    <a class="button hero__cta" href="#termin">Sprawdź termin</a>
     <a class="menu-word" href="#menu">Menu</a>
   </div>
   <div class="hero__head">
@@ -342,7 +348,7 @@
   <p class="hero__horizon"><span data-load style="--d:900ms">Willa na wyspie Vis, dom z 1890 roku</span> <span data-load style="--d:1000ms">112 stopni nad własną zatoczką</span></p>
   </div>
   <button class="hero__film" id="film-stop" type="button" aria-label="Zatrzymaj film" hidden><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
-  <div class="hero__dock"><a class="button" href="#ceny">Sprawdź termin</a></div>
+  <div class="hero__dock"><a class="button" href="#termin">Sprawdź termin</a></div>
 </header>
 
 <main>
@@ -376,8 +382,8 @@
   </section>
 
   <section class="rooms" id="pokoje" aria-labelledby="pokoje-t">
-    <figure class="rooms__bg"><img src="willa-fale.jpg" alt="Fale pod domem o zachodzie słońca" width="1600" height="2400" loading="lazy"></figure>
-    <p class="rooms__caption">Morze pod tarasem o zachodzie słońca</p>
+    <figure class="rooms__bg"><img src="willa-drzwi.jpg" alt="Widok z pokoju: otwarte zielone okiennice, za nimi basen, wzgórza i morze" width="1600" height="2400" loading="lazy"></figure>
+    <p class="rooms__caption">Widok z Pokoju nad Basenem</p>
     <div class="sheet" data-reveal>
       <h2 id="pokoje-t">Pięć sypialni</h2>
       <p class="sheet__note">Dla dziesięciu osób. Każda sypialnia ma własną łazienkę i klimatyzację.</p>
@@ -430,40 +436,41 @@
   <section class="prices" id="ceny" aria-labelledby="ceny-t">
     <div class="prices__side">
       <h2 id="ceny-t" data-reveal>Ceny za<br>tydzień</h2>
-      <figure data-reveal style="--i:1"><img class="crop" src="willa-drzwi.jpg" alt="Zielone okiennice otwarte na wzgórza i morze" width="1600" height="2400" loading="lazy" style="--p:60% 38%;--z:1.25"></figure>
+      <figure data-reveal style="--i:1"><img src="willa-fale.jpg" alt="Zachód słońca nad morzem pod domem" width="1600" height="2400" loading="lazy" style="object-position:50% 0"></figure>
     </div>
     <div class="prices__list">
       <div class="pgroup" data-reveal>
         <h3>Cały dom, sobota do soboty</h3>
         <ul>
           <li><span>Maj i październik</span><span class="num">€ 2 900</span><small>Basen podgrzewany, wyspa bez tłumów</small></li>
-          <li><span>Czerwiec</span><span class="num">3 900</span><small>Najdłuższe dni w roku</small></li>
-          <li><span>Lipiec i sierpień</span><span class="num">6 400</span><small>Pełnia sezonu, rezerwacje od stycznia</small></li>
-          <li><span>Wrzesień</span><span class="num">4 200</span><small>Najcieplejsze morze</small></li>
+          <li><span>Czerwiec</span><span class="num">€ 3 900</span><small>Najdłuższe dni w roku</small></li>
+          <li><span>Lipiec i sierpień</span><span class="num">€ 6 400</span><small>Pełnia sezonu, rezerwacje od stycznia</small></li>
+          <li><span>Wrzesień</span><span class="num">€ 4 200</span><small>Najcieplejsze morze</small></li>
         </ul>
       </div>
       <div class="pgroup" data-reveal style="--i:1">
         <h3>W cenie</h3>
         <ul>
-          <li><span>Odbiór z portu w Visie</span><span class="num">0</span><small>Czekamy przy promie z samochodem</small></li>
-          <li><span>Sprzątanie w środę</span><span class="num">0</span><small>Z wymianą pościeli i ręczników</small></li>
-          <li><span>Łódka i sprzęt do snorkelingu</span><span class="num">0</span><small>Dla wszystkich gości</small></li>
+          <li><span>Odbiór z portu w Visie</span><small>Czekamy przy promie z samochodem</small></li>
+          <li><span>Sprzątanie w środę</span><small>Z wymianą pościeli i ręczników</small></li>
+          <li><span>Łódka i sprzęt do snorkelingu</span><small>Dla wszystkich gości</small></li>
         </ul>
       </div>
       <div class="pgroup" data-reveal style="--i:2">
-        <h3>Na życzenie, w euro</h3>
+        <h3>Na życzenie</h3>
         <ul>
-          <li><span>Kolacja kucharki w domu</span><span class="num">90</span><small>Za osobę, trzy dania z ryb i warzyw z wyspy</small></li>
-          <li><span>Rejs do Błękitnej Groty</span><span class="num">420</span><small>Łódź z kapitanem dla całej grupy, pół dnia</small></li>
-          <li><span>Zakupy na przyjazd</span><span class="num">120</span><small>Pełna lodówka, chleb, owoce i wino</small></li>
+          <li><span>Kolacja kucharki w domu</span><span class="num">€ 90</span><small>Za osobę, trzy dania z ryb i warzyw z wyspy</small></li>
+          <li><span>Rejs do Błękitnej Groty</span><span class="num">€ 420</span><small>Łódź z kapitanem dla całej grupy, pół dnia</small></li>
+          <li><span>Zakupy na przyjazd</span><span class="num">€ 120</span><small>Pełna lodówka, chleb, owoce i wino</small></li>
         </ul>
       </div>
     </div>
 
-    <form class="calc" id="termin" data-reveal onsubmit="return false">
+    <form class="calc" id="termin" data-reveal>
       <h3>Policz swój tydzień</h3>
       <label>Przyjazd w sobotę
         <select id="week"></select>
+        <small id="free"></small>
       </label>
       <label>Liczba gości
         <select id="guests">
@@ -478,8 +485,23 @@
           <p id="season">Czerwiec, najdłuższe dni w roku</p>
         </div>
       </div>
-      <a class="button" id="ask" href="mailto:?subject=Kuća%20Skale%20–%20zapytanie%20o%20termin">Zapytaj o ten tydzień</a>
+      <label>Imię
+        <input id="who" autocomplete="name" required pattern=".*\S.*" title="Wpisz imię">
+      </label>
+      <label>E-mail albo telefon
+        <input id="contact" autocomplete="email" required pattern="\s*(\S+@\S+\.\S+|\+?\d[\d \-]{7,}\d)\s*" title="Adres e-mail albo numer telefonu, co najmniej 9 cyfr">
+      </label>
+      <button class="button" type="submit">Zapytaj o ten tydzień</button>
     </form>
+    <div class="calc" id="sent" tabindex="-1" hidden>
+      <h3>Zapytanie przyjęte</h3>
+      <div class="calc__sent">
+        <p><b id="sent-what"></b></p>
+        <p id="sent-how"></p>
+        <p><small>To wersja pokazowa: zapytanie nigdzie nie zostało wysłane.</small></p>
+      </div>
+      <button class="button" id="again" type="button">Wybierz inny tydzień</button>
+    </div>
   </section>
 
   <section class="how" id="dojazd" aria-labelledby="dojazd-t">
@@ -634,14 +656,21 @@
   const now = new Date();
   let year = now.getUTCFullYear(); if (now.getUTCMonth() >= 9) year++;
   const d = new Date(Date.UTC(year, 4, 1)); while (d.getUTCDay() !== 6) d.setUTCDate(d.getUTCDate() + 1);
+  const BOOKED = [1, 5, 9, 10, 13, 14, 15, 19]; // przykładowe zajęte tygodnie, licząc od początku sezonu
   const weeks = [];
-  while (d.getUTCMonth() <= 9) { weeks.push(new Date(d)); d.setUTCDate(d.getUTCDate() + 7); }
-  weeks.forEach((w, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${fmtDay.format(w)} ${w.getUTCFullYear()}`; weekSel.appendChild(o); });
-  weekSel.value = weeks.findIndex((w) => w.getUTCMonth() === 5 && w.getUTCDate() > 10);
+  for (let i = 0; ; i++) {
+    const start = new Date(d); d.setUTCDate(d.getUTCDate() + 7);
+    if (d.getUTCMonth() > 9) break; // wyjazd najpóźniej w październiku
+    if (start > now) weeks.push({ start, booked: BOOKED.includes(i) });
+  }
+  weeks.forEach(({ start, booked }, i) => { const o = document.createElement('option'); o.value = i; o.disabled = booked; o.textContent = `${fmtDay.format(start)} ${start.getUTCFullYear()}${booked ? ' – zajęte' : ''}`; weekSel.appendChild(o); });
+  const free = weeks.filter((w) => !w.booked);
+  weekSel.value = weeks.indexOf(free.find((w) => w.start.getUTCMonth() === 5 && w.start.getUTCDate() > 10) || free[0]);
+  document.getElementById('free').textContent = `Wolne tygodnie: ${free.length} z ${weeks.length}`;
   const money = (v) => '€ ' + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   const totalEl = document.getElementById('total');
   function update() {
-    const w = weeks[weekSel.value], g = +guestSel.value, [price, label] = SEASON[w.getUTCMonth()];
+    const w = weeks[weekSel.value].start, g = +guestSel.value, [price, label] = SEASON[w.getUTCMonth()];
     const end = new Date(w); end.setUTCDate(end.getUTCDate() + 6);
     const a = fmt.format(sunset(w)), b = fmt.format(sunset(end));
     totalEl.textContent = money(price);
@@ -650,11 +679,20 @@
     document.getElementById('sunset').textContent = a === b ? a : `${a} do ${b}`;
     document.getElementById('season').textContent = label;
     const out = new Date(w); out.setUTCDate(out.getUTCDate() + 7);
-    const body = `Dzień dobry,\n\nchcemy zapytać o tydzień ${fmtDay.format(w)} – ${fmtDay.format(out)} ${out.getUTCFullYear()} dla ${g} osób.\n\nPozdrawiam`;
-    document.getElementById('ask').href = 'mailto:?subject=' + encodeURIComponent('Kuća Skale – tydzień od ' + fmtDay.format(w)) + '&body=' + encodeURIComponent(body);
+    document.getElementById('sent-what').textContent = `${fmtDay.format(w)} – ${fmtDay.format(out)} ${out.getUTCFullYear()}, ${g} ${g < 5 ? 'osoby' : 'osób'}, ${money(price)} za cały dom`;
   }
   weekSel.addEventListener('change', update); guestSel.addEventListener('change', update); update();
-  document.getElementById('sunset-today').textContent = fmt.format(sunset(weeks[weekSel.value]));
+  document.getElementById('sunset-today').textContent = fmt.format(sunset(weeks[weekSel.value].start));
+
+  // Zapytanie: formularz ustępuje miejsca potwierdzeniu
+  const form = document.getElementById('termin'), sent = document.getElementById('sent');
+  const swap = (show, hide, focus) => { hide.hidden = true; show.hidden = false; show.scrollIntoView({ block: 'center' }); focus.focus({ preventScroll: true }); };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('sent-how').textContent = `${document.getElementById('who').value.trim()}, odpowiemy w ciągu 24 godzin na: ${document.getElementById('contact').value.trim()}.`;
+    swap(sent, form, sent);
+  });
+  document.getElementById('again').addEventListener('click', () => swap(form, sent, weekSel));
 })();
 </script>
 </body>

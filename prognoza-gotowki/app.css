@@ -154,7 +154,12 @@ main{padding:8px 16px calc(84px + env(safe-area-inset-bottom));max-width:1180px;
 .lista .st{color:var(--mut)}
 .lista li:not(.wyk) .o b::before{content:"plan";font-size:10.5px;font-weight:600;color:var(--acc);background:var(--acc-soft);padding:1px 5px;border-radius:4px;margin-right:6px;vertical-align:1px}
 .pow{display:flex!important;align-items:center;gap:5px;color:var(--ok)!important;white-space:normal!important}
-.pow .i{width:13px;height:13px}
+.pow .i{width:13px;height:13px;flex:none}
+.lnk{color:var(--mut);text-decoration:underline;padding:5px 0;font-size:12px}
+.lista+.card-h{margin-top:16px}
+.prop{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;font-size:12px}
+.prop span{flex:1 1 220px}
+.lista .prop b{display:inline;white-space:normal}
 
 /* scenariusz */
 .scen .kroki{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
@@ -177,6 +182,7 @@ button.tr:hover{background:var(--sur2)}
 .tr>span{min-width:0}
 .tr .v{display:block;font-weight:500;white-space:nowrap}
 .tr small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .tyg small{white-space:normal}
 .tr .tyg b{font-weight:500;white-space:nowrap}
 .tr em{font-style:normal;color:var(--acc);font-weight:600}
 .tr.zamkniety{color:var(--mut)}

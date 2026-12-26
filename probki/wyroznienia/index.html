@@ -398,9 +398,12 @@ footer{padding:18px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
 @media(max-width:899px){.p-nav .marka{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="pf-bar">.pf-bar{position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;height:30px;padding:0 max(14px,env(safe-area-inset-left));background:#1f3a5f;color:#fff;font:600 13px/30px "Segoe UI",system-ui,Arial,sans-serif}.pf-bar a{color:#fff;text-decoration:none}.pf-bar a:hover{text-decoration:underline}.pf-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}.pf-bar span{opacity:.75;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(min-width:900px){.pf-bar{padding:0 24px}}</style>
+<style>.pf-bar .pf-u{margin-left:auto;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.pf-bar>span{display:none}}@media print{.pf-bar{display:none!important}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pin" viewBox="0 0 24 24"><path d="M12 14.5V22" stroke="#15231C" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="8.5" r="6.5" fill="currentColor"/><circle cx="9.8" cy="6.3" r="1.8" fill="#fff" opacity=".6"/></symbol></svg>
+<div class="pf-bar"><a href="../../">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny</span><a class="pf-u" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów podobne na Useme</a></div>
 <header class="pokaz">
   <b>Wersja pokazowa</b>
   <nav aria-label="Widoki wersji pokazowej">
@@ -410,7 +413,7 @@ footer{padding:18px 16px calc(22px + env(safe-area-inset-bottom));text-align:cen
   </nav>
 </header>
 <main id="widok"></main>
-<footer>Projekt przykładowy – wersja pokazowa, dane są przykładowe. Projekt: Marcin</footer>
+<footer>Projekt przykładowy – wersja pokazowa, dane są przykładowe. Projekt: Marcin, <a href="https://useme.com/pl/roles/contractor/marcin,594444/">profil na Useme</a></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>

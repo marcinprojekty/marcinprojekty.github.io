@@ -125,7 +125,7 @@ section.hero{padding:0}
 .specs{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13.5px;margin:0}
 .specs dt{color:var(--ink-2)}
 .specs dd{margin:0;font-weight:600;text-align:right}
-.price{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:auto;flex-wrap:wrap}
 .price strong{font-size:22px;font-weight:800;font-variation-settings:var(--mid)}
 .price s{color:var(--ink-2);font-size:14px}
 .price small{color:var(--ink-2);font-size:13px}
@@ -260,14 +260,29 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
 .dsum{display:flex;justify-content:space-between;font-size:15px}
 .dsum.big{font-size:22px;font-weight:850;font-variation-settings:var(--mid)}
 .dempty{padding:40px 10px;text-align:center;color:var(--ink-2)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;z-index:80;pointer-events:none;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;z-index:80;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.drawer.open~.toast{bottom:300px;width:max-content;z-index:70}
+.drawer.open~.toast{bottom:300px;z-index:70}
 .modal{position:fixed;inset:0;display:none;place-items:center;z-index:90;background:rgba(12,24,16,.55);padding:16px}
 .modal.open{display:grid}
 .modal .box{background:#fff;border-radius:12px;max-width:460px;width:100%;padding:26px}
 .modal h3{font-size:24px;margin-bottom:10px}
 .modal p{color:var(--ink-2);margin-bottom:16px}
+.modal .box{max-height:calc(100dvh - 32px);overflow:auto}
+.modal.wide .box{max-width:620px}
+.modal [hidden]{display:none!important}
+#mForm{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#mForm .full{grid-column:1/-1}
+#mForm .field label span{font-weight:400}
+#mForm textarea{border:1px solid var(--line-2);border-radius:var(--r);padding:10px 12px;font:inherit;width:100%;resize:vertical}
+#mForm textarea:focus{outline:2px solid var(--green);border-color:var(--green)}
+#mForm [aria-invalid=true]{border-color:var(--red)}
+#mForm small{color:var(--ink-2);font-size:13px}
+#mForm small.err{color:var(--red);font-weight:600}
+#mForm .fbtns{display:flex;gap:10px;flex-wrap:wrap}
+.fsum{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.dsum .num{white-space:nowrap}
+#mMsg{margin:0 0 18px;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);font:400 14px/1.5 Archivo,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
 
 /* responsive */
 .dealer .txt .short{display:none}
@@ -293,7 +308,9 @@ header.top.fit-4 .tools{margin-left:auto}
   .brand svg{height:30px}
   .tools{gap:8px}
   .seg button{padding:6px 8px;font-size:13px}
-  .dealer .txt{display:none}
+  .dealer{gap:6px;font-size:13px}
+  .dealer .txt .long{display:none}
+  .dealer .txt .short{display:inline}
   .cartbtn{padding:8px 10px}
   nav.main a{padding:6px 8px;font-size:14px}
   .specs dd{overflow-wrap:anywhere}
@@ -322,6 +339,8 @@ header.top.fit-4 .tools{margin-left:auto}
   .ktable .hide-s{display:none}
   .demobar .wrap{flex-direction:column;align-items:flex-start;gap:2px}
   .cartbtn .lbl2{display:none}
+  .modal .box{padding:20px 16px}
+  #mForm{grid-template-columns:minmax(0,1fr)}
   .finder{grid-template-columns:1fr}
   .lbl{font-size:26px}html[lang=de] .lbl[data-l=odkladnia]{font-size:22px}
   .cap{font-size:20px}
@@ -340,6 +359,14 @@ header.top.fit-4 .tools{margin-left:auto}
   .step .pct{font-size:32px}
   .step .now-tag{position:static;display:inline-block;margin-bottom:6px}
   .ktable td,.ktable th{padding-left:4px;padding-right:4px}
+}
+@media (max-width:380px){
+  .brand svg{height:26px}
+  .tools{gap:6px}
+  .dealer{gap:4px}
+  .seg button{padding:6px}
+  .cartbtn{padding:8px;gap:6px}
+  .specs{font-size:12px;column-gap:4px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -464,7 +491,7 @@ header.top.fit-4 .tools{margin-left:auto}
     <div class="field" style="min-width:min(320px,100%)"><label for="q" data-i="search">Szukaj po numerze katalogowym</label><input id="q" type="search" placeholder="np. 3352021, 073054, IBIS" autocomplete="off"></div>
   </div>
   <div class="chips" id="typeChips" role="group" aria-label="Rodzaj części" data-ia="chipsL"></div>
-  <div class="resbar"><span id="resInfo" aria-live="polite"></span><span class="note" data-i="vatnote">Ceny netto, przykładowe.</span></div>
+  <div class="resbar"><span id="resInfo" aria-live="polite"></span><span><span class="note" data-i="vatnote">Ceny netto, przykładowe.</span> <span class="note" id="dealerNote"></span></span></div>
   <div class="grid" id="grid"></div>
   <div class="more"><button class="btn ghost" id="moreBtn" type="button" data-i="more">Pokaż więcej</button></div>
 </div></section>
@@ -511,7 +538,7 @@ header.top.fit-4 .tools{margin-left:auto}
           <div><b class="num" id="fH"></b><span data-i="fH">mniej przestoju (godziny)</span></div>
         </div>
       </div>
-      <p class="note" data-i="assume">Założenia przykładowe: trwałość kompletu standardowego 22–70 ha zależnie od gleby, PRO 3,5 raza dłużej, wymiana 25 min na korpus, ciągnik z operatorem 180 zł/h.</p>
+      <p class="note" data-i="assume">Założenia przykładowe: części standardowe wytrzymują 8–22 ha na korpus zależnie od gleby, PRO 3,5 raza dłużej, wymiana 25 min na korpus, ciągnik z operatorem 180 zł/h. Szerszy pług wymaga wymiany rzadziej, ale za każdym razem na większej liczbie korpusów. Dlatego oszczędność zależy od hektarów i gleby, a nie od liczby korpusów.</p>
     </div>
   </div>
 </div></section>
@@ -558,7 +585,7 @@ header.top.fit-4 .tools{margin-left:auto}
   <div class="dfoot" id="dfoot"></div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="box"><h3 id="mTitle"></h3><p id="mText"></p><button class="btn primary" type="button" id="mOk">OK</button></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="box"><h3 id="mTitle"></h3><p id="mText"></p><form id="mForm" novalidate hidden></form><pre id="mMsg" tabindex="0" hidden></pre><button class="btn primary" type="button" id="mOk">OK</button></div></div>
 
 <script>
 const DATA = [[3943,"Kverneland","lemiesz","Lemiesz Kverneland 073 055 - Lewy","073055","l","380 mm","4","86 / 119 / 120 mm","lemiesz-kverneland-073055-l.webp"],[3942,"Kverneland","lemiesz","Lemiesz Kverneland 073 054 - Prawy","073054","p","380 mm","4","86 / 119 / 120 mm","lemiesz-kverneland-073054-p.webp"],[3941,"Kverneland","lemiesz","Lemiesz Kverneland 053 064 - Prawy","053064","p","403 mm","3","91 / 150 mm","lemiesz-kverneland-053064-p.webp"],[3940,"Kverneland","lemiesz","Lemiesz Kverneland 053 075 - Prawy","053075","p","292 mm","3","92 / 106 mm","lemiesz-kverneland-053075-p.webp"],[3939,"Kverneland","lemiesz","Lemiesz Kverneland 053 031 - Prawy","053031","p","303 mm","2","150 mm","lemiesz-kverneland-053031-p.webp"],[4000,"Kverneland","odkladnia","Odkładnia Kverneland 073 284 - L - Lewa","073284 - L","l","","8","","odkladnia-kverneland-073284-l-l.webp"],[3999,"Kverneland","odkladnia","Odkładnia Kverneland 073 284 - R - Prawa","073284 - R","p","","8","","odkladnia-kverneland-073284-r-p.webp"],[3998,"Kverneland","odkladnia","Odkładnia Kverneland 053 225 - Prawa","053225","p","","5","","odkladnia-kverneland-053225-p.webp"],[4032,"Kverneland","piers","Pierś Kverneland 073 298 - Lewa","073298","l","","3","","piers-kverneland-073298-l.webp"],[4031,"Kverneland","piers","Pierś Kverneland 073 297 - Prawa","073297","p","","3","","piers-kverneland-073297-p.webp"],[2699,"Kverneland","ploza","Płoza długa Kverneland 073 605 - Lewa","073605","l","","6","","ploza-kverneland-073605-l.webp"],[2027,"Kverneland","ploza","Płoza długa Kverneland 073 625 - Lewa","073625","l","","5","","ploza-kverneland-073625-l.webp"],[2026,"Kverneland","ploza","Płoza długa Kverneland 073 624 - Prawa","073624","p","","","","ploza-kverneland-073624-p.webp"],[3273,"Kverneland","przedpluzek","Odkładnia przedpłużka Kverneland 076 813 - Lewa","076813","l","","2","","przedpluzek-kverneland-076813-l.webp"],[3272,"Kverneland","przedpluzek","Odkładnia przedpłużka Kverneland 076 812 - Prawa","076812","p","","2","","przedpluzek-kverneland-076812-p.webp"],[2520,"Lemken","dluto","Dłuto Lemken WS 2 S (336 3981) - Lewe","WS2S / 3363981","l","","3","","dluto-lemken-ws2s-3363981-l.webp"],[2519,"Lemken","dluto","Dłuto Lemken WS 2 S (336 3980) - Prawe","WS2S / 3363980","p","","3","","dluto-lemken-ws2s-3363980-p.webp"],[2518,"Lemken","dluto","Dłuto Lemken WG 2 S (336 3987) - Lewe","WG2S / 3363987","l","","3","","dluto-lemken-wg2s-3363987-l.webp"],[2517,"Lemken","dluto","Dłuto Lemken WG 2 S (336 3986) - Prawe","WG2S / 3363986","p","","3","","dluto-lemken-wg2s-3363986-p.webp"],[2516,"Lemken","dluto","Dłuto Lemken S 2 W (336 5541) - Lewe","S2W / 3365541","l","","2","55 mm","dluto-lemken-s2w-3365541-l.webp"],[2515,"Lemken","dluto","Dłuto Lemken S 2 W (336 5540) - Prawe","S2W / 3365540","p","","2","55 mm","dluto-lemken-s2w-3365540-p.webp"],[2711,"Lemken","korpus","Korpus Lemken KU 2 E - R - Prawy","KU2E-R","p","","","","korpus-lemken-ku2e-r-p.webp"],[3294,"Lemken","lemiesz","Lemiesz Lemken RB1 (333 4090)","RB1 / 3334090","b","654 mm","4","105 / 300 / 105 mm","lemiesz-lemken-rb1-3334090-b.webp"],[2504,"Lemken","lemiesz","Lemiesz Lemken SB 56 (335 2035) - Lewy","SB56 / 3352035","l","405 mm","3","135 mm","lemiesz-lemken-sb56-3352035-l.webp"],[54,"Lemken","lemiesz","Lemiesz Lemken SB 43 (335 2021) - Lewy","SB43 / 3352021","l","270 mm","2","135 mm","lemiesz-lemken-sb43-3352021-l.webp"],[4012,"Lemken","odkladnia","Odkładnia Lemken LW 2 - L - Lewa","LW2 - L","l","","6","","odkladnia-lemken-lw2-l-l.webp"],[4011,"Lemken","odkladnia","Odkładnia Lemken LW 2 - R - Prawa","LW2 - R","p","","6","","odkladnia-lemken-lw2-r-p.webp"],[4010,"Lemken","odkladnia","Odkładnia Lemken LU 3 - L - Lewa","LU3 - L","l","","6","","odkladnia-lemken-lu3-l-l.webp"],[4034,"Lemken","piers","Pierś Lemken WS 1 K (345 0503) - Lewa","WS1K / 3450503","l","","2","","piers-lemken-ws1k-3450503-l.webp"],[4033,"Lemken","piers","Pierś Lemken WS 1 K (345 0502) - Prawa","WS1K / 3450502","p","","2","","piers-lemken-ws1k-3450502-p.webp"],[4062,"Lemken","ploza","Płoza Lemken A 1 V (340 1561)","A1V / 3401561","b","","2","","ploza-lemken-a1v-3401561-b.webp"],[3785,"Lemken","ploza","Płoza Lemken WS 2 M (340 1871) - Lewa","WS2M / 3401871","l","","8","","ploza-lemken-ws2m-3401871-l.webp"],[3784,"Lemken","ploza","Płoza Lemken WS 2 M (340 1870) - Prawa","WS2M / 3401870","p","","8","","ploza-lemken-ws2m-3401870-p.webp"],[4073,"Lemken","przedpluzek","Lemiesz przedpłużka Lemken S 245 (336 3723) - Lewy","S245 / 3363723","l","242 mm","2","86 mm","przedpluzek-lemken-s245-3363723-l.webp"],[4072,"Lemken","przedpluzek","Lemiesz przedpłużka Lemken S 245 (336 3722) - Prawy","S245 / 3363722","p","242 mm","2","86 mm","przedpluzek-lemken-s245-3363722-p.webp"],[3155,"Overum","dluto","Dłuto Overum 92 200 - Lewe","92200","l","","2","","dluto-overum-92200-l.webp"],[3154,"Overum","dluto","Dłuto Overum 92 199 - Prawe","92199","p","","2","","dluto-overum-92199-p.webp"],[3151,"Overum","dluto","Dłuto Overum 80 543 - Lewe","80543","l","","3","","dluto-overum-80543-l.webp"],[3150,"Overum","dluto","Dłuto Overum 80 514 - Prawe","80514","p","","3","","dluto-overum-80514-p.webp"],[3271,"Overum","korpus","Korpus Overum XL - L - Lewy","XL - L","l","","","","korpus-overum-xl-l-l.webp"],[3137,"Overum","lemiesz","Lemiesz Overum 92 219 - Prawy","92219","p","270 mm","2","124 mm","lemiesz-overum-92219-p.webp"],[3136,"Overum","lemiesz","Lemiesz Overum 92 217 - Lewy","92217","l","270 mm","2","124 mm","lemiesz-overum-92217-l.webp"],[3135,"Overum","lemiesz","Lemiesz Overum 96 091 - Lewy","96091","l","284 mm","2","127 mm","lemiesz-overum-96091-l.webp"],[3134,"Overum","lemiesz","Lemiesz Overum 96 090 - Prawy","96090","p","284 mm","2","127 mm","lemiesz-overum-96090-p.webp"],[3133,"Overum","lemiesz","Lemiesz Overum 94 603 - Lewy","94603","l","255 mm","2","127 mm","lemiesz-overum-94603-l.webp"],[3176,"Overum","odkladnia","Odkładnia Overum SMK 71290 - XXL - Prawa","SMK71290 - XXL","p","","5","","odkladnia-overum-smk71290-xxl-p.webp"],[3175,"Overum","odkladnia","Odkładnia Overum SMK 71290 - XL - Prawa","SMK71290 - XL","p","","5","","odkladnia-overum-smk71290-xl-p.webp"],[3174,"Overum","odkladnia","Odkładnia Overum OOV 1 - Prawa","OOV 1","p","","5","","odkladnia-overum-oov-1-p.webp"],[3267,"Overum","ploza","Krój płozy Overum 94 623 - Lewy","94623","l","","","","ploza-overum-94623-l.webp"],[3266,"Overum","ploza","Krój płozy Overum 94 622 - Prawy","94622","p","","","","ploza-overum-94622-p.webp"],[3265,"Overum","ploza","Krój płozy Overum 29 439 - Lewy","29439","l","","","","ploza-overum-94623-l.webp"],[3255,"Overum","przedpluzek","Odkładnia przedpłużka Overum 81519 - Prawa","81519","p","","2","","przedpluzek-overum-81519-p.webp"],[3460,"Rabe Werk","dluto","Dłuto Rabe Werk MP 350 (27510902) - L - Lewe","MP350 / 27510902 - L","l","","3","","dluto-rabe-werk-mp350-27510902-l-l.webp"],[3459,"Rabe Werk","dluto","Dłuto Rabe Werk MP 350 (27510901) - R - Prawe","MP350 / 27510901 - R","p","","3","","dluto-rabe-werk-mp350-27510901-r-p.webp"],[3458,"Rabe Werk","dluto","Dłuto Rabe Werk MP 293 (27011202) - L - Lewe","MP293 / 27011202 - L","l","","3","","dluto-rabe-werk-mp350-27510902-l-l.webp"],[3457,"Rabe Werk","dluto","Dłuto Rabe Werk MP 293 (27011201) - R - Prawe","MP293 / 27011201 - R","p","","3","","dluto-rabe-werk-mp293-27011201-r-p.webp"],[3454,"Rabe Werk","lemiesz","Lemiesz Rabe Werk 276 10124 - L - Lewy","27610124 - L","l","344 mm","3","125 / 110 mm","lemiesz-rabe-werk-27610124-l-l.webp"],[3453,"Rabe Werk","lemiesz","Lemiesz Rabe Werk 276 10123 - R - Prawy","27610123 - R","p","344 mm","3","125 / 110 mm","lemiesz-rabe-werk-27610123-r-p.webp"],[3452,"Rabe Werk","lemiesz","Lemiesz Rabe Werk 272 304 01 - Prawy","27230401 - R","p","340 mm","2","145 mm","lemiesz-rabe-werk-27230401-r-p.webp"],[3451,"Rabe Werk","lemiesz","Lemiesz Rabe Werk SSP GMHH - L - Lewy","SSPGMHH - L","l","324 mm","2","148 mm","lemiesz-rabe-werk-sspgmhh-l-l.webp"],[3450,"Rabe Werk","lemiesz","Lemiesz Rabe Werk SSP GMHH - R - Prawy","SSPGMHH - R","p","324 mm","2","148 mm","lemiesz-rabe-werk-sspgmhh-r-p.webp"],[4016,"Rabe Werk","odkladnia","Odkładnia Rabe Werk HRP 300 X - L - Lewa","HRP300X - L","l","","6","","odkladnia-rabe-werk-hrp300x-l-l.webp"],[4015,"Rabe Werk","odkladnia","Odkładnia Rabe Werk HRP 300 X - R - Prawa","HRP300X - R","p","","6","","odkladnia-rabe-werk-hrp300x-r-p.webp"],[3549,"Rabe Werk","odkladnia","Odkładnia Rabe Werk RP NH - L - Lewa","RPNH - L","l","","4","","odkladnia-rabe-werk-rpnh-l-l.webp"],[4038,"Rabe Werk","piers","Pierś Rabe Werk VRP 366 P - L - Lewa","VRP366P - L","l","","3","","piers-rabe-werk-vrp366p-l-l.webp"],[4037,"Rabe Werk","piers","Pierś Rabe Werk VRP 366 P - R - Prawa","VRP366P - R","p","","3","","piers-rabe-werk-vrp366p-r-p.webp"],[3735,"Rabe Werk","ploza","Część przednia płozy Rabe Werk UVP 290 - L - Lewa","UVP290 - L","l","","1","","ploza-rabe-werk-uvp290-l-l.webp"],[3734,"Rabe Werk","ploza","Część przednia płozy Rabe Werk UVP 290 - R - Prawa","UVP290 - R","p","","1","","ploza-rabe-werk-uvp290-r-p.webp"],[3733,"Rabe Werk","ploza","Część przednia płozy Rabe Werk WP 350 - L - Lewa","WP350 - L","l","","","","ploza-rabe-werk-wp350-l-l.webp"],[3783,"Rabe Werk","przedpluzek","Odkładnia przedpłużka Rabe Werk RDG 17 (27420702) - Lewa","RDG17 / 27420702 - L","l","","2","","przedpluzek-rabe-werk-rdg17-27420702-l-l.webp"],[3782,"Rabe Werk","przedpluzek","Odkładnia przedpłużka Rabe Werk RDG 17 (27420701) - Prawa","RDG17 / 27420701 - R","p","","2","","przedpluzek-rabe-werk-rdg17-27420701-r-p.webp"],[4433,"Unia Grudziądz","dluto","Dłuto Unia Grudziądz 3-otworowe - Lewe","3-otworowe - L","l","","3","","dluto-unia-grudziadz-3-otworowe-l-l.webp"],[4432,"Unia Grudziądz","dluto","Dłuto Unia Grudziądz 3-otworowe - Prawe","3-otworowe - R","p","","3","","dluto-unia-grudziadz-3-otworowe-r-p.webp"],[57,"Unia Grudziądz","dluto","Dłuto Unia Grudziądz 2-otworowe - Prawe","2-otworowe - R","p","","2","","dluto-unia-grudziadz-2-otworowe-r-p.webp"],[56,"Unia Grudziądz","dluto","Dłuto Unia Grudziądz 2-otworowe - Lewe","2-otworowe - L","l","","2","","dluto-unia-grudziadz-2-otworowe-l-l.webp"],[4531,"Unia Grudziądz","korpus","Korpus Unia Grudziądz ZX - L - Lewy","ZX - L","l","","","","korpus-unia-grudziadz-zx-l-l.webp"],[4524,"Unia Grudziądz","kroj","Krój nożowy Unia Grudziądz 1153/00-008/0 - L - Lewy","1153/00-008/0","l","","2","","kroj-unia-grudziadz-1153-00-008-0-l.webp"],[4523,"Unia Grudziądz","kroj","Krój nożowy Unia Grudziądz 1153/00-007/0 - R - Prawy","1153/00-007/0","p","","2","","kroj-unia-grudziadz-1153-00-007-0-p.webp"],[4445,"Unia Grudziądz","lemiesz","Lemiesz Unia Grudziądz Atlas - L - Lewy","Atlas - L","l","423 mm","3","116 / 116 mm","lemiesz-unia-grudziadz-atlas-l-l.webp"],[4444,"Unia Grudziądz","lemiesz","Lemiesz Unia Grudziądz Atlas - R - Prawy","Atlas - R","p","423 mm","3","116 / 116 mm","lemiesz-unia-grudziadz-atlas-r-p.webp"],[4443,"Unia Grudziądz","lemiesz","Lemiesz Unia Grudziądz IBIS ZX - L - Lewy","IBIS ZX - L","l","468 mm","4","65 / 140 / 120 mm","lemiesz-unia-grudziadz-ibis-zx-l-l.webp"],[4442,"Unia Grudziądz","lemiesz","Lemiesz Unia Grudziądz IBIS ZX - R - Prawy","IBIS ZX - R","p","468 mm","4","65 / 140 / 120 mm","lemiesz-unia-grudziadz-ibis-zx-r-p.webp"],[4441,"Unia Grudziądz","lemiesz","Lemiesz Unia Grudziądz IBIS XXL - L - Lewy","IBIS XXL - L","l","452 mm","4","60 / 142 / 120 mm","lemiesz-unia-grudziadz-ibis-xxl-l-l.webp"],[4460,"Unia Grudziądz","odkladnia","Odkładnia Unia Grudziądz LX 1153/22-001/0 - L - Lewa","LX 1153/22-001/0 - L","l","","7","","odkladnia-unia-grudziadz-lx-1153-22-001-0-l-l.webp"],[4459,"Unia Grudziądz","odkladnia","Odkładnia Unia Grudziądz LX 1153/21-001/0 - R - Prawa","LX 1153/21-001/0 - R","p","","7","","odkladnia-unia-grudziadz-lx-1153-21-001-0-r-p.webp"],[4458,"Unia Grudziądz","odkladnia","Odkładnia Unia Grudziądz 1023 02004 - R - Prawa","102302004 - R","p","","5","","odkladnia-unia-grudziadz-102302004-r-p.webp"],[4475,"Unia Grudziądz","piers","Pierś Unia Grudziądz ZX 1153/52-002/0 - L - Lewa","ZX 1153/52-002/0 - L","l","","3","","piers-unia-grudziadz-zx-1153-52-002-0-l-l.webp"],[4474,"Unia Grudziądz","piers","Pierś Unia Grudziądz ZX 1153/51-002/0 - R - Prawa","ZX 1153/51-002/0 - R","p","","3","","piers-unia-grudziadz-zx-1153-51-002-0-r-p.webp"],[4497,"Unia Grudziądz","ploza","Płoza długa Unia Grudziądz AS 309 - R - Prawa","AS 309 - R","p","","4","","ploza-unia-grudziadz-as-309-r-p.webp"],[4496,"Unia Grudziądz","ploza","Płoza krótka Unia Grudziądz AS 305 - R - Prawa","AS 305 - R","p","","2","","ploza-unia-grudziadz-as-305-r-p.webp"],[4495,"Unia Grudziądz","ploza","Płoza krótka Unia Grudziądz PŁK 024 - L - Lewa","PŁK 024 - L","l","","2","","ploza-unia-grudziadz-plk-024-l-l.webp"],[4511,"Unia Grudziądz","przedpluzek","Odkładnia przedpłużka Unia Grudziądz MX - R - Prawa","MX - R","p","","2","","przedpluzek-unia-grudziadz-mx-r-p.webp"],[4510,"Unia Grudziądz","przedpluzek","Odkładnia przedpłużka Unia Grudziądz MX - L - Lewa","MX - L","l","","2","","przedpluzek-unia-grudziadz-mx-l-l.webp"],[4661,"Vogel & Noot","lemiesz","Lemiesz Vogel & Noot UNM 43 / UN 430 - L - Lewy","UNM43 PK501401 - L","l","420 mm","3","105 / 105 mm","lemiesz-vogel-noot-unm43-pk501401-l-l.webp"],[4660,"Vogel & Noot","lemiesz","Lemiesz Vogel & Noot UNM 43 / UN 430 - R - Prawy","UNM43 PK501301 - R","p","420 mm","3","105 / 105 mm","lemiesz-vogel-noot-unm43-pk501301-r-p.webp"],[4659,"Vogel & Noot","lemiesz","Lemiesz Vogel & Noot UNM 40 / UN 400 - L - Lewy","UNM40 PK401401 - L","l","398 mm","3","105 / 105 mm","lemiesz-vogel-noot-unm40-pk401401-l-l.webp"],[4658,"Vogel & Noot","lemiesz","Lemiesz Vogel & Noot UNM 40 / UN 400 - R - Prawy","UNM40 PK401301 - R","p","398 mm","3","105 / 105 mm","lemiesz-vogel-noot-unm40-pk401301-r-p.webp"],[4691,"Vogel & Noot","odkladnia","Odkładnia Vogel & Noot WXL 430 (PR600002) - L - Lewa","WXL430 PR600002 - L","l","","12","","odkladnia-vogel-noot-wxl430-pr600002-l-l.webp"],[4690,"Vogel & Noot","odkladnia","Odkładnia Vogel & Noot WXL 430 (PR600001) - R - Prawa","WXL430 PR600001 - R","p","","12","","odkladnia-vogel-noot-wxl430-pr600001-r-p.webp"],[4689,"Vogel & Noot","odkladnia","Odkładnia Vogel & Noot NH 6 (PK1.002.01) - L - Lewa","NH6 PK100201 - L","l","","11","","odkladnia-vogel-noot-nh6-pk100201-l-l.webp"],[4718,"Vogel & Noot","piers","Pierś Vogel & Noot UN 430 PK 500203 - Lewa","UN430 PK500203 - L","l","","2","","piers-vogel-noot-un430-pk500203-l-l.webp"],[4717,"Vogel & Noot","piers","Pierś Vogel & Noot UN 430 PK 500103 - Prawa","UN430 PK500103 - R","p","","2","","piers-vogel-noot-un430-pk500103-r-p.webp"],[4755,"Vogel & Noot","ploza","Krój płozy Vogel & Noot PK 201901 - Lewy","PK 201901 - L","l","","2","","ploza-vogel-noot-pk-201901-l-l.webp"],[4754,"Vogel & Noot","ploza","Krój płozy Vogel & Noot PK 202001 - Prawy","PK 202001 - R","p","","2","","ploza-vogel-noot-pk-202001-r-p.webp"],[4735,"Vogel & Noot","ploza","Część przednia płozy Vogel & Noot PK 814 003 - L - Lewa","PK 814003 - L","l","","2","110 mm","ploza-vogel-noot-pk-814003-l-l.webp"],[4745,"Vogel & Noot","przedpluzek","Lemiesz przedpłużka Vogel & Noot S240 - L - Lewy","S240 - PA305501A - L","l","186 mm","2","85 mm","przedpluzek-vogel-noot-s240-pa305501a-l-l.webp"],[4744,"Vogel & Noot","przedpluzek","Lemiesz przedpłużka Vogel & Noot S240 - R - Prawy","S240 - PA305401A - R","p","186 mm","2","85 mm","przedpluzek-vogel-noot-s240-pa305401a-r-p.webp"]];
@@ -569,7 +596,13 @@ const DATA = [[3943,"Kverneland","lemiesz","Lemiesz Kverneland 073 055 - Lewy","
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 let lang = 'pl', dealer = false;
 const EUR = 4.3, DEALER = 0.22;
-const vat = () => lang === 'de' ? 0.19 : 0.23; // klient w Niemczech: niemiecki VAT
+const cust = {}; // dane z formularza, tylko w pamięci strony: zamknięcie okna ich nie kasuje, odświeżenie tak
+const nipOk = v => { const d = v.replace(/[\s-]/g, '').replace(/^PL/i, ''); return /^\d{10}$/.test(d) && [6, 5, 7, 2, 3, 4, 5, 6, 7].reduce((a, w, i) => a + w * d[i], 0) % 11 === +d[9]; };
+const ustOk = v => /^DE\d{9}$/i.test(v.replace(/[\s.-]/g, ''));
+console.assert(nipOk('526-10-40-828') && !nipOk('526-10-40-829') && ustOk('DE 123 456 789') && !ustOk('DE12345678'), 'walidacja NIP / USt-IdNr.');
+// klient w Niemczech: niemiecki VAT, a z numerem USt-IdNr. 0% (dostawa wewnątrzwspólnotowa) – numer i tak trzeba sprawdzić w VIES przed fakturą
+const vat0 = () => lang === 'de' && ustOk(cust.tax || '');
+const vat = () => lang === 'de' ? (vat0() ? 0 : 0.19) : 0.23;
 
 /* ---------- teksty ---------- */
 const T = {
@@ -580,7 +613,7 @@ const T = {
     nav1: 'Pflugteile', nav2: 'Saison-Set', nav3: 'PRO-Linie', nav4: 'Vorbestellung', nav5: 'Maschinen',
     dealer: '<span class="long">Händlerpreise</span><span class="short">Händler</span>', list: 'Bestellung', dTitle: 'Bestellung',
     h1: 'Teile für Ihren Pflug. Mit Preis, sofort.',
-    lead: 'Wählen Sie die Pflugmarke und klicken Sie auf das Teil in der Zeichnung. Wir zeigen passende Ornal-Scharen, Spitzen, Streichbleche und Anlagen mit Preis.',
+    lead: 'Wählen Sie die Pflugmarke und klicken Sie auf das Teil in der Zeichnung. Wir zeigen passende Ornal-Scharen, Scharspitzen, Streichbleche und Anlagen mit Preis.',
     st1: 'Teile im Katalog', st2: 'Pflugmarken', st3: 'Teilearten',
     fBrand: 'Pflugmarke', fType: 'Teil', fSide: 'Seite', fGo: 'Teile anzeigen',
     hint: 'Klicken Sie auf ein Teil in der Zeichnung oder wählen Sie es aus der Liste.',
@@ -588,14 +621,14 @@ const T = {
     hParts: 'Pflugverschleißteile', pParts: 'Ersatzteile für Pflüge von Lemken, Kverneland, Rabe, Vogel &amp; Noot, Overum und Unia Grudziądz. Verschleißfester Stahl, Bohrungen und Maße wie im Original.',
     search: 'Suche nach Teilenummer', vatnote: 'Nettopreise, Beispielpreise.', more: 'Mehr anzeigen',
     hKit: 'Saison-Set', pKit: 'Alle Verschleißteile in einer Bestellung – berechnet nach der Anzahl der Körper Ihres Pfluges. Das Set ist günstiger als die gleichen Teile einzeln.',
-    bodies: 'Anzahl der Körper', kWhat: 'Im Set enthalten', kPro: 'PRO-Version mit Hartmetall (Scharen, Spitzen, Anlagen)',
+    bodies: 'Anzahl der Körper', kWhat: 'Im Set enthalten', kPro: 'PRO-Version mit Hartmetall (Scharen, Scharspitzen, Anlagen)',
     thPart: 'Teil', thQty: 'Menge', thUnit: 'Stückpreis', thSum: 'Summe', kAdd: 'Set zur Bestellung hinzufügen',
-    hPro: 'PRO-Linie: länger im Feld, günstiger pro Hektar', pPro: 'Scharen, Spitzen und Anlagen mit Hartmetallplatten an den Arbeitskanten. Sie kosten mehr, werden aber mehrfach seltener gewechselt. Rechnen Sie nach, was das in Ihrem Betrieb bringt.',
+    hPro: 'PRO-Linie: länger im Feld, günstiger pro Hektar', pPro: 'Scharen, Scharspitzen und Anlagen mit Hartmetallplatten an den Arbeitskanten. Sie kosten mehr, müssen aber deutlich seltener gewechselt werden. Rechnen Sie nach, was das in Ihrem Betrieb bringt.',
     ha: 'Pflügen pro Jahr (ha)', soilL: 'Boden', carbide: 'Hartmetallplatten an der Schneidkante',
     saveL: 'Ersparnis pro Saison mit der PRO-Linie', perHa: 'pro Hektar', std: 'Standard',
     legend: 'Kosten für verschlissene Teile und Stillstand durch Wechsel in einer Saison',
     fStd: 'verbrauchte Sets pro Saison – Standard', fPro: 'verbrauchte Sets pro Saison – PRO', fH: 'weniger Stillstand (Stunden)',
-    assume: 'Beispielannahmen: Haltbarkeit des Standard-Sets 22–70 ha je nach Boden, PRO 3,5-mal länger, Wechsel 25 Min. pro Körper, Traktor mit Fahrer 42 €/h.',
+    assume: 'Beispielannahmen: Standardteile halten je nach Boden 8–22 ha pro Körper, PRO 3,5-mal länger, Wechsel 25 Min. pro Körper, Traktor mit Fahrer 42 €/h. Bei einem breiteren Pflug wird seltener gewechselt, dafür jedes Mal an mehr Körpern. Deshalb hängt die Ersparnis von Fläche und Boden ab, nicht von der Anzahl der Körper.',
     hPre: 'Wintervorbestellung', pPre: 'Bestellen Sie die Teile für das Frühjahr jetzt und zahlen Sie weniger. Wir planen die Produktion, Sie haben die Teile vor der Saison. Abholung oder Versand im März, ohne Vorauszahlung.',
     preBtn: 'Jetzt vorbestellen',
     hConf: 'Grubber Karpat AB konfigurieren', pConf: 'Wählen Sie Arbeitsbreite, Nachlaufwalze und Ausstattung. Preis und benötigte Traktorleistung werden sofort berechnet.',
@@ -608,18 +641,34 @@ const T = {
 };
 $$('[data-i]').forEach(el => { T.pl[el.dataset.i] = el.innerHTML; });
 const S = { // krótkie teksty używane w skrypcie
-  pl: { all: 'Wszystkie', any: 'Dowolna', left: 'Lewa', right: 'Prawa', both: 'Obustronna', results: n => `${n} ${n === 1 ? 'część' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'części' : 'części'}`, add: 'Dodaj', added: 'Dodano', nr: 'Nr kat.', len: 'Długość', holes: 'Otwory', spacing: 'Rozstaw', side: 'Strona', none: 'Brak części dla tych filtrów. Zmień markę albo rodzaj części – albo zadzwoń: +48 000 000 000.', net: 'netto', gross: 'brutto', dealerP: 'cena dealera', toastAdd: n => `Dodano do zamówienia: ${n}`, kitSave: 'Rabat za komplet (8%)', kitTotal: 'Razem netto', kitGross: 'Brutto', kitAdded: 'Komplet dodany do zamówienia', pcs: 'szt.', proSuffix: ' – PRO z węglikiem', perSeason: '/ sezon', save: 'Oszczędzasz', soil: ['Lekka', 'Średnia', 'Ciężka', 'Kamienista'], until: 'do', from: 'od', catalog: 'cena katalogowa', nowTag: 'Teraz', stepTxt: ['Najwyższy rabat. Najlepiej na pełne komplety.', 'Wciąż sporo taniej niż w sezonie.', 'Ostatnia chwila na rabat przedsezonowy.', 'Sezon: ceny katalogowe, części z magazynu.'], preNow: (p, d) => `Teraz obowiązuje rabat <b>${p}%</b> – zamów do ${d}. Rabat naliczy się automatycznie w zamówieniu.`, preOff: 'Przedsprzedaż ruszy 1 listopada.', empty: 'Zamówienie jest puste. Dodaj części z katalogu albo komplet na sezon.', sub: 'Wartość netto', presale: 'Przedsprzedaż – odbiór w marcu', disc: 'Rabat przedsprzedaży', dealerDisc: 'Cena dealera (−22%)', vat: 'VAT 23%', total: 'Do zapłaty brutto', send: 'Wyślij zamówienie', remove: 'Usuń', sentT: 'Zamówienie wysłane', sentP: n => `To demo – w prawdziwym sklepie zamówienie (${n}) trafiłoby do biura Ornal, a klient dostałby potwierdzenie e-mailem.`, base: 'Agregat', roller: 'Wał', options: 'Wyposażenie', cNet: 'Cena netto', cGross: 'brutto', cAsk: 'Zapytaj o termin dostawy', hpLow: (need) => `Ten model potrzebuje ciągnika ${need}. Wybierz węższy model.`, hpOk: '', askedT: 'Zapytanie wysłane', askedP: 'To demo – w prawdziwej stronie konfiguracja z ceną trafiłaby do Ornal, a handlowiec oddzwoniłby z terminem dostawy.', kgUnit: 'kg', hpUnit: 'KM', teeth: n => n, presaleBtn: 'Przedsprzedaż włączona w zamówieniu', proSave: 'PRO taniej o', otherBrands: (t, b) => `${t}: w demo brak dla ${b} – pokazuję wszystkie marki`, noPay: 'Przy tym areale PRO się nie opłaca', noPayHint: 'Zostań przy częściach standardowych – PRO zwraca się od ok. ' },
-  de: { all: 'Alle', any: 'Beliebig', left: 'Links', right: 'Rechts', both: 'Beidseitig', results: n => `${n} ${n === 1 ? 'Teil' : 'Teile'}`, add: 'Hinzufügen', added: 'Hinzugefügt', nr: 'Teile-Nr.', len: 'Länge', holes: 'Bohrungen', spacing: 'Abstand', side: 'Seite', none: 'Keine Teile für diese Filter. Ändern Sie Marke oder Teil – oder rufen Sie an: +48 000 000 000.', net: 'netto', gross: 'brutto', dealerP: 'Händlerpreis', toastAdd: n => `Zur Bestellung hinzugefügt: ${n}`, kitSave: 'Set-Rabatt (8 %)', kitTotal: 'Summe netto', kitGross: 'Brutto', kitAdded: 'Set zur Bestellung hinzugefügt', pcs: 'Stk.', proSuffix: ' – PRO mit Hartmetall', perSeason: '/ Saison', save: 'Sie sparen', soil: ['Leicht', 'Mittel', 'Schwer', 'Steinig'], until: 'bis', from: 'ab', catalog: 'Listenpreis', nowTag: 'Jetzt', stepTxt: ['Höchster Rabatt. Am besten für komplette Sets.', 'Immer noch deutlich günstiger als in der Saison.', 'Letzte Chance auf den Vorsaisonrabatt.', 'Saison: Listenpreise, Teile ab Lager.'], preNow: (p, d) => `Jetzt gilt ein Rabatt von <b>${p} %</b> – bestellen Sie bis ${d}. Der Rabatt wird in der Bestellung automatisch berechnet.`, preOff: 'Die Vorbestellung startet am 1. November.', empty: 'Die Bestellung ist leer. Fügen Sie Teile aus dem Katalog oder ein Saison-Set hinzu.', sub: 'Warenwert netto', presale: 'Vorbestellung – Abholung im März', disc: 'Vorbestellrabatt', dealerDisc: 'Händlerpreis (−22 %)', vat: 'MwSt. 19 %', total: 'Gesamt brutto', send: 'Bestellung senden', remove: 'Entfernen', sentT: 'Bestellung gesendet', sentP: n => `Dies ist eine Demo – im echten Shop ginge die Bestellung (${n}) an Ornal und der Kunde bekäme eine Bestätigung per E-Mail.`, base: 'Grubber', roller: 'Walze', options: 'Ausstattung', cNet: 'Nettopreis', cGross: 'brutto', cAsk: 'Liefertermin anfragen', hpLow: (need) => `Dieses Modell braucht einen Traktor mit ${need}. Wählen Sie ein schmaleres Modell.`, hpOk: '', askedT: 'Anfrage gesendet', askedP: 'Dies ist eine Demo – auf der echten Website ginge die Konfiguration mit Preis an Ornal und ein Verkäufer würde mit dem Liefertermin zurückrufen.', kgUnit: 'kg', hpUnit: 'PS', teeth: n => n, presaleBtn: 'Vorbestellung in der Bestellung aktiviert', proSave: 'PRO günstiger um', otherBrands: (t, b) => `${t}: im Demo keine für ${b} – alle Marken werden angezeigt`, noPay: 'Bei dieser Fläche lohnt sich PRO nicht', noPayHint: 'Bleiben Sie bei Standardteilen – PRO rechnet sich ab ca. ' }
+  pl: { all: 'Wszystkie', any: 'Dowolna', left: 'Lewa', right: 'Prawa', both: 'Obustronna', results: n => `${n} ${n === 1 ? 'część' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'części' : 'części'}`, add: 'Dodaj', added: 'Dodano', nr: 'Nr kat.', len: 'Długość', holes: 'Otwory', spacing: 'Rozstaw', side: 'Strona', none: 'Brak części dla tych filtrów. Zmień markę albo rodzaj części – albo zadzwoń: +48 000 000 000.', net: 'netto', gross: 'brutto', dealerP: 'cena dealera', toastAdd: n => `Dodano do zamówienia: ${n}`, kitSave: 'Rabat za komplet (8%)', kitTotal: 'Razem netto', kitGross: 'Brutto', kitAdded: 'Komplet dodany do zamówienia', pcs: 'szt.', proSuffix: ' – PRO z węglikiem', perSeason: '/ sezon', save: 'Oszczędzasz', soil: ['Lekka', 'Średnia', 'Ciężka', 'Kamienista'], until: 'do', from: 'od', catalog: 'cena katalogowa', nowTag: 'Teraz', stepTxt: ['Najwyższy rabat. Najlepiej na pełne komplety.', 'Wciąż sporo taniej niż w sezonie.', 'Ostatnia chwila na rabat przedsezonowy.', 'Sezon: ceny katalogowe, części z magazynu.'], preNow: (p, d) => `Teraz obowiązuje rabat <b>${p}%</b> – zamów do ${d}. Rabat naliczy się automatycznie w zamówieniu.`, preOff: 'Przedsprzedaż ruszy 1 listopada.', empty: 'Zamówienie jest puste. Dodaj części z katalogu albo komplet na sezon.', sub: 'Wartość netto', presale: 'Przedsprzedaż – odbiór w marcu', disc: 'Rabat przedsprzedaży', dealerDisc: 'Cena dealera (−22%)', vat: 'VAT 23%', total: 'Do zapłaty brutto', send: 'Wyślij zamówienie', remove: 'Usuń', sentT: 'Zamówienie gotowe', sentP: m => `To demo, więc nic nie zostało wysłane. W prawdziwym sklepie dział części dostałby tę wiadomość, a potwierdzenie przyszłoby na ${m}.`, base: 'Agregat', roller: 'Wał', options: 'Wyposażenie', cNet: 'Cena netto', cGross: 'brutto', cAsk: 'Zapytaj o termin dostawy', hpLow: (need) => `Ten model potrzebuje ciągnika ${need}. Wybierz węższy model.`, hpOk: '', askedT: 'Zapytanie gotowe', askedP: m => `To demo, więc nic nie zostało wysłane. W prawdziwej wersji dział maszyn dostałby tę wiadomość i odpisał z terminem dostawy na ${m}.`, kgUnit: 'kg', hpUnit: 'KM', teeth: n => n, presaleBtn: 'Przedsprzedaż włączona w zamówieniu', proSave: 'PRO taniej o', otherBrands: (t, b) => `${t}: w demo brak dla ${b} – pokazuję wszystkie marki`, noPay: 'Przy tym areale PRO się nie opłaca', noPayHint: 'Zostań przy częściach standardowych – PRO zwraca się od ok. ' },
+  de: { all: 'Alle', any: 'Beliebig', left: 'Links', right: 'Rechts', both: 'Beidseitig', results: n => `${n} ${n === 1 ? 'Teil' : 'Teile'}`, add: 'Hinzufügen', added: 'Hinzugefügt', nr: 'Teile-Nr.', len: 'Länge', holes: 'Bohrungen', spacing: 'Lochabstand', side: 'Seite', none: 'Keine Teile für diese Filter. Ändern Sie Marke oder Teil – oder rufen Sie an: +48 000 000 000.', net: 'netto', gross: 'brutto', dealerP: 'Händlerpreis', toastAdd: n => `Zur Bestellung hinzugefügt: ${n}`, kitSave: 'Set-Rabatt (8 %)', kitTotal: 'Summe netto', kitGross: 'Brutto', kitAdded: 'Set zur Bestellung hinzugefügt', pcs: 'Stk.', proSuffix: ' – PRO mit Hartmetall', perSeason: '/ Saison', save: 'Sie sparen', soil: ['Leicht', 'Mittel', 'Schwer', 'Steinig'], until: 'bis', from: 'ab', catalog: 'Listenpreis', nowTag: 'Jetzt', stepTxt: ['Höchster Rabatt. Am besten für komplette Sets.', 'Immer noch deutlich günstiger als in der Saison.', 'Letzte Chance auf den Vorsaisonrabatt.', 'Saison: Listenpreise, Teile ab Lager.'], preNow: (p, d) => `Jetzt gilt ein Rabatt von <b>${p} %</b> – bestellen Sie bis ${d}. Der Rabatt wird in der Bestellung automatisch berechnet.`, preOff: 'Die Vorbestellung startet am 1. November.', empty: 'Die Bestellung ist leer. Fügen Sie Teile aus dem Katalog oder ein Saison-Set hinzu.', sub: 'Warenwert netto', presale: 'Vorbestellung – Abholung im März', disc: 'Vorbestellrabatt', dealerDisc: 'Händlerpreis (−22 %)', vat: 'MwSt. 19 %', total: 'Gesamt brutto', send: 'Bestellung senden', remove: 'Entfernen', sentT: 'Bestellung erfasst', sentP: m => `Dies ist eine Demo, es wurde nichts gesendet. Im echten Shop bekäme die Teileabteilung diese Nachricht und Sie eine Bestätigung an ${m}.`, base: 'Grubber', roller: 'Walze', options: 'Ausstattung', cNet: 'Nettopreis', cGross: 'brutto', cAsk: 'Liefertermin anfragen', hpLow: (need) => `Dieses Modell braucht einen Traktor mit ${need}. Wählen Sie ein schmaleres Modell.`, hpOk: '', askedT: 'Anfrage erfasst', askedP: m => `Dies ist eine Demo, es wurde nichts gesendet. In der echten Version bekäme der Maschinenvertrieb diese Nachricht und würde den Liefertermin an ${m} schicken.`, kgUnit: 'kg', hpUnit: 'PS', teeth: n => n, presaleBtn: 'Vorbestellung in der Bestellung aktiviert', proSave: 'PRO günstiger um', otherBrands: (t, b) => `${t}: in der Demo keine für ${b} – alle Marken werden angezeigt`, noPay: 'Bei dieser Fläche lohnt sich PRO nicht', noPayHint: 'Bleiben Sie bei Standardteilen – PRO rechnet sich ab ca. ' }
 };
 const NB = ' ';
 Object.assign(S.pl, { kitTag: ' (komplet −8%)', kitNote: 'Liczymy na pług obrotowy: części na stronę lewą i prawą każdego korpusu.', kitSingle: s => `W demo jest tylko strona ${s} – drugą stronę dobierz z katalogu.`, kitBoth: 'obustronna – liczona na obie strony', sideWord: { l: 'lewa', p: 'prawa' }, maxQ: 'W zamówieniu może być najwyżej 99 sztuk jednej pozycji.', netAfter: 'Netto po rabatach', cartL: n => `Zamówienie: ${n} szt.`, qtyL: 'Ilość', decL: 'Mniej', incL: 'Więcej', pct: p => `−${p}%`, zero: '0%' });
-Object.assign(S.de, { kitTag: ` (Set −8${NB}%)`, kitNote: 'Berechnet für einen Drehpflug: Teile für die linke und rechte Seite jedes Körpers.', kitSingle: s => `Im Demo gibt es nur die ${s} Seite – die andere Seite bitte aus dem Katalog wählen.`, kitBoth: 'beidseitig – für beide Seiten gerechnet', sideWord: { l: 'linke', p: 'rechte' }, maxQ: 'Höchstens 99 Stück pro Position in einer Bestellung.', netAfter: 'Netto nach Rabatten', cartL: n => `Bestellung: ${n} Stk.`, qtyL: 'Menge', decL: 'Weniger', incL: 'Mehr', pct: p => `−${p}${NB}%`, zero: `0${NB}%`, dealerDisc: `Händlerpreis (−22${NB}%)`, kitSave: `Set-Rabatt (8${NB}%)`, vat: `MwSt. 19${NB}%` });
+Object.assign(S.de, { kitTag: ` (Set −8${NB}%)`, kitNote: 'Berechnet für einen Drehpflug: Teile für die linke und rechte Seite jedes Körpers.', kitSingle: s => `In der Demo gibt es nur die ${s} Seite – die andere Seite bitte aus dem Katalog wählen.`, kitBoth: 'beidseitig – für beide Seiten gerechnet', sideWord: { l: 'linke', p: 'rechte' }, maxQ: 'Höchstens 99 Stück pro Position in einer Bestellung.', netAfter: 'Netto nach Rabatten', cartL: n => `Bestellung: ${n} Stk.`, qtyL: 'Menge', decL: 'Weniger', incL: 'Mehr', pct: p => `−${p}${NB}%`, zero: `0${NB}%`, dealerDisc: `Händlerpreis (−22${NB}%)`, kitSave: `Set-Rabatt (8${NB}%)`, vat: `MwSt. 19${NB}%` });
+Object.assign(S.pl, {
+  dealerLogin: 'W prawdziwej wersji ceny dealera widać dopiero po zalogowaniu.',
+  formT: 'Dane do zamówienia', askFormT: 'Zapytanie o termin dostawy', formP: 'W tej wersji pokazowej dane zostają na Twoim ekranie. Nic nie wysyłamy ani nie zapisujemy.', askSend: 'Wyślij zapytanie', back: 'Wróć', opt: '(opcjonalnie)',
+  f: { name: 'Firma lub imię i nazwisko', tax: 'NIP do faktury', mail: 'E-mail', tel: 'Telefon', street: 'Ulica i numer', zip: 'Kod pocztowy', city: 'Miejscowość', note: 'Uwagi' },
+  e: { name: 'Wpisz nazwę firmy albo imię i nazwisko.', tax: 'Ten NIP jest nieprawidłowy. Sprawdź cyfry.', mail: 'Wpisz adres e-mail, np. biuro@firma.pl.', tel: 'Wpisz numer telefonu, co najmniej 9 cyfr.', street: 'Wpisz ulicę i numer.', zip: 'Wpisz kod w postaci 00-000.', city: 'Wpisz miejscowość.' },
+  taxHint: '', vat0: '', msgTo: 'Do', msgSub: 'Temat', msgOrder: 'Zamówienie części', msgAsk: 'Zapytanie o termin dostawy', msgItems: 'Pozycje', msgHp: 'Moc ciągnika klienta'
+});
+Object.assign(S.de, {
+  dealerLogin: 'In der echten Version sind Händlerpreise erst nach der Anmeldung sichtbar.',
+  formT: 'Ihre Bestelldaten', askFormT: 'Liefertermin anfragen', formP: 'In dieser Demo bleiben Ihre Daten auf Ihrem Bildschirm. Es wird nichts gesendet oder gespeichert.', askSend: 'Anfrage senden', back: 'Zurück', opt: '(optional)',
+  f: { name: 'Firma oder Vor- und Nachname', tax: 'USt-IdNr.', mail: 'E-Mail', tel: 'Telefon', street: 'Straße und Hausnummer', zip: 'PLZ', city: 'Ort', note: 'Anmerkungen' },
+  e: { name: 'Bitte Firma oder Vor- und Nachnamen eingeben.', tax: 'Bitte prüfen: DE und 9 Ziffern, z. B. DE123456789.', mail: 'Bitte E-Mail-Adresse eingeben, z. B. info@firma.de.', tel: 'Bitte Telefonnummer eingeben, mindestens 7 Ziffern.', street: 'Bitte Straße und Hausnummer eingeben.', zip: 'Bitte PLZ mit 5 Ziffern eingeben.', city: 'Bitte Ort eingeben.' },
+  taxHint: `Bei Lieferung nach Deutschland an Unternehmen mit gültiger USt-IdNr. in der Regel 0${NB}% MwSt. Wir prüfen die Nummer vor der Rechnungsstellung.`, vat0: `MwSt. 0${NB}% (vorbehaltlich Prüfung der USt-IdNr.)`,
+  msgTo: 'An', msgSub: 'Betreff', msgOrder: 'Teilebestellung', msgAsk: 'Anfrage Liefertermin', msgItems: 'Positionen', msgHp: 'Traktorleistung des Kunden'
+});
+const vatL = () => vat0() ? S[lang].vat0 : S[lang].vat;
 const AR = { // etykiety dla czytników ekranu, alt i tytuł strony
   pl: { navL: 'Sekcje', langL: 'Język', dealerL: 'Ceny dla dealera', diagL: 'Rysunek korpusu pługa – kliknij część', chipsL: 'Rodzaj części', bodiesG: 'Liczba korpusów', soilG: 'Gleba', modelsG: 'Model', rollersG: 'Wał doprawiający', closeL: 'Zamknij', agregatAlt: 'Agregat bezorkowy Ornal Karpat AB', title: 'Ornal – części do pługów i maszyny (projekt przykładowy)', desc: 'Projekt przykładowy strony producenta części Ornal: wyszukiwarka części do pługów, komplety na sezon, linia PRO, przedsprzedaż i konfigurator maszyn.' },
   de: { navL: 'Bereiche', langL: 'Sprache', dealerL: 'Händlerpreise', diagL: 'Zeichnung eines Pflugkörpers – klicken Sie auf ein Teil', chipsL: 'Teileart', bodiesG: 'Anzahl der Körper', soilG: 'Boden', modelsG: 'Modell', rollersG: 'Nachlaufwalze', closeL: 'Schließen', agregatAlt: 'Ornal Grubber Karpat AB', title: 'Ornal – Pflugteile und Maschinen (Beispielprojekt)', desc: 'Beispielprojekt: Website des Pflugteile-Herstellers Ornal: Pflugteile-Suche, Saison-Sets, PRO-Linie, Vorbestellung und Maschinenkonfigurator.' }
 };
 const TYPES = [
-  ['lemiesz', 'Lemiesze', 'Scharen'], ['dluto', 'Dłuta', 'Spitzen'], ['odkladnia', 'Odkładnie', 'Streichbleche'], ['piers', 'Piersi', 'Streichblechbrüste'],
+  ['lemiesz', 'Lemiesze', 'Scharen'], ['dluto', 'Dłuta', 'Scharspitzen'], ['odkladnia', 'Odkładnie', 'Streichbleche'], ['piers', 'Piersi', 'Streichblech-Vorderteile'],
   ['ploza', 'Płozy', 'Anlagen'], ['przedpluzek', 'Przedpłużki', 'Vorschäler'], ['kroj', 'Kroje', 'Seche'], ['korpus', 'Korpusy', 'Körper']
 ];
 const typeName = t => { const r = TYPES.find(x => x[0] === t); return r ? r[lang === 'de' ? 2 : 1] : t; };
@@ -649,9 +698,9 @@ parts.forEach(p => {
 });
 const deName = s => s
   .replace(/Lemiesz przedpłużka/g, 'Vorschäler-Schar').replace(/Odkładnia przedpłużka/g, 'Vorschäler-Streichblech')
-  .replace(/Krój płozy/g, 'Anlagenmesser').replace(/Część przednia płozy/g, 'Anlagenspitze').replace(/Krój nożowy/g, 'Messersech')
+  .replace(/Krój płozy/g, 'Anlagenmesser').replace(/Część przednia płozy/g, 'Anlagen-Vorderteil').replace(/Krój nożowy/g, 'Messersech')
   .replace(/Płoza długa/g, 'Lange Anlage').replace(/Płoza krótka/g, 'Kurze Anlage').replace(/Płoza/g, 'Anlage')
-  .replace(/Lemiesz/g, 'Schar').replace(/Dłuto/g, 'Spitze').replace(/Odkładnia/g, 'Streichblech').replace(/Pierś/g, 'Brust').replace(/Korpus/g, 'Körper')
+  .replace(/Lemiesz/g, 'Schar').replace(/Dłuto/g, 'Scharspitze').replace(/Odkładnia/g, 'Streichblech').replace(/Pierś/g, 'Streichblech-Vorderteil').replace(/Korpus/g, 'Körper')
   .replace(/-otworowe/g, '-Loch').replace(/ - (Lewy|Lewa|Lewe)$/, ' – links').replace(/ - (Prawy|Prawa|Prawe)$/, ' – rechts');
 const pname = p => lang === 'de' ? deName(p.name) : p.name.replace(/ - (Lewy|Lewa|Lewe|Prawy|Prawa|Prawe)$/, ' – $1');
 const pnr = p => lang === 'de' ? p.nr.replace(/-otworowe/g, '-Loch') : p.nr;
@@ -686,15 +735,16 @@ const setInert = (sels, on) => sels.forEach(s => { const el = $(s); if (el) el.i
 const usable = el => el && document.contains(el) && !el.closest('[inert]') && el.offsetParent !== null;
 let tt; const toast = msg => { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2400); };
 let modalBack = null;
-const modal = (t, p) => { modalBack = document.activeElement; $('#toast').classList.remove('show'); $('#mTitle').textContent = t; $('#mText').textContent = p; $('#modal').classList.add('open'); setInert([...PAGE, '#drawer'], true); $('#mOk').focus(); };
+const modal = (t, p, msg = '') => { if (!$('#modal').classList.contains('open')) modalBack = document.activeElement; $('#mForm').hidden = true; $('#mOk').hidden = false; $('#mMsg').hidden = !msg; $('#mMsg').textContent = msg; $('#modal').classList.toggle('wide', !!msg); $('#toast').classList.remove('show'); $('#mTitle').textContent = t; $('#mText').textContent = p; $('#modal').classList.add('open'); setInert([...PAGE, '#drawer'], true); $('#mOk').focus({ preventScroll: true }); $('#modal .box').scrollTop = 0; };
 const closeModal = () => {
   $('#modal').classList.remove('open');
   const dOpen = $('#drawer').classList.contains('open');
   $('#drawer').inert = !dOpen; setInert(PAGE, dOpen);
-  (usable(modalBack) ? modalBack : dOpen ? $('#closeCart') : $('#openCart')).focus();
+  const key = focusKey(modalBack), back = usable(modalBack) ? modalBack : key && $(key); // przycisk mógł zostać przerysowany
+  (usable(back) ? back : dOpen ? $('#closeCart') : $('#openCart')).focus();
 };
 $('#mOk').onclick = closeModal;
-$('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+$('#modal').onclick = e => { if (e.target.id === 'modal' && $('#mForm').hidden) closeModal(); };
 
 /* ---------- koszyk ---------- */
 const KIT_DISC = 0.08;
@@ -722,6 +772,14 @@ function cartTotals() {
   const net = r2(base - preDisc), tax = r2(net * vat());
   return { sub, dealerDisc, kitDisc, pd, preDisc, net, tax, gross: r2(net + tax), stg };
 }
+// te same wiersze w koszyku, w formularzu i w wiadomości; ostatni to kwota do zapłaty
+function totalRows(t) {
+  const L = S[lang];
+  return [[L.sub, t.sub], t.dealerDisc && [L.dealerDisc, -t.dealerDisc], t.kitDisc && [L.kitSave, -t.kitDisc], t.pd && [`${L.disc} (${L.pct(t.pd)})`, -t.preDisc],
+    t.net !== t.sub && [L.netAfter, t.net], [vatL(), t.tax], [L.total, t.gross]].filter(Boolean);
+}
+const signed = v => v < 0 ? '−' + fmt(-v, true) : fmt(v, true);
+const sumHtml = rows => rows.map(([n, v], i) => `<div class="dsum${i === rows.length - 1 ? ' big' : ''}"><span>${n}</span><span class="num">${signed(v)}</span></div>`).join('');
 function renderCart() {
   const n = [...cart.values()].reduce((a, b) => a + b.qty, 0);
   const L = S[lang], list = $('#dlist'), foot = $('#dfoot');
@@ -731,16 +789,10 @@ function renderCart() {
   const t = cartTotals();
   foot.innerHTML = `
     <label class="opt ${presale ? 'sel' : ''}"><input type="checkbox" id="preChk" ${presale ? 'checked' : ''} ${t.stg.pct ? '' : 'disabled'}><span>${L.presale}${t.stg.pct ? ` (${L.pct(t.stg.pct)})` : ''}</span></label>
-    <div class="dsum"><span>${L.sub}</span><span class="num">${fmt(t.sub, true)}</span></div>
-    ${t.dealerDisc ? `<div class="dsum"><span>${L.dealerDisc}</span><span class="num">−${fmt(t.dealerDisc, true)}</span></div>` : ''}
-    ${t.kitDisc ? `<div class="dsum"><span>${L.kitSave}</span><span class="num">−${fmt(t.kitDisc, true)}</span></div>` : ''}
-    ${t.pd ? `<div class="dsum"><span>${L.disc} (${L.pct(t.pd)})</span><span class="num">−${fmt(t.preDisc, true)}</span></div>` : ''}
-    ${t.net !== t.sub ? `<div class="dsum"><span>${L.netAfter}</span><span class="num">${fmt(t.net, true)}</span></div>` : ''}
-    <div class="dsum"><span>${L.vat}</span><span class="num">${fmt(t.tax, true)}</span></div>
-    <div class="dsum big"><span>${L.total}</span><span class="num">${fmt(t.gross, true)}</span></div>
+    ${sumHtml(totalRows(t))}
     <button class="btn primary" type="button" id="sendOrder">${L.send}</button>`;
   $('#preChk').onchange = e => { presale = e.target.checked; keepFocus(renderCart); };
-  $('#sendOrder').onclick = () => { closeCart(false); modal(L.sentT, L.sentP(fmt(t.gross, true))); cart.clear(); presale = false; renderCart(); renderGrid(); };
+  $('#sendOrder').onclick = () => custForm('order');
 }
 $('#dlist').addEventListener('click', e => {
   const k = e.target.dataset.rm; if (!k) return;
@@ -757,6 +809,50 @@ const closeCart = (back = true) => {
 $('#drawer').inert = true;
 $('#openCart').onclick = openCart; $('#closeCart').onclick = () => closeCart(); $('#scrim').onclick = () => closeCart();
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('#modal').classList.contains('open')) closeModal(); else if ($('#drawer').classList.contains('open')) closeCart(); });
+
+/* ---------- dane klienta i wiadomość do firmy (zamówienie części, zapytanie o maszynę) ---------- */
+const FIELDS = [ // [pole, typ, autocomplete, wymagane, tylko zamówienie, cała szerokość]
+  ['name', 'text', 'organization', 1, 0, 1], ['mail', 'email', 'email', 1, 0, 0], ['tel', 'tel', 'tel', 1, 0, 0], ['tax', 'text', 'off', 0, 0, 1],
+  ['street', 'text', 'address-line1', 1, 1, 1], ['zip', 'text', 'postal-code', 1, 1, 0], ['city', 'text', 'address-level2', 1, 1, 0], ['note', 'area', 'off', 0, 0, 1]
+];
+const VALID = {
+  name: v => v.length >= 3, mail: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), street: v => v.length >= 3, city: v => v.length >= 2, note: () => true,
+  tel: v => (lang === 'de' ? /^\+?\d{7,15}$/ : /^\+?\d{9,15}$/).test(v.replace(/[\s()/.-]/g, '')),
+  tax: v => !v || (lang === 'de' ? ustOk(v) : nipOk(v)), zip: v => (lang === 'de' ? /^\d{5}$/ : /^\d{2}-?\d{3}$/).test(v)
+};
+function custForm(kind) {
+  const L = S[lang], f = $('#mForm'), order = kind === 'order', used = FIELDS.filter(x => order || !x[4]);
+  const rows = () => order ? totalRows(cartTotals()) : confRows();
+  modal(order ? L.formT : L.askFormT, L.formP);
+  f.hidden = false; $('#mOk').hidden = true; $('#modal').classList.add('wide');
+  f.innerHTML = used.map(([k, type, ac, req, , full]) => {
+    const hint = k === 'tax' ? L.taxHint : '', a = `id="f-${k}" name="${k}" autocomplete="${ac}" aria-describedby="e-${k}${hint ? ' h-' + k : ''}"${req ? ' required' : ''}`;
+    return `<div class="field${full ? ' full' : ''}"><label for="f-${k}">${L.f[k]}${req ? '' : ` <span>${L.opt}</span>`}</label>${type === 'area' ? `<textarea ${a} rows="2"></textarea>` : `<input type="${type}" ${a}>`}<small class="err" id="e-${k}"></small>${hint ? `<small id="h-${k}">${hint}</small>` : ''}</div>`;
+  }).join('') + `<div class="fsum full" id="fSum" aria-live="polite"></div><div class="fbtns full"><button class="btn primary" type="submit">${order ? L.send : L.askSend}</button><button class="btn ghost" type="button" id="mBack">${L.back}</button></div>`;
+  const sum = () => { $('#fSum').innerHTML = sumHtml(rows().slice(-3)); };
+  const check = k => { const ok = VALID[k]((cust[k] || '').trim()); $('#e-' + k).textContent = ok ? '' : L.e[k]; $('#f-' + k).setAttribute('aria-invalid', String(!ok)); return ok; };
+  used.forEach(([k]) => { $('#f-' + k).value = cust[k] || ''; });
+  sum(); nbsp(f); $('#mBack').onclick = closeModal; $('#f-name').focus();
+  f.oninput = e => {
+    const k = e.target.name, was = vat(); cust[k] = e.target.value;
+    if (e.target.getAttribute('aria-invalid') === 'true') check(k);
+    if (vat() !== was) { renderKit(); renderConf(); renderCart(); sum(); }
+  };
+  f.onsubmit = e => {
+    e.preventDefault();
+    const bad = used.map(x => x[0]).filter(k => !check(k));
+    if (bad.length) { $('#f-' + bad[0]).focus(); return; }
+    if (lang === 'pl' && cust.zip) cust.zip = cust.zip.trim().replace(/^(\d{2})(\d{3})$/, '$1-$2');
+    const items = order ? [...cart.values()].map(it => `${it.qty} × ${itemName(it)} (${L.nr} ${pnr(itemPart(it))}): ${fmt(unit(itemPrice(it), { noDealer: true }), true)}/${L.pcs} = ${fmt(lineVal(it), true)}`) : confItems();
+    if (order && cartTotals().pd) items.push(L.presale);
+    const msg = [`${L.msgTo}: ${order ? 'czesci' : 'maszyny'}@ornal.example`, `${L.msgSub}: ${order ? L.msgOrder : L.msgAsk} – ${cust.name.trim()}`, '',
+      ...used.filter(([k]) => (cust[k] || '').trim()).map(([k]) => `${L.f[k]}: ${cust[k].trim()}`), '',
+      `${L.msgItems}:`, ...items.map(x => '– ' + x), '', ...rows().map(([n, v]) => `${n}: ${signed(v)}`)].join('\n');
+    if (order) closeCart(false);
+    modal(order ? L.sentT : L.askedT, (order ? L.sentP : L.askedP)(cust.mail.trim()), msg);
+    if (order) { cart.clear(); presale = false; renderCart(); renderGrid(); }
+  };
+}
 
 /* ---------- wyszukiwarka ---------- */
 const st = { brand: 'Lemken', type: 'lemiesz', side: '', q: '', limit: 12 };
@@ -793,6 +889,7 @@ function renderGrid() {
   $('#resInfo').textContent = `${L.results(res.length)}${st.brand ? ' · ' + st.brand : ''}${st.type ? ' · ' + typeName(st.type) : ''}`;
   $('#grid').innerHTML = res.length ? res.slice(0, st.limit).map(card).join('') : `<div class="empty">${L.none}</div>`;
   $('#moreBtn').style.display = res.length > st.limit ? '' : 'none';
+  $('#dealerNote').textContent = dealer ? L.dealerLogin : '';
   renderChips(); syncDiagram();
 }
 $('#grid').addEventListener('click', e => {
@@ -830,7 +927,7 @@ $$('.pp').forEach(g => {
   g.addEventListener('click', () => pick(g.dataset.t));
   g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g.dataset.t); } });
 });
-const PART_LBL = { de: { kroj: 'Sech', przedpluzek: 'Vorschäler', korpus: 'Körper', odkladnia: 'Streichblech', piers: 'Brust', ploza: 'Anlage', lemiesz: 'Schar', dluto: 'Spitze' }, pl: { kroj: 'Krój', przedpluzek: 'Przedpłużek', korpus: 'Korpus', odkladnia: 'Odkładnia', piers: 'Pierś', ploza: 'Płoza', lemiesz: 'Lemiesz', dluto: 'Dłuto' } };
+const PART_LBL = { de: { kroj: 'Sech', przedpluzek: 'Vorschäler', korpus: 'Körper', odkladnia: 'Streichblech', piers: 'Vorderteil', ploza: 'Anlage', lemiesz: 'Schar', dluto: 'Scharspitze' }, pl: { kroj: 'Krój', przedpluzek: 'Przedpłużek', korpus: 'Korpus', odkladnia: 'Odkładnia', piers: 'Pierś', ploza: 'Płoza', lemiesz: 'Lemiesz', dluto: 'Dłuto' } };
 const labelTexts = () => { $$('[data-l]').forEach(l => { l.textContent = PART_LBL[lang][l.dataset.l]; }); $$('.pp').forEach(g => g.setAttribute('aria-label', PART_LBL[lang][g.dataset.t])); };
 
 /* ---------- komplet na sezon ---------- */
@@ -878,7 +975,7 @@ function renderKit() {
   const lines = kitLines();
   $('#kTable tbody').innerHTML = lines.map(([p, q, note]) => { const pro = kit.pro && p.proAble, u = unit(pro ? p.pro : p.price, { noDealer: true }); return `<tr><td><div class="nm"><img class="thumb" src="${p.img}" alt="" loading="lazy"><div>${pname(p)}${pro ? ' <b style="color:var(--signal-d)">PRO</b>' : ''}<small>${pnr(p)}</small>${note ? `<small class="${p.side === 'b' || p.side === '' ? '' : 'warnp'}">${note}</small>` : ''}</div></div></td><td class="r num">${q}</td><td class="r num hide-s">${fmt(u)}</td><td class="r num"><b>${fmt(r2(u * q))}</b></td></tr>`; }).join('') || `<tr><td colspan="4" style="color:var(--ink-2)">${L.none}</td></tr>`;
   const k = kitTotals(lines);
-  $('#kTotals').innerHTML = lines.length ? `${k.dd ? `<span>${L.dealerDisc}</span><span class="num save">−${fmt(k.dd, true)}</span>` : ''}<span>${L.kitSave}</span><span class="num save">−${fmt(k.kd, true)}</span><span>${L.kitTotal}</span><span class="num big">${fmt(k.net, true)}</span><span style="color:var(--ink-2)">${L.kitGross}</span><span class="num" style="color:var(--ink-2)">${fmt(k.gross, true)}</span>` : '';
+  $('#kTotals').innerHTML = lines.length ? `${k.dd ? `<span>${L.dealerDisc}</span><span class="num save">−${fmt(k.dd, true)}</span>` : ''}<span>${L.kitSave}</span><span class="num save">−${fmt(k.kd, true)}</span><span>${L.kitTotal}</span><span class="num big">${fmt(k.net, true)}</span><span style="color:var(--ink-2)">${L.kitGross}${vat0() ? ` (0${NB}% MwSt.)` : ''}</span><span class="num" style="color:var(--ink-2)">${fmt(k.gross, true)}</span>` : '';
   $('#kNote').textContent = lines.length ? L.kitNote : '';
   $('#kAdd').disabled = !lines.length;
 }
@@ -890,15 +987,16 @@ $('#kAdd').onclick = () => { let capped = false; kitLines().forEach(([p, q]) => 
 
 /* ---------- kalkulator PRO ---------- */
 const pro = { ha: 250, bodies: 5, soil: 1 };
-const LIFE = [22, 45, 70, 30]; // ha na komplet standard: lekka (piaszczysta, najbardziej ścierna), średnia, ciężka, kamienista
+const LIFE = [8, 15, 22, 10]; // ha na jeden korpus, części standardowe: lekka (piaszczysta, najbardziej ścierna), średnia, ciężka, kamienista
 const SET_STD = 92 + 330 * .19 + 18 + 66 + 140; // lemiesz + dłuto + płoza na korpus
 function renderPro() {
   const L = S[lang];
   $('#haV').textContent = pro.ha + ' ha'; $('#bodV').textContent = pro.bodies;
   $('#soil').innerHTML = L.soil.map((s, i) => `<button type="button" aria-pressed="${pro.soil === i}" data-s="${i}">${s}</button>`).join('');
+  // hektary rozkładają się na wszystkie korpusy, więc komplet na cały pług wystarcza na trwałość × liczba korpusów
   // koszt liczony od zużycia: komplet „zużywa się” proporcjonalnie do hektarów, więc wynik
   // rośnie liniowo z areałem i nie skacze przy pełnych wymianach (werdykt nie zmienia się z hektarami)
-  const life = LIFE[pro.soil], lifePro = life * 3.5;
+  const life = LIFE[pro.soil] * pro.bodies, lifePro = life * 3.5;
   const nStd = pro.ha / life, nPro = pro.ha / lifePro;
   const setStd = SET_STD * pro.bodies, setPro = setStd * 2.4;
   const hrs = n => n * pro.bodies * 25 / 60, rate = 180;
@@ -968,8 +1066,8 @@ const OPTS = [
   { id: 'hyd', pl: 'Hydrauliczna regulacja głębokości pracy', de: 'Hydraulische Tiefeneinstellung', p: 3400 },
   { id: 'hydfold', pl: 'Hydrauliczna regulacja głębokości + składany wał do transportu', de: 'Hydraulische Tiefeneinstellung + klappbare Walze für den Transport', p: 5900, ex: 'hyd' },
   { id: 'ind', pl: 'Wskaźnik głębokości pracy', de: 'Arbeitstiefenanzeige', p: 450 },
-  { id: 'seed', pl: 'Płyta pod siewnik poplonów', de: 'Konsole für Zwischenfruchtsäer', p: 690 },
-  { id: 'light', pl: 'Pakiet oświetlenia drogowego', de: 'Straßenbeleuchtung', p: 890 },
+  { id: 'seed', pl: 'Płyta pod siewnik poplonów', de: 'Anbauplatte für Zwischenfruchtstreuer', p: 690 },
+  { id: 'light', pl: 'Pakiet oświetlenia drogowego', de: 'Beleuchtungsanlage für Straßenfahrt', p: 890 },
   { id: 'tine', pl: 'Zgrzebło sprężynowe Ø12 mm za wałem', de: 'Federstriegel Ø12 mm hinter der Walze', pm: 650 },
   { id: 'hard', pl: 'Napawane elementy robocze', de: 'Aufgepanzerte Verschleißteile', per: 160 },
   { id: 'semi', pl: 'Wersja półzawieszana z dyszlem', de: 'Aufgesattelte Version mit Deichsel', p: 9800 },
@@ -977,13 +1075,19 @@ const OPTS = [
 ];
 const conf = { m: 2, roller: 'rur', opts: new Set(['ind']), hp: 150 };
 const optPrice = (o, m) => o.p ?? (o.pm ? o.pm * m.w : o.per * m.t);
+function confCalc() {
+  const m = MODELS[conf.m], r = ROLLERS.find(x => x.id === conf.roller);
+  const bP = unit(m.price), rP = unit(r.ppm * m.w), oP = r2([...conf.opts].reduce((a, id) => a + unit(optPrice(OPTS.find(o => o.id === id), m)), 0));
+  const net = r2(bP + rP + oP), tax = r2(net * vat());
+  return { m, r, bP, rP, oP, net, tax, gross: r2(net + tax) };
+}
+const confRows = () => { const L = S[lang], c = confCalc(); return [[L.cNet + (dealer ? ` (${L.dealerP})` : ''), c.net], [vatL(), c.tax], [L.total, c.gross]]; };
+const confItems = () => { const L = S[lang], { m, r, bP, rP } = confCalc(); return [`${L.base} Karpat ${m.id}: ${fmt(bP, true)}`, `${L.roller}: ${r[lang]}: ${fmt(rP, true)}`, ...OPTS.filter(o => conf.opts.has(o.id)).map(o => `${o[lang]}: ${fmt(unit(optPrice(o, m)), true)}`), ...(conf.hp ? [`${L.msgHp}: ${conf.hp} ${L.hpUnit}`] : [])]; };
 function renderConf() {
-  const L = S[lang], m = MODELS[conf.m], r = ROLLERS.find(x => x.id === conf.roller);
+  const L = S[lang], { m, r, bP, rP, oP, net, gross } = confCalc();
   $('#cModels').innerHTML = MODELS.map((x, i) => `<button type="button" aria-pressed="${conf.m === i}" data-m="${i}">${x.w.toLocaleString(lang === 'de' ? 'de-DE' : 'pl-PL', { minimumFractionDigits: 1 })} m<small>${x.id}</small></button>`).join('');
   $('#cRollers').innerHTML = ROLLERS.map(x => `<label class="opt ${conf.roller === x.id ? 'sel' : ''}"><input type="radio" name="roller" value="${x.id}" ${conf.roller === x.id ? 'checked' : ''}><span>${x[lang]}</span><span class="p num">${money(x.ppm * m.w)}</span></label>`).join('');
   $('#cOpts').innerHTML = OPTS.map(o => `<label class="opt ${conf.opts.has(o.id) ? 'sel' : ''}"><input type="checkbox" value="${o.id}" ${conf.opts.has(o.id) ? 'checked' : ''}><span>${o[lang]}</span><span class="p num">${money(optPrice(o, m))}</span></label>`).join('');
-  const bP = unit(m.price), rP = unit(r.ppm * m.w), oP = r2([...conf.opts].reduce((a, id) => a + unit(optPrice(OPTS.find(o => o.id === id), m)), 0));
-  const net = r2(bP + rP + oP), gross = r2(net + r2(net * vat()));
   const kg = m.kg + Math.round(r.kgm * m.w) + (conf.opts.has('semi') ? 650 : 0) + (conf.opts.has('wheels') ? 120 : 0);
   const loc = lang === 'de' ? 'de-DE' : 'pl-PL';
   $('#mW').textContent = m.w.toLocaleString(loc, { minimumFractionDigits: 1 }) + ' m';
@@ -994,9 +1098,9 @@ function renderConf() {
     <div class="row"><span>${L.roller}: ${r[lang]}</span><b class="num">${fmt(rP)}</b></div>
     <div class="row"><span>${L.options} (${conf.opts.size})</span><b class="num">${fmt(oP)}</b></div>
     <div class="total"><span>${L.cNet}${dealer ? ' – ' + L.dealerP : ''}</span><strong class="num">${fmt(net)}</strong></div>
-    <div class="row"><span>${L.cGross}</span><b class="num">${fmt(gross, true)}</b></div>
+    <div class="row"><span>${L.cGross}${vat0() ? ` (0${NB}% MwSt.)` : ''}</span><b class="num">${fmt(gross, true)}</b></div>
     <button class="btn signal" type="button" id="askBtn">${L.cAsk}</button>`;
-  $('#askBtn').onclick = () => modal(L.askedT, L.askedP);
+  $('#askBtn').onclick = () => custForm('ask');
 }
 $('#cModels').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { conf.m = +b.dataset.m; keepFocus(renderConf); } });
 $('#cRollers').addEventListener('change', e => { conf.roller = e.target.value; keepFocus(renderConf); });
@@ -1023,7 +1127,7 @@ function nbsp(root = document.body) {
 }
 function renderAll() { renderGrid(); renderKit(); renderPro(); renderPresale(); renderConf(); renderCart(); nbsp(); }
 $$('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; clearTimeout(tt); $('#toast').classList.remove('show'); $('#toast').textContent = ''; applyLang(); });
-$('#dealer').onchange = e => { dealer = e.target.checked; renderAll(); };
+$('#dealer').onchange = e => { dealer = e.target.checked; renderAll(); if (dealer) toast(S[lang].dealerLogin); };
 
 /* nagłówek: zagęszczamy krokami tylko wtedy, gdy zakładki naprawdę się nie mieszczą */
 function fitHeader() {

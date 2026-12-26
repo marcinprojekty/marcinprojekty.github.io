@@ -146,6 +146,10 @@ input[type=range]{width:100%;accent-color:var(--lakier);height:30px;margin:0}
 .lang button{border:0;background:var(--stal);color:var(--grafit);min-width:48px;min-height:42px;font-weight:700;font-size:15px;cursor:pointer;transition:background-color .15s}
 .lang button:hover{background:var(--stal-2)}
 .lang button.on{background:var(--grafit);color:var(--bialy)}
+.dark .lang{margin-bottom:24px}
+.dark .lang button{background:var(--grafit-2);color:var(--bialy)}
+.dark .lang button:hover{background:#3d434a}
+.dark .lang button.on{background:var(--bialy);color:var(--grafit)}
 .fam-n{font-weight:700;font-size:var(--s-lead);margin:14px 0 6px}
 .machine .sub{margin:0 0 22px;max-width:52ch}
 .variants{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 24px}
@@ -158,6 +162,8 @@ table.spec th{font-weight:400;width:55%;padding-right:14px}
 table.spec td{font-weight:700;font-variant-numeric:tabular-nums}
 table.spec tr:first-child th,table.spec tr:first-child td{border-top:2px solid var(--grafit)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
+.pdf-hint{font-size:var(--s-small);color:var(--szary);margin-top:12px}
+.print-head{display:none}
 #mDraw svg{animation:fade .25s var(--ease)}
 @keyframes fade{from{opacity:.2}}
 
@@ -231,7 +237,7 @@ table.cat{width:100%;border-collapse:collapse;background:var(--bialy);font-size:
 .contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 64px;align-items:end}
 .contact h2{font-size:var(--s-h2)}
 .contact p{font-size:var(--s-lead);line-height:1.4;max-width:38ch;margin-top:24px}
-.contact .btn{min-height:64px;font-size:var(--s-body);width:100%;word-break:break-all;text-align:center}
+.contact .btn{min-height:64px;font-size:var(--s-body);width:100%;text-align:center}
 .contact .small{font-size:var(--s-small);margin-top:12px}
 
 footer{padding:80px 0 44px;background:var(--stal)}
@@ -250,6 +256,7 @@ footer{padding:80px 0 44px;background:var(--stal)}
 .modal form,.modal .ok{margin:22px 24px 24px}
 .modal .field input,.modal .field textarea{width:100%;padding:10px 12px;border:2px solid var(--grafit);font:inherit;background:var(--bialy);border-radius:0}
 .modal .ok{display:none;background:var(--lakier);color:var(--czern);padding:20px 22px;font-weight:600}
+.modal .ok .btn{display:flex;margin-top:18px}
 .modal .ok.on{display:block;animation:pop .4s var(--ease)}
 .modal .ok b{display:block;font-family:var(--disp);font-weight:800;font-size:var(--s-h3);line-height:1;margin-bottom:8px}
 @keyframes pop{from{opacity:0;transform:scale(.95)}}
@@ -302,18 +309,22 @@ footer{padding:80px 0 44px;background:var(--stal)}
   .js [data-rise]{transform:none}
 }
 @media print{
-  .pf-bar,header.top,.hero,.chapter:not(#karta),.band,footer,.modal,.ch-head,.actions,.variants,.lang{display:none!important}
+  .pf-bar,header.top,.hero,.chapter:not(#karta),.band,footer,.modal,.ch-head,.actions,.pdf-hint,.variants,.lang{display:none!important}
   body{background:#fff}
   #karta{padding:0;background:#fff}
   .machine{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:24px}
   .model{font-size:60px}
+  .print-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:12px;margin-bottom:28px;border-bottom:3px solid var(--grafit);font-size:14px;line-height:1.4}
+  .print-head b{display:block;font-family:var(--disp);font-weight:900;font-size:34px;line-height:1}
+  .print-head p:last-child{text-align:right}
 }
 </style>
 <style id="pf-bar">.pf-bar{position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;height:30px;padding:0 20px;background:#1f3a5f;color:#fff;font:600 13px/30px "Segoe UI",system-ui,Arial,sans-serif}.pf-bar a{color:#fff;text-decoration:none}.pf-bar a:hover{text-decoration:underline}.pf-bar span{opacity:.75;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
 <script>document.documentElement.classList.add('js')</script>
+<style>.pf-bar .pf-u{margin-left:auto;text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.pf-bar>span{display:none}}@media print{.pf-bar{display:none!important}}</style>
 </head>
 <body>
-<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny</span></div>
+<div class="pf-bar"><a href="./">← Marcin – wszystkie projekty</a><span>projekt demonstracyjny</span><a class="pf-u" href="https://useme.com/pl/roles/contractor/marcin,594444/">Zamów podobne na Useme</a></div>
 
 <header class="top">
   <div class="wrap">
@@ -373,17 +384,18 @@ footer{padding:80px 0 44px;background:var(--stal)}
     </div>
     <div class="calc">
       <div data-rise>
+        <div class="lang" id="langCalc" role="group" aria-label="Język kalkulatora"><button type="button" data-l="pl" class="on" aria-pressed="true">PL</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="de" aria-pressed="false">DE</button></div>
         <div class="field">
-          <div class="readout"><label for="hp">Moc ciągnika</label><output id="hpOut" for="hp">140 KM</output></div>
+          <div class="readout"><label for="hp" id="hpL">Moc ciągnika</label><output id="hpOut" for="hp">140 KM</output></div>
           <input type="range" id="hp" min="60" max="320" step="5" value="140">
-          <div class="scale" aria-hidden="true"><span>60 KM</span><span>320 KM</span></div>
+          <div class="scale" id="hpScale" aria-hidden="true"><span>60 KM</span><span>320 KM</span></div>
         </div>
         <div class="field">
-          <label for="work">Rodzaj pracy</label>
+          <label for="work" id="workL">Rodzaj pracy</label>
           <select id="work">
             <option value="talerz">Uprawa pożniwna – brona talerzowa</option>
             <option value="kult">Uprawa ścierniska – kultywator</option>
-            <option value="aus">Uprawa przedsiewna – agregat uprawowo-siewny</option>
+            <option value="aus">Uprawa przedsiewna – agregat przedsiewny</option>
             <option value="glebosz">Głęboszowanie</option>
           </select>
         </div>
@@ -393,7 +405,7 @@ footer{padding:80px 0 44px;background:var(--stal)}
             <button type="button" data-v="0.85" aria-pressed="false"><i style="background:#c8a76e"></i>Lekka</button><button type="button" data-v="1" class="on" aria-pressed="true"><i style="background:#8a6a45"></i>Średnia</button><button type="button" data-v="1.2" aria-pressed="false"><i style="background:#4b3828"></i>Ciężka</button>
           </div>
         </div>
-        <p class="note">Zapotrzebowanie mocy liczone z tabel producenta i poprawki na glebę. Reguły doboru ustalam zawsze z działem technicznym firmy.</p>
+        <p class="note" id="calcNote">Zapotrzebowanie mocy liczone z tabel producenta i poprawki na glebę. Reguły doboru ustalam zawsze z działem technicznym firmy.</p>
       </div>
       <div class="res-panel" data-rise style="--rd:120ms">
         <p class="res-title" id="resTitle">Pasujące modele</p>
@@ -408,8 +420,9 @@ footer{padding:80px 0 44px;background:var(--stal)}
   <div class="wrap">
     <div class="ch-head">
       <h2>Karta maszyny w trzech językach</h2>
-      <p><b>Po co:</b> parametry jako tekst, a nie zdjęcie strony folderu – Google je czyta, klient z zagranicy widzi je w swoim języku, a diler pobiera kartę PDF jednym kliknięciem.</p>
+      <p><b>Po co:</b> parametry jako tekst, a nie zdjęcie strony folderu – Google je czyta, klient z zagranicy widzi je w swoim języku, a diler zapisuje ją jako PDF z nazwą i kontaktem producenta.</p>
     </div>
+    <div class="print-head" id="printHead"></div>
     <div class="machine">
       <div data-rise>
         <div class="draw" id="mDraw"></div>
@@ -424,6 +437,7 @@ footer{padding:80px 0 44px;background:var(--stal)}
           <button type="button" class="btn btn-paint" id="askBtn"></button>
           <button type="button" class="btn btn-line" id="pdfBtn"></button>
         </div>
+        <p class="pdf-hint" id="pdfHint"></p>
       </div>
     </div>
   </div>
@@ -482,7 +496,7 @@ footer{padding:80px 0 44px;background:var(--stal)}
       </ul>
       <div class="more">
         <h3 class="more-h">Inne moje projekty przykładowe</h3>
-        <a href="konfigurator-3d.html"><b>Konfigurator 3D</b><span>Klient obraca produkt, zmienia wymiary i wyposażenie, a na końcu wysyła gotowe zapytanie. Dla maszyn: wybór szerokości, wału, opcji i koloru.</span><i>Otwórz demo</i></a>
+        <a href="konfigurator-3d.html"><b>Konfigurator 3D</b><span>Klient składa zestaw z modułów, zmienia ich układ i kolory, ogląda całość z każdej strony i zapisuje obraz oraz plik z wymiarami. Tak samo można pokazać maszynę: szerokość, wał, wyposażenie i kolor.</span><i>Otwórz demo</i></a>
         <a href="generator-ofert.html"><b>Generator ofert PDF</b><span>Handlowiec wybiera maszynę i opcje, a narzędzie liczy cenę i tworzy ofertę PDF z logo firmy – w minutę zamiast pół godziny w Wordzie.</span><i>Otwórz demo</i></a>
       </div>
     </div>
@@ -500,7 +514,7 @@ footer{padding:80px 0 44px;background:var(--stal)}
         <li><i></i><div><b>Formularz zapytania nie działa na telefonie</b><span>Przycisk „Wyślij” jest poza ekranem.</span></div></li>
         <li><i class="lo"></i><div><b>Brak opisów stron dla Google</b><span>Na 23 podstronach.</span></div></li>
       </ul>
-      <p class="ui-foot">Lista przychodzi mailem w ciągu 2 dni roboczych, z propozycją ceny.</p>
+      <p class="ui-foot">Lista przychodzi w ciągu 2 dni roboczych, z propozycją ceny.</p>
     </div>
     <div>
       <h2>Jak pracuję</h2>
@@ -520,8 +534,8 @@ footer{padding:80px 0 44px;background:var(--stal)}
       <p>Proszę napisać, jaką stronę mam sprawdzić – w ciągu 2 dni roboczych odeślę listę konkretnych poprawek i propozycję z ceną.</p>
     </div>
     <div>
-      <a class="btn" href="mailto:marcin.projekty.www@gmail.com?subject=Przegl%C4%85d%20strony">marcin.projekty.www@gmail.com</a>
-      <p class="small">Odpowiadam w dni robocze. Bez zobowiązań i bez abonamentu.</p>
+      <a class="btn" href="https://useme.com/pl/roles/contractor/marcin,594444/">Napisz na Useme</a>
+      <p class="small">Odpowiadam w dni robocze, bez zobowiązań. Umowa i rozliczenie przez Useme, bez abonamentu.</p>
     </div>
   </div>
 </section>
@@ -566,7 +580,7 @@ const FAM = {
       de:'Angebauter Grubber für Stoppelbearbeitung und tiefere Lockerung. Zinken mit Überlastsicherung, Nachläufer nach Wahl.'},
     el:{pl:['Liczba zębów','Rozstaw zębów'],en:['Number of tines','Tine spacing'],de:['Anzahl der Zinken','Strichabstand']},val:m=>[m.tines,Math.round(m.w*100/m.tines)+' cm'],
     models:[{n:'KS 250',w:2.5,tines:9,kg:1380},{n:'KS 300',w:3.0,tines:11,kg:1620},{n:'KS 400',w:4.0,tines:14,kg:2900},{n:'KS 500',w:5.0,tines:17,kg:3650}]},
-  aus:{pl:'Agregat uprawowo-siewny AUS',en:'Seedbed combination AUS',de:'Saatbettkombination AUS',kw:28,unit:'m',v:'7–11',ha:[0.6,1],cnt:m=>Math.round(m.w*10),
+  aus:{pl:'Agregat przedsiewny AUS',en:'Seedbed combination AUS',de:'Saatbettkombination AUS',kw:28,unit:'m',v:'7–11',ha:[0.6,1],cnt:m=>Math.round(m.w*10),
     sub:{pl:'Zawieszany agregat do uprawy przedsiewnej. W jednym przejeździe spulchnia, wyrównuje i zagęszcza glebę pod siewnik.',
       en:'Mounted seedbed combination. Loosens, levels and firms the soil ahead of the seed drill in a single pass.',
       de:'Angebaute Saatbettkombination. Lockert, ebnet und verdichtet den Boden vor der Drillmaschine in einer Überfahrt.'},
@@ -579,69 +593,106 @@ const FAM = {
     el:{pl:['Liczba zębów','Głębokość robocza'],en:['Number of tines','Working depth'],de:['Anzahl der Zinken','Arbeitstiefe']},val:m=>[m.teeth,'35–50 cm'],
     models:[{n:'G 3',w:2.0,teeth:3,kg:780},{n:'G 5',w:3.0,teeth:5,kg:1150},{n:'G 7',w:4.2,teeth:7,kg:1640}]}
 };
-const fmt = (x,d=0)=>x.toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const LOC={pl:'pl-PL',en:'en-GB',de:'de-DE'};
 const press=(sel,btn)=>document.querySelectorAll(sel).forEach(x=>{const on=x===btn;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
 
 /* ---------- 1. kalkulator ---------- */
-let soil = 1, lastKey='';
+const KT = {
+  pl:{hp:'Moc ciągnika',hpU:'KM',work:'Rodzaj pracy',works:{talerz:'Uprawa pożniwna – brona talerzowa',kult:'Uprawa ścierniska – kultywator',aus:'Uprawa przedsiewna – agregat przedsiewny',glebosz:'Głęboszowanie'},
+      soil:'Gleba',soils:['Lekka','Średnia','Ciężka'],note:'Zapotrzebowanie mocy liczone z tabel producenta i poprawki na glebę. Reguły doboru ustalam zawsze z działem technicznym firmy.',
+      title:'Pasujące modele: ',best:'Najlepiej pasuje',ok:'Pasuje',edge:'Na granicy mocy',load:n=>n+'% mocy',loadL:'Wykorzystanie mocy ciągnika: ',
+      meta:(w,p,o,kg)=>`Szerokość ${w} m. Potrzebna moc ok. ${p} KM, wydajność ${o} ha/h, masa ${kg} kg.`,
+      wide:(n,p)=>`Ciągnik ma zapas mocy – najbliżej pasuje ${n} (potrzebuje ok. ${p} KM). Przy tej mocy warto zapytać o szerszy model półzawieszany.`,
+      weak:p=>`Najmniejszy model potrzebuje ok. ${p} KM. Proszę o kontakt – dobierzemy rozwiązanie do Państwa ciągnika.`,
+      ask:'Zapytaj o cenę',askAny:'Zapytaj o dobór',tbd:'do ustalenia',ctx:(p,s)=>`, ciągnik ${p} KM, gleba ${s}`},
+  en:{hp:'Tractor power',hpU:'HP',work:'Type of work',works:{talerz:'Stubble cultivation – disc harrow',kult:'Deeper stubble cultivation – cultivator',aus:'Seedbed preparation – seedbed combination',glebosz:'Subsoiling'},
+      soil:'Soil',soils:['Light','Medium','Heavy'],note:'Power requirement is based on the manufacturer’s tables, adjusted for soil type.',
+      title:'Matching models: ',best:'Best match',ok:'Suitable',edge:'At the power limit',load:n=>n+'% of power',loadL:'Tractor power used: ',
+      meta:(w,p,o,kg)=>`Width ${w} m. Needs approx. ${p} HP, output ${o} ha/h, weight ${kg} kg.`,
+      wide:(n,p)=>`Your tractor has power to spare – the closest match is ${n} (needs approx. ${p} HP). With this much power, ask us about a wider semi-mounted model.`,
+      weak:p=>`The smallest model needs approx. ${p} HP. Contact us and we will find a solution for your tractor.`,
+      ask:'Request a price',askAny:'Ask for advice',tbd:'to be agreed',ctx:(p,s)=>`, tractor ${p} HP, ${s} soil`},
+  de:{hp:'Traktorleistung',hpU:'PS',work:'Art der Arbeit',works:{talerz:'Stoppelbearbeitung – Scheibenegge',kult:'Tiefere Stoppelbearbeitung – Grubber',aus:'Saatbettbereitung – Saatbettkombination',glebosz:'Tiefenlockerung'},
+      soil:'Boden',soils:['Leicht','Mittel','Schwer'],note:'Leistungsbedarf nach Herstellertabellen, angepasst an die Bodenart.',
+      title:'Passende Modelle: ',best:'Passt am besten',ok:'Passt',edge:'An der Leistungsgrenze',load:n=>n+'\u00a0% Leistung',loadL:'Auslastung der Traktorleistung: ',
+      meta:(w,p,o,kg)=>`Breite ${w} m. Leistungsbedarf ca. ${p} PS, Flächenleistung ${o} ha/h, Gewicht ${kg} kg.`,
+      wide:(n,p)=>`Ihr Traktor hat Leistungsreserven – am nächsten liegt ${n} (benötigt ca. ${p} PS). Bei dieser Leistung lohnt sich die Frage nach einem breiteren, aufgesattelten Modell.`,
+      weak:p=>`Das kleinste Modell benötigt ca. ${p} PS. Sprechen Sie uns an – wir finden eine Lösung für Ihren Traktor.`,
+      ask:'Preis anfragen',askAny:'Beratung anfragen',tbd:'noch offen',ctx:(p,s)=>`, Traktor ${p} PS, Boden: ${s}`}
+};
+const RESERVE = 0.9; // powyżej 90% mocy ciągnika model jest „na granicy”, więc go nie polecamy
+let soil = 1, lastKey='', qLang='pl';
 const hp = document.getElementById('hp'), hpOut = document.getElementById('hpOut'), work = document.getElementById('work');
 function need(f,m){ return Math.round((f.unit==='z'? f.kw*m.teeth : f.kw*m.w) * soil); }
+function pickModels(f,P){
+  const fit = f.models.map(m=>({m,req:need(f,m)})).filter(x=>x.req<=P && x.req>=P*0.55).sort((a,b)=>b.req-a.req);
+  const best = fit.find(x=>x.req<=P*RESERVE);
+  fit.forEach(x=>x.kind = x===best?'best':x.req>P*RESERVE?'edge':'ok');
+  return best ? [best,...fit.filter(x=>x!==best)] : fit;
+}
+console.assert(pickModels(FAM.talerz,150).map(x=>x.m.n+x.kind).slice(0,2).join()==='BT 400best,BT 500edge','dobór: 150 KM = BT 400, a BT 500 na granicy');
 function calc(){
-  const P = +hp.value; hpOut.textContent = P + ' KM';
-  const f = FAM[work.value];
-  const list = f.models.map(m=>({m,req:need(f,m)}));
-  const fit = list.filter(x=>x.req<=P && x.req>=P*0.55).sort((a,b)=>b.req-a.req);
+  const P = +hp.value, t=KT[qLang]; hpOut.textContent = P + ' ' + t.hpU;
+  const f = FAM[work.value], fit = pickModels(f,P);
   const box = document.getElementById('res');
-  document.getElementById('resTitle').textContent = 'Pasujące modele: ' + f.pl.replace(/ [A-Z]+$/,'');
+  document.getElementById('resTitle').textContent = t.title + f[qLang].replace(/ [A-Z]+$/,'');
   if(!fit.length){
-    const smaller = list.filter(x=>x.req<=P).sort((a,b)=>b.req-a.req)[0];
-    box.innerHTML = '<div class="empty">' + (smaller
-      ? 'Ciągnik ma zapas mocy – najbliżej pasuje '+smaller.m.n+' (potrzebuje ok. '+smaller.req+' KM). Przy tej mocy warto zapytać o szerszy model półzawieszany.'
-      : 'Najmniejszy model potrzebuje ok. '+list[0].req+' KM. Proszę o kontakt – dobierzemy rozwiązanie do Państwa ciągnika.') + (smaller?ask(smaller.m.n,1):ask('',1)) + '</div>';
+    const all = f.models.map(m=>({m,req:need(f,m)})), smaller = all.filter(x=>x.req<=P).pop();
+    box.innerHTML = '<div class="empty">' + (smaller ? t.wide(smaller.m.n,smaller.req)+ask(smaller.m.n,1) : t.weak(all[0].req)+ask('',1)) + '</div>';
     lastKey='';return;
   }
-  const key=fit.map(x=>x.m.n).join();
-  // gdy zestaw modeli się nie zmienia, przesuwamy tylko paski; nowy zestaw wjeżdża po kolei
+  const load = x=>Math.round(x.req/P*100);
+  const key=fit.map(x=>x.m.n+x.kind).join();
+  // gdy zestaw modeli i ocen się nie zmienia, przesuwamy tylko paski; nowy zestaw wjeżdża po kolei
   if(key===lastKey){
-    fit.forEach((x,i)=>{const it=box.children[i];const load=Math.min(100,Math.round(x.req/P*100));
-      it.querySelector('.bar i').style.setProperty('--w',load/100);it.querySelector('.pct').textContent=load+'% mocy';it.querySelector('.bar').setAttribute('aria-label','Wykorzystanie mocy ciągnika: '+load+'%');
-      it.querySelector('.meta').textContent='Szerokość '+fmt(x.m.w,1)+' m. '+meta(f,x)});
+    fit.forEach((x,i)=>{const it=box.children[i], n=load(x);
+      it.querySelector('.bar i').style.setProperty('--w',n/100);it.querySelector('.pct').textContent=t.load(n);it.querySelector('.bar').setAttribute('aria-label',t.loadL+n+'%');
+      it.querySelector('.meta').textContent=meta(f,x)});
     return;
   }
   lastKey=key;
   box.innerHTML = fit.map((x,i)=>{
-    const load = Math.min(100, Math.round(x.req/P*100));
-    return '<div class="res-item'+(i===0?' best':'')+'" style="--d:'+(i*60)+'ms">'
+    const n = load(x);
+    return '<div class="res-item'+(x.kind==='best'?' best':'')+'" style="--d:'+(i*60)+'ms">'
       + '<div class="nm">'+x.m.n+'</div>'
-      + '<span class="badge">'+(i===0?'Najlepiej pasuje':'Pasuje')+', <span class="pct">'+load+'% mocy</span></span>'
-      + '<div class="bar" role="img" aria-label="Wykorzystanie mocy ciągnika: '+load+'%"><i style="--w:'+(load/100)+'"></i></div>'
-      + '<div class="meta">Szerokość '+fmt(x.m.w,1)+' m. '+meta(f,x)+'</div>'
+      + '<span class="badge">'+t[x.kind]+', <span class="pct">'+t.load(n)+'</span></span>'
+      + '<div class="bar" role="img" aria-label="'+t.loadL+n+'%"><i style="--w:'+(n/100)+'"></i></div>'
+      + '<div class="meta">'+meta(f,x)+'</div>'
       + ask(x.m.n,i===0) + '</div>';
   }).join('');
 }
 // następny krok po doborze: zapytanie z modelem, mocą ciągnika i glebą
-function ask(n,main){return '<button type="button" class="btn '+(main?'btn-paint':'btn-line')+' ask" data-ask="'+n+'">'+(n?'Zapytaj o cenę<span class="sr"> '+n+'</span>':'Zapytaj o dobór')+'</button>'}
-document.getElementById('res').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b)return;
-  openModal((b.dataset.ask||'do ustalenia')+', ciągnik '+hp.value+' KM, gleba '+document.querySelector('#soil .on').textContent.toLowerCase())});
-function meta(f,x){return 'Potrzebna moc ok. '+x.req+' KM, wydajność '+fmt(x.m.w*f.ha[0],1)+'–'+fmt(x.m.w*f.ha[1],1)+' ha/h, masa '+fmt(x.m.kg)+' kg.'}
+function ask(n,main){const t=KT[qLang];return '<button type="button" class="btn '+(main?'btn-paint':'btn-line')+' ask" data-ask="'+n+'">'+(n?t.ask+'<span class="sr"> '+n+'</span>':t.askAny)+'</button>'}
+document.getElementById('res').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b)return;const t=KT[qLang];
+  openModal((b.dataset.ask||t.tbd)+t.ctx(hp.value,document.querySelector('#soil .on').textContent.toLowerCase()),qLang)});
+function meta(f,x){const num=(v,d=0)=>v.toLocaleString(LOC[qLang],{minimumFractionDigits:d,maximumFractionDigits:d});
+  return KT[qLang].meta(num(x.m.w,1),x.req,num(x.m.w*f.ha[0],1)+'–'+num(x.m.w*f.ha[1],1),num(x.m.kg))}
 hp.addEventListener('input',calc); work.addEventListener('change',()=>{lastKey='';calc()});
 document.querySelectorAll('#soil button').forEach(b=>b.addEventListener('click',()=>{
   press('#soil button',b); soil=+b.dataset.v; calc();
+}));
+document.querySelectorAll('#langCalc button').forEach(b=>b.addEventListener('click',()=>{
+  press('#langCalc button',b); qLang=b.dataset.l; const t=KT[qLang];
+  document.getElementById('hpL').textContent=t.hp; document.getElementById('workL').textContent=t.work; document.getElementById('soilL').textContent=t.soil; document.getElementById('calcNote').textContent=t.note;
+  document.querySelectorAll('#hpScale span').forEach((s,i)=>s.textContent=(i?hp.max:hp.min)+' '+t.hpU);
+  document.querySelectorAll('#soil button').forEach((s,i)=>s.lastChild.textContent=t.soils[i]);
+  [...work.options].forEach(o=>o.textContent=t.works[o.value]);
+  document.querySelector('.calc').setAttribute('lang',qLang); lastKey=''; calc();
 }));
 calc();
 
 /* ---------- 2. karta maszyny ---------- */
 const T = {
   pl:{rows:['Szerokość robocza','Masa','Zapotrzebowanie mocy','Prędkość robocza','Wydajność'],
-      ask:'Zapytaj o ofertę',pdf:'Pobierz kartę PDF',hpU:'KM',hU:'ha/h',view:'Widok z góry',
+      ask:'Zapytaj o ofertę',pdf:'Zapisz kartę jako PDF',pdfH:'W oknie drukowania wybierz „Zapisz jako PDF”.',pr:['Karta techniczna','Stan na'],hpU:'KM',hU:'ha/h',view:'Widok z góry',
       mT:'Zapytanie ofertowe',mI:'Model: ',l1:'Imię i nazwisko / firma',l2:'E-mail',l3:'Wiadomość (np. moc ciągnika, termin)',send:'Wyślij zapytanie',close:'Zamknij',sending:'Wysyłam',okH:'Zapytanie wysłane',
       ok:'Dziękujemy! W prawdziwym wdrożeniu zapytanie trafiłoby teraz do działu sprzedaży razem z wybranym modelem.'},
   en:{rows:['Working width','Weight','Power requirement','Working speed','Output'],
-      ask:'Request a quote',pdf:'Download PDF data sheet',hpU:'HP',hU:'ha/h',view:'Top view',
+      ask:'Request a quote',pdf:'Save data sheet as PDF',pdfH:'Choose “Save as PDF” in the print window.',pr:['Technical data sheet','As of'],hpU:'HP',hU:'ha/h',view:'Top view',
       mT:'Request a quote',mI:'Model: ',l1:'Name / company',l2:'E-mail',l3:'Message (e.g. tractor power, date)',send:'Send request',close:'Close',sending:'Sending',okH:'Request sent',
       ok:'Thank you! In a real website the request would now go to the sales team together with the selected model.'},
   de:{rows:['Arbeitsbreite','Gewicht','Leistungsbedarf','Arbeitsgeschwindigkeit','Flächenleistung'],
-      ask:'Angebot anfragen',pdf:'Datenblatt als PDF',hpU:'PS',hU:'ha/h',view:'Draufsicht',
+      ask:'Angebot anfragen',pdf:'Datenblatt als PDF speichern',pdfH:'Im Druckfenster „Als PDF speichern“ wählen.',pr:['Technisches Datenblatt','Stand'],hpU:'PS',hU:'ha/h',view:'Draufsicht',
       mT:'Angebot anfragen',mI:'Modell: ',l1:'Name / Firma',l2:'E-Mail',l3:'Nachricht (z. B. Traktorleistung, Termin)',send:'Anfrage senden',close:'Schließen',sending:'Wird gesendet',okH:'Anfrage gesendet',
       ok:'Vielen Dank! Auf einer echten Website ginge die Anfrage jetzt mit dem gewählten Modell an den Vertrieb.'}
 };
@@ -680,12 +731,13 @@ function card(){
   document.getElementById('mSub').textContent = f.sub[cLang];
   document.getElementById('variants').innerHTML = f.models.map((x,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===cIdx)+'" class="'+(i===cIdx?'on':'')+'">'+x.n+'</button>').join('');
   document.querySelectorAll('#variants button').forEach(b=>b.addEventListener('click',()=>{cIdx=+b.dataset.i;card();document.querySelector('#variants button[data-i="'+cIdx+'"]').focus();}));
-  const num=(x,d=0)=>x.toLocaleString(cLang==='en'?'en-GB':cLang==='de'?'de-DE':'pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const num=(x,d=0)=>x.toLocaleString(LOC[cLang],{minimumFractionDigits:d,maximumFractionDigits:d});
   const req=Math.round(f.unit==='z'?f.kw*m.teeth:f.kw*m.w), rows=[t.rows[0],...f.el[cLang],...t.rows.slice(1)];
   const vals=[num(m.w,1)+' m', ...f.val(m,cLang), num(m.kg)+' kg', req+'–'+Math.round(req*1.25)+' '+t.hpU, f.v+' km/h', num(m.w*f.ha[0],1)+'–'+num(m.w*f.ha[1],1)+' '+t.hU];
   document.getElementById('spec').innerHTML = rows.map((r,i)=>'<tr><th scope="row">'+r+'</th><td>'+vals[i]+'</td></tr>').join('');
   document.getElementById('mDraw').innerHTML = drawing(m,t,num);
-  document.getElementById('askBtn').textContent=t.ask; document.getElementById('pdfBtn').textContent=t.pdf;
+  document.getElementById('askBtn').textContent=t.ask; document.getElementById('pdfBtn').textContent=t.pdf; document.getElementById('pdfHint').textContent=t.pdfH;
+  document.getElementById('printHead').innerHTML='<p><b>Agro-Przykład</b>'+t.pr[0]+', '+t.pr[1]+' '+new Date().toLocaleDateString(LOC[cLang])+'</p><p>ul. Przykładowa 1, 00-000 Miasto<br>+48 000 000 000, sprzedaz@agro-przyklad.example</p>';
   document.getElementById('karta').setAttribute('lang',cLang);
 }
 document.querySelectorAll('#langCard button').forEach(b=>b.addEventListener('click',()=>{
@@ -702,7 +754,7 @@ function openModal(model,lang){
   document.getElementById('mTitle').textContent=t.mT; document.getElementById('mInfo').textContent=t.mI+model;
   document.getElementById('mL1').textContent=t.l1; document.getElementById('mL2').textContent=t.l2; document.getElementById('mL3').textContent=t.l3;
   const send=document.getElementById('mSend');send.textContent=t.send;send.classList.remove('loading');document.getElementById('mClose').textContent=t.close;
-  const ok=document.getElementById('mOk');ok.innerHTML='<b></b>';ok.firstChild.textContent=t.okH;ok.appendChild(document.createTextNode(t.ok));ok.classList.remove('on');document.getElementById('mForm').style.display='block';
+  const ok=document.getElementById('mOk');ok.innerHTML='<b></b>';ok.firstChild.textContent=t.okH;ok.append(t.ok);const x=document.createElement('button');x.type='button';x.className='btn btn-line';x.textContent=t.close;x.onclick=closeModal;ok.appendChild(x);ok.classList.remove('on');document.getElementById('mForm').style.display='block';
   modal.setAttribute('lang',mLang);
   lastFocus=document.activeElement; modal.classList.add('on'); document.getElementById('mF1').focus();
   if(!RM.matches){const box=document.getElementById('mBox'),r=box.getBoundingClientRect();if(ptr)box.style.transformOrigin=(ptr[0]-r.left)+'px '+(ptr[1]-r.top)+'px';
@@ -714,7 +766,7 @@ document.getElementById('mClose').addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 document.getElementById('mForm').addEventListener('submit',e=>{e.preventDefault();const b=document.getElementById('mSend');b.classList.add('loading');b.textContent=T[mLang].sending;
-  setTimeout(()=>{document.getElementById('mForm').style.display='none';document.getElementById('mOk').classList.add('on');setTimeout(closeModal,3500)},RM.matches?0:650)});
+  setTimeout(()=>{document.getElementById('mForm').style.display='none';const ok=document.getElementById('mOk');ok.classList.add('on');ok.querySelector('button').focus()},RM.matches?0:650)});
 
 /* ---------- 3. katalog ---------- */
 const CT = {

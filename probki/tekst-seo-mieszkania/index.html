@@ -66,7 +66,7 @@ body.frazy mark.glowna{background:var(--zakres-mocny);box-shadow:0 0 0 2px var(-
 .przelacz[aria-pressed=true] i{background:var(--akcent)}
 .przelacz[aria-pressed=true] i::after{transform:translateX(1rem)}
 .stopka{max-width:1180px;margin:0 auto;padding:0 20px 3rem;color:var(--szary);font-size:.875rem}
-@media (max-width:900px){.uklad{grid-template-columns:minmax(0,1fr)}.pasek{flex-wrap:wrap}.margines{position:static}}
+@media (max-width:900px){.uklad{grid-template-columns:minmax(0,1fr)}.pasek{flex-wrap:wrap}.margines{display:contents}.przelacz{order:-1;margin:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -82,7 +82,7 @@ body.frazy mark.glowna{background:var(--zakres-mocny);box-shadow:0 0 0 2px var(-
   <div class="serp" aria-label="Podgląd wyniku wyszukiwania">
     <small>zielone-tarasy.przyklad.pl › mieszkania</small>
     <b>Nowe mieszkania z ogródkiem w Krakowie – Zielone Tarasy</b>
-    <span>60 mieszkań 32–83 m² przy parku: ogródki do 88 m², tarasy na 4. piętrze, tramwaj 3 minuty od bramy. Klucze w IV kw. 2027. Sprawdź ceny i rzuty.</span>
+    <span>60 mieszkań 32–83 m² przy parku: ogródki do 75 m², tarasy na 4. piętrze, tramwaj 3 minuty od bramy. Klucze w IV kw. 2027. Sprawdź ceny i rzuty.</span>
   </div>
 
   <h1><mark class="glowna">Nowe mieszkania z ogródkiem w Krakowie</mark> – przy parku, 12 minut od centrum</h1>
@@ -92,18 +92,18 @@ body.frazy mark.glowna{background:var(--zakres-mocny);box-shadow:0 0 0 2px var(-
   <p>Na tej stronie znajdziesz wszystko, o co zwykle trzeba dopytywać w biurze sprzedaży: metraże i układy, standard wykończenia części wspólnych, harmonogram budowy i jawne ceny każdego lokalu. Jeśli po lekturze zostanie Ci pytanie – odpowiadamy na nie w FAQ na dole albo osobiście, w dni robocze do 18:00.</p>
 
   <h2>Mieszkania od 32 do 83 m² – od kawalerki po cztery pokoje</h2>
-  <p>W obu budynkach jest razem 60 lokali. Najmniejsze, 32-metrowe kawalerki z aneksem kuchennym kupują zwykle osoby, które zaczynają samodzielne życie, i inwestorzy szukający <mark>mieszkania pod wynajem w Krakowie</mark>. Największe, 83-metrowe mieszkania mają trzy pokoje i taras na czwartym piętrze, a czteropokojowe – ok. 79 m², z osobną sypialnią rodziców, garderobą i drugą łazienką.</p>
+  <p>W obu budynkach jest razem 60 lokali. Najmniejsze, 32-metrowe kawalerki z aneksem kuchennym kupują zwykle osoby, które zaczynają samodzielne życie, i inwestorzy szukający <mark>mieszkania pod wynajem w Krakowie</mark>. Największe, 83-metrowe mieszkanie ma trzy pokoje i taras na czwartym piętrze, a czteropokojowe – ok. 79 m², z garderobą i osobnym WC.</p>
   <ul>
-    <li><strong>1–2 pokoje (32–69 m²)</strong> – kuchnia otwarta na salon, ogródek, balkon albo taras, komórka lokatorska w cenie wybranych lokali.</li>
-    <li><strong>3 pokoje (59–83 m²)</strong> – najczęstszy wybór rodzin: dwie sypialnie od strony podwórza, salon od strony parku.</li>
-    <li><strong>4 pokoje (ok. 79 m²)</strong> – dwie łazienki, garderoba, na ostatnim piętrze z tarasem.</li>
+    <li><strong>1–2 pokoje (32–69 m²)</strong> – kuchnia otwarta na salon, ogródek, balkon albo taras.</li>
+    <li><strong>3 pokoje (59–83 m²)</strong> – najczęstszy wybór rodzin: salon i dwie sypialnie od południa, łazienka i osobne WC.</li>
+    <li><strong>4 pokoje (ok. 79 m²)</strong> – trzy sypialnie, garderoba, łazienka i osobne WC, na ostatnim piętrze z tarasem.</li>
   </ul>
-  <p>Każde mieszkanie ma rzut z wymiarami pomieszczeń i ekspozycją okien. W wyszukiwarce mieszkań zawęzisz listę po liczbie pokoi, metrażu, piętrze i cenie – a zaznaczony lokal od razu podświetli się na elewacji budynku.</p>
-  <a class="cta" href="../../deweloper.html">Wyszukaj mieszkanie</a>
+  <p>Każde mieszkanie ma rzut z metrażem pomieszczeń, drzwiami i oknami. W wyszukiwarce mieszkań zawęzisz listę po liczbie pokoi, metrażu, piętrze i cenie – a zaznaczony lokal od razu podświetli się na elewacji budynku.</p>
+  <a class="cta" href="../../deweloper.html#mieszkania">Wyszukaj mieszkanie</a>
 
   <h2>Ogródek na parterze, taras na czwartym piętrze</h2>
-  <p>Każde mieszkanie na parterze ma własny <mark>ogródek od 28 do 88 m²</mark>, oddzielony od sąsiadów żywopłotem i furtką. To przestrzeń na stół dla sześciu osób, piaskownicę albo kilka grządek – bez szukania działki za miastem.</p>
-  <p>Na czwartym piętrze są <mark>mieszkania z tarasem</mark> od 14 do 36 m², z widokiem na korony drzew w parku. Na piętrach od pierwszego do trzeciego projektant przewidział balkony od 4 do 9 m² – wystarczająco głębokie, żeby zmieścił się stolik i dwa krzesła.</p>
+  <p>Każde mieszkanie na parterze ma własny <mark>ogródek od 29 do 75 m²</mark>, oddzielony od sąsiadów żywopłotem i furtką. To przestrzeń na stół dla sześciu osób, piaskownicę albo kilka grządek – bez szukania działki za miastem.</p>
+  <p>Na czwartym piętrze są <mark>mieszkania z tarasem</mark> od 19 do 35 m², z widokiem na korony drzew w parku. Na piętrach od pierwszego do trzeciego projektant przewidział balkony od 5 do 9 m² – wystarczy na stolik i dwa krzesła.</p>
 
   <h2>Lokalizacja: park za płotem, tramwaj za rogiem</h2>
   <p>Inwestycja stoi przy spokojnej, osiedlowej ulicy, bez przelotowego ruchu. Najważniejsze miejsca na co dzień są w zasięgu krótkiego spaceru:</p>
@@ -126,15 +126,15 @@ body.frazy mark.glowna{background:var(--zakres-mocny);box-shadow:0 0 0 2px var(-
   <p>Budowę zaczęliśmy w III kwartale 2025 roku, stan surowy osiągamy w IV kwartale 2026, a <mark>odbiór kluczy planujemy na IV kwartał 2027</mark>. Postęp prac aktualizujemy raz w miesiącu, ze zdjęciami z placu budowy – zobaczysz, na jakim etapie jest Twój budynek, zanim przyjedziesz na odbiór.</p>
 
   <h2>Jawne ceny mieszkań i historia zmian</h2>
-  <p>Ceny wszystkich lokali – także zarezerwowanych i sprzedanych – są publiczne, razem z ceną za metr i datą ostatniej zmiany. Cennik pobierzesz jako plik CSV, a w karcie każdego mieszkania zobaczysz historię jego ceny. Dzięki temu porównasz ofertę z innymi <mark>nowymi mieszkaniami w Krakowie</mark> bez zgadywania i bez pytania o „cenę dnia”.</p>
-  <a class="cta" href="../../deweloper.html">Zobacz cennik</a>
+  <p>Przy każdym lokalu podajemy cenę, cenę za metr i datę ostatniej zmiany, a przy sprzedanych – ostatnią cenę ofertową. Cennik pobierzesz jako plik CSV, a w karcie każdego mieszkania zobaczysz historię jego ceny. Dzięki temu porównasz ofertę z innymi <mark>nowymi mieszkaniami w Krakowie</mark> bez zgadywania i bez pytania o „cenę dnia”.</p>
+  <a class="cta" href="../../deweloper.html#ceny">Zobacz cennik</a>
 
   <h2>Najczęstsze pytania o mieszkania w Zielonych Tarasach</h2>
   <div class="faq">
     <details><summary>Czy cena mieszkania na parterze obejmuje ogródek?</summary><p>Tak. Ogródek jest przypisany do lokalu na wyłączność i wliczony w cenę – nie płacisz za niego osobno.</p></details>
     <details><summary>Kiedy odbiór kluczy?</summary><p>Planujemy go na IV kwartał 2027 roku. Dokładną datę podamy w umowie deweloperskiej.</p></details>
     <details><summary>Czy mieszkanie można kupić na kredyt?</summary><p>Tak. Współpracujemy z doradcą kredytowym, który sprawdzi Twoją zdolność bez opłat, a w karcie każdego lokalu policzysz przybliżoną ratę.</p></details>
-    <details><summary>Czy w cenie jest komórka lokatorska lub miejsce w garażu?</summary><p>Komórka jest w cenie wybranych lokali – informację znajdziesz w karcie mieszkania. Miejsce w hali garażowej dokupuje się osobno.</p></details>
+    <details><summary>Czy w cenie jest miejsce w garażu?</summary><p>Nie. Miejsce postojowe w hali garażowej kosztuje 45 000 zł i dokupuje się je osobno. Tę kwotę znajdziesz też w karcie każdego mieszkania.</p></details>
     <details><summary>Czy można zmienić układ ścian działowych?</summary><p>Tak, dopóki na Twoim piętrze nie ruszą instalacje. Zmiany lokatorskie uzgadnia się z architektem inwestycji na podstawie rzutu.</p></details>
     <details><summary>Jak zarezerwować mieszkanie?</summary><p>Wybierz lokal w wyszukiwarce i wyślij formularz albo zadzwoń do biura sprzedaży. Rezerwacja jest bezpłatna i trwa 7 dni.</p></details>
   </div>
@@ -157,7 +157,7 @@ body.frazy mark.glowna{background:var(--zakres-mocny);box-shadow:0 0 0 2px var(-
   <section class="notka">
     <h2>Liczby</h2>
     <dl class="liczby">
-      <dt>tekst</dt><dd>5,3 tys. zzs</dd>
+      <dt>tekst</dt><dd>5,1 tys. zzs</dd>
       <dt>meta title</dt><dd>55 zn.</dd>
       <dt>description</dt><dd>143 zn.</dd>
       <dt>pytania FAQ</dt><dd>6</dd>
