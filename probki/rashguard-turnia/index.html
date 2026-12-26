@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#c3c3c1">
+<title>TURNIA: sesja produktowa AI i reklamy rashguarda (projekt przykładowy)</title>
+<meta name="description" content="Osiem zdjęć jednej koszulki do grapplingu i cztery formaty reklamy. Projekt przykładowy dla wymyślonej marki, zdjęcia wygenerowane w AI i poprawiane.">
+<meta property="og:title" content="Jedna koszulka: sesja produktowa AI i cztery reklamy">
+<meta property="og:description" content="Projekt przykładowy: osiem zdjęć rashguarda wymyślonej marki TURNIA i reklama w czterech formatach.">
+<meta property="og:image" content="https://marcinprojekty.github.io/probki/rashguard-turnia/podglad.jpg">
+<!-- Dla kogo: marketing marki odzieżowej, ma ocenić zdjęcia. Pomysł: jedna koszulka, ten sam wzór w każdym kadrze.
+Wzór: katalogi marek sportowych (produkt na tle ze studia, wielki napis za nim). Paleta: szare tło ze studia, prawie czarna zieleń, pomarańcz mankietu tylko na przycisku. -->
+<style>
+@font-face{font-family:BS;src:url(fonty/bigshoulders-latin-ext.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0100-02FF}
+@font-face{font-family:BS;src:url(fonty/bigshoulders-latin.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2013-201E}
+@font-face{font-family:AR;src:url(fonty/archivo-latin-ext.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0100-02FF}
+@font-face{font-family:AR;src:url(fonty/archivo-latin.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2013-201E}
+:root{--studio:#c3c3c1;--tusz:#10201a;--akcent:#ff6a13;--m:clamp(18px,3.4vw,56px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--studio);color:var(--tusz);font:17px/1.5 AR,Arial,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2{font-family:BS,Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.86}
+h2{font-size:clamp(44px,6.4vw,104px)}
+.pasek{display:flex;justify-content:space-between;gap:16px;padding:20px var(--m);font-size:15px;font-weight:600}
+.pasek a{padding:10px 0;margin:-10px 0}
+
+.start{padding:0 var(--m)}
+h1{font-size:14.6vw;white-space:nowrap;margin-left:-.03em}
+.start p{max-width:33ch;font-size:clamp(17px,1.5vw,21px);line-height:1.42}
+.uklad{display:grid;grid-template-columns:minmax(260px,4fr) 9fr;gap:var(--m);align-items:end;margin-top:-3.2vw}
+.uklad p{padding-bottom:11vw}
+.koszulki{display:grid;grid-template-columns:1fr 1fr;gap:2.5vw;padding-bottom:5vw}
+/* tył niżej, żeby nie zasłaniał litery L w nagłówku */
+.koszulki a+a{margin-top:3.6vw}
+.koszulki a{filter:drop-shadow(0 26px 24px rgb(16 32 26/.32))}
+
+.pelne{display:block}
+.pelne img{max-height:92vh;object-fit:cover;object-position:50% 30%}
+.podpis{font-size:15px;padding-top:10px}
+
+.ludzie{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--m) clamp(12px,1.6vw,26px);padding:clamp(56px,8vw,130px) var(--m)}
+.ludzie figure:nth-child(1){grid-column:1/8}
+.ludzie figure:nth-child(2){grid-column:8/13;align-self:end}
+.ludzie figure:nth-child(3){grid-column:1/5}
+.ludzie figure:nth-child(4){grid-column:5/9}
+.ludzie figure:nth-child(5){grid-column:9/13}
+
+.reklamy{background:var(--tusz);color:#f3ecdc;padding:clamp(56px,7vw,110px) var(--m)}
+.reklamy .glowa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px;margin-bottom:clamp(28px,4vw,56px)}
+.reklamy .glowa p{max-width:42ch}
+/* szerokości z proporcji, więc trzy pionowe formaty mają równą wysokość */
+.rzad{display:flex;gap:clamp(12px,1.6vw,26px);align-items:flex-start}
+.rzad figure{min-width:0}
+.reklamy .szeroka{margin-top:var(--m);max-width:1200px}
+
+.przed{padding:clamp(56px,8vw,130px) var(--m)}
+.przed>p{max-width:56ch;margin:20px 0 clamp(28px,4vw,56px)}
+.para{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,16px)}
+.para+.para{margin-top:var(--m)}
+.para p{grid-column:1/-1;max-width:64ch}
+.para b{display:block;font-size:15px;padding-bottom:8px}
+.para.kwadrat img{aspect-ratio:3/2;object-fit:cover}
+
+.koniec{padding:0 var(--m) 56px;display:grid;grid-template-columns:7fr 5fr;gap:32px var(--m);align-items:end}
+.koniec p{max-width:60ch}
+.koniec div{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;justify-content:flex-end}
+.btn{display:inline-block;background:var(--akcent);font-weight:700;text-decoration:none;padding:16px 26px;transition:transform .15s ease-out}
+.btn:active{transform:scale(.97)}
+@media (hover:hover){.btn:hover{background:var(--tusz);color:#fff}}
+
+@media (max-width:760px){
+  h1{font-size:23.6vw;white-space:normal;line-height:.82}
+  .uklad{display:flex;flex-direction:column;align-items:stretch;margin-top:-3vw;gap:0}
+  .koszulki{order:-1;gap:3vw;padding-bottom:32px}
+  .uklad p{padding-bottom:44px;max-width:none}
+  .ludzie{gap:30px 12px}
+  .ludzie figure:nth-child(n){grid-column:1/-1}
+  .ludzie figure:nth-child(3){grid-column:1/7}
+  .ludzie figure:nth-child(4){grid-column:7/13}
+  .rzad{overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--m)*-1);padding:0 var(--m) 8px;scroll-padding:var(--m)}
+  .rzad figure{flex:0 0 auto!important;scroll-snap-align:start}
+  .rzad img{height:112vw;width:auto}
+  .para{grid-template-columns:1fr;gap:14px}
+  .para+.para{margin-top:48px}
+  .koniec{grid-template-columns:1fr}
+  .koniec div{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav class="pasek"><a href="../../">Marcin – projekty</a><span>Projekt przykładowy</span></nav>
+
+<main>
+<section class="start">
+  <h1>Jedna koszulka</h1>
+  <div class="uklad">
+    <p>Osiem zdjęć i&nbsp;cztery formaty reklamy rashguarda dla wymyślonej marki TURNIA. Zdjęcia powstały w&nbsp;AI, bez aparatu i&nbsp;bez modeli przed obiektywem. Wzór na koszulce zgadza się w&nbsp;każdym kadrze.</p>
+    <div class="koszulki">
+      <a target="_blank" href="duze/przod.jpg"><img src="przod-wyciety.webp" width="1200" height="1343" alt="Przód zielonego rashguarda z ukośnym pasem, pomarańczowymi szwami i mankietami oraz napisem TURNIA" fetchpriority="high"></a>
+      <a target="_blank" href="duze/tyl.jpg"><img src="tyl-wyciety.webp" width="1200" height="1351" alt="Tył tego samego rashguarda: pas biegnie z lewego barku na prawe biodro"></a>
+    </div>
+  </div>
+</section>
+
+<a class="pelne" target="_blank" href="duze/walka.jpg"><img src="walka.webp" srcset="walka-m.webp 1000w, walka.webp 2048w" sizes="100vw" width="2048" height="1360" alt="Dwóch grapplerów w klinczu na macie, jeden w rashguardzie TURNIA, drugi w czarnej koszulce"></a>
+
+<section class="ludzie" aria-label="Zdjęcia na ludziach i zbliżenie">
+  <figure><a target="_blank" href="duze/klub.jpg"><img src="klub.webp" width="1100" height="1375" loading="lazy" alt="Zawodnik w klubie poprawia mankiet rashguarda"></a><figcaption class="podpis">W&nbsp;klubie</figcaption></figure>
+  <figure><a target="_blank" href="duze/zawodniczka.jpg"><img src="zawodniczka.webp" width="1100" height="1375" loading="lazy" alt="Zawodniczka siedzi na macie i okleja palce taśmą"></a><figcaption class="podpis">Przerwa między rundami</figcaption></figure>
+  <figure><a target="_blank" href="duze/miasto.jpg"><img src="miasto.webp" width="1100" height="1375" loading="lazy" alt="Ten sam zawodnik na mokrej ulicy, w kurtce i z kawą, w tle tramwaj"></a><figcaption class="podpis">Po treningu, w&nbsp;mieście</figcaption></figure>
+  <figure><a target="_blank" href="duze/plecy.jpg"><img src="plecy.webp" width="1100" height="1375" loading="lazy" alt="Zawodnik od tyłu, widać pas na plecach"></a><figcaption class="podpis">Tył na sylwetce</figcaption></figure>
+  <figure><a target="_blank" href="duze/detal.jpg"><img src="detal.webp" width="1100" height="1100" loading="lazy" alt="Zbliżenie gładkiej dzianiny, nadruku i pomarańczowego szwu"></a><figcaption class="podpis">Materiał, nadruk i&nbsp;szew</figcaption></figure>
+</section>
+
+<section class="reklamy">
+  <div class="glowa"><h2>Cztery reklamy</h2><p>Jedno zdjęcie z&nbsp;sesji, każdy format ułożony osobno, a&nbsp;w&nbsp;pionie dorobione nogi i&nbsp;tło. W&nbsp;trzech pierwszych hasło chowa się za głowami, a&nbsp;twarz i&nbsp;logo na koszulce zawsze widać.</p></div>
+  <div class="rzad">
+    <figure style="flex:5625"><a target="_blank" href="duze/reklama-9x16.jpg"><img src="reklama-9x16.webp" width="773" height="1375" loading="lazy" alt="Pionowa reklama z hasłem „Nie ma za co złapać”"></a><figcaption class="podpis">Relacja, 1080 × 1920</figcaption></figure>
+    <figure style="flex:8000"><a target="_blank" href="duze/reklama-4x5.jpg"><img src="reklama-4x5.webp" width="1080" height="1350" loading="lazy" alt="Ta sama reklama w formacie 4:5"></a><figcaption class="podpis">Post, 1080 × 1350</figcaption></figure>
+    <figure style="flex:10000"><a target="_blank" href="duze/reklama-1x1.jpg"><img src="reklama-1x1.webp" width="1080" height="1080" loading="lazy" alt="Ta sama reklama w kwadracie"></a><figcaption class="podpis">Kwadrat, 1080 × 1080</figcaption></figure>
+  </div>
+  <figure class="szeroka"><a target="_blank" href="duze/reklama-191x1.jpg"><img src="duze/reklama-191x1.jpg" width="1200" height="628" loading="lazy" alt="Pozioma reklama: hasło po lewej, walka po prawej"></a><figcaption class="podpis">Poziom, 1200 × 628</figcaption></figure>
+</section>
+
+<section class="przed">
+  <h2>Co odpadło</h2>
+  <p>Z&nbsp;pierwszej serii siedmiu zdjęć kontrolę przeszło jedno, a&nbsp;potem zmienił się jeszcze wzór koszulki. AI robi ładne obrazki, które rozsypują się przy drugim spojrzeniu. Dlatego w&nbsp;każdym trzeba sprawdzić dłonie, szwy, tkaninę i&nbsp;to, czy walka wygląda jak walka. Mniejsze błędy, na przykład rękaw i&nbsp;kolor bocznego panelu u&nbsp;zawodniczki, poprawił retusz gotowego zdjęcia.</p>
+  <div class="para">
+    <figure><b>Pierwsza wersja</b><img src="przed-walka.webp" width="1100" height="730" loading="lazy" alt="Odrzucone zdjęcie: walka w parterze z nienaturalnie ułożonym partnerem"></figure>
+    <figure><b>Końcowa</b><img src="walka-m.webp" width="1000" height="664" loading="lazy" alt="Końcowe zdjęcie walki w klinczu"></figure>
+    <p>Nogi partnera nie zgadzały się z&nbsp;resztą ciała, a&nbsp;pot na koszulce wyglądał jak plamy. Końcowe zdjęcie to klincz z&nbsp;chwytem za kark i&nbsp;nadgarstek.</p>
+  </div>
+  <div class="para kwadrat">
+    <figure><b>Pierwsza wersja</b><img src="przed-detal.webp" width="900" height="600" loading="lazy" alt="Odrzucone zbliżenie: tkanina wygląda jak dzianina swetra, z białym nadrukiem góry"></figure>
+    <figure><b>Końcowa</b><img src="detal.webp" width="1100" height="1100" loading="lazy" alt="Końcowe zbliżenie gładkiego materiału z nowym wzorem"></figure>
+    <p>Tkanina wyglądała jak sweter, a&nbsp;biała góra na piersi była toporna. Nowy wzór to ukośny pas, a&nbsp;materiał jest gładki i&nbsp;sportowy.</p>
+  </div>
+</section>
+</main>
+
+<footer class="koniec">
+  <p>TURNIA nie istnieje, a&nbsp;osoby na zdjęciach są wygenerowane. Przy prawdziwej koszulce punktem wyjścia są jej zdjęcia, nie opis.</p>
+  <div><a class="btn" href="https://useme.com/pl/roles/contractor/marcin,594444/">Napisz na Useme</a><a href="../../">Wszystkie projekty</a></div>
+</footer>
+</body>
+</html>
