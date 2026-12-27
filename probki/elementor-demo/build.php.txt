@@ -1,0 +1,368 @@
+<?php
+/* Tillroll – projekt przykładowy w darmowym Elementorze.
+ * Dla kogo: właściciel kawiarni, który po zamknięciu siedzi nad papierami. Jedna akcja: poprosić o wycenę.
+ * Pomysł: „książki zamknięte do dziesiątego”; paragon z kasy zamiast zdjęć z banku.
+ * Paleta: ciemna zieleń, papier księgowy, żółty zakreślacz tylko na głównym przycisku. Fonty: Familjen Grotesk + Spline Sans Mono.
+ * Wszystko poniżej to zwykłe widżety Elementora: po uruchomieniu edytuje się je w edytorze. */
+
+wp_set_current_user( 1 );
+$home = untrailingslashit( home_url() );
+
+/* ---------- skróty do danych Elementora ---------- */
+function t_id() { static $n = 0; return substr( md5( 'tillroll' . ++$n ), 0, 7 ); }
+function t_px( $v, $u = 'px' ) { return [ 'unit' => $u, 'size' => $v, 'sizes' => [] ]; }
+function t_box( $t, $r, $b, $l ) { return [ 'unit' => 'px', 'top' => "$t", 'right' => "$r", 'bottom' => "$b", 'left' => "$l", 'isLinked' => false ]; }
+function t_gap( $row, $col ) { return [ 'unit' => 'px', 'row' => "$row", 'column' => "$col", 'isLinked' => $row === $col, 'size' => $row ]; }
+function t_color( $id ) { return "globals/colors?id=$id"; }
+function t_type( $id ) { return "globals/typography?id=$id"; }
+function t_link( $url ) { return [ 'url' => $url, 'is_external' => '', 'nofollow' => '', 'custom_attributes' => '' ]; }
+function t_box_el( $settings, $children, $inner = true ) {
+	return [ 'id' => t_id(), 'elType' => 'container', 'isInner' => $inner, 'settings' => $settings + [ 'content_width' => $inner ? 'full' : 'boxed' ], 'elements' => $children ];
+}
+function t_w( $type, $settings ) { return [ 'id' => t_id(), 'elType' => 'widget', 'widgetType' => $type, 'settings' => $settings, 'elements' => [] ]; }
+/* pełna sekcja: tło globalne + marginesy na trzech ekranach */
+function t_section( $bg, $children, $extra = [] ) {
+	return t_box_el( array_replace_recursive( [
+		'html_tag' => 'section', 'flex_direction' => 'column', 'flex_gap' => t_gap( 40, 40 ),
+		'padding' => t_box( 112, 40, 112, 40 ), 'padding_tablet' => t_box( 80, 32, 80, 32 ), 'padding_mobile' => t_box( 64, 20, 64, 20 ),
+		'background_background' => 'classic', '__globals__' => [ 'background_color' => t_color( $bg ) ],
+	], $extra ), $children, false );
+}
+function t_row( $children, $extra = [] ) {
+	return t_box_el( $extra + [ 'flex_direction' => 'row', 'flex_direction_mobile' => 'column', 'flex_wrap' => 'nowrap', 'flex_gap' => t_gap( 32, 64 ), 'flex_gap_mobile' => t_gap( 32, 32 ) ], $children );
+}
+function t_col( $pct, $children, $extra = [] ) {
+	return t_box_el( $extra + [ 'width' => t_px( $pct, '%' ), 'width_mobile' => t_px( 100, '%' ), 'flex_direction' => 'column', 'flex_gap' => t_gap( 24, 24 ) ], $children );
+}
+function t_h( $text, $tag, $type, $color, $extra = [] ) {
+	return t_w( 'heading', array_replace_recursive( [ 'title' => $text, 'header_size' => $tag, '__globals__' => [ 'title_color' => t_color( $color ), 'typography_typography' => t_type( $type ) ] ], $extra ) );
+}
+function t_text( $html, $type, $color, $extra = [] ) {
+	return t_w( 'text-editor', array_replace_recursive( [ 'editor' => $html, '__globals__' => [ 'text_color' => t_color( $color ), 'typography_typography' => t_type( $type ) ] ], $extra ) );
+}
+function t_button( $text, $url, $extra = [] ) { return t_w( 'button', $extra + [ 'text' => $text, 'link' => t_link( $url ), 'size' => 'lg' ] ); }
+function t_receipt( $head, $lines, $total, $foot ) {
+	$rows = '';
+	foreach ( $lines as $k => $v ) { $rows .= "<tr><td>$k</td><td>$v</td></tr>"; }
+	return t_text( "<p><strong>TILLROLL</strong><br>$head</p><table><tbody>$rows<tr><td><strong>{$total[0]}</strong></td><td><strong>{$total[1]}</strong></td></tr></tbody></table><p>$foot</p>",
+		'receipt', 'primary', [ '_css_classes' => 'receipt' ] );
+}
+function t_faq( $items ) {
+	$tabs = [];
+	foreach ( $items as $q => $a ) { $tabs[] = [ '_id' => t_id(), 'tab_title' => $q, 'tab_content' => "<p>$a</p>" ]; }
+	return t_w( 'accordion', [
+		'tabs' => $tabs, 'title_html_tag' => 'h3', 'faq_schema' => 'yes', 'icon_align' => 'right', 'border_width' => t_px( 0 ), '_css_classes' => 'faq',
+		'title_padding' => t_box( 22, 0, 22, 0 ), 'content_padding' => t_box( 0, 48, 24, 0 ),
+		'__globals__' => [ 'title_color' => t_color( 'primary' ), 'tab_active_color' => t_color( 'primary' ), 'icon_color' => t_color( 'primary' ), 'content_color' => t_color( 'text' ), 'title_typography_typography' => t_type( 'question' ), 'content_typography_typography' => t_type( 'text' ) ],
+	] );
+}
+
+/* ---------- zapis ---------- */
+function t_save( $slug, $title, $type, $data, $args = [] ) {
+	foreach ( get_posts( [ 'post_type' => $type, 'name' => $slug, 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ] ) as $old ) { wp_delete_post( $old, true ); }
+	$id = wp_insert_post( $args + [ 'post_type' => $type, 'post_name' => $slug, 'post_title' => $title, 'post_status' => 'publish', 'post_author' => 1 ], true );
+	if ( is_wp_error( $id ) ) { throw new Exception( $id->get_error_message() ); }
+	update_post_meta( $id, '_elementor_edit_mode', 'builder' );
+	update_post_meta( $id, '_elementor_template_type', [ 'page' => 'wp-page', 'elementor_library' => 'page' ][ $type ] ?? 'wp-post' );
+	update_post_meta( $id, '_elementor_version', ELEMENTOR_VERSION );
+	update_post_meta( $id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+	if ( 'page' === $type ) { update_post_meta( $id, '_wp_page_template', 'elementor_header_footer' ); }
+	return $id;
+}
+
+/* ---------- ustawienia globalne (kolory, fonty, przycisk) ---------- */
+$font = fn( $id, $title, $family, $weight, $sizes, $lh, $ls = 0 ) => [
+	'_id' => $id, 'title' => $title, 'typography_typography' => 'custom', 'typography_font_family' => $family, 'typography_font_weight' => "$weight",
+	'typography_font_size' => t_px( $sizes[0] ), 'typography_font_size_tablet' => t_px( $sizes[1] ), 'typography_font_size_mobile' => t_px( $sizes[2] ),
+	'typography_line_height' => t_px( $lh, 'em' ), 'typography_letter_spacing' => t_px( $ls, 'em' ),
+];
+$sans = 'Familjen Grotesk';
+$mono = 'Spline Sans Mono';
+if ( ! get_option( 'elementor_active_kit' ) ) { \Elementor\Core\Kits\Manager::create_default_kit(); }
+$kit = (int) get_option( 'elementor_active_kit' );
+update_post_meta( $kit, '_elementor_page_settings', [
+	'system_colors' => [
+		[ '_id' => 'primary', 'title' => 'Ink', 'color' => '#10261D' ],
+		[ '_id' => 'secondary', 'title' => 'Ledger paper', 'color' => '#DDEADB' ],
+		[ '_id' => 'text', 'title' => 'Body text', 'color' => '#2C4036' ],
+		[ '_id' => 'accent', 'title' => 'Highlighter', 'color' => '#FFE04D' ],
+	],
+	'custom_colors' => [
+		[ '_id' => 'white', 'title' => 'White', 'color' => '#FFFFFF' ],
+		[ '_id' => 'mist', 'title' => 'Text on ink', 'color' => '#C9D8CC' ],
+	],
+	'system_typography' => [
+		$font( 'primary', 'Page headline', $sans, 700, [ 124, 84, 58 ], 0.9, -0.045 ),
+		$font( 'secondary', 'Section headline', $sans, 700, [ 60, 46, 38 ], 1, -0.03 ),
+		$font( 'text', 'Body', $sans, 400, [ 18, 18, 17 ], 1.55 ),
+		$font( 'accent', 'Buttons', $sans, 700, [ 19, 19, 18 ], 1.2 ),
+	],
+	'custom_typography' => [
+		$font( 'lead', 'Lead text', $sans, 400, [ 23, 21, 19 ], 1.45 ),
+		$font( 'row', 'Service name', $sans, 700, [ 38, 32, 30 ], 1.05, -0.025 ),
+		$font( 'question', 'Question', $sans, 600, [ 22, 21, 20 ], 1.3, -0.01 ),
+		$font( 'receipt', 'Receipt and figures', $mono, 400, [ 16, 15, 15 ], 1.5 ),
+	],
+	'container_width' => t_px( 1240 ),
+	'container_padding' => t_box( 0, 0, 0, 0 ),
+	'space_between_widgets' => [ 'column' => '24', 'row' => '24', 'isLinked' => true, 'unit' => 'px', 'size' => 24 ],
+	'button_border_radius' => [ 'unit' => 'px', 'top' => '4', 'right' => '4', 'bottom' => '4', 'left' => '4', 'isLinked' => true ],
+	'button_padding' => t_box( 20, 32, 20, 32 ),
+	'button_background_background' => 'classic', 'button_hover_background_background' => 'classic', 'button_hover_background_color' => '#FFFFFF',
+	'__globals__' => [ 'button_text_color' => t_color( 'primary' ), 'button_background_color' => t_color( 'accent' ), 'button_hover_text_color' => t_color( 'primary' ), 'button_typography_typography' => t_type( 'accent' ), 'link_normal_color' => t_color( 'primary' ), 'link_hover_color' => t_color( 'primary' ), 'body_color' => t_color( 'text' ), 'body_typography_typography' => t_type( 'text' ) ],
+] );
+
+/* ---------- formularz (Fluent Forms, zgłoszenia widać w panelu) ---------- */
+global $wpdb;
+$form_table = $wpdb->prefix . 'fluentform_forms';
+$form_id = (int) $wpdb->get_var( "SELECT id FROM $form_table ORDER BY id LIMIT 1" );
+if ( ! $form_id ) { throw new Exception( 'Fluent Forms nie utworzył formularza startowego' ); }
+$f = json_decode( $wpdb->get_var( "SELECT form_fields FROM $form_table WHERE id = $form_id" ), true );
+$name = &$f['fields'][0]['fields'];
+$name['first_name']['settings']['label'] = 'Your name';
+$name['first_name']['settings']['validation_rules']['required']['value'] = true;
+$name['last_name']['settings']['visible'] = false;
+unset( $name );
+$f['fields'][2]['settings']['label'] = 'Venue name';
+$f['fields'][2]['settings']['admin_field_label'] = 'Venue';
+$f['fields'][3]['settings']['label'] = 'What do you need off your desk?';
+$f['fields'][0]['fields']['first_name']['attributes']['placeholder'] = '';
+foreach ( [ 1, 2, 3 ] as $i ) { $f['fields'][ $i ]['attributes']['placeholder'] = ''; }
+$f['submitButton']['settings']['button_ui']['text'] = 'Ask for a quote';
+$wpdb->update( $form_table, [ 'title' => 'Quote request', 'form_fields' => wp_json_encode( $f ) ], [ 'id' => $form_id ] );
+$meta = $wpdb->prefix . 'fluentform_form_meta';
+$fs = json_decode( $wpdb->get_var( "SELECT value FROM $meta WHERE form_id = $form_id AND meta_key = 'formSettings'" ), true );
+$fs['confirmation']['messageToShow'] = '<h3>Got it, thanks.</h3><p>We will reply within one working day with a fixed weekly price.</p>';
+$wpdb->update( $meta, [ 'value' => wp_json_encode( $fs ) ], [ 'form_id' => $form_id, 'meta_key' => 'formSettings' ] );
+$form = fn() => t_w( 'fluent-form-widget', [ 'form_list' => (string) $form_id, '_css_classes' => 'quote-form',
+	'__globals__' => [ 'form_submit_button_bg_color_normal' => t_color( 'accent' ), 'form_submit_button_text_color_normal' => t_color( 'primary' ), 'form_submit_button_bg_color_hover' => t_color( 'white' ), 'form_submit_button_text_color_hover' => t_color( 'primary' ) ] ] );
+
+/* ---------- podstrony usług: jeden szablon, różna treść ---------- */
+$services = [
+	'daily-takings' => [
+		'name' => 'Daily takings', 'price' => 'from $45 a week',
+		'short' => 'Till, card terminal and delivery apps matched to the bank for every day you trade.',
+		'lead' => 'You close the till. By the next morning we have matched it to the card terminal, the delivery apps and the cash you banked.',
+		'receipt' => [ 'SAT 11 JUL 2026', [ 'Card terminal' => '3,966.10', 'Delivery apps' => '512.80', 'Cash banked' => '333.50', 'Till total' => '4,812.40' ], [ 'DIFFERENCE', '0.00' ], 'Checked Sun 12 Jul, 08:20' ],
+		'send' => [ 'Read-only access to your till reports', 'Read-only access to your bank feed', 'A photo of the cash count' ],
+		'do' => [ 'Match every trading day, not just the monthly total', 'Take delivery app fees out of your sales figure', 'Message you the same day if the difference is over $20' ],
+		'faq' => [ 'Which tills do you work with?' => 'Any till that can export a daily sales report. If yours only prints one, a photo is enough.', 'What if the cash is short?' => 'We tell you which day and which shift. What you do about it is up to you.' ],
+	],
+	'supplier-bills' => [
+		'name' => 'Supplier bills', 'price' => 'from $35 a week',
+		'short' => 'Send a photo. We enter it, sort it and line it up for payment on the right day.',
+		'lead' => 'Take a photo when the delivery arrives. We enter the bill, check it against the order and tell you what to pay this Friday.',
+		'receipt' => [ 'WEEK 28', [ 'Dairy' => '418.20', 'Coffee beans' => '690.00', 'Bakery' => '355.75', 'Fruit and veg' => '271.30' ], [ 'PAY FRI 17 JUL', '1,735.25' ], '4 bills, 0 missing' ],
+		'send' => [ 'A photo or PDF of each bill', 'Your usual order list', 'The name of the person who approves payments' ],
+		'do' => [ 'Enter and sort every bill within one working day', 'Flag price rises on the things you buy every week', 'Send one payment list on Thursday, ready to approve' ],
+		'faq' => [ 'Do you pay the suppliers for us?' => 'No. We prepare the payments and you approve them in your own bank. We never hold your money.', 'What about old bills in a drawer?' => 'Send them. We quote old paperwork once, separately from the weekly price.' ],
+	],
+	'payroll' => [
+		'name' => 'Payroll', 'price' => 'from $9 per person, per pay run',
+		'short' => 'Hours, weekend rates and super checked before anyone gets paid.',
+		'lead' => 'Rosters change on the day. We check the hours that were actually worked, apply the right rates and send payslips on time.',
+		'receipt' => [ 'PAY RUN 13 TO 19 JUL', [ 'People' => '11', 'Hours checked' => '286', 'Weekend hours' => '64', 'Payslips ready' => '11' ], [ 'QUERIES LEFT', '0' ], 'Ready Mon 20 Jul, 14:05' ],
+		'send' => [ 'The roster and the hours worked', 'New starters’ details', 'Leave and shift swaps' ],
+		'do' => [ 'Compare the roster with the hours worked', 'Work out weekend and public holiday rates', 'Prepare payslips and super for your approval' ],
+		'faq' => [ 'What if someone’s hours are wrong?' => 'Tell us before you approve the pay run and we fix it the same day. After that it goes into the next one.', 'Can casual staff be included?' => 'Yes. The price is per person paid, so a quiet week costs you less.' ],
+	],
+	'bas-and-gst' => [
+		'name' => 'BAS and GST', 'price' => 'from $180 a quarter',
+		'short' => 'Quarterly figures ready early, so the amount never comes as a surprise.',
+		'lead' => 'Your books are already closed each month, so the quarter is mostly done. You see the amount weeks before it is due.',
+		'receipt' => [ 'APRIL TO JUNE 2026', [ 'GST on sales' => '14,210', 'GST on purchases' => '−6,385', 'Tax on wages' => '5,940' ], [ 'TO SET ASIDE', '13,765' ], 'Ready Fri 10 Jul, due 28 Jul' ],
+		'send' => [ 'Nothing new, if we already do your monthly books', 'Otherwise: bank, till and payroll reports for the quarter' ],
+		'do' => [ 'Prepare the figures and explain them on one page', 'Tell you how much to set aside each month', 'Pass everything to your registered BAS agent for lodging' ],
+		'faq' => [ 'Do you lodge the BAS?' => 'Your registered agent lodges it. We prepare the figures and answer the agent’s questions.', 'We are behind by two quarters. Can you help?' => 'Yes. We start with the oldest quarter and give you a fixed price for the catch-up.' ],
+	],
+];
+$list = fn( $items ) => t_w( 'icon-list', [
+	'icon_list' => array_map( fn( $t ) => [ '_id' => t_id(), 'text' => $t, 'selected_icon' => [ 'value' => '', 'library' => '' ] ], $items ), 'space_between' => t_px( 24 ), 'divider' => 'yes', 'divider_weight' => t_px( 1 ), 'divider_color' => '#A9C0AA',
+	'__globals__' => [ 'text_color' => t_color( 'text' ), 'icon_typography_typography' => t_type( 'text' ) ] ] );
+$service_page = fn( $s ) => [
+	t_section( 'primary', [ t_row( [
+		t_col( 58, [
+			t_h( $s['name'], 'h1', 'primary', 'white' ),
+			t_text( "<p>{$s['lead']}</p>", 'lead', 'mist', [ '_css_classes' => 'measure' ] ),
+			t_text( "<p>{$s['price']}</p>", 'receipt', 'white' ),
+			t_button( 'Ask for a quote', $home . '/contact/' ),
+		] ),
+		t_col( 42, [ t_receipt( ...$s['receipt'] ) ], [ 'css_classes' => 'receipt-col' ] ),
+	], [ 'flex_align_items' => 'flex-start' ] ) ], [ '_title' => 'Hero', 'css_classes' => 'hero', 'padding' => t_box( 72, 40, 96, 40 ), 'padding_mobile' => t_box( 40, 20, 56, 20 ) ] ),
+	t_section( 'secondary', [ t_row( [
+		t_col( 38, [ t_h( 'You send', 'h2', 'secondary', 'primary' ), $list( $s['send'] ) ] ),
+		t_col( 62, [ t_h( 'We do', 'h2', 'secondary', 'primary' ), $list( $s['do'] ) ] ),
+	] ) ], [ '_title' => 'You send / We do' ] ),
+	t_section( 'white', [ t_row( [
+		t_col( 38, [ t_h( 'Asked every week', 'h2', 'secondary', 'primary' ) ] ),
+		t_col( 62, [ t_faq( $s['faq'] ) ] ),
+	] ) ], [ '_title' => 'Questions' ] ),
+];
+
+/* ---------- strona główna ---------- */
+$service_rows = [];
+foreach ( $services as $slug => $s ) {
+	$service_rows[] = t_row( [
+		t_col( 34, [ t_h( $s['name'], 'h3', 'row', 'primary', [ 'link' => t_link( "$home/$slug/" ) ] ) ] ),
+		t_col( 42, [ t_text( "<p>{$s['short']}</p>", 'text', 'text' ) ] ),
+		t_col( 24, [ t_text( "<p>{$s['price']}</p>", 'receipt', 'primary' ) ] ),
+	], [ '_title' => $s['name'], 'css_classes' => 'service-row', 'flex_align_items' => 'center', 'flex_align_items_mobile' => 'flex-start', 'flex_gap_mobile' => t_gap( 10, 10 ), 'padding' => t_box( 30, 0, 30, 0 ), 'padding_mobile' => t_box( 24, 0, 24, 0 ) ] );
+}
+$days = [
+	'1st' => [ 'Takings matched', 'Every trading day of last month agrees with the bank.' ],
+	'4th' => [ 'Bills entered', 'We chase the two or three that are always missing.' ],
+	'7th' => [ 'Wages checked', 'Hours, rates and super agree with what was paid.' ],
+	'10th' => [ 'Books closed', 'One page in your inbox: what came in, what went out, what is due.' ],
+];
+$steps = [];
+foreach ( $days as $day => [ $what, $how ] ) {
+	$steps[] = t_col( 25, [ t_h( $day, 'p', 'secondary', '10th' === $day ? 'accent' : 'white' ), t_h( $what, 'h3', 'question', 'white' ), t_text( "<p>$how</p>", 'text', 'mist' ) ],
+		[ 'css_classes' => 'day', 'width_tablet' => t_px( 46, '%' ), 'flex_gap' => t_gap( 12, 12 ), 'padding' => t_box( 24, 0, 0, 0 ) ] );
+}
+$quote = fn( $tag ) => t_row( [
+	t_col( 46, [
+		t_h( 'One fixed weekly price', $tag, 'secondary', 'primary' ),
+		t_text( '<p>Tell us about your venue. You get a price by email within one working day, and it stays the same for twelve months.</p>', 'lead', 'text', [ '_css_classes' => 'measure' ] ),
+		t_text( '<p>Prefer to talk? <a href="tel:+61370100142">(03) 7010 0142</a><br>Monday to Friday, 9 am to 5 pm</p>', 'text', 'text', [ '_css_classes' => 'talk' ] ),
+	] ),
+	t_col( 54, [ $form() ] ),
+] );
+$front = [
+	t_section( 'primary', [ t_row( [
+		t_col( 62, [
+			t_h( 'Books closed by the tenth.', 'h1', 'primary', 'white' ),
+			t_text( '<p>Bookkeeping for cafés and restaurants in Melbourne. Takings, bills, wages and BAS, for one fixed weekly price.</p>', 'lead', 'mist', [ '_css_classes' => 'measure' ] ),
+			t_button( 'Ask for a quote', '#quote' ),
+		], [ 'flex_gap' => t_gap( 32, 32 ) ] ),
+		t_col( 38, [ t_receipt( 'JULY 2026', [ 'Trading days matched' => '31', 'Supplier bills' => '84', 'Payslips checked' => '44', 'Bank lines explained' => '412' ], [ 'OPEN ITEMS', '0' ], 'Closed Fri 7 Aug, 16:12' ) ], [ 'css_classes' => 'receipt-col receipt-low' ] ),
+	], [ 'flex_align_items' => 'flex-start' ] ) ], [ '_title' => 'Hero', 'css_classes' => 'hero', 'padding' => t_box( 72, 40, 96, 40 ), 'padding_mobile' => t_box( 40, 20, 56, 20 ) ] ),
+	t_section( 'secondary', [
+		t_h( 'What leaves your desk', 'h2', 'secondary', 'primary', [ '_css_classes' => 'beside-receipt' ] ),
+		t_box_el( [ 'flex_direction' => 'column', 'flex_gap' => t_gap( 0, 0 ), 'css_classes' => 'ledger' ], $service_rows ),
+	], [ '_title' => 'Services', '_element_id' => 'services' ] ),
+	t_section( 'primary', [
+		t_h( 'How a month runs', 'h2', 'secondary', 'white' ),
+		t_row( $steps, [ 'flex_gap' => t_gap( 32, 32 ), 'flex_wrap_tablet' => 'wrap' ] ),
+	], [ '_title' => 'How a month runs', '_element_id' => 'month' ] ),
+	t_section( 'white', [ t_row( [
+		t_col( 38, [ t_h( 'Before you ask', 'h2', 'secondary', 'primary' ) ] ),
+		t_col( 62, [ t_faq( [
+			'Do I have to change my till or my bank?' => 'No. We work with what you have. If a report is missing, we show you where to switch it on.',
+			'How long does the start take?' => 'About two weeks. We take over at the start of a month so nothing gets counted twice.',
+			'What if I open a second venue?' => 'It gets its own books and its own price. You still receive one summary for both.',
+			'Can I leave?' => 'Yes, at the end of any month. You keep every file and every login.',
+		] ) ] ),
+	] ) ], [ '_title' => 'Questions', '_element_id' => 'questions' ] ),
+	t_section( 'secondary', [ $quote( 'h2' ) ], [ '_title' => 'Quote form', '_element_id' => 'quote' ] ),
+];
+$contact = [ t_section( 'secondary', [ $quote( 'h1' ) ], [ '_title' => 'Quote form', 'padding' => t_box( 88, 40, 128, 40 ) ] ) ];
+
+/* ---------- strony ---------- */
+$front_id = t_save( 'home', 'Bookkeeping for cafés and restaurants', 'page', $front, [ 'post_excerpt' => 'Bookkeeping for cafés and restaurants in Melbourne: takings, bills, wages and BAS for one fixed weekly price. Books closed by the 10th.' ] );
+$menu_pages = [];
+foreach ( $services as $slug => $s ) { $menu_pages[ $slug ] = t_save( $slug, $s['name'], 'page', $service_page( $s ), [ 'post_excerpt' => $s['lead'] ] ); }
+$contact_id = t_save( 'contact', 'Contact', 'page', $contact, [ 'post_excerpt' => 'Tell us about your venue and get one fixed weekly price by email within one working day.' ] );
+$tpl = t_save( 'service-page', 'Service page (reusable)', 'elementor_library', $service_page( $services['daily-takings'] ) );
+wp_set_object_terms( $tpl, 'page', 'elementor_library_type' );
+update_option( 'show_on_front', 'page' );
+update_option( 'page_on_front', $front_id );
+
+/* ---------- menu, nagłówek, stopka ---------- */
+wp_delete_nav_menu( 'Main menu' );
+$menu = wp_create_nav_menu( 'Main menu' );
+$item = fn( $title, $url, $parent = 0 ) => wp_update_nav_menu_item( $menu, 0, [ 'menu-item-title' => $title, 'menu-item-url' => $url, 'menu-item-status' => 'publish', 'menu-item-parent-id' => $parent ] );
+$parent = $item( 'Services', "$home/#services" );
+foreach ( $menu_pages as $pid ) { wp_update_nav_menu_item( $menu, 0, [ 'menu-item-object' => 'page', 'menu-item-object-id' => $pid, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish', 'menu-item-parent-id' => $parent ] ); }
+$item( 'How it works', "$home/#month" );
+$item( 'Questions', "$home/#questions" );
+$item( 'Contact', "$home/contact/" );
+
+$header = [ t_box_el( [
+	'content_width' => 'boxed', 'flex_direction' => 'row', 'flex_direction_mobile' => 'row', 'flex_wrap' => 'nowrap', 'flex_justify_content' => 'space-between', 'flex_align_items' => 'center', 'flex_gap' => t_gap( 16, 16 ),
+	'padding' => t_box( 20, 40, 20, 40 ), 'padding_tablet' => t_box( 16, 32, 16, 32 ), 'padding_mobile' => t_box( 12, 20, 12, 20 ), 'background_background' => 'classic', 'css_classes' => 'site-head', '__globals__' => [ 'background_color' => t_color( 'primary' ) ],
+], [
+	t_h( 'Tillroll', 'p', 'row', 'white', [ 'link' => t_link( "$home/" ), '_css_classes' => 'wordmark' ] ),
+	t_w( 'navigation-menu', [
+		'menu' => 'main-menu', 'layout' => 'horizontal', 'navmenu_align' => 'right', 'dropdown' => 'tablet', 'resp_align' => 'right', 'full_width_dropdown' => 'yes', 'submenu_icon' => 'arrow', 'pointer' => 'none', '_css_classes' => 'main-nav',
+		'padding_horizontal_menu_item' => t_px( 16 ), 'padding_vertical_menu_item' => t_px( 14 ), 'toggle_size' => t_px( 26 ), 'width_dropdown_item' => t_px( 240 ), 'color_menu_item_hover' => '#FFE04D', 'background_color_dropdown_item' => '#FFFFFF', 'background_color_dropdown_item_active' => '#FFFFFF',
+		'__globals__' => [ 'color_menu_item' => t_color( 'white' ), 'color_menu_item_active' => t_color( 'white' ), 'color_dropdown_item' => t_color( 'primary' ), 'color_dropdown_item_hover' => t_color( 'primary' ), 'color_dropdown_item_active' => t_color( 'primary' ), 'background_color_dropdown_item_hover' => t_color( 'secondary' ), 'toggle_color' => t_color( 'white' ), 'menu_typography_typography' => t_type( 'text' ), 'dropdown_typography_typography' => t_type( 'text' ) ],
+	] ),
+	t_text( '<p><a href="tel:+61370100142">(03) 7010 0142</a></p>', 'receipt', 'white', [ '_css_classes' => 'head-phone' ] ),
+], false ) ];
+$footer_link = fn( $t, $u ) => "<a href=\"$u\">$t</a>";
+$footer = [ t_section( 'primary', [
+	t_row( [
+		t_col( 50, [ t_h( 'Tillroll', 'p', 'primary', 'white' ) ] ),
+		t_col( 25, [ t_text( '<p>' . implode( '<br>', array_map( fn( $slug ) => $footer_link( $services[ $slug ]['name'], "$home/$slug/" ), array_keys( $services ) ) ) . '</p>', 'text', 'mist', [ '_css_classes' => 'foot-links' ] ) ] ),
+		t_col( 25, [ t_text( '<p>' . $footer_link( '(03) 7010 0142', 'tel:+61370100142' ) . '<br>' . $footer_link( 'Ask for a quote', "$home/contact/" ) . '<br>Melbourne, Mon to Fri, 9 to 5</p>', 'text', 'mist', [ '_css_classes' => 'foot-links' ] ) ] ),
+	] ),
+	t_text( '<p>Demo project. Tillroll is a fictional business, and all names, prices and figures are examples.</p>', 'text', 'mist' ),
+], [ 'html_tag' => 'div', 'padding' => t_box( 72, 40, 40, 40 ), 'padding_mobile' => t_box( 56, 20, 32, 20 ) ] ) ];
+foreach ( [ [ 'site-header', 'Header', 'type_header', $header ], [ 'site-footer', 'Footer', 'type_footer', $footer ] ] as [ $slug, $title, $kind, $data ] ) {
+	$id = t_save( $slug, $title, 'elementor-hf', $data );
+	update_post_meta( $id, 'ehf_template_type', $kind );
+	update_post_meta( $id, 'ehf_target_include_locations', [ 'rule' => [ 'basic-global' ], 'specific' => [] ] );
+	update_post_meta( $id, '_wp_page_template', 'elementor_canvas' );
+}
+
+/* ---------- drobny CSS, którego darmowy Elementor nie ma w panelu ---------- */
+wp_update_custom_css_post( <<<'CSS'
+html{scroll-behavior:smooth}
+.measure{max-width:34em}
+.elementor-widget-text-editor p:last-child{margin-bottom:0}
+:focus-visible{outline:3px solid #2C7A54!important;outline-offset:3px}
+.hero :focus-visible,.site-head :focus-visible{outline-color:#FFE04D!important}
+
+/* receipt: paper, torn edge, prints once on load */
+.receipt-col{filter:drop-shadow(0 18px 22px rgb(4 14 9/.38))}
+.receipt{width:100%!important;max-width:410px!important;margin-inline:auto 0!important;rotate:2deg;background:#fff;padding:40px 32px 52px;text-align:center;--t:12px;
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--t) 51% repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat;
+ mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--t) 51% repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat}
+.receipt table{font-size:inherit;width:100%;margin:22px 0;border:0;border-collapse:collapse}
+.receipt td{padding:7px 0;border:0!important;background:none!important;text-align:left}
+.receipt td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.receipt tr:last-child td{border-top:2px dashed #10261D!important;padding-top:14px}
+.receipt tr:nth-last-child(2) td{padding-bottom:14px}
+@media (min-width:768px){.receipt-col{margin:0 0 -200px;z-index:2}.receipt-low{margin-top:120px}.hero{position:relative;z-index:2}}
+@media (prefers-reduced-motion:no-preference){.receipt{animation:print 1s steps(14) .15s backwards}}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media (min-width:768px){.beside-receipt{max-width:58%}}
+
+/* ledger rows: the whole row is clickable */
+.ledger .service-row{position:relative;border-top:1px solid #10261D}
+.ledger .service-row:last-child{border-bottom:1px solid #10261D}
+.service-row h3 a::after{content:"";position:absolute;inset:0}
+.service-row h3 a{transition:translate .18s ease-out;display:inline-block}
+@media (hover:hover){.service-row:hover{background:linear-gradient(#FFE04D,#FFE04D) 0 0/6px 100% no-repeat}.service-row:hover h3 a{translate:20px 0}}
+.day{border-top:3px solid #C9D8CC}
+
+.faq .elementor-accordion-item{border:0!important;border-top:1px solid #10261D!important}
+.faq .elementor-accordion-item:last-child{border-bottom:1px solid #10261D!important}
+
+.head-phone a{color:#fff;white-space:nowrap;padding:12px 0;display:inline-block;text-underline-offset:4px}
+.site-head .elementor-widget{flex:0 0 auto;width:auto!important;max-width:none}
+@media (max-width:767px){.head-phone a{font-size:14px}.receipt{margin-inline:auto!important}}
+.wordmark a{padding:6px 0;display:inline-block}
+.main-nav{margin-left:auto}
+@media (max-width:1024px){.site-head>.e-con-inner{position:relative}.main-nav nav.hfe-dropdown:not(.menu-is-active){overflow:hidden}.head-phone{order:1;margin-left:auto!important}.main-nav{order:2;margin-left:0!important}.site-head .main-nav{width:48px!important}.main-nav .hfe-nav-menu__toggle{padding:11px;margin:0!important}}
+.talk a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.foot-links a{color:#fff;display:inline-block;padding:6px 0;text-decoration:none}
+.foot-links a:hover{text-decoration:underline}
+
+.quote-form .frm-fluent-form .ff-el-form-control{border:1.5px solid #10261D;border-radius:4px;background:#fff;color:#10261D;padding:14px;font-size:17px;min-height:52px}
+.quote-form .frm-fluent-form .ff-el-input--label label{font-weight:600;color:#10261D}
+.quote-form .frm-fluent-form .ff-btn-submit{border:1.5px solid #10261D!important;font-weight:700;font-size:19px;padding:18px 32px;border-radius:4px;opacity:1}
+.quote-form .ff-message-success{background:#fff;border:0;box-shadow:none;padding:32px;color:#10261D}
+CSS );
+
+/* ---------- porządki ---------- */
+update_option( 'blogname', 'Tillroll Bookkeeping' );
+update_option( 'blogdescription', 'Books closed by the tenth' );
+update_option( 'elementor_disable_color_schemes', 'yes' );
+update_option( 'elementor_disable_typography_schemes', 'yes' );
+update_option( 'elementor_onboarded', true );
+update_option( 'elementor_css_print_method', 'internal' ); // Playground: bez plików CSS, które mogą zniknąć między równoległymi żądaniami
+update_option( 'hfe_onboarding_triggered', 'yes' );
+foreach ( [ 'hello-world' => 'post', 'sample-page' => 'page' ] as $slug => $type ) { if ( $p = get_page_by_path( $slug, OBJECT, $type ) ) { wp_delete_post( $p->ID, true ); } }
+\Elementor\Plugin::$instance->files_manager->clear_cache();
+flush_rewrite_rules();

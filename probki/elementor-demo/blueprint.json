@@ -1,0 +1,17 @@
+{
+ "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+ "meta": { "title": "Tillroll, a demo site in WordPress and Elementor", "author": "marcinprojekty" },
+ "landingPage": "/",
+ "preferredVersions": { "php": "8.3", "wp": "latest" },
+ "features": { "networking": true },
+ "login": true,
+ "steps": [
+  { "step": "installTheme", "themeData": { "resource": "wordpress.org/themes", "slug": "hello-elementor" }, "options": { "activate": true } },
+  { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "elementor" }, "options": { "activate": true } },
+  { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "header-footer-elementor" }, "options": { "activate": true } },
+  { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "fluentform" }, "options": { "activate": true } },
+  { "step": "setSiteOptions", "options": { "permalink_structure": "/%postname%/" } },
+  { "step": "writeFile", "path": "/tmp/build.php", "data": { "resource": "url", "url": "https://marcinprojekty.github.io/probki/elementor-demo/build.php.txt" } },
+  { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; require '/tmp/build.php';" }
+ ]
+}
