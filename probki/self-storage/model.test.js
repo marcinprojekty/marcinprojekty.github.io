@@ -1,0 +1,27 @@
+// node model.test.js
+const a = require('assert'), H = require('./model.js');
+const run = (s, t, ms, each) => { for (let i = 0; i < ms; i += 50) { t += 50; if (each) each(t); H.tick(s, 50, t); } return t; };
+let t = 1e12, s = H.seed(t);
+a.equal(H.BOXES.length, 44);
+a.equal(H.rent(s, 17, 'Test', t), 'ok'); a.equal(H.rent(s, 17, 'Inny', t), 'taken');
+H.setNet(s, false, t);
+a.equal(H.rent(s, 22, 'X', t), 'offline');
+a.equal(H.open(s, 17, t), 'ok', 'bez internetu uprawniony wchodzi');
+a.equal(H.open(s, 7, t), 'deny_expired'); a.equal(H.open(s, 22, t), 'deny_none'); a.equal(H.open(s, 17, t, true), 'offline');
+t = run(s, t, 6500); a.equal(H.door(s, 17).pos, 100);
+H.block(s, 17, true, t); a.equal(H.check(s, 17, t), 'ok'); a(H.pending(s) && H.unsent(s) > 0);
+H.hold(s, 17, t); t = run(s, t, 2000); a.equal(H.door(s, 17).dir, 0); a(H.door(s, 17).pos > 90, 'puszczony przycisk zatrzymuje');
+H.setNet(s, true, t); a.equal(H.check(s, 17, t), 'deny_blocked'); a.equal(H.unsent(s), 0);
+s.fault[17] = 'obstacle'; t = run(s, t, 6500, x => H.hold(s, 17, x)); a(H.door(s, 17).pos > 30); a.equal(s.alarms[0].k, 'obstacle');
+s.fault = {}; t = run(s, t, 6500, x => H.hold(s, 17, x)); a.equal(H.door(s, 17).pos, 0); a.equal(s.log[0].k, 'closed');
+H.setPower(s, false, t); a.equal(H.open(s, 17, t), 'no_power'); a.equal(H.hold(s, 17, t), 'no_power');
+H.rent(s, 22, 'Y', t); a.equal(H.pending(s), false, 'sterownik na UPS dostaje uprawnienia');
+H.setPower(s, true, t); const al = () => s.alarms.filter(x => x.k === 'left_open').length, n0 = al();
+H.open(s, 22, t); t = run(s, t, 2000); H.stop(s, 22); t = run(s, t, 44000); a.equal(al(), n0); t = run(s, t, 2000); a.equal(al(), n0 + 1, 'uchylony boks daje alarm');
+t = run(s, t, 60000); a.equal(al(), n0 + 1, 'jeden alarm na otwarcie');
+t = run(s, t, 3000, x => H.hold(s, 22, x)); a.equal(H.door(s, 22).pos, 0); t = run(s, t, 50000); s.alarms = [];
+H.open(s, 22, t); t = run(s, t, 1500); H.stop(s, 22); t = run(s, t, 1000); a.equal(al(), 0, 'czas liczy się od nowa');
+s.fault[22] = 'obstacle'; H.open(s, 22, t); t = run(s, t, 6500); t = run(s, t, 4000, x => H.hold(s, 22, x)); H.setPower(s, false, t); H.setPower(s, true, t); s.fault = {};
+a.equal(H.hold(s, 22, t), 'ok', 'po powrocie prądu przycisk działa');
+const od = H.stats(s, t).overdue; H.block(s, 7, true, t); a.equal(H.stats(s, t).overdue, od);
+console.log('ok');
