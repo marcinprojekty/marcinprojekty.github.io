@@ -16,9 +16,10 @@
     off_p: ['Sterownik wpuszcza według własnej kopii uprawnień. Nowy najem poczeka na połączenie.', 'Die Steuerung prüft den Zutritt anhand ihrer lokalen Kopie der Berechtigungen. Neue Mietverträge warten auf die Verbindung.'],
     off_n: ['Zdarzenia do wysłania: ', 'Noch nicht gesendete Ereignisse: '],
     all: ['Wszystkie', 'Alle'], free: ['wolny', 'frei'], taken: ['zajęty', 'belegt'], yours: ['Twój', 'Ihre Box'],
-    gate: ['Brama', 'Tor'], ctrl_room: ['Sterownik', 'Steuerung'],
-    pick_h: ['Wybierz biały boks na planie', 'Wählen Sie eine weiße Box im Plan'], pick_p: ['Żółta linia pokaże drogę od bramy. Umowę i płatność załatwisz na telefonie, a dostęp dostaniesz od razu.', 'Die gelbe Linie zeigt den Weg vom Tor. Vertrag und Zahlung erledigen Sie am Handy, der Zutritt wird sofort freigeschaltet.'],
-    box: ['Boks', 'Box'], month: ['miesięcznie', 'pro Monat'], area: ['Powierzchnia', 'Fläche'], way: ['Droga od bramy', 'Weg vom Tor'], notice: ['Wypowiedzenie', 'Kündigung'], notice_v: ['z końcem miesiąca', 'zum Monatsende'],
+    gate: ['Brama', 'Hallentor'], ctrl_room: ['Sterownik', 'Steuerung'],
+    pick_h: ['Wybierz biały boks na planie', 'Wählen Sie eine weiße Box im Plan'], pick_p: ['Żółta linia pokaże drogę od bramy. Umowę i płatność załatwisz na telefonie, a dostęp dostaniesz od razu.', 'Die gelbe Linie zeigt den Weg vom Hallentor. Vertrag und Zahlung erledigen Sie am Handy, der Zutritt wird sofort freigeschaltet.'],
+    full_h: ['Wszystkie boksy są zajęte', 'Alle Boxen sind belegt'], full_p: ['Swoje boksy otworzysz w zakładce „Mój boks”. Demo zaczniesz od nowa na dole strony.', 'Ihre Boxen öffnen Sie unter „Meine Box“. Ganz unten können Sie die Demo neu starten.'], unsel: ['Zamknij wybór boksu', 'Auswahl schließen'],
+    box: ['Boks', 'Box'], month: ['miesięcznie', 'pro Monat'], area: ['Powierzchnia', 'Fläche'], way: ['Droga od bramy', 'Weg vom Hallentor'], notice: ['Wypowiedzenie', 'Kündigung'], notice_v: ['z końcem miesiąca', 'zum Monatsende'],
     rent: ['Wynajmij ten boks', 'Diese Box mieten'], back: ['Wróć do planu', 'Zurück zum Plan'],
     rent_h: ['Wynajem boksu', 'Mietvertrag für Box'], s1: ['Dane najemcy', 'Mieterdaten'], s2: ['Umowa', 'Vertrag'], s3: ['Płatność co miesiąc', 'Monatliche Zahlung'],
     name: ['Imię i nazwisko lub firma', 'Name oder Firma'], mail: ['E-mail', 'E-Mail'], fill: ['Wstaw dane testowe', 'Testdaten einsetzen'], fill_p: ['To demo, nie podawaj prawdziwych danych.', 'Dies ist eine Demo. Bitte keine echten Daten eingeben.'],
@@ -32,15 +33,15 @@
     pos: ['Podniesienie rolety', 'Öffnung des Rolltors'], p_closed: ['Zamknięta, potwierdza czujnik', 'Geschlossen, vom Sensor bestätigt'], p_open: ['Otwarta', 'Offen'], p_up: ['Jedzie w górę', 'Fährt hoch'], p_down: ['Jedzie w dół', 'Fährt herunter'], p_part: ['Zatrzymana', 'Angehalten'], p_unknown: ['Czujnik nie potwierdza zamknięcia', 'Sensor bestätigt das Schließen nicht'],
     o_gate: ['Otwórz bramę', 'Hallentor öffnen'], gate_is: ['Brama jest otwarta', 'Hallentor ist offen'], o_box: ['Otwórz boks', 'Box öffnen'], stop: ['Zatrzymaj', 'Anhalten'],
     wall: ['Przycisk na ścianie przy boksie', 'Taster an der Wand neben der Box'], wall_p: ['Zamyka tylko osoba, która stoi przy rolecie i ją widzi. Puszczenie przycisku od razu zatrzymuje roletę.', 'Schließen kann nur, wer am Rolltor steht und es sieht. Beim Loslassen hält das Rolltor sofort an.'], hold: ['Przytrzymaj, aby zamknąć', 'Zum Schließen gedrückt halten'],
-    pin: ['Kod do terminala przy bramie', 'Code für das Terminal am Tor'],
+    pin: ['Kod do terminala przy bramie', 'Code für das Terminal am Hallentor'],
     no_power: ['Nie ma prądu, rolety stoją. Sterownik na zasilaniu awaryjnym pamięta uprawnienia.', 'Stromausfall, die Rolltore stehen. Die Steuerung läuft über die USV und behält alle Berechtigungen.'], offline: ['Zdalne otwarcie wymaga internetu.', 'Die Fernöffnung braucht Internet.'],
     deny_none: ['Sterownik nie zna tego najmu.', 'Die Steuerung kennt diesen Mietvertrag nicht.'], deny_blocked: ['Obsługa zablokowała dostęp do tego boksu.', 'Der Zutritt zu dieser Box wurde gesperrt.'], deny_expired: ['Najem jest nieopłacony, dostęp wygasł.', 'Die Miete ist nicht bezahlt, der Zutritt ist abgelaufen.'],
     a_h: ['Hala teraz', 'Halle jetzt'], k_taken: ['zajęte boksy', 'belegte Boxen'], k_eur: ['czynsz za miesiąc', 'Miete pro Monat'], k_late: ['po terminie', 'überfällig'], k_open: ['otwarte teraz', 'jetzt offen'],
     al_h: ['Alarmy', 'Alarme'], al_0: ['Brak alarmów. Wywołaj awarię w symulatorze.', 'Keine Alarme. Lösen Sie im Simulator eine Störung aus.'], ack: ['Potwierdź', 'Quittieren'], acked: ['potwierdzony', 'quittiert'],
-    al_obstacle: ['Przeszkoda pod roletą, roleta cofnięta', 'Hindernis unter dem Rolltor, Tor zurückgefahren'], al_stuck: ['Roleta nie rusza mimo polecenia', 'Rolltor bewegt sich trotz Befehl nicht'], al_sensor: ['Czujnik nie potwierdza zamknięcia', 'Sensor bestätigt das Schließen nicht'], al_left_open: ['Boks pozostawiony otwarty', 'Box wurde offen gelassen'],
+    al_obstacle: ['Przeszkoda pod roletą, roleta cofnięta', 'Hindernis unter dem Rolltor, Rolltor zurückgefahren'], al_stuck: ['Roleta nie rusza mimo polecenia', 'Rolltor bewegt sich trotz Befehl nicht'], al_sensor: ['Czujnik nie potwierdza zamknięcia', 'Sensor bestätigt das Schließen nicht'], al_left_open: ['Boks pozostawiony otwarty', 'Box wurde offen gelassen'],
     tenant: ['Najemca', 'Mieter'], until: ['Opłacone do', 'Bezahlt bis'], state: ['Dostęp', 'Zutritt'], ok: ['aktywny', 'aktiv'], overdue: ['wygasł', 'abgelaufen'], blocked: ['zablokowany', 'gesperrt'],
-    block: ['Zablokuj', 'Sperren'], unblock: ['Odblokuj', 'Entsperren'], remote: ['Otwórz zdalnie', 'Fern öffnen'], nobody: ['Boks jest wolny.', 'Diese Box ist frei.'],
-    sim_h: ['Symulator awarii', 'Störungen simulieren'], sim_p: ['Awaria dotyczy boksu {n}. Potem otwórz lub zamknij go w karcie boksu.', 'Die Störung betrifft Box {n}. Danach die Box in ihrer Karte öffnen oder schließen.'], f_obstacle: ['Przeszkoda pod roletą', 'Hindernis unter dem Tor'], f_stuck: ['Napęd nie rusza', 'Antrieb bewegt sich nicht'], f_sensor: ['Czujnik uszkodzony', 'Sensor defekt'], f_power: ['Brak prądu w hali', 'Stromausfall in der Halle'],
+    block: ['Zablokuj', 'Sperren'], unblock: ['Odblokuj', 'Entsperren'], remote: ['Otwórz zdalnie', 'Aus der Ferne öffnen'], nobody: ['Boks jest wolny.', 'Diese Box ist frei.'],
+    sim_h: ['Symulator awarii', 'Störungen simulieren'], sim_p: ['Awaria dotyczy boksu {n}. Potem otwórz lub zamknij go w karcie boksu.', 'Die Störung betrifft Box {n}. Danach die Box in ihrer Karte öffnen oder schließen.'], f_obstacle: ['Przeszkoda pod roletą', 'Hindernis unter dem Rolltor'], f_stuck: ['Napęd nie rusza', 'Antrieb bewegt sich nicht'], f_sensor: ['Czujnik uszkodzony', 'Sensor defekt'], f_power: ['Brak prądu w hali', 'Stromausfall in der Halle'],
     c_h: ['Sterownik w hali', 'Steuerung in der Halle'], c_rev: ['Wersja uprawnień', 'Stand der Berechtigungen'], c_at: ['Ostatnia synchronizacja', 'Letzte Synchronisierung'], c_pend: ['Zmiana czeka na połączenie, sterownik jeszcze jej nie zna.', 'Die Änderung wartet auf die Verbindung. Die Steuerung kennt sie noch nicht.'], c_ok: ['Zgodny z serwerem', 'Stimmt mit dem Server überein'],
     l_h: ['Najmy', 'Mietverträge'], e_h: ['Historia zdarzeń', 'Ereignisprotokoll'], wait: ['w pamięci sterownika', 'in der Steuerung gespeichert'], admin: ['Obsługa', 'Verwaltung'],
     ev_open: ['{w} otwiera boks {n}', '{w} öffnet Box {n}'], ev_closed: ['Boks {n} zamknięty', 'Box {n} geschlossen'], ev_gate_open: ['{w} otwiera bramę', '{w} öffnet das Hallentor'], ev_gate_closed: ['Brama zamknięta', 'Hallentor geschlossen'], ev_paid: ['{w}: czynsz za boks {n} opłacony', '{w}: Miete für Box {n} bezahlt'], ev_reminder: ['{w}: przypomnienie o płatności za boks {n}', '{w}: Zahlungserinnerung für Box {n}'],
@@ -49,12 +50,12 @@
     ev_al_obstacle: ['Alarm, boks {n}: przeszkoda', 'Alarm, Box {n}: Hindernis'], ev_al_stuck: ['Alarm, boks {n}: napęd nie rusza', 'Alarm, Box {n}: Antrieb bewegt sich nicht'], ev_al_sensor: ['Alarm, boks {n}: czujnik', 'Alarm, Box {n}: Sensor'], ev_al_left_open: ['Alarm, boks {n}: pozostawiony otwarty', 'Alarm, Box {n}: offen gelassen'],
   };
   const DOC = [
-    ['Wynajmujący oddaje najemcy boks {n} o powierzchni {m} m² na czas nieokreślony.', 'Czynsz {e} € jest pobierany co miesiąc z góry. Brak wpłaty zawiesza dostęp po terminie.', 'Dostęp do hali i boksu działa całą dobę, każde otwarcie jest zapisywane.', 'To tekst przykładowy. Prawdziwą umowę przygotowuje prawnik.'],
-    ['Der Vermieter überlässt dem Mieter Box {n} mit {m} m² auf unbestimmte Zeit.', 'Die Miete von {e} € wird monatlich im Voraus eingezogen. Bei Zahlungsausfall ruht der Zutritt nach Fristablauf.', 'Halle und Box sind rund um die Uhr zugänglich, jede Öffnung wird protokolliert.', 'Dies ist ein Beispieltext. Den echten Vertrag erstellt ein Rechtsanwalt.'],
+    ['Wynajmujący oddaje najemcy boks {n} o powierzchni {m} m² na czas nieokreślony.', 'Czynsz {e} € jest pobierany co miesiąc z góry. Brak wpłaty zawiesza dostęp po terminie.', 'Dostęp do hali i boksu działa całą dobę, każde otwarcie jest zapisywane.', 'Najem można wypowiedzieć z końcem miesiąca.', 'To tekst przykładowy. Prawdziwą umowę przygotowuje prawnik.'],
+    ['Der Vermieter überlässt dem Mieter Box {n} mit {m} m² auf unbestimmte Zeit.', 'Die Miete von {e} € wird monatlich im Voraus eingezogen. Bei Zahlungsausfall ruht der Zutritt nach Fristablauf.', 'Halle und Box sind rund um die Uhr zugänglich, jede Öffnung wird protokolliert.', 'Die Miete ist zum Monatsende kündbar.', 'Dies ist ein Beispieltext. Den echten Vertrag erstellt ein Rechtsanwalt.'],
   ];
 
   /* ---------- stan ---------- */
-  let S, ui = { lang: 0, view: 'map', sel: 0, size: '', box: 0, msg: '', done: 0, det: 0, f: {}, err: {}, pay: 'card', busy: 0, first: true }, holding = 0, jobs = [], openCnt = 0;
+  let S, ui = { lang: 0, view: 'map', sel: 0, size: '', box: 0, msg: '', done: 0, det: 0, f: {}, err: {}, pay: 'card', busy: 0, first: true }, holding = 0, jobs = [], openCnt = 0, started = 0, picked = 0, keyHeld = false;
   function load() {
     try {
       const d = JSON.parse(localStorage.getItem(KEY));
@@ -135,14 +136,14 @@
   const V = {
     map() {
       const free = H.BOXES.length - Object.keys(S.leases).length, n = ui.sel, b = n && H.box(n);
-      const f = [['', t('all')], ...Object.entries(H.TYPES).map(([k, v]) => [k, `${num(v.m)}\u00a0m², ${v.eur}\u00a0€`])];
-      const pick = !n ? `<aside class="pick none"><h2>${t('pick_h')}</h2><p class="mut" style="margin-top:10px">${t('pick_p')}</p></aside>`
-        : `<aside class="pick">${facade(n, b.type === 'L' ? 1.25 : 1)}<div class="ttl"><h2>${t('box')} ${n}</h2><span class="mut">${num(b.m)} m²</span></div>
+      const f = [['', t('all')], ...Object.entries(H.TYPES).map(([k, v]) => [k, `<span>${num(v.m)}\u00a0m²<i>,</i></span> ${v.eur}\u00a0€`])];
+      const pick = !n ? `<aside class="pick none"><h2>${t(free ? 'pick_h' : 'full_h')}</h2><p class="mut" style="margin-top:10px">${t(free ? 'pick_p' : 'full_p')}</p></aside>`
+        : `<aside class="pick">${facade(n, b.type === 'L' ? 1.25 : 1)}<div class="ttl"><h2>${t('box')} ${n}</h2><span class="mut">${num(b.m)} m²</span><button class="x" data-a="unsel" data-k="unsel" aria-label="${t('unsel')}">×</button></div>
           <p class="price"><span class="big">${b.eur} €</span><span class="mut">${t('month')}</span></p>
           <dl class="facts"><div><dt>${t('way')}</dt><dd>${wayM(n)} m</dd></div><div><dt>${t('notice')}</dt><dd>${t('notice_v')}</dd></div></dl>
           <button class="btn" data-a="rent" data-k="rent">${t('rent')}</button></aside>`;
-      return `<div class="rentgrid"><div><div class="maphead"><h1>${freeH(free)}</h1><div class="filters" role="group">${f.map(([k, v]) => `<button data-a="size" data-v="${k}" data-k="f${k}" aria-pressed="${ui.size === k}">${v}</button>`).join('')}</div></div>
-        ${plan()}<p class="legend"><span><i></i>${t('free')}</span><span><i style="background:var(--taken)"></i>${t('taken')}</span>${mine().length ? `<span><i style="background:var(--yel)"></i>${t('yours')}</span>` : ''}</p>${n ? '<div class="sheetpad"></div>' : ''}</div>${pick}</div>`;
+      return `<div class="rentgrid"><div><div class="maphead"><h1>${freeH(free)}</h1><p class="hint mut">${t(free ? 'pick_h' : 'full_h')}</p><div class="filters" role="group">${f.map(([k, v]) => `<button data-a="size" data-v="${k}" data-k="f${k}" aria-pressed="${ui.size === k}">${v}</button>`).join('')}</div></div>
+        ${plan()}<p class="legend"><span><i></i>${t('free')}</span><span><i style="background:var(--taken)"></i>${t('taken')}</span>${mine().length ? `<span><i style="background:var(--yel)"></i>${t('yours')}</span>` : ''}</p></div>${pick}</div>`;
     },
     rent() {
       const n = ui.sel, b = H.box(n), f = ui.f, e = ui.err, p = { n, m: num(b.m), e: b.eur };
@@ -219,9 +220,10 @@
       if (+m === n && $('#pnum')) { $('#pnum').textContent = Math.round(d.pos); const x = posText(n); if ($('#ptxt').textContent !== x) $('#ptxt').textContent = x; }
     }
   }
-  function go(view, set) {
+  function go(view, set, hist) {
+    if (hist !== 'pop' && view !== ui.view) history[hist === 'swap' ? 'replaceState' : 'pushState'](view, '');
     const run = () => { Object.assign(ui, { view, msg: '' }, set); if (view !== 'access') ui.done = 0; render(true); window.scrollTo(0, 0); };
-    if (document.startViewTransition && !document.hidden) document.startViewTransition(run); else run();
+    if (document.startViewTransition && !document.hidden) document.startViewTransition(run).ready.catch(() => {}); else run();
   }
   const say = x => { $('#live').textContent = x; };
   const result = r => { ui.msg = r === 'ok' ? '' : r; render(); };
@@ -230,15 +232,17 @@
   const A = {
     go: el => go(el.dataset.v),
     size: el => { ui.size = ui.size === el.dataset.v ? '' : el.dataset.v; if (ui.sel && ui.size && H.box(ui.sel).type !== ui.size) ui.sel = 0; render(); },
-    sel: el => { ui.sel = +el.dataset.n; render(true); $('.bx.sel').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); say(el.getAttribute('aria-label')); },
+    unsel: () => { ui.sel = 0; render(); },
+    sel: el => { if (ui.sel === +el.dataset.n) { if (now() - picked > 600) A.unsel(); return; } picked = now(); ui.sel = +el.dataset.n; render(true); $('.bx.sel').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); say(el.getAttribute('aria-label')); },
     mybox: el => go('access', { box: +el.dataset.n }),
     rent: () => go('rent', { err: {} }),
     back: () => go('map'),
     fill: () => { ui.f = { ...ui.f, name: ui.lang ? 'Test Mieter' : 'Najemca Testowy', mail: 'test@example.com' }; delete ui.err.name; delete ui.err.mail; render(); },
     gate: () => result(H.openGate(S, ui.box, now())),
-    open: el => { result(H.open(S, +el.dataset.n, now())); },
-    aopen: el => result(H.open(S, +el.dataset.n, now(), true)),
-    stop: el => { H.stop(S, +el.dataset.n); render(); },
+    open: el => { started = now(); result(H.open(S, +el.dataset.n, now())); },
+    aopen: el => { started = now(); result(H.open(S, +el.dataset.n, now(), true)); },
+    // „Zatrzymaj” wchodzi w miejsce „Otwórz”, więc drugie kliknięcie z dwukliku nie może zatrzymać rolety
+    stop: el => { if (now() - started < 600) return; H.stop(S, +el.dataset.n); render(); },
     det: el => { ui.det = +el.dataset.n; ui.msg = ''; render(); $('.det').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
     ack: el => { S.alarms.find(a => a.id === +el.dataset.v).ack = true; render(); },
     block: el => { const n = +el.dataset.n; H.block(S, n, !S.leases[n].blocked, now()); render(); },
@@ -251,6 +255,8 @@
     const lg = e.target.closest('[data-lang]');
     if (lg) { ui.lang = lg.dataset.lang === 'de' ? 1 : 0; render(); }
   });
+  // sam link #main wywołałby popstate i przerzucił na plan
+  $('.skip').onclick = e => { e.preventDefault(); $('#main').focus(); };
   $('#net').onclick = () => { H.setNet(S, !S.net, now()); ui.msg = ''; render(); };
   $('#reset').onclick = () => { jobs.forEach(clearTimeout); S = H.seed(now()); Object.assign(ui, { view: 'map', sel: 0, size: '', box: 0, det: 0, f: {}, err: {}, busy: 0, first: true }); go('map'); };
   document.addEventListener('input', e => {
@@ -274,8 +280,14 @@
     jobs = [setTimeout(() => { ui.busy = 2; const g = $('.go'); if (g) g.textContent = t('b2'); }, 950), setTimeout(() => {
       ui.busy = 0;
       if (H.rent(S, n, f.name.trim(), now()) !== 'ok') { render(); return; }
-      ui.f = {}; go('access', { box: n, sel: 0, done: n, det: n }); say(t('done_h', { n }));
+      ui.f = {}; go('access', { box: n, sel: 0, done: n, det: n }, 'swap'); say(t('done_h', { n }));
     }, 1900)];
+  });
+
+  window.addEventListener('popstate', e => {
+    release(); jobs.forEach(clearTimeout); ui.busy = 0;
+    const v = V[e.state] ? e.state : 'map';
+    go(v === 'rent' && (!ui.sel || S.leases[ui.sel]) ? 'map' : v, {}, 'pop');
   });
 
   /* przytrzymanie: puszczenie, utrata okna albo przerwany dotyk zatrzymują roletę */
@@ -283,8 +295,8 @@
   const press = el => { holding = +el.dataset.hold; el.classList.add('dn'); };
   document.addEventListener('pointerdown', e => { const el = e.target.closest('[data-hold]'); if (el && !el.disabled && e.button === 0) press(el); });
   ['pointerup', 'pointercancel'].forEach(x => document.addEventListener(x, release));
-  document.addEventListener('keydown', e => { const el = e.target.closest && e.target.closest('[data-hold]'); if (el && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); if (!holding && !el.disabled) press(el); } });
-  document.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') release(); });
+  document.addEventListener('keydown', e => { if (keyHeld && e.key === ' ' || e.repeat && e.key === 'Enter' && e.target.closest('[data-a]')) e.preventDefault(); const el = e.target.closest && e.target.closest('[data-hold]'); if (el && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); if (!holding && !e.repeat && !el.disabled) { keyHeld = true; press(el); } } });
+  document.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { keyHeld = false; release(); } });
   document.addEventListener('contextmenu', e => { if (e.target.closest('[data-hold]')) e.preventDefault(); });
   window.addEventListener('blur', release);
   window.addEventListener('pagehide', save);
@@ -303,6 +315,8 @@
   }, 33);
 
   load();
+  history.replaceState('map', '');
+  history.scrollRestoration = 'manual';
   render();
   document.fonts.ready.then(() => drawWay());
 })();

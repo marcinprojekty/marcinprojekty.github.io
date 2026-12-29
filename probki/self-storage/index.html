@@ -62,6 +62,7 @@ main:focus{outline:none}main{padding:26px 20px 48px;max-width:1520px;margin:auto
 .maphead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 28px;margin-bottom:18px}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .filters button{min-height:44px;padding:0 14px;background:var(--paper);font-weight:600;font-size:15px;transition:background .15s}
+.filters i{font-style:normal}.hint,.x{display:none}
 .filters button:hover{background:#fff8d6}.filters [aria-pressed=true]{background:var(--ink);color:#fff}
 .plan{position:relative;aspect-ratio:40/25;background:var(--floor);border:6px solid var(--ink)}
 .bx{position:absolute;left:calc(var(--x)/40*100%);top:calc(var(--y)/25*100%);width:calc(var(--w)/40*100%);height:calc(var(--h)/25*100%);
@@ -152,6 +153,7 @@ td .link{font-size:14px}.scroll{max-height:470px;overflow:auto;scrollbar-width:t
 footer{border-top:1px solid var(--line);max-width:1480px;margin:auto;padding:20px 0 40px;display:flex;flex-wrap:wrap;gap:10px 40px;font-size:14px;color:var(--mut)}footer p{max-width:72ch}
 @media (max-width:1520px){footer{margin:0 20px}}
 
+::view-transition{pointer-events:none}
 ::view-transition-group(roleta){animation-duration:.28s;animation-timing-function:var(--ease)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
 
@@ -161,7 +163,7 @@ footer{border-top:1px solid var(--line);max-width:1480px;margin:auto;padding:20p
  .pf{padding:0 16px}main{padding:20px 16px 40px}.net span{font-size:14px}.off{padding:12px 16px}
  .rentgrid,.agrid,.acc,.rent{grid-template-columns:minmax(0,1fr);gap:22px}
  .rent aside,.pf i{display:none}
- .filters{width:100%}.filters button{flex:1;padding:0 6px}
+ .filters{width:100%}.filters button{flex:1;padding:0 6px;line-height:1.3}.filters span{display:block}.filters i{display:none}.hint{display:block;margin-top:-8px}
  /* plan obrócony o 90°, żeby najmniejszy boks dało się trafić palcem */
  .plan{aspect-ratio:25/53}
  .bx{left:calc(var(--y)/25*100%);top:calc(var(--x)/40*100%);width:calc(var(--h)/25*100%);height:calc(var(--w)/40*100%);font-size:19px}
@@ -173,9 +175,9 @@ footer{border-top:1px solid var(--line);max-width:1480px;margin:auto;padding:20p
  .pick{position:fixed;inset:auto 0 0;z-index:20;background:var(--paper);padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgb(21 33 31/.22);animation:sheet .25s var(--ease);touch-action:pan-x}
  @keyframes sheet{from{transform:translateY(100%)}}
  .pick.none{display:none}.pick .fac,.pick .facts{display:none}.pick .btn{margin-top:10px}.pick .price{margin:0}.pick .price .big{font-size:38px}
- .pick .ttl{display:flex;justify-content:space-between;align-items:baseline}
+ .pick .ttl{display:flex;gap:12px;align-items:center}.pick .x{display:block;width:44px;height:44px;margin:-8px -10px -8px auto;font-size:30px;line-height:1}
  .ev li{grid-template-columns:52px minmax(0,1fr)}.ev .wait{grid-column:2;justify-self:start}.kpi{display:grid;grid-template-columns:1fr 1fr}.det{scroll-margin:16px}
- .sheetpad{height:170px}.bx{scroll-margin:20px 0 185px}
+ body:has(.pick:not(.none)) footer{padding-bottom:200px}.bx{scroll-margin:20px 0 185px}
  .acc>div:first-child{position:sticky;top:0;z-index:5}.acc .fac{--ar:1.3;--mh:36vh}
  .agrid>div:first-child{display:contents}.agrid .side{order:2}.agrid .two{order:3;margin-top:0}.ahead{gap:16px}.kpi{gap:10px 26px}.kpi b{font-size:30px}
  .f2,.two{grid-template-columns:1fr}.two{gap:26px}td:nth-child(4),th:nth-child(4){padding-right:0}
