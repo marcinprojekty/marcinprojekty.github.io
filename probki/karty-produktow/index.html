@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Karty produktów B2B – projekt przykładowy</title>
+<meta name="description" content="Projekt przykładowy: dane produktu wpisane raz tworzą stronę, kartę PDF i zapytanie w CRM z gotowym przypomnieniem.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23436846' fill-rule='evenodd' d='M15 1h7v13A10 10 0 1 1 12 4c1 0 2 .15 3 .45ZM12 10.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonty/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonty.css">
+<link rel="stylesheet" href="style.css">
+<!--
+Kierunek. Dla: szef handlu u producenta urządzeń; jedna akcja: zmień liczbę w tabeli i zobacz, że pompa, strona i PDF już ją mają.
+Pomysł: tabela wymiarów jest pompą. Model 3D powstaje z tych samych milimetrów, a kliknięty wymiar prowadzi do swojego pola.
+Wzory (zasady, nie układ): Vitsoe 606 (jedna rodzina, mało rozmiarów, zero cieni), teenage engineering TP-7 (przedmiot sam na jednolitym tle, szarości), Linear i Attio (spokojne narzędzie, czarny przycisk).
+Paleta: biel i chłodna szarość, prawie czarny tusz, jeden akcent: zieleń lakieru maszyny. Font: Hanken Grotesk.
+-->
+</head>
+<body>
+<div class="pf-bar"><a href="../../" data-t="back">← Marcin – wszystkie projekty</a><span data-t="demo"></span></div>
+<header class="gora">
+  <p class="logo"><svg class="znak" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M15 1h7v13A10 10 0 1 1 12 4c1 0 2 .15 3 .45ZM12 10.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/></svg>Nurowa</p>
+  <nav id="nav"></nav>
+  <button type="button" class="cichy csv"></button>
+  <div class="seg" id="ui" role="group" aria-label="Język panelu / Panel language"><button type="button" data-ui="pl">PL</button><button type="button" data-ui="en">EN</button></div>
+</header>
+<main id="karty">
+  <aside class="lista"><p class="haslo" data-t="haslo"></p><h2 data-t="products"></h2><ul id="lista"></ul><button type="button" class="link csv"></button></aside>
+  <div class="seg przelacz" id="strona-tel" role="group"><button type="button" data-m="wynik"></button><button type="button" data-m="dane"></button></div>
+  <section class="wynik" aria-label="Podgląd / Preview">
+    <div class="wynik-bar"><div class="seg" id="tryb" role="group"></div><div class="seg" id="jez" role="group" aria-label="Język karty / Card language"></div></div>
+    <div id="wynik"></div>
+  </section>
+  <section class="dane" id="dane" aria-labelledby="dane-h"></section>
+</main>
+<main id="crm" hidden></main>
+<div id="druk" aria-hidden="true"></div>
+<p id="powiadom" role="status" aria-live="polite"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>
