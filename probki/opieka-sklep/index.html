@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raport z opieki nad sklepem, grudzień 2026 – projekt przykładowy</title>
+<meta name="description" content="Przykładowy miesięczny raport z opieki nad sklepem internetowym: zamówienie testowe, naprawiona usterka, wynik kontroli i decyzje dla właściciela.">
+<link rel="icon" href="../../logo.svg">
+<link rel="stylesheet" href="raport.css">
+</head>
+<body>
+<div class="w">
+  <div class="top"><span><b>Lumi</b>, sklep ze świecami na WooCommerce</span><span>Raport z opieki, grudzień 2026 (projekt przykładowy)</span></div>
+
+  <main>
+  <div class="lead">
+    <h1>Sklep przyjmuje zamówienia. <br><mark>Trzy decyzje czekają na Panią.</mark></h1>
+    <p>28 grudnia kupiłem świecę z telefonu i zamówienie przeszło do końca. Wcześniej, od 10 do 12&nbsp;grudnia, na telefonie nie dało się kupić, bo pasek zgody zasłaniał przycisk w kasie. Naprawiłem to w dniu, w którym to zauważyłem.</p>
+    <a class="btn" href="raport-opieka-grudzien.pdf">Otwórz w PDF</a>
+  </div>
+
+  <form class="dec" id="dec" aria-labelledby="decH">
+    <h2 id="decH">Do Pani decyzji</h2>
+    <ol>
+      <li data-min="30" data-n="aktualizacja serwera do PHP 8.4">
+        <div><h3 id="d1">Zaktualizować oprogramowanie serwera?</h3><p>Sklep działa na PHP 8.2, a ta wersja od 1 stycznia nie dostaje poprawek bezpieczeństwa, więc łatwiej o włamanie. Odłożyliśmy to w październiku. Nowszą, 8.4, sprawdziłem już na kopii sklepu, bez błędów. Polecam zrobić to najpierw: zostało 30&nbsp;minut pracy, w sobotę 9&nbsp;stycznia.</p></div>
+        <div class="yn" role="radiogroup" aria-labelledby="d1"><label><input type="radio" name="d1" value="1"><span>Tak, zrób</span></label><label><input type="radio" name="d1" value="0"><span>Nie teraz</span></label></div>
+      </li>
+      <li data-min="30" data-n="dane producenta przy tekstyliach">
+        <div><h3 id="d2">Uzupełnić dane producenta przy trzech produktach?</h3><p>Przy kocu, poduszce i zestawie z kocem brakuje nazwy, adresu i e-maila producenta. To też sprawa z października. Potrzebuję tych danych od Pani, z etykiety albo od dostawcy. Wpisanie to 30&nbsp;minut.</p></div>
+        <div class="yn" role="radiogroup" aria-labelledby="d2"><label><input type="radio" name="d2" value="1"><span>Tak, zrób</span></label><label><input type="radio" name="d2" value="0"><span>Nie teraz</span></label></div>
+      </li>
+      <li data-min="25" data-n="usunięcie licznika promocji">
+        <div><h3 id="d3">Usunąć licznik promocji?</h3><p>Promocja świąteczna się skończyła, a wtyczka z licznikiem nadal ładuje się na każdej stronie i dokłada 0,4&nbsp;sekundy. Usunięcie i sprawdzenie sklepu to 25&nbsp;minut.</p></div>
+        <div class="yn" role="radiogroup" aria-labelledby="d3"><label><input type="radio" name="d3" value="1"><span>Tak, zrób</span></label><label><input type="radio" name="d3" value="0"><span>Nie teraz</span></label></div>
+      </li>
+    </ol>
+    <div class="sum"><p id="sum" aria-live="polite">Razem to 85 minut pracy.<small>W styczniu ma Pani w pakiecie 60 minut na zmiany, więc dwie dowolne sprawy zmieszczą się bez dopłaty. Wszystkie trzy to dopłata 35 zł netto, czas ponad pakiet liczę co 15 minut.</small></p><button type="button" class="btn" id="copy" aria-live="polite">Skopiuj odpowiedź</button></div>
+    <p class="rem"><b>Do zapłaty u rejestratora:</b> domena wygasa 14 lutego. Przypomnę tydzień wcześniej.</p>
+  </form>
+
+  <section aria-labelledby="pathH">
+    <div class="hd"><h2 id="pathH">Zamówienie testowe przeszło</h2><p>Co miesiąc kupuję w sklepie tak jak klient. Tym razem z telefonu: jedna świeca z kodem rabatowym, paczkomat, BLIK. Potwierdzenie przyszło po 40 sekundach i nie wpadło do spamu. Zamówienie jest już anulowane, a płatność zwrócona.</p></div>
+    <div class="path" id="path" role="group" aria-label="Pięć ekranów zamówienia testowego">
+      <figure><img src="img/1-produkt.webp" width="600" height="1184" alt="Karta świecy Bursztyn na telefonie"><figcaption><b>Produkt</b>Cena i warianty są dobre</figcaption></figure>
+      <figure><img src="img/2-koszyk.webp" width="600" height="1184" alt="Koszyk z jedną świecą"><figcaption><b>Koszyk</b>Kod START10 odjął 10%</figcaption></figure>
+      <figure><img src="img/3-dostawa.webp" width="600" height="1184" alt="Wybór paczkomatu w Krakowie"><figcaption><b>Dostawa</b>Lista paczkomatów się wczytuje</figcaption></figure>
+      <figure><img src="img/4-platnosc.webp" width="600" height="1184" alt="Ekran płatności z polem na kod BLIK"><figcaption><b>Płatność</b>BLIK przeszedł za pierwszym razem</figcaption></figure>
+      <figure><img src="img/5-mail.webp" width="600" height="1184" alt="E-mail z potwierdzeniem zamówienia"><figcaption><b>E-mail do klienta</b>Kwota i paczkomat się zgadzają</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="fix" aria-labelledby="fixH">
+    <div class="tx"><h2 id="fixH">Kasa na telefonie znów działa</h2>
+      <p>Pasek zgody na pliki cookie dostarcza zewnętrzna firma. 10 grudnia zmieniła swój kod i pasek przestał znikać po kliknięciu. Na telefonie zasłaniał przycisk „Dalej”, więc klient nie mógł dokończyć zakupu. Przez te dwa dni przyszły 3&nbsp;zamówienia, wszystkie z komputera.</p>
+      <p>Zauważyłem to w sobotę 12 grudnia, kiedy sprawdzałem kasę po aktualizacjach. Pasek działa teraz z pliku w Pani sklepie, więc cudza zmiana już go nie zepsuje. Naprawa zajęła 45&nbsp;minut.</p></div>
+    <figure><img src="img/u1-przed.webp" width="600" height="1184" alt="Kasa na telefonie: ciemny pasek zgody zasłania dół ekranu" loading="lazy"><figcaption><b>Przed</b>Pasek nie znika, przycisku nie widać</figcaption></figure>
+    <figure><img src="img/u2-po.webp" width="600" height="1184" alt="Ta sama kasa z widocznym przyciskiem Dalej: dane" loading="lazy"><figcaption><b>Po</b>Przycisk jest na swoim miejscu</figcaption></figure>
+  </section>
+
+  <section class="str2" aria-labelledby="chkH">
+    <h2 id="chkH" style="margin-bottom:clamp(20px,2.4vw,36px)">Co sprawdziłem w grudniu</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Kopia zapasowa</th><td>Robi się codziennie i leży poza serwerem</td><td>Odtworzona na próbę 12&nbsp;grudnia</td></tr>
+        <tr><th scope="row">Aktualizacje</th><td>WordPress, WooCommerce i 9 wtyczek, najpierw na kopii</td><td>Bez błędów</td></tr>
+        <tr><th scope="row">Dostawa i płatności</th><td>Ceny, próg 199 zł, BLIK, przelew, karta</td><td>Wszystko się zgadza</td></tr>
+        <tr><th scope="row">Formularz kontaktowy</th><td>Wiadomość testowa do pracowni</td><td>Doszła po minucie</td></tr>
+        <tr><th scope="row">Certyfikat i domena</th><td>Certyfikat odnawia się sam</td><td>Domena opłacona do 14&nbsp;lutego</td></tr>
+        <tr><th scope="row">Niedziałające linki</th><td>6 nowych, po wycofanych zestawach</td><td>Wszystkie przekierowane</td></tr>
+        <tr><th scope="row">Google</th><td>Search Console i Merchant Center</td><td>12 produktów, 0 odrzuconych</td></tr>
+        <tr><th scope="row">Konta w panelu</th><td>3 osoby, każda z własnym hasłem</td><td>Jedno stare konto usunięte za Pani zgodą</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="two">
+    <div><h2>Szybkość na telefonie</h2><p>Tyle sekund mija, zanim pokaże się największy element strony głównej. Google za dobry wynik uznaje do 2,5&nbsp;sekundy. W grudniu zmniejszyłem zdjęcia i strona pierwszy raz zmieściła się w tej granicy. To pomiar testowy, zawsze w tych samych warunkach.</p>
+      <ul class="bars"><li style="--v:3.6">Październik<i>3,6 s</i></li><li style="--v:3.1">Listopad<i>3,1 s</i></li><li style="--v:2.4">Grudzień<i>2,4 s</i></li></ul>
+      <div class="lim"><span>granica 2,5 s</span></div></div>
+    <div><h2>Czas i plan na styczeń</h2><p>W grudniu wykorzystaliśmy całe 60 minut na naprawy i zmiany. Kontrole, bieżące aktualizacje i raport się do nich nie liczą.</p>
+      <dl class="hrs"><div><dt>Kontrole, aktualizacje i raport</dt><dd>w cenie pakietu</dd></div><div><dt>Naprawa kasy na telefonie</dt><dd>45 min</dd></div><div><dt>Lżejsze zdjęcia na stronie głównej</dt><dd>15 min</dd></div></dl>
+      <ol class="next"><li><b>9 stycznia</b><span>Prace, na które się Pani zgodzi</span></li><li><b>16 stycznia</b><span>Aktualizacje na kopii, potem w sklepie</span></li><li><b>25 stycznia</b><span>Zamówienie testowe z komputera, dostawa kurierem</span></li><li><b>29 stycznia</b><span>Kolejny raport</span></li></ol></div>
+  </section>
+  </main>
+</div>
+<footer><div class="w"><div><p>Projekt przykładowy. Lumi to wymyślona marka, a liczby i zdarzenia w raporcie są przykładowe.</p><p>Od tego się zaczyna: <a href="przeglad.html">przegląd sklepu na start</a>.</p><p>Przygotował Marcin, <a href="https://marcinprojekty.github.io/">marcinprojekty.github.io</a></p></div><a class="btn" href="../../sklep.html">Zobacz sklep Lumi</a></div></footer>
+
+<script>
+const PAKIET=60,STAWKA=70,f=document.getElementById('dec'),out=document.getElementById('sum'),btn=document.getElementById('copy');
+const rows=[...f.querySelectorAll('li')].map(l=>({min:+l.dataset.min,n:l.dataset.n,v:()=>l.querySelector('input:checked')?.value}));
+let dopl='',suma=0;const start=out.innerHTML;
+function licz(){
+  const tak=rows.filter(r=>r.v()==='1'),brak=rows.filter(r=>r.v()===undefined).length,m=tak.reduce((s,r)=>s+r.min,0),nad=Math.ceil(Math.max(0,m-PAKIET)/15)*15;
+  const ile=brak?`Zostało do decyzji: ${brak}. `:'';
+  const zl=x=>x.toLocaleString('pl-PL',{minimumFractionDigits:x%1?2:0})+' zł netto';
+  dopl=nad?`dopłata ${zl(nad/60*STAWKA)}`:'bez dopłaty'; suma=m;
+  out.innerHTML=brak===rows.length?start:!m?`Na razie nic nie robimy.<small>${ile}W styczniu ma Pani w pakiecie 60 minut na zmiany.</small>`:`Razem ${m} minut pracy.<small>${ile}${nad?`W pakiecie jest 60 minut, więc ${dopl} (liczę co 15 minut).`:'Mieści się w pakiecie, bez dopłaty.'}</small>`;
+}
+f.addEventListener('change',licz);
+btn.addEventListener('click',async()=>{
+  const t=k=>rows.filter(r=>r.v()===k).map(r=>r.n).join(', '),tak=t('1'),nie=t('0');
+  if(!tak&&!nie){out.innerHTML='Najpierw zaznacz choć jedną odpowiedź.<small>Potem wystarczy wkleić tekst w wiadomości.</small>';return}
+  const bez=t(undefined),txt=[tak&&'Tak: '+tak+'.',nie&&'Nie teraz: '+nie+'.',bez&&'Bez decyzji: '+bez+'.',suma&&`Razem ${suma} min, ${dopl}.`].filter(Boolean).join(' ');
+  try{await navigator.clipboard.writeText(txt);btn.textContent='Skopiowane'}catch{out.innerHTML=txt+'<small>Przeglądarka nie pozwala kopiować, zaznacz ten tekst.</small>'}
+  setTimeout(()=>btn.textContent='Skopiuj odpowiedź',1800);
+});
+/* pasek zrzutów jest przystankiem klawiatury tylko wtedy, gdy się przewija */
+const pa=document.getElementById('path'),tab=()=>pa.scrollWidth>pa.clientWidth+2?pa.tabIndex=0:pa.removeAttribute('tabindex');tab();addEventListener('resize',tab);
+</script>
+</body>
+</html>
