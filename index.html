@@ -14,7 +14,10 @@
 <meta property="og:image:height" content="600">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="probki/opieka-sklep/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: Archivo; font-weight: 400 900; font-stretch: 62% 125%; font-display: swap; src: url(probki/opieka-sklep/fonts/archivo-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4; }
+  @font-face { font-family: Archivo; font-weight: 400 900; font-stretch: 62% 125%; font-display: swap; src: url(probki/opieka-sklep/fonts/archivo-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2212; }
   :root {
     --bg: #f5f6f8; --surface: #ffffff; --ink: #18212b; --muted: #5d6875;
     --line: #e1e5ea; --accent: #c2540f; --accent-ink: #ffffff; --navy: #1f3a5f; --chip: #eef1f5;
@@ -27,7 +30,7 @@
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Archivo, "Segoe UI", sans-serif; word-spacing: .05em; }
   a { color: inherit; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
@@ -54,9 +57,9 @@
     .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 48px; align-items: start; }
     .hero-top { grid-template-rows: auto 1fr; row-gap: 8px; }
     .show { margin: 0; grid-column: 2; grid-row: 1 / 3; }
-    .hero .hero-top h1 { font-size: 42px; max-width: none; }
+    .hero .hero-top h1 { font-size: clamp(32px, 3.75vw, 42px); max-width: none; }
   }
-  .hero h1 { font-size: clamp(30px, 5.2vw, 50px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -0.01em; max-width: 19ch; text-wrap: balance; }
+  .hero h1 { font-size: clamp(30px, 5.2vw, 50px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.028em; word-spacing: .05em; font-weight: 800; max-width: 19ch; text-wrap: balance; }
   .hero p { font-size: 18px; color: var(--muted); margin: 0 0 22px; max-width: 60ch; }
   .hero .actions { display: flex; gap: 10px; flex-wrap: wrap; }
   .hero .note { margin: 0; font-size: 14px; color: var(--muted); }
@@ -101,7 +104,6 @@
 
   section.cat { padding: 40px 0 18px; scroll-margin-top: 12px; }
   .cat-head { display: flex; align-items: baseline; gap: 14px; border-top: 2px solid var(--ink); padding-top: 14px; margin-bottom: 4px; }
-  .cat-head .num { font-weight: 800; font-size: 14px; letter-spacing: .08em; color: var(--accent); font-variant-numeric: tabular-nums; }
   .cat-head h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.015em; line-height: 1.1; margin: 0; }
   .cat-head .count { margin-left: auto; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
   .cat .lead { max-width: 62ch; }
@@ -113,6 +115,30 @@
     .grid.top .card.big h3 { font-size: 23px; }
   }
   @media (prefers-reduced-motion: reduce) { .card .shot img { transition: none; } .card:hover .shot img { transform: none; } .show img { transition: none; } .show a:hover img, .show a:active img { transform: none; } }
+
+  /* naglowek wjezdza wiersz po wierszu */
+  h1.wjazd { display: flex; flex-direction: column; } /* flex: marginesy wierszy sie nie sklejaja, wiec nic nie skacze */
+  h1 .w { display: block; overflow: hidden; white-space: nowrap; padding: .14em 0; margin: -.14em 0; }
+  h1 .w > span { display: block; transform: translateY(125%); animation: wjazd .65s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(var(--i) * 90ms); }
+  @keyframes wjazd { to { transform: none; } }
+
+  /* najlepsze: duze nazwy z miniatura; pod kursorem i fokusem zdjecie rosnie */
+  @media (min-width: 1000px) and (hover: hover) {
+    .grid.top { display: block; margin: 30px 0 20px; }
+    .grid.top .card { position: relative; display: block; background: none; border: 0; border-radius: 0; overflow: visible; }
+    .grid.top .body { display: block; padding: 14px 46% 22px 0; }
+    .grid.top .card h3, .grid.top .card.big h3 { font-size: 36px; line-height: 1.06; letter-spacing: -.028em; word-spacing: .05em; font-weight: 800; transition: color .18s ease; text-wrap: balance; }
+    .grid.top:hover .card:not(:hover) h3 { color: var(--muted); }
+    .grid.top .card p { margin-top: 8px; }
+    .grid.top .tags { display: none; }
+    .grid.top .links { padding: 8px 0 0; }
+    .grid.top .links .btn.primary { background: none; color: var(--ink); text-decoration-color: var(--accent); padding: 0; border: 0; border-radius: 0; font-size: 16px; text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+    .grid.top .links .btn.primary::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+    .grid.top .shot { position: absolute; right: 0; top: 50%; width: 42%; border: 0; border-radius: 8px; transform: translateY(-50%) scale(.58); transform-origin: 100% 50%; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+    .grid.top .card:is(:hover, :has(:focus-visible)) .shot { transform: translateY(-50%); z-index: 1; }
+    .grid.top .card:hover .shot img { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .grid.top .shot { transition: none; } }
 
   .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
   .how div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
@@ -139,6 +165,21 @@
     <div class="hero-top">
     <div>
     <h1>Strony, aplikacje webowe i&nbsp;arkusze, które oszczędzają czas</h1>
+    <script>
+    (function (h) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.fonts) return;
+      var tresc = h.innerHTML, koniec = function () { h.innerHTML = tresc; h.classList.remove('wjazd'); h.style.visibility = ''; };
+      h.style.visibility = 'hidden';
+      Promise.race([document.fonts.load('800 42px Archivo', 'Śa'), new Promise(function (r) { setTimeout(r, 300); })]).then(function () {
+        h.innerHTML = h.textContent.split(' ').map(function (s) { return '<i>' + s + '</i>'; }).join(' ');
+        var wiersze = [], y = null;
+        h.querySelectorAll('i').forEach(function (i) { if (i.offsetTop !== y) { wiersze.push([]); y = i.offsetTop; } wiersze[wiersze.length - 1].push(i.textContent); });
+        h.innerHTML = wiersze.map(function (w, n) { return '<span class="w" style="--i:' + n + '"><span>' + w.join(' ') + '</span></span>'; }).join(' ');
+        h.classList.add('wjazd'); h.style.visibility = '';
+        h.lastElementChild.firstElementChild.addEventListener('animationend', koniec);
+      }).catch(koniec);
+    })(document.querySelector('h1'));
+    </script>
     <p>Dla małych firm: rezerwacje online, sklepy, konfiguratory z&nbsp;ceną, generatory ofert i&nbsp;raporty. Dema możesz otworzyć i&nbsp;przeklikać, także na telefonie.</p>
     <div class="actions">
       <a class="btn primary" href="#najlepsze">Zobacz projekty</a>
@@ -164,14 +205,14 @@
   </section>
 
   <section id="najlepsze" class="cat" aria-labelledby="najlepsze-h">
-    <div class="cat-head"><span class="num">01</span><h2 id="najlepsze-h">Najlepsze projekty</h2><span class="count">5</span></div>
-    <p class="lead">Od tych warto zacząć: panel finansów, zamawianie z rysunku, wybór mieszkania i konfigurator z ceną.</p>
+    <div class="cat-head"><h2 id="najlepsze-h">Najlepsze projekty</h2><span class="count">5</span></div>
+    <p class="lead">Od tych warto zacząć: panel finansów, zamawianie z rysunku, wybór mieszkania i&nbsp;konfigurator z ceną.</p>
     <div class="grid top">
 
       <article class="card big">
         <a class="shot" href="prognoza-gotowki/"><img src="img-prognoza-gotowki.jpg" alt="Panel gotówki firmy: saldo łączne i dwóch rachunków, alert progu, wykres prognozy na 13 tygodni i harmonogram rat" loading="lazy" width="960" height="600"></a>
         <div class="body">
-          <h3>Panel gotówki i prognoza na 13 tygodni</h3>
+          <h3>Panel gotówki i&nbsp;prognoza na 13 tygodni</h3>
           <p>Pokazuje, kiedy na koncie zabraknie pieniędzy. Import wyciągów CSV i MT940, raty leasingów i kredytów w prognozie, alert poniżej progu i eksport CSV.</p>
           <ul class="tags"><li>aplikacja webowa</li><li>finanse firmy</li><li>import wyciągów</li></ul>
           <div class="links"><a class="btn primary" href="prognoza-gotowki/">Otwórz demo</a></div>
@@ -222,7 +263,7 @@
   </section>
 
   <section id="strony" class="cat" aria-labelledby="strony-h">
-    <div class="cat-head"><span class="num">02</span><h2 id="strony-h">Strony internetowe</h2><span class="count">13</span></div>
+    <div class="cat-head"><h2 id="strony-h">Strony internetowe</h2><span class="count">13</span></div>
     <p class="lead">Strony firmowe i sprzedażowe z rezerwacją, wyszukiwarką, kalkulatorem albo formularzem zamówienia.</p>
     <div class="grid">
 
@@ -366,7 +407,7 @@
   </section>
 
   <section id="aplikacje" class="cat" aria-labelledby="aplikacje-h">
-    <div class="cat-head"><span class="num">03</span><h2 id="aplikacje-h">Aplikacje webowe i mobilne</h2><span class="count">11</span></div>
+    <div class="cat-head"><h2 id="aplikacje-h">Aplikacje webowe i mobilne</h2><span class="count">11</span></div>
     <p class="lead">Narzędzia, które działają w przeglądarce i na telefonie – z panelem właściciela, płatnościami i zapisem danych.</p>
     <div class="grid">
 
@@ -490,7 +531,7 @@
   </section>
 
   <section id="konfiguratory" class="cat" aria-labelledby="konfiguratory-h">
-    <div class="cat-head"><span class="num">04</span><h2 id="konfiguratory-h">Konfiguratory, kalkulatory i 3D</h2><span class="count">6</span></div>
+    <div class="cat-head"><h2 id="konfiguratory-h">Konfiguratory, kalkulatory i 3D</h2><span class="count">6</span></div>
     <p class="lead">Klient sam ustawia wymiary i warianty, widzi rysunek albo model 3D i od razu zna cenę. Wnętrze może obejść, zanim powstanie.</p>
     <div class="grid">
 
@@ -564,7 +605,7 @@
   </section>
 
   <section id="arkusze" class="cat" aria-labelledby="arkusze-h">
-    <div class="cat-head"><span class="num">05</span><h2 id="arkusze-h">Arkusze, raporty i e-maile</h2><span class="count">7</span></div>
+    <div class="cat-head"><h2 id="arkusze-h">Arkusze, raporty i e-maile</h2><span class="count">7</span></div>
     <p class="lead">Power BI, Excel i Arkusze Google z automatami w Apps Script oraz szablony i stopki wiadomości e-mail.</p>
     <div class="grid">
 
@@ -648,7 +689,7 @@
   </section>
 
   <section id="grafika" class="cat" aria-labelledby="grafika-h">
-    <div class="cat-head"><span class="num">06</span><h2 id="grafika-h">Grafika i logo</h2><span class="count">5</span></div>
+    <div class="cat-head"><h2 id="grafika-h">Grafika i logo</h2><span class="count">5</span></div>
     <p class="lead">Materiały marketingowe do social mediów, na stronę i do druku, logo w&nbsp;wersjach do&nbsp;każdego zastosowania, skład powieści, książeczka dla dzieci i&nbsp;mapa do&nbsp;książki.</p>
     <div class="grid">
 
@@ -665,7 +706,7 @@
       <article class="card">
         <a class="shot" href="probki/sklad-ksiazki/"><img src="img-sklad-ksiazki.jpg" alt="Okładka powieści „Lina” z żółtym niebem i granatową rzeką, obok rozkładówka z tekstem" loading="lazy" width="960" height="600"></a>
         <div class="body">
-          <h3>Skład powieści z okładką i e-bookiem</h3>
+          <h3>Skład powieści z okładką i <span style="white-space:nowrap">e-bookiem</span></h3>
           <p>Fragment wymyślonej powieści „Lina”: skład środka 130 × 200 mm, okładka ze skrzydełkami i EPUB na czytnik. PDF-y do druku w CMYK ze spadami.</p>
           <ul class="tags"><li>Skład</li><li>Okładka</li><li>EPUB</li></ul>
           <div class="links"><a class="btn primary" href="probki/sklad-ksiazki/">Otwórz projekt</a></div>
@@ -712,7 +753,7 @@
   </section>
 
   <section id="ui" class="cat" aria-labelledby="ui-h">
-    <div class="cat-head"><span class="num">07</span><h2 id="ui-h">Projekty UI – Figma i prototypy</h2><span class="count">2</span></div>
+    <div class="cat-head"><h2 id="ui-h">Projekty UI – Figma i prototypy</h2><span class="count">2</span></div>
     <p class="lead">Projekty koncepcyjne stron akcji promocyjnych dla fikcyjnych marek: po 10 ekranów na telefon i komputer w Figmie oraz prototyp, w którym działają formularz, głosowanie i stany.</p>
     <div class="grid">
 
