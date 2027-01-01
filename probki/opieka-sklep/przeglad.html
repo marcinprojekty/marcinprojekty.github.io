@@ -9,64 +9,99 @@
 <link rel="stylesheet" href="raport.css">
 </head>
 <body>
+<p class="demo"><span class="w"><b>To jest przykład.</b> Taki raport dostają Państwo po przeglądzie sklepu. Lumi jest wymyślone, u Państwa będą własne usterki i ceny.</span></p>
 <div class="w">
-  <div class="top"><span><b>Lumi</b>, sklep ze świecami na WooCommerce</span><span>Przegląd sklepu, 30 października 2026 (projekt przykładowy)</span></div>
+  <div class="top"><span><b>Lumi</b>, sklep ze świecami na WooCommerce</span><span>Przegląd sklepu, 30 października 2026</span></div>
   <main>
   <div class="lead">
-    <h1>Da się kupić. <br>Trzy rzeczy są pilne.</h1>
-    <p>Złożyłem dwa zamówienia, z telefonu i z komputera, i sprawdziłem sklep od środka. Poniżej jest dziewięć rzeczy do poprawy, każda z czasem i ceną netto. Pani wybiera, co robimy.</p>
-    <a class="btn" href="przeglad-sklepu.pdf">Otwórz w PDF</a>
+    <h1>Dziewięć rzeczy do naprawy. Proszę wybrać, które.</h1>
+    <p>Kupiłem w sklepie z telefonu i z komputera. Zakupy przechodzą, ale trzy rzeczy są pilne. Każda naprawa ma cenę netto. <span class="ekran">Proszę dodać do koszyka te, które mam zrobić.</span><span class="druk">Proszę zaznaczyć te, które mam zrobić.</span></p>
   </div>
 
-  <section class="fix one" style="margin-top:0" aria-labelledby="fixH">
-    <div class="tx"><h2 id="fixH">Klient ma darmową dostawę, a kasa dolicza 16,99 zł</h2>
-      <p>Koszyk przekroczył 199 zł, więc sklep obiecuje darmową dostawę. Przy kurierze kasa i tak dolicza 16,99 zł. Paczkomat liczy się dobrze.</p>
+  <form id="lista" class="shop">
+  <div class="list">
+    <div class="grp"><div><h2>Pilne</h2><p>Sklep traci przez nie zamówienia albo może stracić dane.</p></div>
+      <ul class="it">
+        <li data-min="30"><div><h3>Naprawa darmowej dostawy u kuriera</h3><p>Działa tylko dla paczkomatu. Przy kurierze sklep dolicza 16,99&nbsp;zł nawet powyżej 199&nbsp;zł.</p></div><b>35&nbsp;zł<small>30 min</small></b><label><input type="checkbox" id="k1" aria-label="Naprawa darmowej dostawy u kuriera, do koszyka"><span></span></label></li>
+        <li data-min="60"><div><h3>Naprawa maili z potwierdzeniem zamówienia</h3><p>Wpadają do spamu, więc klient nie wie, czy zamówienie przeszło.</p></div><b>70&nbsp;zł<small>1 godz.</small></b><label><input type="checkbox" id="k2" aria-label="Naprawa maili z potwierdzeniem zamówienia, do koszyka"><span></span></label></li>
+        <li data-min="60"><div><h3>Kopia zapasowa w osobnym miejscu</h3><p>Dziś leży obok sklepu. Gdy serwer padnie, przepadnie i sklep, i kopia.</p></div><b>70&nbsp;zł<small>1 godz.</small></b><label><input type="checkbox" id="k3" aria-label="Kopia zapasowa w osobnym miejscu, do koszyka"><span></span></label></li>
+      </ul></div>
+    <div class="grp"><div><h2>Ważne</h2><p>Warto zrobić przed końcem roku.</p></div>
+      <ul class="it">
+        <li data-min="90"><div><h3>Aktualizacja dziewięciu wtyczek</h3><p>Najstarsza czeka od pięciu miesięcy. Najpierw sprawdzę je na kopii sklepu.</p></div><b>105&nbsp;zł<small>1 godz. 30 min</small></b><label><input type="checkbox" id="k4" aria-label="Aktualizacja dziewięciu wtyczek, do koszyka"><span></span></label></li>
+        <li data-min="45"><div><h3>Nowsza wersja PHP na serwerze</h3><p>Na PHP działa cały sklep. Obecna wersja od stycznia nie dostanie poprawek bezpieczeństwa.</p></div><b>52,50&nbsp;zł<small>45 min</small></b><label><input type="checkbox" id="k5" aria-label="Nowsza wersja PHP na serwerze, do koszyka"><span></span></label></li>
+        <li data-min="30"><div><h3>Dane producenta przy trzech produktach</h3><p>Brakuje ich przy kocu, poduszce i zestawie z kocem. Wpiszę je, gdy je dostanę.</p></div><b>35&nbsp;zł<small>30 min</small></b><label><input type="checkbox" id="k6" aria-label="Dane producenta przy trzech produktach, do koszyka"><span></span></label></li>
+        <li data-min="45"><div><h3>Szybsza strona główna na telefonie</h3><p>Ładuje się 3,6&nbsp;sekundy, a Google za dobry wynik uznaje do 2,5. Na start wyłączę dwie nieużywane wtyczki.</p></div><b>52,50&nbsp;zł<small>45 min</small></b><label><input type="checkbox" id="k7" aria-label="Szybsza strona główna na telefonie, do koszyka"><span></span></label></li>
+      </ul></div>
+    <div class="grp"><div><h2>Może poczekać</h2><p>Nie przeszkadza w zakupach.</p></div>
+      <ul class="it">
+        <li data-min="60"><div><h3>Opisy siedmiu produktów w Google</h3><p>Teraz Google sam wybiera fragment strony i często trafia źle.</p></div><b>70&nbsp;zł<small>1 godz.</small></b><label><input type="checkbox" id="k8" aria-label="Opisy siedmiu produktów w Google, do koszyka"><span></span></label></li>
+        <li data-min="30"><div><h3>Naprawa czternastu niedziałających linków</h3><p>Prowadzą do wycofanych świec. Skieruję je na podobne produkty.</p></div><b>35&nbsp;zł<small>30 min</small></b><label><input type="checkbox" id="k9" aria-label="Naprawa czternastu niedziałających linków, do koszyka"><span></span></label></li>
+      </ul></div>
+  </div>
+
+  <aside class="cart" id="koszyk" aria-labelledby="kH">
+    <div id="wybor">
+      <h2 id="kH">Koszyk napraw</h2>
+      <p class="pusto" id="pusto">Jest pusty. Proszę dodać naprawy z listy albo zacząć od trzech pilnych.</p>
+      <ul id="poz"></ul>
+      <p class="raz" aria-live="polite"><span>Razem netto</span><b id="suma">0&nbsp;zł</b><small id="czas"></small></p>
+      <button type="button" class="btn" id="pilne">Dodaj trzy pilne, 175&nbsp;zł</button>
+      <button type="button" class="btn" id="zamow" hidden>Zamów te naprawy</button>
+      <p class="uw" id="uw">To jeszcze nie płatność. Płaci się dopiero po przyjęciu oferty.</p>
+    </div>
+    <div id="gotowe" hidden>
+      <h2 id="gH" tabindex="-1"></h2>
+      <p id="gP"></p>
+      <blockquote id="tresc"></blockquote>
+      <p><b>To przykład, więc niczego Państwo nie zamawiają.</b></p>
+      <h3>Co dalej</h3>
+      <ol><li>Wysyłam ofertę na tę kwotę netto.</li><li>Państwo ją przyjmują i opłacają.</li><li>Naprawiam i pokazuję, że działa.</li></ol>
+      <button type="button" class="btn" id="wroc">Zmień wybór</button>
+    </div>
+  </aside>
+  </form>
+  <a class="pasek" id="pasek" href="#koszyk" hidden><span id="pT"></span><b>Zobacz koszyk</b></a>
+
+  <section class="fix one" aria-labelledby="fixH">
+    <div class="tx"><h2 id="fixH">Dlaczego darmowa dostawa jest pilna</h2>
+      <p>Koszyk przekroczył 199&nbsp;zł, więc sklep obiecuje darmową dostawę. Przy kurierze kasa i tak dolicza 16,99&nbsp;zł. Paczkomat liczy się dobrze.</p>
       <p>Klient widzi to dopiero w kasie, kiedy już zdecydował się kupić. W tym miejscu najłatwiej rezygnuje.</p></div>
     <figure><img src="img/p-kurier.webp" width="750" height="1120" alt="Kasa na telefonie: napis o darmowej dostawie, a przy kurierze cena 16,99 zł"><figcaption><b>Kasa na telefonie, 30 października</b>W koszyku koc i świecznik za 228&nbsp;zł</figcaption></figure>
   </section>
 
-  <form id="lista">
-  <section aria-label="Lista napraw">
-    <div class="grp"><div><h2>Pilne</h2><p>Kosztuje Panią zamówienia albo grozi utratą sklepu.</p></div>
-      <ul class="it">
-        <li data-min="30" data-n="darmowa dostawa przy kurierze"><div><h3>Kurier bez darmowej dostawy</h3><p>Próg 199 zł działa tylko dla paczkomatu.</p></div><b>35 zł<small>30 min</small></b><label><input type="checkbox" checked aria-label="Dodaj: darmowa dostawa przy kurierze"><span></span></label></li>
-        <li data-min="60" data-n="potwierdzenia wpadające do spamu"><div><h3>Potwierdzenie zamówienia wpada do spamu</h3><p>Klient nie wie, czy zamówienie przeszło. Brakuje ustawień poczty przy domenie.</p></div><b>70 zł<small>1 godz.</small></b><label><input type="checkbox" checked aria-label="Dodaj: potwierdzenia wpadające do spamu"><span></span></label></li>
-        <li data-min="60" data-n="kopia zapasowa poza serwerem"><div><h3>Kopia zapasowa leży obok sklepu</h3><p>Gdy serwer padnie, przepadnie i sklep, i kopia. Ustawię kopię w osobnym miejscu i sprawdzę, czy da się ją odtworzyć.</p></div><b>70 zł<small>1 godz.</small></b><label><input type="checkbox" checked aria-label="Dodaj: kopia zapasowa poza serwerem"><span></span></label></li>
-      </ul></div>
-    <div class="grp"><div><h2>Ważne</h2><p>Warto zrobić przed końcem roku.</p></div>
-      <ul class="it">
-        <li data-min="90" data-n="zaległe aktualizacje"><div><h3>Dziewięć wtyczek czeka na aktualizację</h3><p>Najstarsza od pięciu miesięcy. Najpierw sprawdzę je na kopii sklepu.</p></div><b>105 zł<small>1 godz. 30 min</small></b><label><input type="checkbox" aria-label="Dodaj: zaległe aktualizacje"><span></span></label></li>
-        <li data-min="45" data-n="aktualizacja serwera do PHP 8.4"><div><h3>Oprogramowanie serwera straci wsparcie z końcem roku</h3><p>Sklep działa na PHP 8.2. Od stycznia ta wersja nie dostanie poprawek bezpieczeństwa.</p></div><b>52,50 zł<small>45 min</small></b><label><input type="checkbox" aria-label="Dodaj: aktualizacja serwera do PHP 8.4"><span></span></label></li>
-        <li data-min="30" data-n="dane producenta przy trzech produktach"><div><h3>Trzy produkty bez danych producenta</h3><p>Koc, poduszka i zestaw z kocem. Dane podaje Pani, ja je wpiszę.</p></div><b>35 zł<small>30 min</small></b><label><input type="checkbox" aria-label="Dodaj: dane producenta przy trzech produktach"><span></span></label></li>
-        <li data-min="45" data-n="wolna strona główna na telefonie"><div><h3>Strona główna na telefonie ładuje się 3,6&nbsp;sekundy</h3><p>Google za dobry wynik uznaje do 2,5&nbsp;sekundy. Na start wyłączę dwie wtyczki, których nikt nie używa.</p></div><b>52,50 zł<small>45 min</small></b><label><input type="checkbox" aria-label="Dodaj: wolna strona główna na telefonie"><span></span></label></li>
-      </ul></div>
-    <div class="grp"><div><h2>Może poczekać</h2><p>Nie blokuje zakupów.</p></div>
-      <ul class="it">
-        <li data-min="60" data-n="opisy produktów pod Google"><div><h3>Siedem z dwunastu produktów bez opisu w Google</h3><p>Google sam wybiera fragment strony i często trafia źle.</p></div><b>70 zł<small>1 godz.</small></b><label><input type="checkbox" aria-label="Dodaj: opisy produktów pod Google"><span></span></label></li>
-        <li data-min="30" data-n="niedziałające linki"><div><h3>Czternaście niedziałających linków</h3><p>Prowadzą do wycofanych świec. Przekieruję je na podobne produkty.</p></div><b>35 zł<small>30 min</small></b><label><input type="checkbox" aria-label="Dodaj: niedziałające linki"><span></span></label></li>
-      </ul></div>
-  </section>
-
-  <section class="dec k" aria-labelledby="decH">
-    <h2 id="decH">Pani wybór</h2>
-    <div class="sum"><p id="sum" aria-live="polite">Trzy pilne naprawy: 175&nbsp;zł netto.<small>Zaznaczyłem je na początek, może to Pani zmienić. To 2 godziny i 30 minut pracy, zacznę po Pani zgodzie.</small></p><button type="button" class="btn" id="copy" aria-live="polite">Skopiuj wybór</button></div>
-  </section>
-  </form>
-
   <section aria-labelledby="okH"><h2 id="okH">To działa dobrze</h2>
-    <ul class="ok"><li>BLIK, szybki przelew i karta przechodzą</li><li>Lista paczkomatów się wczytuje</li><li>Kod START10 odejmuje 10%</li><li>Przy promocjach jest najniższa cena z 30 dni</li><li>Formularz kontaktowy dochodzi do pracowni</li><li>Certyfikat odnawia się sam</li><li>Google widzi wszystkie 12 produktów</li><li>Koszyk pamięta produkty po powrocie</li></ul></section>
+    <ul class="ok"><li>BLIK, szybki przelew i karta przechodzą</li><li>Lista paczkomatów się wczytuje</li><li>Kod START10 odejmuje 10%</li><li>Przy promocjach jest najniższa cena z 30 dni</li><li>Formularz kontaktowy dochodzi do pracowni</li><li>Certyfikat odnawia się sam</li><li>Google widzi wszystkie 12 produktów</li><li>Koszyk pamięta produkty po powrocie</li></ul>
+    <a class="btn pdf" href="przeglad-sklepu.pdf">Otwórz raport w PDF</a></section>
   </main>
 </div>
 <footer><div class="w"><div><p>Projekt przykładowy. Lumi to wymyślona marka, a usterki i kwoty są przykładowe.</p><p>Tak wygląda dalszy ciąg: <a href="./">raport miesięczny</a>.</p><p>Przygotował Marcin, <a href="https://marcinprojekty.github.io/">marcinprojekty.github.io</a></p></div><a class="btn" href="../../sklep.html">Zobacz sklep Lumi</a></div></footer>
 <script>
-const f=document.getElementById('lista'),out=document.getElementById('sum'),btn=document.getElementById('copy');
-const w=()=>[...f.querySelectorAll('li:has(:checked)')],zl=m=>{const x=m/60*70;return x.toLocaleString('pl-PL',{minimumFractionDigits:x%1?2:0})+' zł netto'};
-const min=()=>w().reduce((s,l)=>s+ +l.dataset.min,0),ile=n=>n+(n===1?' naprawa':n<5?' naprawy':' napraw');
-const czas=m=>[m>=60&&Math.floor(m/60)+(m<120?' godzina':m<300?' godziny':' godzin'),m%60&&m%60+' minut'].filter(Boolean).join(' i ');
-f.addEventListener('change',()=>{const n=w().length,m=min();out.innerHTML=n?`${ile(n)}: ${zl(m)}.<small>To ${czas(m)} pracy. Zacznę po Pani zgodzie, resztę można dobrać później.</small>`:'Nic nie naprawiamy.<small>Lista zostaje u Pani, można do niej wrócić w dowolnym momencie.</small>'});
-btn.addEventListener('click',async()=>{const m=min(),t=m?'Proszę naprawić: '+w().map(l=>l.dataset.n).join(', ')+`. Razem ${zl(m)}.`:'Na razie nic nie naprawiamy.';
-  try{await navigator.clipboard.writeText(t);btn.textContent='Skopiowane'}catch{out.innerHTML=t+'<small>Przeglądarka nie pozwala kopiować, zaznacz ten tekst.</small>'}
-  setTimeout(()=>btn.textContent='Skopiuj wybór',1800)});
+const $=i=>document.getElementById(i),f=$('lista'),li=[...f.querySelectorAll('.it li')],nz=l=>l.querySelector('h3').textContent,bx=l=>l.querySelector('input');
+const zl=m=>{const x=m/60*70;return x.toLocaleString('pl-PL',{minimumFractionDigits:x%1?2:0})+'\u00a0zł'},ile=n=>n+(n===1?' naprawa':n<5?' naprawy':' napraw');
+const czas=m=>[m>=60&&Math.floor(m/60)+' godz.',m%60&&m%60+' min'].filter(Boolean).join(' ');
+const wyb=()=>li.filter(l=>bx(l).checked),min=()=>wyb().reduce((s,l)=>s+ +l.dataset.min,0);
+let kosz=false;
+function rys(nowe){const w=wyb(),n=w.length,m=min();
+  $('wybor').hidden=false;$('gotowe').hidden=true;
+  $('poz').replaceChildren(...w.map(l=>{const e=document.createElement('li'),t=document.createElement('span'),c=document.createElement('b'),u=document.createElement('button');
+    t.textContent=nz(l);c.textContent=zl(+l.dataset.min);u.type='button';u.textContent='×';u.setAttribute('aria-label','Usuń: '+nz(l));
+    u.onclick=()=>{bx(l).checked=false;rys();($('poz').querySelector('button')||$('pilne')).focus()};
+    if(nowe&&nowe.includes(l))e.className='nowy';e.append(t,c,u);return e}));
+  $('pusto').hidden=$('pilne').hidden=n>0;$('zamow').hidden=!n;
+  $('suma').textContent=zl(m);$('czas').textContent=n?czas(m)+' pracy':'';$('pT').textContent=n?ile(n)+', '+zl(m)+' netto':'Koszyk jest pusty';pas()}
+const pas=()=>$('pasek').hidden=kosz;
+f.addEventListener('change',e=>rys([e.target.closest('li')]));f.addEventListener('submit',e=>e.preventDefault());
+f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.type==='checkbox'){e.preventDefault();e.target.click()}});
+$('pilne').onclick=()=>{const p=li.slice(0,3);p.forEach(l=>bx(l).checked=true);rys(p);$('zamow').focus({preventScroll:true})};
+$('zamow').onclick=async()=>{const t='Zamawiam:\n'+wyb().map(l=>'• '+nz(l)+', '+zl(+l.dataset.min)).join('\n')+'\nRazem '+zl(min())+' netto';let ok=true;
+  try{await navigator.clipboard.writeText(t)}catch{ok=false}
+  $('tresc').textContent=t;$('gH').textContent=ok?'Zamówienie skopiowane':'Zamówienie gotowe';
+  $('gP').textContent=(ok?'Proszę wkleić je':'Proszę skopiować ten tekst i wkleić go')+' w naszej rozmowie, bo strona sama niczego nie wysyła.';
+  $('wybor').hidden=true;$('gotowe').hidden=false;$('gH').focus({preventScroll:true});$('koszyk').scrollIntoView({block:'start'})};
+$('wroc').onclick=()=>{rys();$('zamow').focus()};
+new IntersectionObserver(e=>{kosz=e[0].isIntersecting;pas()},{rootMargin:'0px 0px -90px'}).observe($('koszyk'));
+rys();
 </script>
 </body>
 </html>
